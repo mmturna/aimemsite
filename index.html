@@ -601,15 +601,554 @@ header.opening{padding-top:40px}
   .system-split {--branch-arm: 8px;padding-inline: 6px}
   .system-split p,.system-split li {font-size: 13px;line-height: 18px}
 }
+/* Evidence Room */
+:root{
+  --paper:#F7F3EA;
+  --ink:#272620;
+  --secondary:#58564C;
+  --rule:#C8BFB0;
+  --accent:#863D28;
+  --proof-paper:#F0EBE0;
+}
+.frame{--gutter:28px;--rail:calc((100% + var(--gutter)) / 6);max-width:1232px}
+.room-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px 24px;padding-block:5px;font-size:14px;line-height:20px;
+}
+.room-nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.room-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
+.room-nav > a{font-weight:700}
+header.opening{padding-top:17px}
+.room-title{
+  display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);
+  gap:22px 54px;align-items:end;padding:32px 0 35px;
+}
+.room-title h1{
+  font-size:clamp(50px,6.6vw,98px);font-weight:400;line-height:.96;
+  letter-spacing:-.065em;max-width:none;text-wrap:initial;
+}
+.room-title h1 span{display:block}
+.room-intro .definition{font-size:19px;line-height:28px;margin:0;max-width:28em}
+.room-intro .coverage{margin:11px 0 0;font-size:14px;line-height:20px}
+.room-stage{scroll-margin-top:16px}
+.room-stage-head{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:5px 28px;padding:9px 0 0;border-top:1px solid var(--rule);
+}
+.room-stage-head h2{font-size:24px;line-height:30px;font-weight:400;letter-spacing:-.025em;margin:0}
+.room-tabs,.room-mode{border:0;min-width:0;margin:0;padding:0}
+.room-options{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
+.room-option{
+  display:inline-flex;align-items:center;position:relative;min-height:44px;min-width:44px;
+  color:var(--secondary);font-size:15px;line-height:19px;white-space:nowrap;cursor:pointer;
+}
+.room-option:has(input:checked){color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.room-option:hover{color:var(--ink)}
+.room-option input{position:absolute;width:1px;height:1px;opacity:0}
+.room-option:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.room-folio{padding:23px 0 0}
+.room-folio:not([hidden]) ~ .room-folio:not([hidden]){border-top:1px solid var(--rule);margin-top:28px}
+.room-record-head{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;
+  align-items:end;margin-bottom:24px;
+}
+.room-record-head p{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 4px}
+.room-record-head h3{
+  font-size:clamp(28px,3.15vw,47px);line-height:1.08;font-weight:400;
+  letter-spacing:-.036em;margin:0;
+}
+.room-mode .room-options{gap:0 16px}
+.room-mode .room-option{font-size:14px}
+.room-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,74px)}
+.room-witness{display:grid;align-content:start;min-width:0}
+.room-witness + .room-witness{position:relative}
+.room-witness + .room-witness::before{
+  content:"";position:absolute;top:0;bottom:0;inset-inline-start:calc(clamp(24px,5vw,74px) / -2);
+  border-inline-start:1px solid var(--rule);
+}
+.room-witness h4{font-weight:700;font-size:14px;line-height:20px;margin:0}
+.room-witness .room-locator{
+  font-size:14px;line-height:20px;color:var(--secondary);margin:2px 0 11px;overflow-wrap:anywhere;
+}
+.room-witness blockquote{
+  font-size:clamp(23px,2.55vw,38px);line-height:1.13;letter-spacing:-.032em;
+  font-weight:400;margin:0;overflow-wrap:anywhere;
+}
+.room-witness .room-zoom{min-height:1.13em}
+.room-stage:not([data-zoom]) .room-zoom,.room-stage[data-zoom] .room-full{display:none}
+.room-zoom u.evm,.room-compare u.evm{text-decoration-thickness:.085em;text-underline-offset:.12em}
+.room-notes{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px 30px;
+  align-items:start;padding-top:22px;
+}
+.room-notes p{font-size:15px;line-height:22px;margin:0 0 3px}
+.room-notes nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 17px}
+.room-notes nav a{display:inline-flex;align-items:center;min-height:31px;font-size:14px;line-height:20px}
+.room-follow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin:44px 0 0;border-top:1px solid var(--rule)}
+.room-follow .abstract,.room-follow .contents{margin:0;border:0;padding:18px 0 0}
+.room-follow .abstract > p:not(.label){font-size:17px;line-height:26px}
+.room-follow .contents ul{font-size:14px;line-height:20px;column-gap:20px}
+.room-follow .contents ul ul{font-size:13px;line-height:18px;margin-left:14px}
+.room-follow .contents li{margin-bottom:6px}
+.opening .chronology{margin-top:45px}
+:target:is(.witbox,.cit,ol.sources li){scroll-margin-top:20px}
+:target.witbox .tag,:target.cit a,ol.sources li:target .num{
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;
+}
+.room-announcement{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+@media (min-width:1200px){
+  .room-follow{margin-left:var(--rail)}
+  .frame .room-follow .off{margin-inline-start:0}
+}
+@media (max-width:1050px){
+  .room-title{gap:18px 31px}
+}
+@media (max-width:767px){
+  header.opening{padding-top:5px}
+  .room-nav{gap:9px;font-size:12px}
+  .room-nav ul{gap:0 9px;justify-content:flex-end}
+  .room-title{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0 24px}
+  .room-title h1{font-size:clamp(39px,10.7vw,64px);line-height:.97;letter-spacing:-.057em}
+  .room-intro .definition{font-size:16px;line-height:22px}
+  .room-intro .coverage{font-size:12px;line-height:18px;margin-top:6px}
+  .room-stage-head{gap:0 14px;padding-top:8px}
+  .room-stage-head h2{font-size:20px;line-height:29px}
+  .room-options{gap:0 clamp(9px,3vw,15px)}
+  .room-option,.room-mode .room-option{font-size:13px}
+  .room-folio{padding-top:12px}
+  .room-record-head{grid-template-columns:minmax(0,1fr);gap:1px;margin-bottom:8px}
+  .room-record-head p{font-size:12px;line-height:17px;margin-bottom:3px}
+  .room-record-head h3{font-size:27px;line-height:30px}
+  .room-compare{grid-template-columns:minmax(0,1fr);gap:0}
+  .room-witness{padding:6px 0 13px}
+  .room-witness+.room-witness{padding:12px 0 1px;border-top:1px solid var(--rule)}
+  .room-witness+.room-witness::before{display:none}
+  .room-witness h4{font-size:13px;line-height:18px}
+  .room-witness .room-locator{font-size:12px;line-height:17px;margin:1px 0 5px}
+  .room-witness blockquote{font-size:clamp(21px,5.7vw,28px);line-height:1.2;letter-spacing:-.017em}
+  .room-notes{grid-template-columns:minmax(0,1fr);gap:4px;padding-top:16px}
+  .room-notes nav{gap:2px 13px;justify-content:flex-start}
+  .room-notes nav a{font-size:13px;line-height:18px;min-height:44px}
+  .room-notes p{font-size:14px;line-height:20px}
+  .room-follow{display:block;margin-top:30px}
+  .room-follow .contents{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
+  .opening .chronology{margin-top:36px}
+}
+
+/* Quiet controls and proof marks outside the opening spread. */
+section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
+.rev-opts label,.rev-opts label:has(input:checked){
+  padding-inline:0;border:0;background:none;
+}
+.rev-opts label:has(input:checked){
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;
+}
+.rev-opts{gap:12px 28px}
+.timeline-lenses .lens-options{
+  display:flex;flex-wrap:wrap;border:0;gap:0 18px;
+}
+.timeline-lens-choice{padding-inline:0;text-align:left}
+.timeline-lens-choice+.timeline-lens-choice{border-inline-start:0}
+.timeline-lens-choice:has(:checked){
+  box-shadow:none;background:none;text-decoration:underline;
+  text-decoration-thickness:2px;text-underline-offset:6px;
+}
+.time-choice{padding-inline:0}
+.time-choice:has(:checked){background:none;color:var(--ink);border-color:var(--ink)}
+.time-choice:has(:checked) .period-track{color:var(--rule)}
+.time-choice:has(:checked) .period-track::after{background:var(--ink)}
+.prompt-setting select{background:none;border:0;border-bottom:1px solid var(--rule);padding-inline:0 6px}
+.witbox{border-top-color:var(--rule)}
+.era-comparer{border-bottom:0}
+@media(max-width:359px){.timeline-lenses .lens-options{column-gap:12px}}
+
+/* A single field holds both paths. Junctions carry the connections. */
+#history .system-map {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+#history .system-map h4 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.08;
+  letter-spacing: -.038em;
+}
+#history .system-paths {
+  column-gap: clamp(28px, 4vw, 56px);
+  padding: 22px clamp(18px, 3vw, 35px);
+  border-radius: 8px;
+  background: var(--proof-paper);
+}
+#history .system-path {
+  border: 0;
+}
+#history .system-path h5 {
+  padding: 0 0 13px;
+  font-size: 18px;
+  line-height: 23px;
+  color: var(--ink);
+  background: transparent;
+}
+#history .system-flow {
+  --step-gap: 15px;
+  gap: var(--step-gap);
+  padding: 0 0 2px 21px;
+}
+#history .system-flow li {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  line-height: 23px;
+}
+#history .system-flow li::before {
+  top: 7px;
+  left: -21px;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--proof-paper);
+}
+#history .system-flow li::after {
+  content: none;
+}
+#history .system-flow li:not(:last-child) b::before {
+  top: 11px;
+  bottom: calc(-11px - var(--step-gap));
+  left: -17px;
+  border-color: var(--rule);
+}
+#history .system-boundary {
+  margin: auto 0 0;
+  padding: 15px 0 0;
+  border: 0;
+  color: var(--secondary);
+}
+#history .system-artifact {
+  margin-top: 16px;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+}
+#history .system-artifact p {
+  font-size: 16px;
+  line-height: 24px;
+}
+#history .system-artifact p > b {
+  font-size: 13px;
+  letter-spacing: .035em;
+}
+#history .system-map figcaption {
+  margin-top: 12px;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+/* The split diagram keeps its branch lines with the station frames removed. */
+#history .system-split {
+  max-width: 740px;
+  grid-template-columns: minmax(0, 1fr) minmax(126px, max-content) minmax(0, 1fr);
+  margin-inline: auto;
+  margin-bottom: 15px;
+  padding-block: 8px;
+  border: 0;
+  background: transparent;
+}
+#history .system-split p,
+#history .system-split li {
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+}
+#history .system-split p:first-child,
+#history .system-split p:last-child {
+  font-weight: 700;
+}
+#history .system-split p:first-child {text-align: end}
+#history .system-split p:last-child {text-align: start}
+
+/* The chronology reads as routes and source annotations on paper. */
+#timeline .memory-circuit {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--proof-paper);
+}
+#timeline .memory-circuit h3 {
+  margin: 0 0 11px;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+#timeline .memory-wire {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#timeline .memory-wire:not([hidden]) ~ .memory-wire:not([hidden]) {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+#timeline .memory-wire h4 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#timeline .circuit-flow li {
+  min-height: 36px;
+  padding: 3px 6px 3px 0;
+  border: 0;
+}
+#timeline .circuit-flow li + li::before {
+  inset-inline-end: calc(100% + 7px);
+  width: 15px;
+}
+#timeline .circuit-flow li + li::after {
+  inset-inline-end: calc(100% + 7px);
+}
+#timeline .memory-wire[data-active] .circuit-flow li:last-child {
+  color: var(--ink);
+  background: transparent;
+  font-weight: 700;
+}
+#timeline .memory-circuit a:focus-visible {
+  outline-color: var(--ink);
+}
+#timeline .timeline-lenses .lens-options {
+  margin-bottom: 15px;
+  border-inline: 0;
+}
+#timeline .timeline-lens-choice + .timeline-lens-choice {
+  border-inline-start: 0;
+}
+#timeline .chronology-case,
+#timeline .chronology-case:has([data-role="selected"]) {
+  padding-top: 9px;
+  border-top: 1px solid var(--rule);
+}
+#timeline .chronology-case [data-role="selected"] {
+  font-weight: 700;
+}
+#timeline .chronology-witness {
+  margin-bottom: 12px;
+  padding: 0 0 2px 11px;
+  border: 0;
+  border-inline-start: 1px solid var(--rule);
+}
+#timeline .chronology-witness figcaption {
+  margin-bottom: 5px;
+  font-size: 13px;
+  line-height: 18px;
+}
+#timeline .chronology-witness blockquote {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+@media (max-width: 767px) {
+  #history .system-map {
+    margin-top: 26px;
+    padding-top: 13px;
+  }
+  #history .system-map h4 {
+    margin-bottom: 14px;
+  }
+  #history .system-paths {
+    row-gap: 21px;
+    padding: 16px 14px;
+  }
+  #history .system-path + .system-path {
+    padding-top: 17px;
+    border-top: 1px solid var(--rule);
+  }
+  #history .system-boundary {
+    padding-top: 12px;
+  }
+  #timeline .memory-circuit {
+    padding: 13px 12px;
+  }
+  #timeline .circuit-flow li {
+    padding-right: 0;
+    font-size: 13px;
+  }
+  #timeline .circuit-flow li + li::before {
+    inset-inline-end: calc(100% + 3px);
+    width: 9px;
+  }
+  #timeline .circuit-flow li + li::after {
+    inset-inline-end: calc(100% + 3px);
+  }
+}
 </style>
 </head>
 <body>
 <div class="frame">
 
 <header class="opening">
-  <h1 class="off">A history of AI agent memory</h1>
-  <p class="definition off">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
-  <p class="coverage off">Coverage through 26 November 2026.</p>
+  <nav class="room-nav" aria-label="Quick links">
+    <a href="#evidence-room">Evidence</a>
+    <ul><li><a href="#history">History</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
+  </nav>
+  <div class="room-title">
+    <h1>A history of <span>AI agent memory</span></h1>
+    <div class="room-intro">
+      <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
+      <p class="coverage">Coverage through 26 November 2026.</p>
+    </div>
+  </div>
+  <section class="room-stage" id="evidence-room" aria-labelledby="evidence-room-title">
+    <div class="room-stage-head">
+      <h2 id="evidence-room-title">Evidence Room</h2>
+      <fieldset class="room-tabs" hidden>
+        <legend class="room-announcement">Choose a record</legend>
+        <div class="room-options">
+          <label class="room-option"><input type="radio" name="room-record" value="b" checked>Instruction</label>
+          <label class="room-option"><input type="radio" name="room-record" value="a">Observation</label>
+          <label class="room-option"><input type="radio" name="room-record" value="c">Plan</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="room-folios">
+      <article class="room-folio" data-room-record="b">
+        <div class="room-record-head">
+          <div>
+            <p>Anthropic skills repository · 4 February 2026 UTC</p>
+            <h3>The spreadsheet script moved</h3>
+          </div>
+        </div>
+        <div class="room-compare">
+          <section class="room-witness">
+            <h4>Archived instruction</h4>
+            <p class="room-locator"><a href="#b-m1">B.M1</a> · 69c0b1a · Line 136 <sup class="cit" id="cit-1-30"><a href="#src-1">[1]</a></sup></p>
+            <blockquote class="room-full">python recalc.py output.xlsx</blockquote>
+            <blockquote class="room-zoom">recalc.py</blockquote>
+          </section>
+          <section class="room-witness">
+            <h4>Revised instruction</h4>
+            <p class="room-locator"><a href="#b-s1">B.S1</a> · 4e6907a · Line 139 <sup class="cit" id="cit-2-30"><a href="#src-2">[2]</a></sup></p>
+            <blockquote class="room-full">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
+            <blockquote class="room-zoom"><u class="evm">scripts/</u>recalc.py</blockquote>
+          </section>
+        </div>
+        <div class="room-notes">
+          <div>
+            <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
+            <p><strong>× Contradicted</strong> · The commit removes the file at the old script location.</p>
+          </div>
+          <nav aria-label="Instruction evidence">
+            <a href="#b-s2">Inspect the changed paths</a><a href="#demo">Run the replay</a>
+          </nav>
+        </div>
+      </article>
+
+      <article class="room-folio" data-room-record="a">
+        <div class="room-record-head">
+          <div>
+            <p>ReAct · Authored ALFWorld demonstration</p>
+            <h3>Two observations of cabinet 2</h3>
+          </div>
+        </div>
+        <div class="room-compare">
+          <section class="room-witness">
+            <h4>After going to cabinet 2</h4>
+            <p class="room-locator"><a href="#a-m1">A.M1</a> · 6bdb3a1 · react_put_0 <sup class="cit" id="cit-36-30"><a href="#src-36">[36]</a></sup></p>
+            <blockquote class="room-full">The cabinet 2 is <u class="evm">closed</u>.</blockquote>
+            <blockquote class="room-zoom"><u class="evm">closed</u></blockquote>
+          </section>
+          <section class="room-witness">
+            <h4>After opening cabinet 2</h4>
+            <p class="room-locator"><a href="#a-s1">A.S1</a> · 6bdb3a1 · react_put_0</p>
+            <blockquote class="room-full">The cabinet 2 is <u class="evm">open</u>.</blockquote>
+            <blockquote class="room-zoom"><u class="evm">open</u></blockquote>
+          </section>
+        </div>
+        <div class="room-notes">
+          <div>
+            <p><strong>= Confirmed</strong> · Both observations refer to cabinet 2.</p>
+            <p><strong>× Contradicted</strong> · The earlier state no longer holds after the open action.</p>
+          </div>
+          <nav aria-label="Observation evidence"><a href="#exhibit-a">Read the demonstration excerpt</a></nav>
+        </div>
+      </article>
+
+      <article class="room-folio" data-room-record="c">
+        <div class="room-record-head">
+          <div>
+            <p>Generative Agents · Isabella Rodriguez · Saved simulation</p>
+            <h3>A plan and the clock of the same run</h3>
+          </div>
+        </div>
+        <div class="room-compare">
+          <section class="room-witness">
+            <h4>Stored plan</h4>
+            <p class="room-locator"><a href="#c-m1">C.M1</a> · fe05a71 · node_912 <sup class="cit" id="cit-37-30"><a href="#src-37">[37]</a></sup></p>
+            <blockquote class="room-full">open Hobbs Cafe at <u class="evm">8:00 am</u></blockquote>
+            <blockquote class="room-zoom"><u class="evm">8:00 am</u></blockquote>
+          </section>
+          <section class="room-witness">
+            <h4>Saved clock</h4>
+            <p class="room-locator"><a href="#c-s1">C.S1</a> · fe05a71 · curr_time <sup class="cit" id="cit-38-30"><a href="#src-38">[38]</a></sup></p>
+            <blockquote class="room-full">February 14, 2023, <u class="evm">00:02:30</u></blockquote>
+            <blockquote class="room-zoom"><u class="evm">00:02:30</u></blockquote>
+          </section>
+        </div>
+        <div class="room-notes">
+          <div><p><strong>? Unresolved</strong> · The clock precedes the planned time. The pair cannot establish that the café opened.</p></div>
+          <nav aria-label="Plan evidence"><a href="#exhibit-c">Inspect the saved run</a></nav>
+        </div>
+      </article>
+    </div>
+
+    <fieldset class="room-mode" id="room-mode" hidden>
+      <legend class="room-announcement">Evidence detail</legend>
+      <div class="room-options">
+        <label class="room-option"><input type="radio" name="room-mode" value="full" checked>Full excerpts</label>
+        <label class="room-option"><input type="radio" name="room-mode" value="exact">Compared words</label>
+      </div>
+    </fieldset>
+    <p class="room-announcement" role="status"></p>
+  </section>
+  <div class="room-follow">
+  <div class="abstract off">
+    <p class="label">Abstract</p>
+    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
+  </div>
+  <nav class="contents off" aria-label="Contents">
+    <p class="label">Contents</p>
+    <ul>
+      <li><a href="#history">History: five eras</a>
+        <ul>
+          <li><a href="#era1">Rule-based systems and early neural memory</a></li>
+          <li><a href="#era2">GPT-3 and the context window</a></li>
+          <li><a href="#era3">GPT-4 agents with reusable skills</a></li>
+          <li><a href="#era4">GPT-4-era assistants with cross-chat memory</a></li>
+          <li><a href="#era5">ChatGPT, Claude Code and memory maintenance</a></li>
+        </ul>
+      </li>
+      <li><a href="#demo">The demonstration: one instruction, two revisions</a></li>
+      <li><a href="#taxonomy">Taxonomy: retention forms against validity</a></li>
+      <li><a href="#stack">The stack, traced on one command</a></li>
+      <li><a href="#exhibits">Exhibits: three records, examined</a>
+        <ul>
+          <li><a href="#exhibit-a">Exhibit A. A remembered observation</a></li>
+          <li><a href="#exhibit-b">Exhibit B. A saved instruction crosses a file move</a></li>
+          <li><a href="#exhibit-c">Exhibit C. A saved plan outlasts the available observation</a></li>
+        </ul>
+      </li>
+      <li><a href="#questions">Open questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
+  </div>
   <section class="chronology off" id="timeline" aria-labelledby="timeline-heading">
     <h2 class="sec" id="timeline-heading">How memory changed</h2>
     <p class="chronology-intro">Choose an era. The year bands show overlaps.</p>
@@ -747,36 +1286,6 @@ header.opening{padding-top:40px}
       </div>
     </div>
   </section>
-  <div class="abstract off">
-    <p class="label">Abstract</p>
-    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
-  </div>
-  <nav class="contents off" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ul>
-      <li><a href="#history">History: five eras</a>
-        <ul>
-          <li><a href="#era1">Rule-based systems and early neural memory</a></li>
-          <li><a href="#era2">GPT-3 and the context window</a></li>
-          <li><a href="#era3">GPT-4 agents with reusable skills</a></li>
-          <li><a href="#era4">GPT-4-era assistants with cross-chat memory</a></li>
-          <li><a href="#era5">ChatGPT, Claude Code and memory maintenance</a></li>
-        </ul>
-      </li>
-      <li><a href="#demo">The demonstration: one instruction, two revisions</a></li>
-      <li><a href="#taxonomy">Taxonomy: retention forms against validity</a></li>
-      <li><a href="#stack">The stack, traced on one command</a></li>
-      <li><a href="#exhibits">Exhibits: three records, examined</a>
-        <ul>
-          <li><a href="#exhibit-a">Exhibit A. A remembered observation</a></li>
-          <li><a href="#exhibit-b">Exhibit B. A saved instruction crosses a file move</a></li>
-          <li><a href="#exhibit-c">Exhibit C. A saved plan outlasts the available observation</a></li>
-        </ul>
-      </li>
-      <li><a href="#questions">Open questions</a></li>
-      <li><a href="#sources">Sources</a></li>
-    </ul>
-  </nav>
 </header>
 
 <section class="major" id="history">
@@ -1617,8 +2126,8 @@ header.opening{padding-top:40px}
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a> · <a href="#cit-3-3">Era 1, MYCIN diagram</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
@@ -1652,9 +2161,9 @@ header.opening{padding-top:40px}
     <li id="src-33"><span class="num">33.</span>Dongming Jiang, Yi Li and Bingzhe Li, “Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents,” <a href="https://arxiv.org/html/2609.23986v1#S3">preprint, version 1</a>, 21 September 2026. Section 3, typed memory control and answer synthesis. <span class="ret">Used in: <a href="#cit-33-1">Era 5</a></span></li>
     <li id="src-34"><span class="num">34.</span>Shangyin Tan and colleagues, “Scaling Discovery Requires Forgetting,” <a href="https://arxiv.org/abs/2610.20563v1">preprint, version 1</a>, 14 October 2026. Abstract and the FORGETTING procedure. <span class="ret">Used in: <a href="#cit-34-1">Era 5</a></span></li>
     <li id="src-35"><span class="num">35.</span>Anthropic, “The components of agent memory,” 6 November 2026. <a href="https://assets.claude.com/bb0d44c78cc431fb5e84fbf2cb17c4303bc6bd65.png">Figure 3</a>, mean reward on the CL-Bench database task. <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Correction example</a>, transcript-based maintenance. <span class="ret">Used in: <a href="#cit-35-1">Era 5</a></span></li>
-    <li id="src-36"><span class="num">36.</span>Yao and colleagues, ReAct repository. File: prompts/alfworld_3prompts.json at commit <a href="https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json">6bdb3a1</a>, key react_put_0: the cabinet 2 observations. <span class="ret">Used in: <a href="#cit-36-1">Exhibit A</a></span></li>
-    <li id="src-37"><span class="num">37.</span>Park and colleagues, generative_agents repository. File: saved simulation storage, July1 run, personas/Isabella Rodriguez/bootstrap_memory/associative_memory/nodes.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json">fe05a71</a>, key node_912, field description. <span class="ret">Used in: <a href="#cit-37-1">Exhibit C</a></span></li>
-    <li id="src-38"><span class="num">38.</span>Park and colleagues, generative_agents repository. File: same saved run, meta.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12">fe05a71</a>, fields step and curr_time. <span class="ret">Used in: <a href="#cit-38-1">Exhibit C</a></span></li>
+    <li id="src-36"><span class="num">36.</span>Yao and colleagues, ReAct repository. File: prompts/alfworld_3prompts.json at commit <a href="https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json">6bdb3a1</a>, key react_put_0: the cabinet 2 observations. <span class="ret">Used in: <a href="#cit-36-1">Exhibit A</a> · <a href="#cit-36-30">Evidence Room, cabinet observations</a></span></li>
+    <li id="src-37"><span class="num">37.</span>Park and colleagues, generative_agents repository. File: saved simulation storage, July1 run, personas/Isabella Rodriguez/bootstrap_memory/associative_memory/nodes.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json">fe05a71</a>, key node_912, field description. <span class="ret">Used in: <a href="#cit-37-1">Exhibit C</a> · <a href="#cit-37-30">Evidence Room, stored plan</a></span></li>
+    <li id="src-38"><span class="num">38.</span>Park and colleagues, generative_agents repository. File: same saved run, meta.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12">fe05a71</a>, fields step and curr_time. <span class="ret">Used in: <a href="#cit-38-1">Exhibit C</a> · <a href="#cit-38-30">Evidence Room, saved clock</a></span></li>
   </ol>
 </section>
 
@@ -1942,6 +2451,60 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   showTurn();
   seek.parentElement.hidden = false;
   seek.addEventListener("input", showTurn);
+})();
+(() => {
+  "use strict";
+
+  const room = document.querySelector("#evidence-room");
+  const folios = [...room.querySelectorAll("[data-room-record]")];
+  const records = [...room.querySelectorAll('input[name="room-record"]')];
+  const mode = room.querySelector("#room-mode");
+  const announcement = room.querySelector(".room-announcement");
+  const sourceRecords = {
+    "#cit-1-30": "b", "#cit-2-30": "b", "#cit-36-30": "a",
+    "#cit-37-30": "c", "#cit-38-30": "c"
+  };
+
+  function selectRecord(key, announce = false) {
+    for (const radio of records) radio.checked = radio.value === key;
+    for (const folio of folios) {
+      const active = folio.dataset.roomRecord === key;
+      folio.hidden = !active;
+      if (active) {
+        folio.querySelector(".room-record-head").append(mode);
+        if (announce) announcement.textContent = folio.querySelector("h3").textContent;
+      }
+    }
+  }
+
+  function followCitation(hash) {
+    const key = sourceRecords[hash];
+    if (key) selectRecord(key);
+  }
+
+  for (const radio of records) {
+    radio.addEventListener("change", () => selectRecord(radio.value, true));
+  }
+  for (const input of mode.querySelectorAll("input")) {
+    input.addEventListener("change", () => {
+      room.toggleAttribute("data-zoom", input.value === "exact");
+      announcement.textContent = input.value === "exact" ? "Compared words shown" : "Full excerpts shown";
+    });
+  }
+
+  document.querySelector(".sources").addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#cit-"]');
+    if (link) followCitation(link.hash);
+  });
+  window.addEventListener("hashchange", () => followCitation(location.hash));
+
+  selectRecord(sourceRecords[location.hash] ?? "b");
+  mode.hidden = false;
+  room.querySelector(".room-tabs").hidden = false;
+  if (sourceRecords[location.hash]) {
+    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+  }
 })();
 </script>
 </body>
