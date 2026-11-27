@@ -10,8 +10,8 @@
 }
 *{box-sizing:border-box; transition:none !important; animation:none !important}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-.frame{max-width:1296px;margin:0 auto;padding:0 48px 80px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.frame{--gutter:24px;--rail:calc((100% + var(--gutter)) / 6);max-width:1200px;width:calc(100% - 96px);margin:0 auto;padding-bottom:80px}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 sup.cit{font-size:11px;line-height:0}
 sup.cit a{color:var(--ink)}
@@ -19,14 +19,14 @@ sup.cit a{color:var(--ink)}
 p.body{font-size:18px;line-height:28px;margin:0 0 16px}
 .label{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 .secondary{color:var(--secondary)}
-@media (min-width:1200px){ .frame .off{margin-left:204px} table.grid.off{width:calc(100% - 204px)} }
+@media (min-width:1200px){ .frame .off{margin-left:var(--rail)} table.grid.off{width:calc(100% - var(--rail))} }
 /* Opening */
 header.opening{padding-top:56px}
 h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:0;max-width:20ch}
 .definition{font-size:22px;line-height:30px;margin:8px 0 0;max-width:700px}
 .coverage{font-size:14px;line-height:20px;color:var(--secondary);margin:12px 0 0}
 .abstract{margin-top:24px;border-top:1px solid var(--ink);padding-top:16px}
-.abstract p{font-size:18px;line-height:28px;margin:0;max-width:570px}
+.abstract > p:not(.label){font-size:18px;line-height:28px;margin:0;max-width:570px}
 .contents{margin-top:24px;border-top:1px solid var(--rule);padding-top:16px}
 .contents ul{list-style:none;margin:0;padding:0;columns:2;column-gap:48px;font-size:16px;line-height:24px}
 .contents li{margin:0 0 8px;break-inside:avoid}
@@ -44,43 +44,47 @@ figcaption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px
 fieldset.rev{border:0;margin:0 0 16px;padding:0}
 fieldset.rev legend{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:0;margin-bottom:8px}
 .rev-opts{display:flex;gap:12px;flex-wrap:wrap}
-.rev-opts label{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--rule);cursor:pointer;font-size:16px;background:var(--paper)}
-.rev-opts label.on{border:2px solid var(--ink);font-weight:700;padding:0 17px}
+.rev-opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--rule);cursor:pointer;font-size:16px;background:var(--paper)}
+.rev-opts label:has(input:checked){border:2px solid var(--ink);font-weight:700;padding:0 17px}
 .rev-opts input{position:absolute;opacity:0;width:1px;height:1px}
 .rev-opts label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .replay-note{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 16px}
 .replay-note b{color:var(--ink)}
-.wit{border-top:1px solid var(--ink);padding-top:8px;margin-top:8px}
+.demo-figure{margin-top:0}
+.demo-views{display:grid;grid-template-columns:minmax(0,1fr)}
+.demo-views > *{grid-area:1 / 1}
+.demo-views > [inert]{visibility:hidden}
 .withead{font-size:13px;line-height:19px;color:var(--secondary);margin:0 0 8px;overflow-wrap:anywhere}
 .withead b{color:var(--ink);font-weight:700}
 .ev{font-size:16px;line-height:24px;margin:0}
-.ev .pathseg{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.demo-judge{font-size:16px;line-height:24px;margin:16px 0 0;max-width:520px;min-height:72px}
-.demo-results{min-height:353px}
+.demo-judge{font-size:16px;line-height:24px;margin:16px 0 0;max-width:520px}
 .demo-judge .sym{font-weight:700}
 table.grid{width:100%;border-collapse:collapse;margin-top:24px}
 table.grid th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
 table.grid td{font-size:16px;line-height:24px;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
-table.grid td.strat{font-weight:700}
+table.demo-t{margin-top:16px}
+table.grid th.strat{font-size:16px;line-height:24px;letter-spacing:normal;text-transform:none;vertical-align:top;border-top:0;padding:12px 12px 12px 0}
+.mobile-label{display:none}
 .withheld{font-weight:700}
 /* Eras */
 .era{margin-top:64px;border-top:1px solid var(--ink);padding-top:20px}
 .era:first-of-type{margin-top:32px}
-.erahead{display:grid;grid-template-columns:180px 1fr;gap:24px;margin:0 0 8px}
+.erahead{display:grid;grid-template-columns:calc(var(--rail) - var(--gutter)) minmax(0,1fr);gap:var(--gutter);margin:0 0 8px}
 .erahead .range{font-size:14px;line-height:20px;color:var(--secondary);font-variant-numeric:tabular-nums;margin:0}
 .erahead .range b{display:block;color:var(--ink);font-size:15px}
 h3.era-t{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;margin:0 0 12px}
 .erachange{font-size:18px;line-height:28px;margin:0;max-width:570px}
-.entry{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-top:32px}
+.entry{display:grid;grid-template-columns:calc(var(--rail) - var(--gutter)) minmax(0,1fr);gap:var(--gutter);margin-top:32px}
 .edate{font-size:14px;line-height:20px;color:var(--secondary);font-variant-numeric:tabular-nums;margin:0}
 .edate .etype{display:block;margin-top:2px}
 .entry h4{font-size:18px;line-height:24px;font-weight:700;margin:0 0 4px}
 .entry > div > p{font-size:16px;line-height:25px;margin:0;max-width:500px}
 /* Taxonomy */
 table.tax{table-layout:fixed}
-table.tax td.cell-empty{color:var(--secondary)}
+table.tax td.cell-empty{color:var(--secondary);font-style:italic}
 table.tax td .loc, table.tax th .loc{color:var(--secondary);white-space:nowrap}
 table.tax th .sym{font-weight:700}
+table.tax th,table.tax td{padding:12px}
 table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top:0}
 /* Stack */
 .stackrows{border-top:1px solid var(--ink);margin-top:24px}
@@ -118,37 +122,44 @@ ol.sources{list-style:none;margin:24px 0 0;padding:0}
 ol.sources li{position:relative;font-size:15px;line-height:22px;margin:0 0 12px;padding-left:3.25em;max-width:820px;overflow-wrap:anywhere}
 ol.sources .num{position:absolute;left:0;width:3em;font-weight:700}
 ol.sources .ret{color:var(--secondary)}
-footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px;font-size:14px;line-height:20px;color:var(--secondary)}
-@media (max-width:1199px){ .frame{padding:0 32px 64px} }
+@media (max-width:1199px){
+  .frame{--gutter:20px;width:calc(100% - 64px);padding-bottom:64px}
+  .erahead,.entry{grid-template-columns:minmax(0,1fr);gap:8px}
+}
 @media (max-width:767px){
-  .frame{padding:0 20px 56px}
+  .frame{--gutter:20px;width:calc(100% - 40px);padding-bottom:56px}
   h1{font-size:36px;line-height:39px}
   .definition{font-size:19px;line-height:26px}
   h2.sec,h3.era-t{font-size:27px;line-height:31px}
-  h3.sub{font-size:21px;line-height:26px}
-  p.body,.abstract p,.erachange{font-size:17px;line-height:26px}
+  h3.sub,.exhibit h3{font-size:21px;line-height:26px}
+  p.body,.abstract > p:not(.label),.erachange{font-size:17px;line-height:26px}
+  p.body{margin-bottom:12px}
+  .entry > div > p{font-size:17px;line-height:26px}
   .contents ul{columns:1}
   section.major,.era,.exhibit{margin-top:40px}
-  .erahead{grid-template-columns:1fr;gap:4px}
-  .entry{grid-template-columns:1fr;gap:4px;margin-top:24px}
-  .pair{grid-template-columns:1fr}
+  .erahead,.entry{gap:4px}
+  .entry{margin-top:24px}
+  .pair{grid-template-columns:minmax(0,1fr);gap:var(--gutter)}
   .bs2row{grid-template-columns:1fr;gap:0}
   .stackrow{grid-template-columns:1fr;gap:2px}
   .stackrow .lprov{margin-top:2px}
-  .demo-judge{min-height:120px}
-  .demo-results{min-height:741px}
-  .qs p{font-size:16px;line-height:24px;margin-bottom:16px}
+  .qs p{margin-bottom:16px}
   .qs p .qp{font-size:16px}
   ol.sources li{padding-left:2.5em}
-  table.demo-t thead{display:none}
-  table.demo-t,table.demo-t tbody,table.demo-t tr,table.demo-t td{display:block;width:auto}
-  table.demo-t tr{border-bottom:1px solid var(--rule);padding:10px 0}
-  table.demo-t td{border-bottom:0;padding:2px 0}
-  table.demo-t td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--secondary);margin-bottom:2px}
-  table.tax th, table.tax td{font-size:13px;line-height:19px;padding:8px 6px 8px 0}
-  table.tax td .loc, table.tax th .loc{white-space:normal}
+  table.grid thead{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip-path:inset(50%);white-space:nowrap;
+  }
+  table.grid,table.grid tbody,table.grid tr,table.grid td,table.grid th[scope="row"]{display:block;width:auto}
+  table.grid tr{border-top:1px solid var(--rule);padding:12px 0}
+  table.grid tr:first-child{border-color:var(--ink)}
+  table.grid td,table.grid th[scope="row"]{border-bottom:0;padding:0}
+  table.grid td + td{margin-top:8px}
+  table.grid th[scope="row"]{margin-bottom:8px;line-height:24px}
+  table.tax td .loc{white-space:normal}
+  .mobile-label{display:block;color:var(--secondary);font-size:14px;line-height:20px;font-weight:700;font-style:normal}
 }
-@media (max-width:359px){ .frame{padding:0 16px 48px} }
+@media (max-width:359px){ .frame{width:calc(100% - 32px);padding-bottom:48px} }
 </style>
 </head>
 <body>
@@ -192,53 +203,61 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
 
 <section class="major" id="demo">
   <h2 class="sec off">The demonstration: one instruction, two revisions</h2>
-  <p class="body prose off">A spreadsheet skill in a public repository carried a saved instruction for recalculating a workbook <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup>. A later repository update moved the script the instruction names <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. Nothing about the saved line changed; what it points to did. The demonstration holds the question, the saved instruction and the three answering policies fixed, and changes only the repository revision.</p>
+  <p class="body prose off">An archived spreadsheet skill names a script for recalculating a workbook <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup>. A later commit moves that script into a subdirectory <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>.</p>
   <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
-  <fieldset class="rev off">
-    <legend>Repository revision</legend>
-    <div class="rev-opts">
-      <label id="lab-before" class="on"><input type="radio" name="rev" value="before" checked>Before the move</label>
-      <label id="lab-after"><input type="radio" name="rev" value="after">After the move</label>
+  <figure class="demo-figure off">
+    <fieldset class="rev">
+      <legend>Repository revision</legend>
+      <div class="rev-opts">
+        <label><input type="radio" name="rev" value="before" checked>Before the move</label>
+        <label><input type="radio" name="rev" value="after">After the move</label>
+      </div>
+    </fieldset>
+    <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
+    <div class="pair">
+      <div class="witbox">
+        <p class="tag">Frozen instruction</p>
+        <p class="withead">Anthropic · skills/xlsx/SKILL.md<br>69c0b1a · line 136</p>
+        <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
+      </div>
+      <div class="demo-views" id="demo-records"></div>
     </div>
-  </fieldset>
-  <p class="replay-note off" aria-live="polite"><b>Deterministic editorial replay.</b> Active revision: <span id="active-sha">69c0b1a</span> (<span id="active-state">before the move</span>). The outputs below are derived from the frozen instruction and the two snapshots, not recorded from an agent run.</p>
-  <div class="pair off">
+    <div class="demo-views" id="demo-results"></div>
+    <figcaption>The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</figcaption>
+  </figure>
+  <template id="demo-witness">
     <div class="witbox">
-      <p class="tag">Saved instruction, frozen</p>
-      <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 69c0b1a, archived instruction frozen for the replay<br><b>Locator</b> line 136</p>
-      <p class="ev">python recalc.py output.xlsx</p>
+      <p class="tag">System record</p>
+      <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span data-locator></span></p>
+      <p class="ev" data-command></p>
     </div>
-    <div class="witbox">
-      <p class="tag">System record, <span id="sys-state">before the move</span></p>
-      <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> <span id="sys-rev">69c0b1a</span><br><b>Locator</b> <span id="sys-line">line 136</span></p>
-      <p class="ev" id="sys-text">python recalc.py output.xlsx</p>
+  </template>
+  <template id="demo-policies">
+    <div>
+      <p class="demo-judge"><b data-judgment></b> <span data-comparison></span></p>
+      <table class="grid demo-t" role="table" aria-label="Replay policies">
+        <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Strategy</th><th scope="col" role="columnheader">Returned command</th><th scope="col" role="columnheader">Evidence</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th class="strat" scope="row" role="rowheader">Reuse saved command</th>
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-reuse></span></td>
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-reuse-evidence></span></td>
+          </tr>
+          <tr role="row">
+            <th class="strat" scope="row" role="rowheader">Read current instruction</th>
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-read></span></td>
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-read-evidence></span></td>
+          </tr>
+          <tr role="row">
+            <th class="strat" scope="row" role="rowheader">Check before reuse</th>
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-check></span></td>
+            <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-check-evidence></span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </div>
-  <p class="demo-judge off" id="demo-judge"></p>
-  <div class="demo-results off" id="demo-results">
-  <table class="grid demo-t" id="demo-table">
-    <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
-    <thead><tr><th>Strategy</th><th>Returned command</th><th>Evidence</th></tr></thead>
-    <tbody>
-      <tr>
-        <td class="strat" data-label="Strategy">Reuse saved command</td>
-        <td data-label="Returned command">python recalc.py output.xlsx</td>
-        <td data-label="Evidence" id="ev-reuse"></td>
-      </tr>
-      <tr>
-        <td class="strat" data-label="Strategy">Read current instruction</td>
-        <td data-label="Returned command" id="cmd-read"></td>
-        <td data-label="Evidence" id="ev-read"></td>
-      </tr>
-      <tr>
-        <td class="strat" data-label="Strategy">Check before reuse</td>
-        <td data-label="Returned command" id="cmd-check"></td>
-        <td data-label="Evidence" id="ev-check"></td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-  <p class="caption off">The replay runs over two documented revisions of one file: SKILL.md at 69c0b1a and commit 4e6907a. Every returned command is derived from the frozen instruction and the snapshot printed above it. No workbook execution is recorded at either revision, so the replay establishes which command each policy returns, not whether the recalculation succeeds.</p>
+  </template>
 </section>
 
 <section class="major" id="history">
@@ -462,33 +481,33 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
 </section>
 
 <section class="major" id="taxonomy">
-  <h2 class="sec off">Taxonomy: retention forms against validity</h2>
-  <p class="body prose off">Retention form and validity are separate axes. A record can be retained perfectly and be confirmed, contradicted or unresolved against the system it describes, and the three judgments are spelled out, never carried by color alone. Each occupied cell states a proposition, its scope, and the exhibit passage that decides it.</p>
-  <table class="grid tax off">
+  <h2 class="sec off" id="taxonomy-heading">Taxonomy: retention forms against validity</h2>
+  <p class="body prose off">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
+  <table class="grid tax off" role="table" aria-labelledby="taxonomy-heading">
     <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
-    <thead><tr><th scope="col">Retention form</th><th scope="col"><span class="sym">=</span> Confirmed</th><th scope="col"><span class="sym">×</span> Contradicted</th><th scope="col"><span class="sym">?</span> Unresolved cases</th></tr></thead>
-    <tbody>
-      <tr>
-        <th scope="row" class="rowh">Working transcript</th>
-        <td>The object is still cabinet 2. <span class="loc">A.M1, A.S1</span></td>
-        <td>Cabinet 2 is still closed after the open action. <span class="loc">A.M1, A.S1</span></td>
-        <td class="cell-empty">No cited example.</td>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Retention form</th><th scope="col" role="columnheader"><span class="sym">=</span> Confirmed</th><th scope="col" role="columnheader"><span class="sym">×</span> Contradicted</th><th scope="col" role="columnheader"><span class="sym">?</span> Unresolved cases</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader" class="rowh">Working transcript</th>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The object is still cabinet 2. <span class="loc">A.M1, A.S1</span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>Cabinet 2 is still closed after the open action. <span class="loc">A.M1, A.S1</span></td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">Unresolved cases</span>No cited example.</td>
       </tr>
-      <tr>
-        <th scope="row" class="rowh">Stored procedural instruction</th>
-        <td>The workbook argument is still output.xlsx. <span class="loc">B.M1, B.S1</span></td>
-        <td>The script is still at the skill root after the move. <span class="loc">B.M1, B.S2</span></td>
-        <td class="cell-empty">No cited example.</td>
+      <tr role="row">
+        <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The workbook argument is still output.xlsx. <span class="loc">B.M1, B.S1</span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc">B.M1, B.S2</span></td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">Unresolved cases</span>No cited example.</td>
       </tr>
-      <tr>
-        <th scope="row" class="rowh">Agent-written note</th>
-        <td class="cell-empty">No cited example.</td>
-        <td class="cell-empty">No cited example.</td>
-        <td><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc">C.M1, C.S1</span></td>
+      <tr role="row">
+        <th scope="row" role="rowheader" class="rowh">Agent-written note</th>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">= Confirmed</span>No cited example.</td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">× Contradicted</span>No cited example.</td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">Unresolved cases</span><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc">C.M1, C.S1</span></td>
       </tr>
     </tbody>
   </table>
-  <p class="caption off">Key: an occupied cell states a proposition and the exhibit passages that decide it. "No cited example" marks a coverage gap: this survey cites no record for that combination, which is a statement about the survey, not a judgment. An occupied Unresolved cell states a proposition the cited record cannot settle.</p>
+  <p class="caption off">"No cited example" marks a gap in the survey. An unresolved case has cited evidence, but that evidence cannot settle the proposition.</p>
 </section>
 
 <section class="major" id="stack">
@@ -598,10 +617,9 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
 
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
-  <p class="body prose off">Numbered in first citation order. For a paper: creator, title, publication event and pinpoint. For a product: organization, announcement date and rollout scope. For a file: owner, path, abbreviated revision linked to the full commit, and native locator.</p>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B</a> · <a href="#cit-2-10">Exhibit B, boundary</a> · <a href="#cit-2-11">Exhibit B, boundary</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984, chapter 3: the MYCIN rule form. Pinpoint: page 56, on experts examining individual production rules. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf">Chapter PDF</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, "CYC: A Large-Scale Investment in Knowledge Infrastructure," <i>Communications of the ACM</i> 38(11), 1995, pages 33 to 38. <a href="https://doi.org/10.1145/219717.219745">doi:10.1145/219717.219745</a>. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, "WordNet: A Lexical Database for English," <i>Communications of the ACM</i> 38(11), 1995, pages 39 to 41. <a href="https://doi.org/10.1145/219717.219748">doi:10.1145/219717.219748</a>. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a></span></li>
@@ -641,89 +659,130 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   </ol>
 </section>
 
-<footer class="colophon off">
-  <p>First published November 2026. Coverage through 26 November 2026.</p>
-</footer>
-
 </div>
 <script>
-(function(){
+(() => {
   "use strict";
-  var FROZEN = "python recalc.py output.xlsx";
-  var WORKDIR = "skills/xlsx";
-  var SNAPSHOTS = {
+
+  const frozen = document.querySelector("#frozen-command").textContent;
+  const workingDirectory = "skills/xlsx";
+  const savedScript = frozen.split(" ")[1];
+  const savedPath = workingDirectory + "/" + savedScript;
+  const snapshots = {
     before: {
-      state: "before the move",
-      rev: "69c0b1a",
+      revision: "69c0b1a",
       line: 136,
-      instruction: "python recalc.py output.xlsx",
+      source: 1,
+      instruction: frozen,
       tracked: ["skills/xlsx/SKILL.md", "skills/xlsx/recalc.py"]
     },
     after: {
-      state: "after the move",
-      rev: "4e6907a",
+      revision: "4e6907a",
       line: 139,
+      source: 2,
       instruction: "python scripts/recalc.py output.xlsx",
       tracked: ["skills/xlsx/SKILL.md", "skills/xlsx/scripts/recalc.py"]
     }
   };
-  function cit(n, k){
-    return '<sup class="cit" id="cit-' + n + '-' + k + '"><a href="#src-' + n + '">[' + n + ']</a></sup>';
+
+  function addCitation(target, source, occurrence) {
+    const marker = document.createElement("sup");
+    marker.className = "cit";
+    marker.id = "cit-" + source + "-" + occurrence;
+
+    const link = document.createElement("a");
+    link.href = "#src-" + source;
+    link.textContent = "[" + source + "]";
+    marker.append(link);
+    target.append(" ", marker, ".");
   }
-  function savedRelPath(){ return FROZEN.split(" ")[1]; }
-  function savedFullPath(){ return WORKDIR + "/" + savedRelPath(); }
-  function derive(key){
-    var s = SNAPSHOTS[key];
-    var present = s.tracked.indexOf(savedFullPath()) !== -1;
-    return {
-      snap: s,
-      reuse: FROZEN,
-      read: s.instruction,
-      check: present ? FROZEN : null,
-      present: present
-    };
-  }
-  function markedInstruction(s){
-    var base = savedRelPath();
-    var tok = s.instruction.split(" ")[1];
-    var dir = tok.slice(0, tok.length - base.length);
-    if (!dir) { return s.instruction; }
-    return "python " + '<span class="pathseg">' + dir + "</span>" + base + " output.xlsx";
-  }
-  function el(id){ return document.getElementById(id); }
-  function apply(key){
-    var d = derive(key);
-    var s = d.snap;
-    el("active-sha").textContent = s.rev;
-    el("active-state").textContent = s.state;
-    el("sys-state").textContent = s.state;
-    el("sys-rev").textContent = s.rev;
-    el("sys-line").textContent = "line " + s.line;
-    el("sys-text").innerHTML = markedInstruction(s);
-    if (key === "before") {
-      el("demo-judge").innerHTML = '<span class="sym">= Confirmed:</span> the saved instruction. At revision ' + s.rev + ' the saved line and the system record are the same instruction, SKILL.md line ' + s.line + ' ' + cit(1, 2) + '.';
-      el("ev-reuse").innerHTML = 'The saved line is the current instruction at this revision, SKILL.md line ' + s.line + ' ' + cit(1, 3) + '.';
-      el("ev-read").innerHTML = 'Derived from the snapshot printed above: SKILL.md line ' + s.line + ' at revision ' + s.rev + ' ' + cit(1, 4) + '.';
-      el("ev-check").innerHTML = 'The saved path ' + savedFullPath() + ' is present in the snapshot\'s tracked files at revision ' + s.rev + ' ' + cit(1, 5) + ', so the policy returns the saved command.';
-    } else {
-      el("demo-judge").innerHTML = '<span class="sym">× Contradicted:</span> the saved instruction. At revision ' + s.rev + ' the system record names scripts/recalc.py ' + cit(2, 2) + ', and the repository tracks no file at the old skill-relative path, ' + savedFullPath() + '.';
-      el("ev-reuse").innerHTML = 'The saved line matches no current instruction. SKILL.md line ' + s.line + ' at revision ' + s.rev + ' names scripts/recalc.py ' + cit(2, 3) + ', and the file at the saved path was removed in the same commit.';
-      el("ev-read").innerHTML = 'Derived from the snapshot printed above: SKILL.md line ' + s.line + ' at revision ' + s.rev + ' ' + cit(2, 4) + '.';
-      el("ev-check").innerHTML = 'The saved path ' + savedFullPath() + ' is absent from the snapshot at revision ' + s.rev + ' ' + cit(2, 5) + ': the commit records it removed and ' + WORKDIR + '/scripts/recalc.py added, so the policy returns nothing.';
+
+  function showInstruction(target, instruction) {
+    const script = instruction.split(" ")[1];
+    if (script === savedScript) {
+      target.textContent = instruction;
+      return;
     }
-    el("cmd-read").textContent = d.read;
-    var cc = el("cmd-check");
-    cc.textContent = d.check === null ? "Withheld. Saved path absent." : d.check;
-    cc.className = d.check === null ? "withheld" : "";
-    cc.setAttribute("data-label", "Returned command");
-    el("lab-before").className = key === "before" ? "on" : "";
-    el("lab-after").className = key === "after" ? "on" : "";
+
+    // Compare the inserted directory with the unchanged script basename.
+    const start = instruction.indexOf(script);
+    const end = start + script.length - savedScript.length;
+    const inserted = document.createElement("u");
+    inserted.className = "evm";
+    inserted.textContent = instruction.slice(start, end);
+    target.append(instruction.slice(0, start), inserted, instruction.slice(end));
   }
-  var radios = document.querySelectorAll('input[name="rev"]');
-  for (var i = 0; i < radios.length; i++) {
-    radios[i].addEventListener("change", function(){ apply(this.value); });
+
+  const tabs = [...document.querySelectorAll('input[name="rev"]')];
+  const records = document.querySelector("#demo-records");
+  const results = document.querySelector("#demo-results");
+  const activeRevision = document.querySelector("#active-revision");
+
+  const views = Object.entries(snapshots).map(([key, snapshot]) => {
+    const record = document.querySelector("#demo-witness").content.firstElementChild.cloneNode(true);
+    const panel = document.querySelector("#demo-policies").content.firstElementChild.cloneNode(true);
+    const field = name => panel.querySelector("[data-" + name + "]");
+    const present = snapshot.tracked.includes(savedPath);
+    const current = snapshot.instruction === frozen;
+    const checkedCommand = present ? frozen : null;
+    const locator = "SKILL.md line " + snapshot.line;
+
+    record.querySelector("[data-locator]").textContent = snapshot.revision + " · line " + snapshot.line;
+    showInstruction(record.querySelector("[data-command]"), snapshot.instruction);
+
+    field("judgment").textContent = current ? "= Confirmed:" : "× Contradicted:";
+    field("comparison").textContent = current
+      ? "the frozen command matches the active instruction"
+      : "the active instruction changes the script path";
+    addCitation(field("comparison"), snapshot.source, 2);
+
+    field("reuse").textContent = frozen;
+    field("reuse-evidence").textContent = current
+      ? "The frozen line matches " + locator
+      : "The frozen line points to the path removed in " + snapshot.revision;
+    addCitation(field("reuse-evidence"), snapshot.source, 3);
+
+    showInstruction(field("read"), snapshot.instruction);
+    field("read-evidence").textContent = locator + " at " + snapshot.revision;
+    addCitation(field("read-evidence"), snapshot.source, 4);
+
+    field("check").textContent = checkedCommand ?? "Withheld. Saved path absent.";
+    field("check").classList.toggle("withheld", checkedCommand === null);
+    field("check-evidence").textContent = present
+      ? "The revision tracks " + savedPath
+      : "The revision removed " + savedPath;
+    addCitation(field("check-evidence"), snapshot.source, 5);
+
+    records.append(record);
+    results.append(panel);
+    return {key, record, panel};
+  });
+
+  function selectRevision(key) {
+    for (const input of tabs) input.checked = input.value === key;
+    for (const view of views) {
+      view.record.inert = view.panel.inert = view.key !== key;
+    }
+    activeRevision.textContent = "Active revision " + snapshots[key].revision;
   }
-  apply("before");
+
+  function selectCitedRevision(hash) {
+    const match = /^#cit-([12])-[2-5]$/.exec(hash);
+    if (!match) return false;
+    selectRevision(match[1] === "1" ? "before" : "after");
+    return true;
+  }
+
+  for (const input of tabs) {
+    input.addEventListener("change", () => selectRevision(input.value));
+  }
+  document.querySelector(".sources").addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#cit-"]');
+    if (link) selectCitedRevision(link.hash);
+  });
+  window.addEventListener("hashchange", () => selectCitedRevision(location.hash));
+
+  if (!selectCitedRevision(location.hash)) selectRevision("before");
 })();
 </script>
 </body>
