@@ -10,7 +10,7 @@
 }
 *{box-sizing:border-box; transition:none !important; animation:none !important}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(32,34,31,.15);-webkit-font-smoothing:antialiased}
 .frame{--gutter:24px;--rail:calc((100% + var(--gutter)) / 6);max-width:1200px;width:calc(100% - 96px);margin:0 auto;padding-bottom:80px}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 sup.cit{font-size:11px;line-height:0}
@@ -165,6 +165,203 @@ ol.sources .ret{color:var(--secondary)}
   .frame .off{margin-inline-start:var(--rail)}
   table.grid.off{width:calc(100% - var(--rail))}
 }
+/* Overview chronology */
+header.opening{padding-top:40px}
+.chronology{margin-top:28px;border-block:1px solid var(--ink);padding:16px 0 20px}
+.chronology h2{margin-bottom:6px}
+.chronology-intro{font-size:15px;line-height:22px;color:var(--secondary);margin:0 0 16px}
+.chronology-grid{display:grid;grid-template-columns:minmax(245px, .85fr) minmax(0, 1.85fr);gap:28px}
+.timeline-eras,.timeline-lenses{min-width:0;border:0;margin:0;padding:0}
+.timeline-eras legend,.timeline-lenses legend{padding:0;font-size:14px;line-height:20px;font-weight:700}
+.timeline-ticks,.time-choice{display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:center;gap:8px}
+.timeline-ticks{font-size:12px;line-height:18px;color:var(--secondary);padding:5px 8px 4px 10px}
+.timeline-ticks span:last-child{display:flex;justify-content:space-between;gap:3px}
+.time-choice{position:relative;padding:6px 8px 6px 10px;border-top:1px solid var(--rule);cursor:pointer;min-height:48px}
+.time-choice:has(:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.time-choice strong,.time-choice small{display:block}
+.time-choice strong{font-size:15px;line-height:18px}
+.time-choice small{font-size:13px;line-height:17px}
+.time-choice input,.timeline-lens-choice input{position:absolute;width:1px;height:1px;opacity:0}
+.time-choice:has(:focus-visible),.timeline-lens-choice:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px;z-index:1}
+.period-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;min-height:12px;color:var(--rule)}
+.period-track:not(.prior)::before,.period-track:not(.prior)::after{content:"";grid-row:1}
+.period-track:not(.prior)::before{grid-column:1 / -1;border-block-end:1px solid currentColor}
+.period-track:not(.prior)::after{grid-column:var(--start) / var(--end);height:5px;background:var(--secondary)}
+.time-choice:has(:checked) .period-track{color:var(--paper)}
+.time-choice:has(:checked) .period-track::after{background:var(--paper)}
+.timeline-baseline{border-top:1px solid var(--rule);display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 0;font-size:14px;line-height:18px;cursor:pointer}
+.timeline-baseline input{margin:0;accent-color:var(--ink)}
+.timeline-lenses .lens-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 0 12px;border:1px solid var(--rule)}
+.timeline-lens-choice{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;padding:5px 7px;cursor:pointer;font-size:14px;line-height:18px}
+.timeline-lens-choice + .timeline-lens-choice{border-inline-start:1px solid var(--rule)}
+.timeline-lens-choice:has(:checked){box-shadow:inset 0 -3px var(--ink);font-weight:700;background:#F0EEE7}
+.timeline-shift{margin:0 0 12px;font-size:18px;line-height:24px}
+.chronology-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.chronology-case{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--rule);padding-top:8px}
+.chronology-case[hidden]{display:none}
+.chronology-case:has([data-role="selected"]){border-top:2px solid var(--ink);padding-top:7px}
+.chronology-period{margin:0 0 5px;font-size:13px;line-height:18px;color:var(--secondary)}
+.chronology-period span + span::before{content:" · "}
+.chronology-case h3{margin:0 0 6px;font-size:20px;line-height:24px}
+.chronology-reading{margin:0 0 10px;font-size:16px;line-height:23px}
+.chronology-witness{margin:auto 0 8px;padding:8px 0;border-block-start:1px solid var(--rule)}
+.chronology-witness figcaption{margin:0 0 4px;font-size:13px;line-height:18px}
+.chronology-witness blockquote{margin:0;font-size:16px;line-height:22px;overflow-wrap:anywhere}
+.chronology-case .timeline-deeper{align-self:flex-start;font-size:14px;line-height:20px}
+@supports (grid-template-rows:subgrid){
+  @media (min-width:768px){
+    .chronology-case{display:grid;grid-row:span 5;grid-template-rows:subgrid}
+    .chronology-witness{margin-top:0}
+  }
+}
+@media (max-width:959px){
+  .chronology-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .timeline-eras{max-width:620px}
+}
+@media (max-width:767px){
+  header.opening{padding-top:24px}
+  .chronology{margin-top:20px;padding-top:12px}
+  .chronology-intro{margin-bottom:12px}
+  .chronology-grid{gap:12px}
+  .timeline-eras legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .time-choice{min-height:44px;padding-block:4px}
+  .chronology-cases{grid-template-columns:minmax(0,1fr)}
+  .chronology-case{padding-bottom:10px}
+}
+
+.era-comparer {
+  margin-top: 24px;
+  max-width: 760px;
+  border-block: 1px solid var(--rule);
+  padding-block: 12px 16px;
+}
+.era-comparer h4 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+.era-comparer fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+}
+.era-comparer legend {
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--secondary);
+}
+.era-compare-options {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+.era-compare-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 20px;
+}
+.era-compare-options input {
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.era-compare-options label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.era-compare-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 8px;
+}
+.era-compare-alternatives {
+  display: grid;
+  gap: 12px;
+}
+.era-comparer[data-enhanced] .era-compare-alternatives > * {
+  grid-area: 1 / 1;
+}
+.era-compare-alternatives > [inert] {
+  visibility: hidden;
+}
+.era-compare-record {
+  min-width: 0;
+  border-top: 1px solid var(--ink);
+  padding-top: 8px;
+}
+.era-compare-record h5 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.era-compare-record > p {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+.era-compare-record dl {
+  margin: 8px 0 0;
+}
+.era-compare-record dt {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.era-compare-record dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.era-compare-record dd + dt {
+  margin-top: 8px;
+}
+.era-compare-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .era-comparer {
+    margin-top: 20px;
+  }
+  .era-compare-records {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .era-compare-options {
+    column-gap: 16px;
+  }
+}
+.era-records-title{margin:26px 0 0;font-size:16px;line-height:22px}
+.era-records-title + .entry{margin-top:16px}
+.era-demo{border-top:1px solid var(--ink);margin-top:40px;padding-top:14px}
+.era-demo h4{font-size:24px;line-height:30px;margin:0 0 16px}
+.era-source-reader{max-width:760px;margin-top:14px;border-bottom:1px solid var(--rule)}
+.era-source-reader summary{padding:8px 0;min-height:44px;font-size:16px;line-height:26px;font-weight:700;cursor:pointer}
+.era-source-reader summary:focus-visible,.era-source-reader select:focus-visible,.era-source-reader input:focus-visible,.era-comparer h4:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.era-source-reader-body{padding:6px 0 16px}
+.era-source-reader-body p{margin:0}
+.era-source-reader figure{margin:12px 0 0}
+.era-source-reader blockquote,.era-source-reader output.ev{display:block;margin:0;padding:10px 12px;border-inline-start:2px solid var(--rule);font-size:16px;line-height:24px;background:#F0EEE7}
+.prompt-setting{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;line-height:20px}
+.prompt-setting select{border:1px solid var(--rule);border-radius:0;color:var(--ink);background:var(--paper);font:inherit;min-height:44px;padding:4px 10px}
+.era-source-reader input[type="range"]{display:block;width:100%;max-width:350px;margin:6px 0;min-height:44px;accent-color:var(--ink)}
+.cabinet-endpoints{display:flex;justify-content:space-between;gap:12px;max-width:350px;font-size:14px;line-height:20px}
+.active-turn{font-size:14px;line-height:20px;color:var(--secondary);margin-bottom:6px}
+.era-comparer .era-overview-link{margin:10px 0 0;font-size:14px;line-height:20px}
+.era-overview-link[hidden],.prompt-setting[hidden],.era-source-reader [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -174,23 +371,127 @@ ol.sources .ret{color:var(--secondary)}
   <h1 class="off">A history of AI agent memory</h1>
   <p class="definition off">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
   <p class="coverage off">Coverage through 26 November 2026.</p>
+  <section class="chronology off" id="timeline" aria-labelledby="timeline-heading">
+    <h2 class="sec" id="timeline-heading">How memory changed</h2>
+    <p class="chronology-intro">Choose an era. The year bands show overlaps.</p>
+    <div class="chronology-grid">
+      <fieldset class="timeline-eras" hidden>
+        <legend>Era</legend>
+        <div class="timeline-ticks" aria-hidden="true"><span></span><span><span>2020</span><span>2023</span><span>2026</span></span></div>
+        <label class="time-choice">
+          <input type="radio" name="timeline-era" value="1">
+          <span><strong>Early memory systems</strong><small>Through 2019</small></span><span class="period-track prior" aria-hidden="true"></span>
+        </label>
+        <label class="time-choice">
+          <input type="radio" name="timeline-era" value="2" checked>
+          <span><strong>GPT-3 and early chat</strong><small>2020 to 2022</small></span><span class="period-track" style="--start:1;--end:4" aria-hidden="true"></span>
+        </label>
+        <label class="time-choice">
+          <input type="radio" name="timeline-era" value="3">
+          <span><strong>GPT-4 agents</strong><small>2023</small></span><span class="period-track" style="--start:4;--end:5" aria-hidden="true"></span>
+        </label>
+        <label class="time-choice">
+          <input type="radio" name="timeline-era" value="4">
+          <span><strong>GPT-4-era assistants</strong><small>2023 to 2025</small></span><span class="period-track" style="--start:4;--end:7" aria-hidden="true"></span>
+        </label>
+        <label class="time-choice">
+          <input type="radio" name="timeline-era" value="5">
+          <span><strong>ChatGPT and Claude Code</strong><small>2025 to 26 November 2026</small></span><span class="period-track" style="--start:6;--end:8" aria-hidden="true"></span>
+        </label>
+        <label class="timeline-baseline"><input type="checkbox" id="timeline-baseline">Keep early systems as the baseline</label>
+      </fieldset>
+      <div class="timeline-comparison">
+        <fieldset class="timeline-lenses" hidden>
+          <legend>Compare by</legend>
+          <div class="lens-options">
+            <label class="timeline-lens-choice"><input type="radio" name="timeline-lens" value="record" checked>What is kept</label>
+            <label class="timeline-lens-choice"><input type="radio" name="timeline-lens" value="writer">Who writes it</label>
+            <label class="timeline-lens-choice"><input type="radio" name="timeline-lens" value="check">How it is checked</label>
+          </div>
+        </fieldset>
+        <h3 class="timeline-shift" id="timeline-shift" aria-live="polite">From written rules to examples in the prompt</h3>
+        <div class="chronology-cases">
+          <article class="chronology-case" data-timeline-case="1">
+            <p class="chronology-period"><span data-role="earlier">Earlier era</span><span>Through 2019</span></p>
+            <h3>MYCIN’s rule base</h3>
+            <p class="chronology-reading" data-lens="record">The rule base holds medical knowledge as individual production rules.</p>
+            <p class="chronology-reading" data-lens="writer" hidden>People encode domain knowledge as rules that experts can examine individually.</p>
+            <p class="chronology-reading" data-lens="check" hidden>The chapter reports that domain experts could <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">inspect and critique individual rules</a>.</p>
+            <figure class="chronology-witness">
+              <figcaption>Illustrated default rule · <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">MYCIN chapter, p. 61</a></figcaption>
+              <blockquote>IF a value for X is not known (after trying to establish one),<br>THEN conclude that the value of X is Z.</blockquote>
+            </figure>
+            <a class="timeline-deeper" href="#compare-era-1-title">Compare the written stores</a>
+          </article>
+          <article class="chronology-case" data-timeline-case="2">
+            <p class="chronology-period"><span data-role="selected">Selected era</span><span>2020 to 2022</span></p>
+            <h3>GPT-3 with examples in its prompt</h3>
+            <p class="chronology-reading" data-lens="record">GPT-3 can use examples supplied in the current prompt to infer the task.</p>
+            <p class="chronology-reading" data-lens="writer" hidden>The person preparing the prompt supplies examples for the task.</p>
+            <p class="chronology-reading" data-lens="check" hidden>The authors compare how the model performs with different numbers of examples in the prompt.</p>
+            <figure class="chronology-witness">
+              <figcaption>One-shot prompt · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
+              <blockquote>sea otter =&gt; loutre de mer<br>cheese =&gt;</blockquote>
+            </figure>
+            <a class="timeline-deeper" href="#compare-era-2-title">Compare prompt and retrieval</a>
+          </article>
+          <article class="chronology-case" data-timeline-case="3" hidden>
+            <p class="chronology-period"><span data-role="selected"></span><span>2023</span></p>
+            <h3>GPT-4 in Voyager</h3>
+            <p class="chronology-reading" data-lens="record">Voyager stores executable Minecraft skills and retrieves them from a library for new tasks.</p>
+            <p class="chronology-reading" data-lens="writer" hidden>GPT-4 writes the programs that Voyager saves as skills.</p>
+            <p class="chronology-reading" data-lens="check" hidden>The authors <a href="https://arxiv.org/pdf/2305.16291v1#page=8">test transfer</a> by giving the agent its learned skill library in a new Minecraft world.</p>
+            <figure class="chronology-witness">
+              <figcaption>Added skill in the authors’ diagram · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
+              <blockquote>async function combatZombie(bot) {<br>Combat Zombie</blockquote>
+            </figure>
+            <a class="timeline-deeper" href="#compare-era-3-title">Compare transcripts, notes and skills</a>
+          </article>
+          <article class="chronology-case" data-timeline-case="4" hidden>
+            <p class="chronology-period"><span data-role="selected"></span><span>2023 to 2025</span></p>
+            <h3>ChatGPT cross-chat memory</h3>
+            <p class="chronology-reading" data-lens="record">In the February 2024 test, ChatGPT could keep saved memories to use in future chats.</p>
+            <p class="chronology-reading" data-lens="writer" hidden>Users could ask ChatGPT to remember or forget something.</p>
+            <p class="chronology-reading" data-lens="check" hidden>The settings let users view and delete saved memories.</p>
+            <figure class="chronology-witness">
+              <figcaption>February 2024 settings label · <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">ChatGPT product test</a></figcaption>
+              <blockquote>Manage Memory</blockquote>
+            </figure>
+            <a class="timeline-deeper" href="#compare-era-4-title">Compare how assistants manage persistence</a>
+          </article>
+          <article class="chronology-case" data-timeline-case="5" hidden>
+            <p class="chronology-period"><span data-role="selected"></span><span>2025 to 26 November 2026</span></p>
+            <h3>ChatGPT with Dreaming V3</h3>
+            <p class="chronology-reading" data-lens="record">The 2026 rollout synthesizes and updates memory in the background from conversations.</p>
+            <p class="chronology-reading" data-lens="writer" hidden>ChatGPT builds the memory summary. Users can review and correct it.</p>
+            <p class="chronology-reading" data-lens="check" hidden>The product exposes a memory summary for review. <a href="#demo">The file-move replay</a> shows a separate check against a repository revision.</p>
+            <figure class="chronology-witness">
+              <figcaption>2024, 2025 and 2026 system labels · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory">OpenAI’s comparison</a></figcaption>
+              <blockquote>Saved memories<br>Saved memories + Dreaming V0<br>Dreaming V3</blockquote>
+            </figure>
+            <a class="timeline-deeper" href="#compare-era-5-title">Compare different checks on stored memory</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
   <div class="abstract off">
     <p class="label">Abstract</p>
-    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. For a record carried across an update, retention is automatic and validity is not.</p>
+    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
   </div>
   <nav class="contents off" aria-label="Contents">
     <p class="label">Contents</p>
     <ul>
-      <li><a href="#demo">The demonstration: one instruction, two revisions</a></li>
       <li><a href="#history">History: five eras</a>
         <ul>
-          <li><a href="#era1">Knowledge written by people</a></li>
-          <li><a href="#era2">Memory is the context window</a></li>
-          <li><a href="#era3">Agents keep their own notes</a></li>
-          <li><a href="#era4">Memory becomes a framework, then a feature</a></li>
-          <li><a href="#era5">Maintenance and validity</a></li>
+          <li><a href="#era1">Rule-based systems and early neural memory</a></li>
+          <li><a href="#era2">GPT-3 and the context window</a></li>
+          <li><a href="#era3">GPT-4 agents with reusable skills</a></li>
+          <li><a href="#era4">GPT-4-era assistants with cross-chat memory</a></li>
+          <li><a href="#era5">ChatGPT, Claude Code and memory maintenance</a></li>
         </ul>
       </li>
+      <li><a href="#demo">The demonstration: one instruction, two revisions</a></li>
       <li><a href="#taxonomy">Taxonomy: retention forms against validity</a></li>
       <li><a href="#stack">The stack, traced on one command</a></li>
       <li><a href="#exhibits">Exhibits: three records, examined</a>
@@ -206,74 +507,56 @@ ol.sources .ret{color:var(--secondary)}
   </nav>
 </header>
 
-<section class="major" id="demo">
-  <h2 class="sec off">The demonstration: one instruction, two revisions</h2>
-  <p class="body prose off">An archived spreadsheet skill names a script for recalculating a workbook <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup>. A later commit moves that script into a subdirectory <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>.</p>
-  <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
-  <figure class="demo-figure off">
-    <fieldset class="rev">
-      <legend>Repository revision</legend>
-      <div class="rev-opts">
-        <label><input type="radio" name="rev" value="before" checked>Before the move</label>
-        <label><input type="radio" name="rev" value="after">After the move</label>
-      </div>
-    </fieldset>
-    <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
-    <div class="pair">
-      <div class="witbox">
-        <p class="tag">Frozen instruction</p>
-        <p class="withead">Anthropic · skills/xlsx/SKILL.md<br>69c0b1a · line 136</p>
-        <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
-      </div>
-      <div class="demo-views" id="demo-records"></div>
-    </div>
-    <div class="demo-views" id="demo-results"></div>
-    <figcaption>The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</figcaption>
-  </figure>
-  <template id="demo-witness">
-    <div class="witbox">
-      <p class="tag">System record</p>
-      <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span data-locator></span></p>
-      <p class="ev" data-command></p>
-    </div>
-  </template>
-  <template id="demo-policies">
-    <div>
-      <p class="demo-judge"><b data-judgment></b> <span data-comparison></span></p>
-      <table class="grid demo-t" role="table" aria-label="Replay policies">
-        <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Strategy</th><th scope="col" role="columnheader">Returned command</th><th scope="col" role="columnheader">Evidence</th></tr></thead>
-        <tbody role="rowgroup">
-          <tr role="row">
-            <th class="strat" scope="row" role="rowheader">Reuse saved command</th>
-            <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-reuse></span></td>
-            <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-reuse-evidence></span></td>
-          </tr>
-          <tr role="row">
-            <th class="strat" scope="row" role="rowheader">Read current instruction</th>
-            <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-read></span></td>
-            <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-read-evidence></span></td>
-          </tr>
-          <tr role="row">
-            <th class="strat" scope="row" role="rowheader">Check before reuse</th>
-            <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-check></span></td>
-            <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-check-evidence></span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </template>
-</section>
-
 <section class="major" id="history">
   <h2 class="sec off">History: five eras</h2>
 
   <article class="era" id="era1">
     <div class="erahead"><p class="range"><b>Era 1</b>Through 2019</p>
     <div>
-      <h3 class="era-t">Knowledge written by people</h3>
+      <h3 class="era-t">Rule-based systems and early neural memory</h3>
       <p class="erachange">MYCIN encoded medical knowledge as rules that experts could inspect <sup class="cit" id="cit-3-2"><a href="#src-3">[3]</a></sup>. Cyc and WordNet also kept knowledge in explicit stores, using assertions and synonym sets <sup class="cit" id="cit-4-2"><a href="#src-4">[4]</a></sup> <sup class="cit" id="cit-5-2"><a href="#src-5">[5]</a></sup>. In 2014, Memory Networks and Neural Turing Machines made the store part of a learning architecture. The system could learn what to write and what to read <sup class="cit" id="cit-6-2"><a href="#src-6">[6]</a></sup> <sup class="cit" id="cit-7-2"><a href="#src-7">[7]</a></sup>.</p>
     </div></div>
+    <aside class="era-comparer off" aria-labelledby="compare-era-1-title">
+      <h4 id="compare-era-1-title" tabindex="-1">Who can change the retained record?</h4>
+      <fieldset hidden>
+        <legend>Compare with MYCIN</legend>
+        <div class="era-compare-options">
+          <label><input type="radio" name="compare-era-1" value="1" checked>Memory Networks</label>
+          <label><input type="radio" name="compare-era-1" value="2">Cyc</label>
+        </div>
+      </fieldset>
+      <div class="era-compare-records">
+        <section class="era-compare-record">
+          <h5><a href="#cit-3-1">MYCIN</a></h5>
+          <p>1984 · Book chapter</p>
+          <dl>
+            <dt>Stored record</dt><dd>Medical knowledge expressed as production rules.</dd>
+            <dt>How it changes</dt><dd>Domain experts could inspect and critique individual rules.</dd>
+          </dl>
+        </section>
+        <div class="era-compare-alternatives">
+          <section class="era-compare-record" data-compare-record="1">
+            <h5><a href="#cit-6-1">Memory Networks</a></h5>
+            <p>October 2014 · Preprint</p>
+            <dl>
+              <dt>Stored record</dt><dd>Input stored in a model’s external memory.</dd>
+              <dt>How it changes</dt><dd>The model updates the store as it receives input.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="2">
+            <h5><a href="#cit-4-1">Cyc</a></h5>
+            <p>1995 · Journal article</p>
+            <dl>
+              <dt>Stored record</dt><dd>Commonsense assertions assigned to named contexts.</dd>
+              <dt>How it changes</dt><dd>People use editing tools to enter and correct assertions.</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <p class="era-overview-link" hidden><a href="#timeline" data-overview-era="1">Compare this era in the overview</a></p>
+      <p class="era-compare-status" role="status"></p>
+    </aside>
+    <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
       <p class="edate">1984<span class="etype">Book chapter</span></p>
       <div><h4>The Evolution of MYCIN’s Rule Form</h4>
@@ -319,9 +602,73 @@ ol.sources .ret{color:var(--secondary)}
   <article class="era" id="era2">
     <div class="erahead"><p class="range"><b>Era 2</b>2020 to 2022</p>
     <div>
-      <h3 class="era-t">Memory is the context window</h3>
+      <h3 class="era-t">GPT-3 and the context window</h3>
       <p class="erachange">An external corpus could supply text to the model on demand, as REALM and RAG demonstrate <sup class="cit" id="cit-11-2"><a href="#src-11">[11]</a></sup> <sup class="cit" id="cit-12-2"><a href="#src-12">[12]</a></sup>. GPT-3 also used text supplied directly in the prompt as examples for the current task <sup class="cit" id="cit-13-2"><a href="#src-13">[13]</a></sup>. Replacing a RAG index could change which text the model retrieved while its learned parameters stayed fixed <sup class="cit" id="cit-12-3"><a href="#src-12">[12]</a></sup>.</p>
     </div></div>
+    <aside class="era-comparer off" aria-labelledby="compare-era-2-title">
+      <h4 id="compare-era-2-title" tabindex="-1">How does text reach the model?</h4>
+      <fieldset hidden>
+        <legend>Compare with GPT-3 few-shot learning</legend>
+        <div class="era-compare-options">
+          <label><input type="radio" name="compare-era-2" value="1" checked>RAG</label>
+          <label><input type="radio" name="compare-era-2" value="2">REALM</label>
+        </div>
+      </fieldset>
+      <div class="era-compare-records">
+        <section class="era-compare-record">
+          <h5><a href="#cit-13-1">GPT-3 few-shot learning</a></h5>
+          <p>28 May 2020 · Preprint</p>
+          <dl>
+            <dt>Where the text starts</dt><dd>Examples supplied in the task prompt.</dd>
+            <dt>How the model uses it</dt><dd>The examples demonstrate the task while the model’s weights stay fixed.</dd>
+          </dl>
+        </section>
+        <div class="era-compare-alternatives">
+          <section class="era-compare-record" data-compare-record="1">
+            <h5><a href="#cit-12-1">RAG</a></h5>
+            <p>22 May 2020 · Preprint</p>
+            <dl>
+              <dt>Where the text starts</dt><dd>Passages held in an external index.</dd>
+              <dt>How the model uses it</dt><dd>The generator uses retrieved passages. Replacing the index changes the available knowledge.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="2">
+            <h5><a href="#cit-11-1">REALM</a></h5>
+            <p>10 February 2020 · Preprint</p>
+            <dl>
+              <dt>Where the text starts</dt><dd>Documents held in an external corpus.</dd>
+              <dt>How the model uses it</dt><dd>For open-domain questions, the model extracts an answer from retrieved documents.</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <p class="era-overview-link" hidden><a href="#timeline" data-overview-era="2">Compare this era in the overview</a></p>
+      <p class="era-compare-status" role="status"></p>
+    </aside>
+    <details class="era-source-reader off" id="prompt-reader">
+      <summary>Inspect the published translation prompts</summary>
+      <div class="era-source-reader-body">
+        <div class="prompt-setting" hidden>
+          <label for="prompt-setting">Examples shown in the figure</label>
+          <select id="prompt-setting">
+            <option value="zero">Zero-shot</option>
+            <option value="one">One-shot</option>
+            <option value="few">Few-shot</option>
+          </select>
+        </div>
+        <figure>
+          <blockquote aria-live="polite">
+            <p>Translate English to French:</p>
+            <p data-prompt-example="one" hidden><u class="evm">sea otter =&gt; loutre de mer</u></p>
+            <p data-prompt-example="few" hidden><u class="evm">peppermint =&gt; menthe poivrée</u></p>
+            <p data-prompt-example="few" hidden><u class="evm">plush girafe =&gt; girafe peluche</u></p>
+            <p>cheese =&gt;</p>
+          </blockquote>
+          <figcaption>The task and final prompt stay fixed across the three panels. The underlined lines are the demonstrations printed in <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
+        </figure>
+      </div>
+    </details>
+    <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
       <p class="edate">10 February 2020<span class="etype">Preprint</span></p>
       <div><h4>REALM: Retrieval-Augmented Language Model Pre-Training</h4>
@@ -357,9 +704,74 @@ ol.sources .ret{color:var(--secondary)}
   <article class="era" id="era3">
     <div class="erahead"><p class="range"><b>Era 3</b>2023</p>
     <div>
-      <h3 class="era-t">Agents keep their own notes</h3>
-      <p class="erachange">ReAct gave the model a running transcript of its actions and observations <sup class="cit" id="cit-17-2"><a href="#src-17">[17]</a></sup>. In 2023, research agents began writing records for later use. Reflexion kept notes from trials <sup class="cit" id="cit-18-3"><a href="#src-18">[18]</a></sup>, Generative Agents distilled experiences into reflections <sup class="cit" id="cit-19-2"><a href="#src-19">[19]</a></sup>, and Voyager collected executable skills it could reuse in a fresh Minecraft world <sup class="cit" id="cit-20-2"><a href="#src-20">[20]</a></sup>.</p>
+      <h3 class="era-t">GPT-4 agents with reusable skills</h3>
+      <p class="erachange">ReAct gave the model a running transcript of its actions and observations <sup class="cit" id="cit-17-2"><a href="#src-17">[17]</a></sup>. GPT-4-powered Voyager <a href="#cit-20-1">wrote reusable skills for Minecraft</a>. Other agents also kept records for later use. Reflexion kept notes from trials <sup class="cit" id="cit-18-3"><a href="#src-18">[18]</a></sup>, Generative Agents distilled experiences into reflections <sup class="cit" id="cit-19-2"><a href="#src-19">[19]</a></sup>, and Voyager collected executable skills it could reuse in a fresh Minecraft world <sup class="cit" id="cit-20-2"><a href="#src-20">[20]</a></sup>.</p>
     </div></div>
+    <aside class="era-comparer off" aria-labelledby="compare-era-3-title">
+      <h4 id="compare-era-3-title" tabindex="-1">What can an agent reuse?</h4>
+      <fieldset hidden>
+        <legend>Compare with GPT-4 in Voyager</legend>
+        <div class="era-compare-options">
+          <label><input type="radio" name="compare-era-3" value="1" checked>ReAct</label>
+          <label><input type="radio" name="compare-era-3" value="2">Reflexion v1</label>
+          <label><input type="radio" name="compare-era-3" value="3">Generative Agents</label>
+        </div>
+      </fieldset>
+      <div class="era-compare-records">
+        <section class="era-compare-record">
+          <h5><a href="#cit-20-1">GPT-4 in Voyager</a></h5>
+          <p>25 May 2023 · Preprint</p>
+          <dl>
+            <dt>Record</dt><dd>Executable Minecraft skills written by GPT-4.</dd>
+            <dt>Where it is used</dt><dd>Voyager retrieves programs from its library, including in a new world.</dd>
+          </dl>
+        </section>
+        <div class="era-compare-alternatives">
+          <section class="era-compare-record" data-compare-record="1">
+            <h5><a href="#cit-17-1">ReAct</a></h5>
+            <p>6 October 2022 · Preprint, precursor</p>
+            <dl>
+              <dt>Record</dt><dd>Actions, observations and reasoning in a running transcript.</dd>
+              <dt>Where it is used</dt><dd>Earlier turns supply context for later turns in the same task.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="2">
+            <h5><a href="#cit-18-1">Reflexion v1</a></h5>
+            <p>20 March 2023 · Preprint</p>
+            <dl>
+              <dt>Record</dt><dd>A verbal reflection from an earlier trial.</dd>
+              <dt>Where it is used</dt><dd>The agent can consult the reflection on a subsequent trial.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="3">
+            <h5><a href="#c-m1">Generative Agents</a></h5>
+            <p>7 April 2023 · Preprint and released simulation</p>
+            <dl>
+              <dt>Record</dt><dd>A natural-language plan stored as a thought.</dd>
+              <dt>Where it is used</dt><dd>The agent can retrieve from its stream of experiences and reflections.</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <p class="era-overview-link" hidden><a href="#timeline" data-overview-era="3">Compare this era in the overview</a></p>
+      <p class="era-compare-status" role="status"></p>
+    </aside>
+    <details class="era-source-reader off" id="cabinet-reader">
+      <summary>Follow cabinet 2 across two observed turns</summary>
+      <div class="era-source-reader-body">
+        <div class="cabinet-slider" hidden>
+          <label for="cabinet-turn">Observation in the published example</label>
+          <input type="range" id="cabinet-turn" min="0" max="1" step="1" value="0">
+          <p class="cabinet-endpoints" aria-hidden="true"><span>Go to cabinet 2</span><span>Open cabinet 2</span></p>
+        </div>
+        <figure>
+          <div class="active-turn" id="cabinet-active-turn">After going to cabinet 2</div>
+          <output class="ev" id="cabinet-observation" for="cabinet-turn">The cabinet 2 is closed.</output>
+          <figcaption>The turns are excerpts from the authors’ ALFWorld demonstration prompt. <a id="cabinet-source" href="#a-m1">Read A.M1 in Exhibit A</a>.</figcaption>
+        </figure>
+      </div>
+    </details>
+    <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
       <p class="edate">6 October 2022<span class="etype">Preprint · precursor</span></p>
       <div><h4>ReAct: Synergizing Reasoning and Acting in Language Models</h4>
@@ -395,9 +807,59 @@ ol.sources .ret{color:var(--secondary)}
   <article class="era" id="era4">
     <div class="erahead"><p class="range"><b>Era 4</b>2023 to 2025</p>
     <div>
-      <h3 class="era-t">Memory becomes a framework, then a feature</h3>
-      <p class="erachange">MemGPT made the prompt one tier in a managed store <sup class="cit" id="cit-22-2"><a href="#src-22">[22]</a></sup>. Its function calls moved information between storage and the model’s working context. ChatGPT’s limited test introduced cross-chat memory with controls to inspect and delete saved entries <sup class="cit" id="cit-23-3"><a href="#src-23">[23]</a></sup>. Users could also turn memory off in settings.</p>
+      <h3 class="era-t">GPT-4-era assistants with cross-chat memory</h3>
+      <p class="erachange">ChatGPT’s <a href="#cit-23-1">February 2024 memory test</a> let users carry saved information into a new chat. MemGPT provides a related research example, in which function calls move information between storage and the model’s working context <sup class="cit" id="cit-22-2"><a href="#src-22">[22]</a></sup>. ChatGPT users could review or delete saved memories or turn memory off <sup class="cit" id="cit-23-3"><a href="#src-23">[23]</a></sup>.</p>
     </div></div>
+    <aside class="era-comparer off" aria-labelledby="compare-era-4-title">
+      <h4 id="compare-era-4-title" tabindex="-1">Who controls memory across chats?</h4>
+      <fieldset hidden>
+        <legend>Compare with ChatGPT memory in 2024</legend>
+        <div class="era-compare-options">
+          <label><input type="radio" name="compare-era-4" value="1" checked>ChatGPT in 2025</label>
+          <label><input type="radio" name="compare-era-4" value="2">Claude memory</label>
+          <label><input type="radio" name="compare-era-4" value="3">MemGPT</label>
+        </div>
+      </fieldset>
+      <div class="era-compare-records">
+        <section class="era-compare-record">
+          <h5><a href="#cit-23-1">ChatGPT memory in 2024</a></h5>
+          <p>13 February 2024 · Limited product test</p>
+          <dl>
+            <dt>What is kept</dt><dd>Saved memories available across chats.</dd>
+            <dt>Available control</dt><dd>Users can ask ChatGPT to remember or forget, and view or delete saved memories.</dd>
+          </dl>
+        </section>
+        <div class="era-compare-alternatives">
+          <section class="era-compare-record" data-compare-record="1">
+            <h5><a href="#cit-23-2">ChatGPT in 2025</a></h5>
+            <p>10 April 2025 · Rollout</p>
+            <dl>
+              <dt>What is kept</dt><dd>Saved memories and past-chat reference.</dd>
+              <dt>Available control</dt><dd>Users can turn off past-chat reference or saved memories.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="2">
+            <h5><a href="#cit-28-1">Claude memory</a></h5>
+            <p>11 September 2025 · Rollout</p>
+            <dl>
+              <dt>What is kept</dt><dd>Separate memory summaries for projects.</dd>
+              <dt>Available control</dt><dd>Users can view and edit each project’s memory summary.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="3">
+            <h5><a href="#cit-22-1">MemGPT</a></h5>
+            <p>12 October 2023 · Related preprint</p>
+            <dl>
+              <dt>What is kept</dt><dd>Information in working context and external storage.</dd>
+              <dt>Available control</dt><dd>The model uses function calls to move information between tiers.</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <p class="era-overview-link" hidden><a href="#timeline" data-overview-era="4">Compare this era in the overview</a></p>
+      <p class="era-compare-status" role="status"></p>
+    </aside>
+    <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
       <p class="edate">12 October 2023<span class="etype">Preprint</span></p>
       <div><h4>MemGPT: Towards LLMs as Operating Systems</h4>
@@ -443,9 +905,59 @@ ol.sources .ret{color:var(--secondary)}
   <article class="era" id="era5">
     <div class="erahead"><p class="range"><b>Era 5</b>2025 to 26 November 2026</p>
     <div>
-      <h3 class="era-t">Maintenance and validity</h3>
-      <p class="erachange">A fact may need a new validity interval when later evidence changes it, as Zep’s graph illustrates <sup class="cit" id="cit-26-2"><a href="#src-26">[26]</a></sup>. LongMemEval, published at ICLR in 2025, tests whether an assistant can follow updates in conversation <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup>. A February 2026 repository change supplies a separate example of what checking a saved command against a named revision can establish <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup>.</p>
+      <h3 class="era-t">ChatGPT, Claude Code and memory maintenance</h3>
+      <p class="erachange">In 2026, <a href="#cit-31-1">ChatGPT with Dreaming V3</a> updated memory in the background. <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Claude Code</a> limits how much of its memory index enters context. Zep gives stored relationships validity intervals <sup class="cit" id="cit-26-2"><a href="#src-26">[26]</a></sup>. LongMemEval, published at ICLR in 2025, tests whether an assistant can follow updates in conversation <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup>. A February 2026 file move shows how to check the saved command’s path against a named revision <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup>.</p>
     </div></div>
+    <aside class="era-comparer off" aria-labelledby="compare-era-5-title">
+      <h4 id="compare-era-5-title" tabindex="-1">What can be checked once memory persists?</h4>
+      <fieldset hidden>
+        <legend>Compare with ChatGPT with Dreaming V3</legend>
+        <div class="era-compare-options">
+          <label><input type="radio" name="compare-era-5" value="1" checked>Claude Code</label>
+          <label><input type="radio" name="compare-era-5" value="2">LongMemEval</label>
+          <label><input type="radio" name="compare-era-5" value="3">Spreadsheet file move</label>
+        </div>
+      </fieldset>
+      <div class="era-compare-records">
+        <section class="era-compare-record">
+          <h5><a href="#cit-31-1">ChatGPT with Dreaming V3</a></h5>
+          <p>June 2026 · Rollout</p>
+          <dl>
+            <dt>Record</dt><dd>A reviewable memory summary built from conversations.</dd>
+            <dt>Scope of the check</dt><dd>Users can inspect the summary and correct an entry.</dd>
+          </dl>
+        </section>
+        <div class="era-compare-alternatives">
+          <section class="era-compare-record" data-compare-record="1">
+            <h5><a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Claude Code</a></h5>
+            <p>6 November 2026 · Vendor research report</p>
+            <dl>
+              <dt>Record</dt><dd>MEMORY.md, the index into the memory folder.</dd>
+              <dt>Scope of the check</dt><dd>The first 200 lines or 25 KB of the index enter context.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="2">
+            <h5><a href="#cit-25-2">LongMemEval</a></h5>
+            <p>2025 · Conference publication</p>
+            <dl>
+              <dt>Record</dt><dd>Conversations containing updates and questions about them.</dd>
+              <dt>Scope of the check</dt><dd>Whether an answer reflects the update on that benchmark item.</dd>
+            </dl>
+          </section>
+          <section class="era-compare-record" data-compare-record="3">
+            <h5><a href="#demo">Spreadsheet file move</a></h5>
+            <p>4 February 2026 UTC · Repository change</p>
+            <dl>
+              <dt>Record</dt><dd>The earlier instruction and the revised file tree.</dd>
+              <dt>Scope of the check</dt><dd>Whether the old script path still exists. A run record can establish execution.</dd>
+            </dl>
+          </section>
+        </div>
+      </div>
+      <p class="era-overview-link" hidden><a href="#timeline" data-overview-era="5">Compare this era in the overview</a></p>
+      <p class="era-compare-status" role="status"></p>
+    </aside>
+    <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
       <p class="edate">5 March 2025<span class="etype">Preprint</span></p>
       <div><h4>A Practical Memory Injection Attack against LLM Agents</h4>
@@ -481,6 +993,63 @@ ol.sources .ret{color:var(--secondary)}
       <div><h4>The components of agent memory</h4>
       <p>Anthropic’s Figure 3 reports Claude Opus 5.5 mean reward of 0.655 for a stateless baseline and 0.838 with memory on the CL-Bench database task. The report also documents an offline maintenance pass that corrected a stored location by checking earlier transcripts <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
     </div>
+    <section class="era-demo" id="demo" aria-labelledby="replay-title">
+      <h4 class="sec off" id="replay-title">The demonstration: one instruction, two revisions</h4>
+      <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
+      <figure class="demo-figure off">
+        <fieldset class="rev">
+          <legend>Repository revision</legend>
+          <div class="rev-opts">
+            <label><input type="radio" name="rev" value="before" checked>Before the move</label>
+            <label><input type="radio" name="rev" value="after">After the move</label>
+          </div>
+        </fieldset>
+        <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
+        <div class="pair">
+          <div class="witbox">
+            <p class="tag">Frozen instruction</p>
+            <p class="withead">Anthropic · skills/xlsx/SKILL.md<br>69c0b1a · line 136</p>
+            <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
+          </div>
+          <div class="demo-views" id="demo-records"></div>
+        </div>
+        <div class="demo-views" id="demo-results"></div>
+        <figcaption>The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</figcaption>
+      </figure>
+      <template id="demo-witness">
+        <div class="witbox">
+          <p class="tag">System record</p>
+          <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span data-locator></span></p>
+          <p class="ev" data-command></p>
+        </div>
+      </template>
+      <template id="demo-policies">
+        <div>
+          <p class="demo-judge"><b data-judgment></b> <span data-comparison></span></p>
+          <table class="grid demo-t" role="table" aria-label="Replay policies">
+            <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Strategy</th><th scope="col" role="columnheader">Returned command</th><th scope="col" role="columnheader">Evidence</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th class="strat" scope="row" role="rowheader">Reuse saved command</th>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-reuse></span></td>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-reuse-evidence></span></td>
+              </tr>
+              <tr role="row">
+                <th class="strat" scope="row" role="rowheader">Read current instruction</th>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-read></span></td>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-read-evidence></span></td>
+              </tr>
+              <tr role="row">
+                <th class="strat" scope="row" role="rowheader">Check before reuse</th>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-check></span></td>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-check-evidence></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+    </section>
   </article>
 </section>
 
@@ -630,8 +1199,8 @@ ol.sources .ret{color:var(--secondary)}
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
@@ -649,7 +1218,7 @@ ol.sources .ret{color:var(--secondary)}
     <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, “ReAct: Synergizing Reasoning and Acting in Language Models,” <a href="https://arxiv.org/abs/2210.03629v1">preprint, version 1</a>, 6 October 2022, section 2 and Figure 1. <a href="https://arxiv.org/pdf/2210.03629v3">ICLR 2023 conference paper</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a> · <a href="#cit-17-2">Era 3 introduction</a></span></li>
     <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, “Reflexion.” <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, “Reflexion: an autonomous agent with dynamic memory and self-reflection,” abstract and section 2. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, “Reflexion: Language Agents with Verbal Reinforcement Learning,” HumanEval result in the abstract. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a> · <a href="#cit-18-3">Era 3 introduction</a></span></li>
     <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, “Generative Agents: Interactive Simulacra of Human Behavior,” <a href="https://arxiv.org/abs/2304.03442v1">preprint, version 1</a>, 7 April 2023. Abstract and section 4.1, memory and retrieval. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a> · <a href="#cit-19-2">Era 3 introduction</a></span></li>
-    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Sections 2.2 and 3.4, skill library and transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a></span></li>
+    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Section 2.2 and Figure 4, skill library. Section 3.3 and Table 2, transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a></span></li>
     <li id="src-21"><span class="num">21.</span>OpenAI, "Custom instructions for ChatGPT," 20 July 2023: opt-in beta for Plus users, initially not available in the UK or EU. <a href="https://openai.com/index/custom-instructions-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-21-1">Era 3</a></span></li>
     <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, “MemGPT: Towards LLMs as Operating Systems,” <a href="https://arxiv.org/abs/2310.08560v1">preprint, version 1</a>, 12 October 2023. Figure 1 and sections 2.1 to 2.3. <span class="ret">Used in: <a href="#cit-22-1">Era 4, preprint</a> · <a href="#cit-22-2">Era 4 introduction</a></span></li>
     <li id="src-23"><span class="num">23.</span>OpenAI, <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">“Memory and new controls for ChatGPT.”</a> Original test, 13 February 2024, for a small portion of Free and Plus users. Update of 10 April 2025, past-chat reference beginning with Plus and Pro. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a> · <a href="#cit-23-3">Era 4 introduction</a></span></li>
@@ -798,6 +1367,156 @@ ol.sources .ret{color:var(--secondary)}
   window.addEventListener("hashchange", () => selectCitedRevision(location.hash));
 
   if (!selectCitedRevision(location.hash)) selectRevision("before");
+})();
+
+(() => {
+  const timeline = document.querySelector("#timeline");
+  const eraChoice = timeline.querySelector(".timeline-eras");
+  const lensChoice = timeline.querySelector(".timeline-lenses");
+  const baseline = timeline.querySelector("#timeline-baseline");
+  const change = timeline.querySelector("#timeline-shift");
+  const cases = [...timeline.querySelectorAll("[data-timeline-case]")];
+
+  // Each line describes the two records on screen, even where the periods overlap.
+  const transitions = [
+    {
+      record: "From written rules to examples in the prompt",
+      writer: "From editing a rule base to supplying task examples",
+      check: "From inspecting individual rules to testing a prompted model"
+    },
+    {
+      record: "From examples in a prompt to skills reused in a new world",
+      writer: "From people supplying examples to GPT-4 writing programs",
+      check: "From testing prompted tasks to testing transfer with saved skills"
+    },
+    {
+      record: "From reusable game skills to memory carried across chats",
+      writer: "From GPT-4 writing programs to users directing what ChatGPT keeps",
+      check: "A new world tests skill transfer. A settings panel shows saved memories."
+    },
+    {
+      record: "From saving memories across chats to updating them in the background",
+      writer: "From asking ChatGPT to remember to ChatGPT maintaining a summary",
+      check: "From viewing saved entries to reviewing a maintained summary"
+    }
+  ];
+  const fromEarlySystems = [
+    {
+      record: "From a human-written rule base to a library of executable skills",
+      writer: "From people writing rules to GPT-4 writing programs",
+      check: "From experts inspecting rules to testing skill reuse in a new world"
+    },
+    {
+      record: "From rules in a dedicated store to memories across chats",
+      writer: "From people editing rules to chat users managing saved memories",
+      check: "From experts inspecting rules to users inspecting saved memories"
+    },
+    {
+      record: "From knowledge encoded as rules to memory updated in the background",
+      writer: "From people editing rules to ChatGPT updating a reviewable summary",
+      check: "From inspecting individual rules to reviewing a memory summary"
+    }
+  ];
+
+  function compareEras() {
+    const selected = Number(eraChoice.querySelector('input[name="timeline-era"]:checked').value);
+    const lens = lensChoice.querySelector(":checked").value;
+    const earlier = selected === 1 || baseline.checked ? 1 : selected - 1;
+    const later = selected === 1 ? 2 : selected;
+
+    for (const record of cases) {
+      const era = Number(record.dataset.timelineCase);
+      record.hidden = era !== earlier && era !== later;
+      if (record.hidden) continue;
+
+      const role = record.querySelector("[data-role]");
+      role.dataset.role = era === selected ? "selected" : "comparison";
+      role.textContent = era === selected ? "Selected era" : era === later ? "Following era" : baseline.checked ? "Baseline era" : "Earlier era";
+      for (const reading of record.querySelectorAll("[data-lens]")) {
+        reading.hidden = reading.dataset.lens !== lens;
+      }
+    }
+    const transition = later - earlier === 1
+      ? transitions[earlier - 1]
+      : fromEarlySystems[later - 3];
+    change.textContent = transition[lens];
+  }
+
+  compareEras();
+  eraChoice.hidden = false;
+  lensChoice.hidden = false;
+  eraChoice.addEventListener("change", compareEras);
+  lensChoice.addEventListener("change", compareEras);
+
+  for (const link of document.querySelectorAll("[data-overview-era]")) {
+    link.parentElement.hidden = false;
+    link.addEventListener("click", () => {
+      const choice = eraChoice.querySelector('input[value="' + link.dataset.overviewEra + '"]');
+      choice.checked = true;
+      compareEras();
+    });
+  }
+})();
+
+for (const comparer of document.querySelectorAll(".era-comparer")) {
+  const controls = comparer.querySelector("fieldset");
+  const alternatives = comparer.querySelectorAll("[data-compare-record]");
+  const status = comparer.querySelector(".era-compare-status");
+
+  function showRecord(selection, announce) {
+    for (const record of alternatives) {
+      const selected = record.dataset.compareRecord === selection;
+      record.inert = !selected;
+      if (selected && announce) {
+        status.textContent = Array.from(record.querySelectorAll("h5, dd"))
+          .map((part) => part.textContent)
+          .join(" ");
+      }
+    }
+  }
+
+  showRecord(controls.querySelector(":checked").value, false);
+  comparer.dataset.enhanced = "";
+  controls.hidden = false;
+  controls.addEventListener("change", (event) => showRecord(event.target.value, true));
+}
+(() => {
+  const setting = document.querySelector("#prompt-setting");
+  const prompt = setting.closest(".era-source-reader");
+  const examples = [...prompt.querySelectorAll("[data-prompt-example]")];
+
+  setting.parentElement.hidden = false;
+  setting.addEventListener("change", () => {
+    for (const example of examples) {
+      example.hidden = setting.value === "zero"
+        || (setting.value === "one" && example.dataset.promptExample === "few");
+    }
+  });
+})();
+
+(() => {
+  const seek = document.querySelector("#cabinet-turn");
+  const activeTurn = document.querySelector("#cabinet-active-turn");
+  const observation = document.querySelector("#cabinet-observation");
+  const source = document.querySelector("#cabinet-source");
+  const turns = [
+    {label: "After going to cabinet 2", witness: "a-m1", locator: "A.M1"},
+    {label: "After opening cabinet 2", witness: "a-s1", locator: "A.S1"}
+  ];
+
+  function showTurn() {
+    const turn = turns[seek.valueAsNumber];
+    const excerpt = document.getElementById(turn.witness).querySelector(".ev");
+    seek.setAttribute("aria-valuetext", turn.label);
+    activeTurn.textContent = turn.label;
+    observation.replaceChildren(...Array.from(excerpt.childNodes, node => node.cloneNode(true)));
+    source.href = "#" + turn.witness;
+    source.textContent = "Read " + turn.locator + " in Exhibit A";
+  }
+
+  showTurn();
+  seek.parentElement.hidden = false;
+  seek.addEventListener("input", showTurn);
 })();
 </script>
 </body>
