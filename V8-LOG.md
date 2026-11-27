@@ -56,3 +56,21 @@ The full pages measure 1440 × 14719 and 390 × 23725 px in both states. Keyboar
 | --- | --- | --- |
 | 1440 × 900 | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-before.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-before-gray.png) | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-after.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-after-gray.png) |
 | 390 × 844 | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-before.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-before-gray.png) | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-after.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-after-gray.png) |
+
+## Interactive chronology follow-up
+
+The overview now precedes the abstract. Its year bands show the overlapping ranges, and the controls compare two cases by what is kept, who writes it or how it can be checked. Readers can keep early systems as a fixed baseline while moving across later eras. The examples lead with capabilities: inspectable rules, examples in GPT-3's prompt, GPT-4 writing reusable skills in Voyager, ChatGPT's February 2024 cross-chat memory test and the 2026 memory summary in Dreaming V3.
+
+| Pass | Verdict | Changes and observations |
+| --- | --- | --- |
+| Overview and era comparisons | Refined | The five era controls and three lenses worked at both widths. The first phone capture placed the actual comparison below the controls. Tighter mobile rows and an aligned desktop evidence grid brought the comparison into view sooner. |
+| Model and product framing | Final | Capability names lead the era rail and chapter headings. The 2024 ChatGPT test anchors the GPT-4-era chapter. MemGPT and the other papers are available through the related comparisons and dated records. |
+| Evidence readers | Final | Each era has its own comparison. Era 2 reveals the 0, 1 or 3 examples shown in the published prompt panels. Era 3 scrubs between the two cabinet observations in the authored prompt. The spreadsheet replay now belongs to the maintenance era. |
+
+The new literals use the chapter's illustrated default rule, Figure 2.1 of GPT-3 v1 and Figure 4 of Voyager v1. The 2024 example quotes a setting from the February ChatGPT product test. The later ChatGPT example uses the three system labels from OpenAI's 2026 report. The original 38 source numbers and their return anchors stay consistent with the dated records. [MYCIN, p. 61](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8) · [GPT-3 v1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1](https://arxiv.org/pdf/2305.16291v1#page=4) · [ChatGPT test](https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control) · [Dreaming comparison](https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory)
+
+The revised phone opening prioritizes the chronology and its controls. The abstract remains directly below the comparison, so the original opening test's abstract placement passes on desktop and changes on the phone.
+
+Chromium passed all 30 combinations of era, lens and baseline setting and all 13 chapter alternatives at 1440 × 900 and 390 × 844. The overview links returned to the selected era. Keyboard checks covered the radio groups, baseline toggle, disclosures, cabinet slider and spreadsheet replay. The page retained all 38 reciprocal sources, the pinned replay outputs and the 8 px results-to-caption gap in both states. Full color and grayscale captures measured 1440 × 17436 and 390 × 28345 px. The 320 to 1440 px sweep found zero clipping or horizontal overflow. The 19 other screenshot criteria retain their earlier verdicts.
+
+[Desktop opening](/workspace/scratch/aimemsite-interactive/qa/model-led/desktop-opening-interactive.png) · [Phone opening](/workspace/scratch/aimemsite-interactive/qa/model-led/mobile-opening-interactive.png) · [26-image set](/workspace/scratch/aimemsite-interactive/model-led-screenshots.zip)
