@@ -21,11 +21,11 @@ p.body{font-size:18px;line-height:28px;margin:0 0 16px}
 .secondary{color:var(--secondary)}
 /* Opening */
 header.opening{padding-top:56px}
-h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:0;max-width:20ch}
+h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:0;max-width:760px;text-wrap:balance}
 .definition{font-size:22px;line-height:30px;margin:8px 0 0;max-width:700px}
 .coverage{font-size:14px;line-height:20px;color:var(--secondary);margin:12px 0 0}
 .abstract{margin-top:24px;border-top:1px solid var(--ink);padding-top:16px}
-.abstract > p:not(.label){font-size:18px;line-height:28px;margin:0;max-width:570px}
+.abstract > p:not(.label){font-size:18px;line-height:28px;margin:0;max-width:570px;text-wrap:pretty}
 .contents{margin-top:24px;border-top:1px solid var(--rule);padding-top:16px}
 .contents ul{list-style:none;margin:0;padding:0;columns:2;column-gap:48px;font-size:16px;line-height:24px}
 .contents li{margin:0 0 8px;break-inside:avoid}
@@ -42,7 +42,7 @@ figcaption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px
 fieldset.rev{border:0;margin:0 0 16px;padding:0}
 fieldset.rev legend{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:0;margin-bottom:8px}
 .rev-opts{display:flex;gap:12px;flex-wrap:wrap}
-.rev-opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--rule);cursor:pointer;font-size:16px;background:var(--paper)}
+.rev-opts label{display:inline-flex;align-items:center;justify-content:center;min-width:10.25rem;min-height:44px;padding:0 18px;border:1px solid var(--rule);cursor:pointer;font-size:16px;background:var(--paper)}
 .rev-opts label:has(input:checked){border:2px solid var(--ink);font-weight:700;padding:0 17px}
 .rev-opts input{position:absolute;opacity:0;width:1px;height:1px}
 .rev-opts label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
@@ -110,9 +110,9 @@ u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decorat
 .judge p:last-child{margin-bottom:0}
 .judge .sym{font-weight:700}
 .bs2{margin-top:24px}
-.bs2fields{margin-top:4px}
-.bs2row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:24px}
-.bs2row.head{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.file-changes{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:4px;font-size:16px;line-height:24px}
+.file-changes th,.file-changes td{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.file-changes th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;border-bottom-color:var(--ink)}
 .boundary{max-width:480px}
 /* Questions */
 .qs p{font-size:20px;line-height:26px;margin:0 0 24px;max-width:570px}
@@ -140,7 +140,7 @@ ol.sources .ret{color:var(--secondary)}
   .erahead,.entry{gap:4px}
   .entry{margin-top:24px}
   .pair{grid-template-columns:minmax(0,1fr);gap:var(--gutter)}
-  .bs2row{grid-template-columns:1fr;gap:0}
+  .file-changes th:last-child{width:5.5rem}
   .stackrow{grid-template-columns:1fr;gap:2px}
   .stackrow .lprov{margin-top:2px}
   .qs p{margin-bottom:16px}
@@ -343,9 +343,9 @@ ol.sources .ret{color:var(--secondary)}
       <p>Tom B. Brown and colleagues test a 175 billion parameter model on tasks demonstrated in its input prompt. The few-shot setting presents examples for that task without changing the model’s weights <sup class="cit" id="cit-13-1"><a href="#src-13">[13]</a></sup>.</p></div>
     </div>
     <div class="entry">
-      <p class="edate">24 October 2022<span class="etype">Initial repository commit</span></p>
+      <p class="edate">17 October 2022<span class="etype">Repository creation</span></p>
       <div><h4>LangChain</h4>
-      <p>Harrison Chase’s first LangChain README describes a library for composing applications around language models. Its self-ask example combines a language model with a search tool <sup class="cit" id="cit-15-1"><a href="#src-15">[15]</a></sup>.</p></div>
+      <p>GitHub dates the creation of Harrison Chase’s LangChain repository to 17 October. The initial README describes a library for composing language-model applications with other sources of computation <sup class="cit" id="cit-15-1"><a href="#src-15">[15]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">30 November 2022<span class="etype">Research preview</span></p>
@@ -368,7 +368,7 @@ ol.sources .ret{color:var(--secondary)}
     <div class="entry">
       <p class="edate">20 March 2023<span class="etype">Preprint, version 1</span></p>
       <div><h4>Reflexion, version 1: an autonomous agent with dynamic memory and self-reflection</h4>
-      <p>Noah Shinn and colleagues have a ReAct agent retain up to three verbal reflections from earlier trials. The March abstract reports success rates of 97 percent in ALFWorld and 51 percent in HotPotQA <sup class="cit" id="cit-18-1"><a href="#src-18">[18]</a></sup>.</p></div>
+      <p>Noah Shinn and colleagues have a ReAct agent retain verbal reflections from earlier trials. The March abstract reports success rates of 97 percent in ALFWorld and 51 percent in HotPotQA <sup class="cit" id="cit-18-1"><a href="#src-18">[18]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">7 April 2023<span class="etype">Preprint</span></p>
@@ -474,7 +474,7 @@ ol.sources .ret{color:var(--secondary)}
     <div class="entry">
       <p class="edate">14 October 2026<span class="etype">Preprint</span></p>
       <div><h4>Scaling Discovery Requires Forgetting</h4>
-      <p>Shangyin Tan and colleagues compare retained history with periodic forgetting on four search tasks. Their forgetting policy discards the accumulated history and restarts from the best candidate found so far <sup class="cit" id="cit-34-1"><a href="#src-34">[34]</a></sup>.</p></div>
+      <p>Shangyin Tan and colleagues compare retained history with periodic forgetting in search. Their forgetting policy discards the accumulated history and restarts from the best candidate found so far <sup class="cit" id="cit-34-1"><a href="#src-34">[34]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">6 November 2026<span class="etype">Vendor research report</span></p>
@@ -524,7 +524,7 @@ ol.sources .ret{color:var(--secondary)}
       <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
       <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/scripts/recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a.</p></div>
     </div>
-    <figcaption>Three rows carry the command from the earlier instruction. The fourth shows the independent witness the check uses, the file tracked at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
+    <figcaption>Three rows carry the command from the earlier instruction. The fourth gives the tracked path the check consults at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
   </figure>
 </section>
 
@@ -578,17 +578,19 @@ ol.sources .ret{color:var(--secondary)}
       </div>
       <div class="witbox bs2 off" id="b-s2">
         <p class="tag">B.S2 · Repository change record</p>
-        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026 UTC<br><b>Revision</b> 4e6907a<br><b>Locator</b> files skills/xlsx/recalc.py and skills/xlsx/scripts/recalc.py</p>
-        <div class="bs2fields">
-          <div class="bs2row head"><span>Filename</span><span>Change</span></div>
-          <div class="bs2row"><span>skills/xlsx/recalc.py</span><span>removed</span></div>
-          <div class="bs2row"><span>skills/xlsx/scripts/recalc.py</span><span>added</span></div>
-        </div>
+        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026 UTC<br><b>Revision</b> 4e6907a<br><b>Locator</b> file changes for skills/xlsx <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup></p>
+        <table class="file-changes" aria-label="Tracked file changes">
+          <thead><tr><th scope="col">Filename</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><td>skills/xlsx/recalc.py</td><td>removed</td></tr>
+            <tr><td>skills/xlsx/<u class="evm">scripts/</u>recalc.py</td><td>added</td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="judge off">
-        <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root; B.S2 records the file at that path removed and the file under scripts/ added in the same commit <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup>. At 4e6907a the repository tracks no file at the old skill-relative path.</p>
+        <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root. B.S2 shows that 4e6907a removed that path and added the path under scripts/.</p>
       </div>
-      <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands; a workbook run would supply execution evidence.</figcaption>
+      <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands, and a workbook run would supply execution evidence.</figcaption>
     </figure>
   </article>
 
@@ -629,8 +631,8 @@ ol.sources .ret{color:var(--secondary)}
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
     <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, script location</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
-    <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=2">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
+    <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
     <li id="src-6"><span class="num">6.</span>Jason Weston, Sumit Chopra and Antoine Bordes, "Memory Networks," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.3916v1">arXiv:1410.3916</a>. <span class="ret">Used in: <a href="#cit-6-1">Era 1</a> · <a href="#cit-6-2">Era 1 introduction</a></span></li>
@@ -642,7 +644,7 @@ ol.sources .ret{color:var(--secondary)}
     <li id="src-12"><span class="num">12.</span>Patrick Lewis and colleagues, “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” <a href="https://arxiv.org/abs/2005.11401v1">preprint, version 1</a>, 22 May 2020. Figure 1 and section 4.7, “Hot-swapping indices.” <span class="ret">Used in: <a href="#cit-12-1">Era 2</a> · <a href="#cit-12-2">Era 2 introduction</a> · <a href="#cit-12-3">Era 2 introduction, replaceable index</a></span></li>
     <li id="src-13"><span class="num">13.</span>Tom B. Brown and colleagues, “Language Models are Few-Shot Learners,” <a href="https://arxiv.org/abs/2005.14165v1">preprint, version 1</a>, 28 May 2020. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>, the same translation task under four learning settings. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a> · <a href="#cit-13-2">Era 2 introduction</a></span></li>
     <li id="src-14"><span class="num">14.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906v1">arXiv:2004.04906</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
-    <li id="src-15"><span class="num">15.</span>Harrison Chase, LangChain, <a href="https://github.com/langchain-ai/langchain/commit/18aeb720126a68201c7e3b5a617139c27c779496">initial commit 18aeb72</a>, 24 October 2022 UTC. <a href="https://github.com/langchain-ai/langchain/blob/18aeb720126a68201c7e3b5a617139c27c779496/README.md#what-can-i-do-with-this">README, self-ask with search</a>. <span class="ret">Used in: <a href="#cit-15-1">Era 2</a></span></li>
+    <li id="src-15"><span class="num">15.</span>Harrison Chase, LangChain, <a href="https://api.github.com/repos/langchain-ai/langchain">repository creation record</a>, 17 October 2022 UTC. <a href="https://github.com/langchain-ai/langchain/blob/18aeb720126a68201c7e3b5a617139c27c779496/README.md#what-can-i-do-with-this">README, self-ask with search</a>. <span class="ret">Used in: <a href="#cit-15-1">Era 2</a></span></li>
     <li id="src-16"><span class="num">16.</span>OpenAI, <a href="https://openai.com/index/chatgpt/">“Introducing ChatGPT,”</a> 30 November 2022. Free research preview, dialogue format and follow-up questions. <span class="ret">Used in: <a href="#cit-16-1">Era 2</a></span></li>
     <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, “ReAct: Synergizing Reasoning and Acting in Language Models,” <a href="https://arxiv.org/abs/2210.03629v1">preprint, version 1</a>, 6 October 2022, section 2 and Figure 1. <a href="https://arxiv.org/pdf/2210.03629v3">ICLR 2023 conference paper</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a> · <a href="#cit-17-2">Era 3 introduction</a></span></li>
     <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, “Reflexion.” <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, “Reflexion: an autonomous agent with dynamic memory and self-reflection,” abstract and section 2. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, “Reflexion: Language Agents with Verbal Reinforcement Learning,” HumanEval result in the abstract. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a> · <a href="#cit-18-3">Era 3 introduction</a></span></li>
@@ -723,7 +725,7 @@ ol.sources .ret{color:var(--secondary)}
     target.append(instruction.slice(0, start), inserted, instruction.slice(end));
   }
 
-  const tabs = [...document.querySelectorAll('input[name="rev"]')];
+  const radioInputs = [...document.querySelectorAll('input[name="rev"]')];
   const records = document.querySelector("#demo-records");
   const results = document.querySelector("#demo-results");
   const activeRevision = document.querySelector("#active-revision");
@@ -769,9 +771,11 @@ ol.sources .ret{color:var(--secondary)}
   });
 
   function selectRevision(key) {
-    for (const input of tabs) input.checked = input.value === key;
+    for (const input of radioInputs) input.checked = input.value === key;
     for (const view of views) {
-      view.record.inert = view.panel.inert = view.key !== key;
+      const inactive = view.key !== key;
+      view.record.inert = inactive;
+      view.panel.inert = inactive;
     }
     activeRevision.textContent = "Active revision " + snapshots[key].revision;
   }
@@ -783,10 +787,11 @@ ol.sources .ret{color:var(--secondary)}
     return true;
   }
 
-  for (const input of tabs) {
+  for (const input of radioInputs) {
     input.addEventListener("change", () => selectRevision(input.value));
   }
   document.querySelector(".sources").addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#cit-"]');
     if (link) selectCitedRevision(link.hash);
   });
