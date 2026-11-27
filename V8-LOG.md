@@ -74,3 +74,21 @@ The revised phone opening prioritizes the chronology and its controls. The abstr
 Chromium passed all 30 combinations of era, lens and baseline setting and all 13 chapter alternatives at 1440 × 900 and 390 × 844. The overview links returned to the selected era. Keyboard checks covered the radio groups, baseline toggle, disclosures, cabinet slider and spreadsheet replay. The page retained all 38 reciprocal sources, the pinned replay outputs and the 8 px results-to-caption gap in both states. Full color and grayscale captures measured 1440 × 17436 and 390 × 28345 px. The 320 to 1440 px sweep found zero clipping or horizontal overflow. The 19 other screenshot criteria retain their earlier verdicts.
 
 [Desktop opening](/workspace/scratch/aimemsite-interactive/qa/model-led/desktop-opening-interactive.png) · [Phone opening](/workspace/scratch/aimemsite-interactive/qa/model-led/mobile-opening-interactive.png) · [26-image set](/workspace/scratch/aimemsite-interactive/model-led-screenshots.zip)
+
+## System graphics follow-up
+
+The overview now draws two memory routes as the era and baseline controls change. Each route links to a detailed figure in its chapter. This revision brings the graphic before the comparison lenses on phones and puts the abstract below the expanded overview at both widths.
+
+| Era | System diagrams |
+| --- | --- |
+| Early systems | MYCIN's explicit default rule beside the text Memory Network that selects supporting sentences. |
+| GPT-3 | A published translation prompt beside RAG's experiment with two dated indices and a fixed question. |
+| GPT-4 agents | Voyager's write, verify and store path beside its retrieval path, with the code and skill labels from Figure 4. |
+| Cross-chat memory | A fork from earlier chats through saved memories and past-chat reference, with separate control paths from the February 2024 test and April 2025 update. |
+| Memory maintenance | ChatGPT's background synthesis and reviewable summary beside Claude Code's bounded startup index. The transcript-checked location correction is labeled as a Managed Agents example. |
+
+The diagrams use text, borders and connectors in the page's existing Arial and ink palette. The accent still marks compared evidence. I checked the new descriptions against the pinned papers and dated product records. The five chapter diagrams contain 36 stages, and the opening uses the same evidence as the chapter figures. [MYCIN default rule](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8) · [Memory Networks v1](https://arxiv.org/pdf/1410.3916v1#page=3) · [RAG index swap](https://arxiv.org/pdf/2005.11401v1#page=10) · [Voyager v1](https://arxiv.org/pdf/2305.16291v1#page=4) · [ChatGPT memory](https://openai.com/index/memory-and-new-controls-for-chatgpt/) · [Dreaming V3](https://openai.com/index/chatgpt-memory-dreaming/) · [Claude Code and Managed Agents](https://www.anthropic.com/research/components-of-agent-memory)
+
+Chromium verified all ten era and baseline combinations for the overview routes, all five diagram links, 30 chronology states, 13 chapter comparisons, both source readers and both spreadsheet replay states. At 1440 × 900 and 390 × 844 the diagrams and all 38 reciprocal sources stayed readable. The phone opening shows a complete route before the first scroll. The 320 to 1440 px sweep found zero clipping or horizontal overflow. The full-page captures measure 1440 × 21199 and 390 × 35453 px in both replay states. The abstract's original first-screen placement remains the revised opening exception.
+
+[Desktop opening](/workspace/scratch/system-atlas/qa/graphics-final/desktop-opening.png) · [Phone opening](/workspace/scratch/system-atlas/qa/graphics-final/mobile-opening.png) · [System diagram and page captures](/workspace/scratch/system-atlas/system-diagram-screenshots.zip)
