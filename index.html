@@ -19,7 +19,6 @@ sup.cit a{color:var(--ink)}
 p.body{font-size:18px;line-height:28px;margin:0 0 16px}
 .label{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 .secondary{color:var(--secondary)}
-@media (min-width:1200px){ .frame .off{margin-left:var(--rail)} table.grid.off{width:calc(100% - var(--rail))} }
 /* Opening */
 header.opening{padding-top:56px}
 h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:0;max-width:20ch}
@@ -35,7 +34,6 @@ h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:
 /* Sections */
 section.major{margin-top:64px;border-top:1px solid var(--ink);padding-top:20px}
 h2.sec{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;margin:0 0 16px}
-h3.sub{font-size:22px;line-height:27px;font-weight:700;margin:32px 0 12px}
 .caption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:470px}
 figure{margin:32px 0 0}
 figcaption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:470px}
@@ -64,6 +62,7 @@ table.grid th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-
 table.grid td{font-size:16px;line-height:24px;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
 table.demo-t{margin-top:16px}
 table.grid th.strat{font-size:16px;line-height:24px;letter-spacing:normal;text-transform:none;vertical-align:top;border-top:0;padding:12px 12px 12px 0}
+table.demo-t tbody tr:last-child > *{padding-bottom:4px}
 .mobile-label{display:none}
 .withheld{font-weight:700}
 /* Eras */
@@ -97,6 +96,7 @@ table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top
 /* Exhibits */
 .exhibit{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px}
 .exhibit:first-of-type{margin-top:32px}
+.exhibit figure{margin:0}
 .exhibit h3{font-size:22px;line-height:27px;font-weight:700;margin:0 0 4px}
 .exhibit .exsub{font-size:15px;line-height:22px;color:var(--secondary);margin:0 0 16px;max-width:480px}
 .workdir{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 12px}
@@ -107,13 +107,13 @@ table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top
 u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .judge{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
 .judge p{font-size:16px;line-height:24px;margin:0 0 8px;max-width:520px}
+.judge p:last-child{margin-bottom:0}
 .judge .sym{font-weight:700}
 .bs2{margin-top:24px}
 .bs2fields{margin-top:4px}
 .bs2row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:24px}
 .bs2row.head{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
-.boundary{font-size:15px;line-height:22px;color:var(--secondary);margin-top:8px;max-width:480px}
-.boundary b{color:var(--ink)}
+.boundary{max-width:480px}
 /* Questions */
 .qs p{font-size:20px;line-height:26px;margin:0 0 24px;max-width:570px}
 .qs p .qp{display:block;font-size:16px;line-height:24px;font-weight:400;margin-top:4px}
@@ -131,7 +131,7 @@ ol.sources .ret{color:var(--secondary)}
   h1{font-size:36px;line-height:39px}
   .definition{font-size:19px;line-height:26px}
   h2.sec,h3.era-t{font-size:27px;line-height:31px}
-  h3.sub,.exhibit h3{font-size:21px;line-height:26px}
+  .exhibit h3{font-size:21px;line-height:26px}
   p.body,.abstract > p:not(.label),.erachange{font-size:17px;line-height:26px}
   p.body{margin-bottom:12px}
   .entry > div > p{font-size:17px;line-height:26px}
@@ -156,10 +156,15 @@ ol.sources .ret{color:var(--secondary)}
   table.grid td,table.grid th[scope="row"]{border-bottom:0;padding:0}
   table.grid td + td{margin-top:8px}
   table.grid th[scope="row"]{margin-bottom:8px;line-height:24px}
+  table.demo-t tbody tr:last-child, table.demo-t tbody tr:last-child > *{padding-bottom:0}
   table.tax td .loc{white-space:normal}
   .mobile-label{display:block;color:var(--secondary);font-size:14px;line-height:20px;font-weight:700;font-style:normal}
 }
 @media (max-width:359px){ .frame{width:calc(100% - 32px);padding-bottom:48px} }
+@media (min-width:1200px){
+  .frame .off{margin-inline-start:var(--rail)}
+  table.grid.off{width:calc(100% - var(--rail))}
+}
 </style>
 </head>
 <body>
@@ -171,7 +176,7 @@ ol.sources .ret{color:var(--secondary)}
   <p class="coverage off">Coverage through 26 November 2026.</p>
   <div class="abstract off">
     <p class="label">Abstract</p>
-    <p>This survey traces how AI systems have kept information across sessions, from knowledge bases written by people to memory features shipped in consumer products. Each era is defined by where the retained text lived, who or what wrote it, and what an update did to it. A prompt can carry an observation to the next turn. A stored instruction can survive a software change. The comparisons below identify which words can still be checked against the later record. For a record carried across an update, retention is automatic and validity is not.</p>
+    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. For a record carried across an update, retention is automatic and validity is not.</p>
   </div>
   <nav class="contents off" aria-label="Contents">
     <p class="label">Contents</p>
@@ -262,53 +267,52 @@ ol.sources .ret{color:var(--secondary)}
 
 <section class="major" id="history">
   <h2 class="sec off">History: five eras</h2>
-  <p class="body prose off">ReAct circulated as a preprint in 2022 and appeared at ICLR in 2023. User-written instructions and agent-written notes coexisted in 2023.</p>
 
   <article class="era" id="era1">
     <div class="erahead"><p class="range"><b>Era 1</b>Through 2019</p>
     <div>
       <h3 class="era-t">Knowledge written by people</h3>
-      <p class="erachange">Before learned memory, retention lived in stores people wrote: rule bases, lexical databases and knowledge graphs, each entry authored and owned by someone. An update was an edit by a person. The era ends with the first learned stores, where the writer of memory begins to change from a person to the system itself.</p>
+      <p class="erachange">MYCIN encoded medical knowledge as rules that experts could inspect <sup class="cit" id="cit-3-2"><a href="#src-3">[3]</a></sup>. Cyc and WordNet also kept knowledge in explicit stores, using assertions and synonym sets <sup class="cit" id="cit-4-2"><a href="#src-4">[4]</a></sup> <sup class="cit" id="cit-5-2"><a href="#src-5">[5]</a></sup>. In 2014, Memory Networks and Neural Turing Machines made the store part of a learning architecture. The system could learn what to write and what to read <sup class="cit" id="cit-6-2"><a href="#src-6">[6]</a></sup> <sup class="cit" id="cit-7-2"><a href="#src-7">[7]</a></sup>.</p>
     </div></div>
     <div class="entry">
       <p class="edate">1984<span class="etype">Book chapter</span></p>
-      <div><h4>Rule-Based Expert Systems, chapter 3: the MYCIN rule form</h4>
-      <p>Bruce G. Buchanan and Edward H. Shortliffe present MYCIN's knowledge as individual production rules, each one a statement a person could read, examine and rewrite <sup class="cit" id="cit-3-1"><a href="#src-3">[3]</a></sup>. On page 56 the authors report the consequence of encoding facts that way: the experts were able to examine and critique the rules without difficulty. The rule is the era's unit of memory: when medicine changed, a person rewrote the rule, and nothing in the system flagged the rules nobody revisited.</p></div>
+      <div><h4>The Evolution of MYCIN’s Rule Form</h4>
+      <p>The chapter in Bruce G. Buchanan and Edward H. Shortliffe’s edited volume describes how MYCIN represents medical knowledge as production rules. Its authors report that the domain experts could examine and critique the rules without difficulty <sup class="cit" id="cit-3-1"><a href="#src-3">[3]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">1995<span class="etype">Journal article</span></p>
       <div><h4>CYC: A Large-Scale Investment in Knowledge Infrastructure</h4>
-      <p>Douglas B. Lenat describes commonsense knowledge hand authored into a formal logic store at large scale, maintained by ontologists as reusable infrastructure <sup class="cit" id="cit-4-1"><a href="#src-4">[4]</a></sup>. The article's working distinction is between an assertion and the context in which it applies: an entry persists in the store, and it holds only inside the context recorded for it.</p></div>
+      <p>Douglas B. Lenat describes a commonsense knowledge base edited by people using tools for entering and correcting assertions. The system assigns assertions to named contexts that record where they apply <sup class="cit" id="cit-4-1"><a href="#src-4">[4]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">1995<span class="etype">Journal article</span></p>
       <div><h4>WordNet: A Lexical Database for English</h4>
-      <p>George A. Miller and the Princeton Cognitive Science Laboratory stored English as synonym sets linked by semantic relations, curated by lexicographers and built for use under program control <sup class="cit" id="cit-5-1"><a href="#src-5">[5]</a></sup>. WordNet made the knowledge base a durable public artifact: its errors were editorial, visible, and correctable in the open.</p></div>
+      <p>George A. Miller describes an English lexical database designed for use by software. WordNet groups words into synonym sets and links those sets by semantic relations <sup class="cit" id="cit-5-1"><a href="#src-5">[5]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">4 October 2011<span class="etype">Announcement</span></p>
       <div><h4>Siri</h4>
-      <p>Apple's iPhone 4S press release of this date announced an assistant that resolved personal facts through the user's own records, taking "Mom" from the address book and keeping reminders and notes <sup class="cit" id="cit-6-1"><a href="#src-6">[6]</a></sup>. The stored facts persist until the user edits them; the assistant does not re-verify them against the world.</p></div>
+      <p>Apple’s iPhone 4S announcement describes Siri resolving “Mom” through the user’s address book. The release also demonstrates how a user could ask Siri to set a reminder <sup class="cit" id="cit-8-1"><a href="#src-8">[8]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">16 May 2012<span class="etype">Rollout</span></p>
       <div><h4>Google Knowledge Graph</h4>
-      <p>Google's launch post states the graph held more than 500 million objects and 3.5 billion facts and relationships at launch, and search answers began to be drawn from that entity store rather than matched documents <sup class="cit" id="cit-7-1"><a href="#src-7">[7]</a></sup>. A stored fact now surfaced directly as the answer.</p></div>
+      <p>Google introduced Search panels that summarized entities identified in a query. Its launch post reports more than 500 million objects and more than 3.5 billion facts and relationships in the underlying graph <sup class="cit" id="cit-9-1"><a href="#src-9">[9]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">2014<span class="etype">Journal article</span></p>
       <div><h4>Wikidata: A Free Collaborative Knowledgebase</h4>
-      <p>Denny Vrandečić and Markus Krötzsch describe a collaboratively edited structured store, launched 29 October 2012, whose statements carry references and qualifiers and can be edited by anyone <sup class="cit" id="cit-8-1"><a href="#src-8">[8]</a></sup>. Wikidata is the era's one structural answer to staleness: maintenance made continuous and public instead of periodic and private.</p></div>
+      <p>Denny Vrandečić and Markus Krötzsch describe Wikidata as a structured knowledge base anyone could edit. Editors could qualify a statement and attach references to support it <sup class="cit" id="cit-10-1"><a href="#src-10">[10]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">October 2014<span class="etype">Preprint</span></p>
       <div><h4>Memory Networks</h4>
-      <p>Jason Weston, Sumit Chopra and Antoine Bordes give a learning model an explicit external memory it learns to read and write, instead of keeping everything in its weights <sup class="cit" id="cit-9-1"><a href="#src-9">[9]</a></sup>. The store stays outside the model, but the writing becomes learnable, and with that the era's assumption that a person authors memory starts to lapse.</p></div>
+      <p>Jason Weston, Sumit Chopra and Antoine Bordes describe a learning model with an explicit external memory. The model updates that store as it receives new input and consults it to produce an answer <sup class="cit" id="cit-6-1"><a href="#src-6">[6]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">October 2014<span class="etype">Preprint</span></p>
       <div><h4>Neural Turing Machines</h4>
-      <p>Alex Graves, Greg Wayne and Ivo Danihelka couple a neural controller to an external memory matrix through differentiable read and write heads, trained end to end <sup class="cit" id="cit-10-1"><a href="#src-10">[10]</a></sup>. What gets written is now a learned behavior rather than an editorial decision.</p></div>
+      <p>Alex Graves, Greg Wayne and Ivo Danihelka give a neural controller differentiable read and write heads for an external memory matrix. Training can adjust how the controller reads and writes the matrix <sup class="cit" id="cit-7-1"><a href="#src-7">[7]</a></sup>.</p></div>
     </div>
   </article>
 
@@ -316,37 +320,37 @@ ol.sources .ret{color:var(--secondary)}
     <div class="erahead"><p class="range"><b>Era 2</b>2020 to 2022</p>
     <div>
       <h3 class="era-t">Memory is the context window</h3>
-      <p class="erachange">In-context learning made the prompt the working memory of a single call, and nothing crossed a session boundary except what a person copied back in. Retrieval from an external corpus, described by REALM in February 2020 and by Lewis and colleagues in May, let the prompt pull from an index that persisted outside the call. When ChatGPT shipped in November 2022 the pattern became a mass product, and its limit became everyone's.</p>
+      <p class="erachange">An external corpus could supply text to the model on demand, as REALM and RAG demonstrate <sup class="cit" id="cit-11-2"><a href="#src-11">[11]</a></sup> <sup class="cit" id="cit-12-2"><a href="#src-12">[12]</a></sup>. GPT-3 also used text supplied directly in the prompt as examples for the current task <sup class="cit" id="cit-13-2"><a href="#src-13">[13]</a></sup>. Replacing a RAG index could change which text the model retrieved while its learned parameters stayed fixed <sup class="cit" id="cit-12-3"><a href="#src-12">[12]</a></sup>.</p>
     </div></div>
     <div class="entry">
       <p class="edate">10 February 2020<span class="etype">Preprint</span></p>
       <div><h4>REALM: Retrieval-Augmented Language Model Pre-Training</h4>
-      <p>Kelvin Guu and colleagues pretrain a retriever alongside the language model, so that generation conditions on passages fetched from an external text corpus <sup class="cit" id="cit-11-1"><a href="#src-11">[11]</a></sup>. The corpus persists outside the model and can be re-indexed without retraining the weights.</p></div>
+      <p>Kelvin Guu and colleagues train a retriever to fetch documents for masked language modeling. On open-domain question answering, REALM retrieves documents from an external corpus and extracts an answer from them <sup class="cit" id="cit-11-1"><a href="#src-11">[11]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">10 April 2020<span class="etype">Preprint</span></p>
       <div><h4>Dense Passage Retrieval for Open-Domain Question Answering</h4>
-      <p>Vladimir Karpukhin and colleagues report that their dense dual encoder retriever outperforms a strong Lucene BM25 system largely by 9 to 19 points absolute in top 20 passage retrieval accuracy, on the open-domain question answering datasets they evaluated <sup class="cit" id="cit-12-1"><a href="#src-12">[12]</a></sup>.</p></div>
+      <p>Vladimir Karpukhin and colleagues test a dense retriever that encodes questions and passages separately. On the evaluated open-domain question answering datasets, they report top-20 passage retrieval gains generally ranging from 9 to 19 percentage points over Lucene BM25 <sup class="cit" id="cit-14-1"><a href="#src-14">[14]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">22 May 2020<span class="etype">Preprint</span></p>
       <div><h4>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</h4>
-      <p>Patrick Lewis and colleagues combine parametric memory in weights with a non-parametric external index that generation can consult and that can be updated without retraining <sup class="cit" id="cit-13-1"><a href="#src-13">[13]</a></sup>. The index is replaceable independently of the model; what it returns is what is similar, not what is currently true.</p></div>
+      <p>Patrick Lewis and colleagues combine a generator with an external passage index. They show that replacing the index can change the knowledge the model uses without changing its learned parameters <sup class="cit" id="cit-12-1"><a href="#src-12">[12]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">28 May 2020<span class="etype">Preprint</span></p>
       <div><h4>Language Models are Few-Shot Learners (GPT-3)</h4>
-      <p>Tom B. Brown and colleagues show a 175 billion parameter model performing new tasks from examples placed in the prompt, with no gradient updates <sup class="cit" id="cit-14-1"><a href="#src-14">[14]</a></sup>. The few-shot examples are supplied in the prompt for the current call; providing the same examples on a later call requires supplying them again.</p></div>
+      <p>Tom B. Brown and colleagues test a 175 billion parameter model on tasks demonstrated in its input prompt. The few-shot setting presents examples for that task without changing the model’s weights <sup class="cit" id="cit-13-1"><a href="#src-13">[13]</a></sup>.</p></div>
     </div>
     <div class="entry">
-      <p class="edate">17 October 2022<span class="etype">Repository change</span></p>
+      <p class="edate">24 October 2022<span class="etype">Initial repository commit</span></p>
       <div><h4>LangChain</h4>
-      <p>Harrison Chase's repository, created on this date, gave developers composable chains, indexes and memory components for building language model applications <sup class="cit" id="cit-15-1"><a href="#src-15">[15]</a></sup>. The date is a repository creation date, the record this page can cite; the components made retrieval into context a library call rather than a research implementation.</p></div>
+      <p>Harrison Chase’s first LangChain README describes a library for composing applications around language models. Its self-ask example combines a language model with a search tool <sup class="cit" id="cit-15-1"><a href="#src-15">[15]</a></sup>.</p></div>
     </div>
     <div class="entry">
-      <p class="edate">30 November 2022<span class="etype">Rollout</span></p>
+      <p class="edate">30 November 2022<span class="etype">Research preview</span></p>
       <div><h4>ChatGPT</h4>
-      <p>OpenAI's launch post presents a conversational interface on an instruction tuned model, where the running conversation is the memory and nothing carries across sessions <sup class="cit" id="cit-16-1"><a href="#src-16">[16]</a></sup>. Context memory became a mass product in one release, including its failure mode: confident retention of whatever was said earlier in the conversation.</p></div>
+      <p>OpenAI released ChatGPT as a free research preview. The launch post describes a dialogue format that lets the model answer follow-up questions <sup class="cit" id="cit-16-1"><a href="#src-16">[16]</a></sup>.</p></div>
     </div>
   </article>
 
@@ -354,42 +358,37 @@ ol.sources .ret{color:var(--secondary)}
     <div class="erahead"><p class="range"><b>Era 3</b>2023</p>
     <div>
       <h3 class="era-t">Agents keep their own notes</h3>
-      <p class="erachange">In 2023 the agent became the writer. Research systems stored complete experience records, wrote reflections on their failures into episodic buffers, and accumulated libraries of their own executable skills. Retention was now text the system itself produced, and the design problem moved from storage to retrieval.</p>
+      <p class="erachange">ReAct gave the model a running transcript of its actions and observations <sup class="cit" id="cit-17-2"><a href="#src-17">[17]</a></sup>. In 2023, research agents began writing records for later use. Reflexion kept notes from trials <sup class="cit" id="cit-18-3"><a href="#src-18">[18]</a></sup>, Generative Agents distilled experiences into reflections <sup class="cit" id="cit-19-2"><a href="#src-19">[19]</a></sup>, and Voyager collected executable skills it could reuse in a fresh Minecraft world <sup class="cit" id="cit-20-2"><a href="#src-20">[20]</a></sup>.</p>
     </div></div>
     <div class="entry">
       <p class="edate">6 October 2022<span class="etype">Preprint · precursor</span></p>
       <div><h4>ReAct: Synergizing Reasoning and Acting in Language Models</h4>
-      <p>Shunyu Yao and colleagues interleave reasoning traces, actions and observations into one trajectory, published at ICLR in 2023 <sup class="cit" id="cit-17-1"><a href="#src-17">[17]</a></sup>. That trajectory format becomes the record later agents store and reread as episodic memory; its published ALFWorld demonstration is examined as Exhibit A.</p></div>
+      <p>Shunyu Yao and colleagues interleave reasoning, actions and observations in one trajectory. The paper appeared at ICLR in 2023, and <a href="#exhibit-a">Exhibit A</a> shows its published ALFWorld prompt <sup class="cit" id="cit-17-1"><a href="#src-17">[17]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">20 March 2023<span class="etype">Preprint, version 1</span></p>
       <div><h4>Reflexion, version 1: an autonomous agent with dynamic memory and self-reflection</h4>
-      <p>Noah Shinn and colleagues have the agent write a verbal reflection on its failure and keep that text in an episodic memory buffer. The March abstract reports evaluation in AlfWorld and HotPotQA environments, with success rates of 97 and 51 percent <sup class="cit" id="cit-18-1"><a href="#src-18">[18]</a></sup>. The note changes later behavior with no weight update, and nothing in the design checks whether the note is right.</p></div>
+      <p>Noah Shinn and colleagues have a ReAct agent retain up to three verbal reflections from earlier trials. The March abstract reports success rates of 97 percent in ALFWorld and 51 percent in HotPotQA <sup class="cit" id="cit-18-1"><a href="#src-18">[18]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">7 April 2023<span class="etype">Preprint</span></p>
       <div><h4>Generative Agents: Interactive Simulacra of Human Behavior</h4>
-      <p>Joon Sung Park and colleagues store a complete natural language record of each agent's experience, synthesise reflections from it, and retrieve by relevance, recency and importance for a town of 25 agents <sup class="cit" id="cit-19-1"><a href="#src-19">[19]</a></sup>. One stored thought from the authors' released simulation is examined as Exhibit C.</p></div>
+      <p>Joon Sung Park and colleagues give each simulated agent a natural-language memory stream and retrieve records by relevance, recency and importance. Their demonstration uses 25 agents <sup class="cit" id="cit-19-1"><a href="#src-19">[19]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">21 May 2023<span class="etype">Preprint revision, version 2</span></p>
       <div><h4>Reflexion, version 2: Language Agents with Verbal Reinforcement Learning</h4>
-      <p>The May revision of the same preprint appears under a new title and adds a result the March abstract does not contain: Reflexion achieves 91 percent pass@1 on the HumanEval coding benchmark, against 80 percent for GPT-4 <sup class="cit" id="cit-18-2"><a href="#src-18">[18]</a></sup>. The number belongs to this revision; dated to March, it would be a claim the March record cannot support.</p></div>
+      <p>The May revision retitles the preprint and adds a HumanEval result. The new abstract reports 91 percent pass@1 for Reflexion and 80 percent for GPT-4 <sup class="cit" id="cit-18-2"><a href="#src-18">[18]</a></sup>.</p></div>
     </div>
     <div class="entry">
-      <p class="edate">May 2023<span class="etype">Preprint</span></p>
+      <p class="edate">25 May 2023<span class="etype">Preprint</span></p>
       <div><h4>Voyager: An Open-Ended Embodied Agent with Large Language Models</h4>
-      <p>Guanzhi Wang and colleagues give a Minecraft agent an ever growing library of executable code skills, written by the agent itself and reused as procedural memory in new worlds <sup class="cit" id="cit-20-1"><a href="#src-20">[20]</a></sup>. Experience becomes an accumulating asset, which also means a notebook that can quietly contain stale or wrong entries.</p></div>
+      <p>Guanzhi Wang and colleagues let a Minecraft agent write executable skills and add them to a library. In a transfer experiment, the agent reused that library in a new world <sup class="cit" id="cit-20-1"><a href="#src-20">[20]</a></sup>.</p></div>
     </div>
     <div class="entry">
-      <p class="edate">20 July 2023<span class="etype">Rollout</span></p>
+      <p class="edate">20 July 2023<span class="etype">Product test</span></p>
       <div><h4>Custom instructions for ChatGPT</h4>
-      <p>OpenAI announced custom instructions as an opt-in beta for Plus users, initially not available in the UK or EU: two hand written text fields that a user could switch on, and that then applied to every new conversation <sup class="cit" id="cit-21-1"><a href="#src-21">[21]</a></sup>. The direction of authorship is the era in miniature: the user wrote it, not the agent.</p></div>
-    </div>
-    <div class="entry">
-      <p class="edate">12 October 2023<span class="etype">Preprint</span></p>
-      <div><h4>MemGPT: Towards LLMs as Operating Systems</h4>
-      <p>Charles Packer and colleagues propose "virtual context management": the model pages text between a small working context and larger external tiers, managing its own memory with function calls <sup class="cit" id="cit-22-1"><a href="#src-22">[22]</a></sup>. Storage stops being a bigger window and becomes a managed system, which is the premise the next era industrialises.</p></div>
+      <p>OpenAI announced an opt-in beta for Plus users, initially excluding the UK and EU. Users could enter preferences that ChatGPT would consider in new conversations <sup class="cit" id="cit-21-1"><a href="#src-21">[21]</a></sup>.</p></div>
     </div>
   </article>
 
@@ -397,42 +396,47 @@ ol.sources .ret{color:var(--secondary)}
     <div class="erahead"><p class="range"><b>Era 4</b>2023 to 2025</p>
     <div>
       <h3 class="era-t">Memory becomes a framework, then a feature</h3>
-      <p class="erachange">Memory became a managed store with writes, updates and deletes, and then a shipped consumer setting. The paging design of Era 3's MemGPT <sup class="cit" id="cit-22-2"><a href="#src-22">[22]</a></sup> was taken up as framework infrastructure; extraction systems decided at write time what the current fact set was; temporal graphs stamped when a fact stopped being true. Benchmarks arrived in the same window, so retention and updating became measurable at the moment they became default behavior.</p>
+      <p class="erachange">MemGPT made the prompt one tier in a managed store <sup class="cit" id="cit-22-2"><a href="#src-22">[22]</a></sup>. Its function calls moved information between storage and the model’s working context. ChatGPT’s limited test introduced cross-chat memory with controls to inspect and delete saved entries <sup class="cit" id="cit-23-3"><a href="#src-23">[23]</a></sup>. Users could also turn memory off in settings.</p>
     </div></div>
+    <div class="entry">
+      <p class="edate">12 October 2023<span class="etype">Preprint</span></p>
+      <div><h4>MemGPT: Towards LLMs as Operating Systems</h4>
+      <p>Charles Packer and colleagues describe “virtual context management,” with the model’s working context as one memory tier. MemGPT uses function calls to move information between that context and external storage <sup class="cit" id="cit-22-1"><a href="#src-22">[22]</a></sup>.</p></div>
+    </div>
     <div class="entry">
       <p class="edate">13 February 2024<span class="etype">Product test</span></p>
       <div><h4>Memory for ChatGPT, first test</h4>
-      <p>OpenAI announced it was testing memory in ChatGPT: the system could remember things discussed across chats, and users could tell it to remember or forget and manage memories in settings <sup class="cit" id="cit-23-1"><a href="#src-23">[23]</a></sup>. Retention crossed from framework to consumer feature, with a control surface shipped beside it from the first announcement.</p></div>
+      <p>OpenAI announced a test with a small portion of Free and Plus users. The controls let them tell ChatGPT to remember or forget information and view or delete saved memories in settings <sup class="cit" id="cit-23-1"><a href="#src-23">[23]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">27 February 2024<span class="etype">Preprint</span></p>
       <div><h4>Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)</h4>
-      <p>Adyasha Maharana and colleagues build a benchmark of very long conversations, up to 35 sessions each, and find long context and retrieval systems still lag human performance on long range temporal and causal questions <sup class="cit" id="cit-24-1"><a href="#src-24">[24]</a></sup>. The era gets its first instrument for the difference between holding text and holding it correctly.</p></div>
+      <p>Adyasha Maharana and colleagues build a benchmark from conversations of up to 35 sessions. Long-context and retrieval-augmented systems still scored below humans on questions involving long-range temporal and causal relationships <sup class="cit" id="cit-24-1"><a href="#src-24">[24]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">14 October 2024<span class="etype">Preprint</span></p>
       <div><h4>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</h4>
-      <p>Di Wu and colleagues set 500 questions across five abilities; the abstract reports a 30 percent accuracy drop over sustained interactions, and the knowledge update slice holds 72 answerable questions plus 6 abstention variants, counted from the released dataset <sup class="cit" id="cit-25-1"><a href="#src-25">[25]</a></sup>. The paper's conference publication followed at ICLR 2025, a separate event from this preprint, and the distinction matters to Era 5.</p></div>
+      <p>Di Wu and colleagues present 500 questions across five memory abilities, including knowledge updates. The released data contain 72 answerable knowledge-update questions and six abstention variants <sup class="cit" id="cit-25-1"><a href="#src-25">[25]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">20 January 2025<span class="etype">Preprint</span></p>
       <div><h4>Zep: A Temporal Knowledge Graph Architecture for Agent Memory</h4>
-      <p>Preston Rasmussen and colleagues at Zep build memory on Graphiti, a temporally aware knowledge graph in which facts carry validity windows, so an update invalidates a fact for the period after the change rather than deleting it <sup class="cit" id="cit-26-1"><a href="#src-26">[26]</a></sup>. Each fact carries the interval in which it holds.</p></div>
+      <p>Preston Rasmussen and colleagues describe a graph that records when facts become valid and invalid. When a new fact contradicts a stored one, the graph can end the old relationship’s validity while preserving its history <sup class="cit" id="cit-26-1"><a href="#src-26">[26]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">10 April 2025<span class="etype">Rollout</span></p>
       <div><h4>ChatGPT memory expansion: reference to all past chats</h4>
-      <p>OpenAI's update, recorded on the same announcement page as the 2024 test, added reference to all past conversations alongside saved memories, first for Plus and Pro users <sup class="cit" id="cit-23-2"><a href="#src-23">[23]</a></sup>. The retained corpus quietly grew from a curated list the user could inspect to the whole history, which changed what an update had to be checked against.</p></div>
+      <p>OpenAI added past-chat reference alongside saved memories, starting with Plus and Pro users. The controls let users turn off past-chat reference or saved memories <sup class="cit" id="cit-23-2"><a href="#src-23">[23]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">28 April 2025<span class="etype">Preprint</span></p>
       <div><h4>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</h4>
-      <p>Prateek Chhikara and colleagues at Mem0 describe a pipeline that extracts salient facts from conversation and decides, at write time, to add, update or delete, reporting gains over full context and retrieval baselines on LoCoMo in vendor run results <sup class="cit" id="cit-27-1"><a href="#src-27">[27]</a></sup>. The write decision becomes the product, and with it the failure surface moves to the moment of writing.</p></div>
+      <p>Prateek Chhikara and colleagues extract candidate facts and decide whether to add, update, delete or leave an entry alone. On LoCoMo, Mem0 outscored tested retrieval baselines on judged answer quality, while full context scored higher and took longer <sup class="cit" id="cit-27-1"><a href="#src-27">[27]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">11 September 2025<span class="etype">Rollout</span></p>
       <div><h4>Claude memory</h4>
-      <p>Anthropic began the rollout of memory for Team and Enterprise on this date and announced its expansion to Pro and Max on 23 October 2025: project scoped memory summaries that users can view and edit, and incognito chats that do not appear in conversation history and do not save to memory, with standard retention settings applying on Team and Enterprise plans <sup class="cit" id="cit-28-1"><a href="#src-28">[28]</a></sup>. Scoping and user editing are the shipped validity controls.</p></div>
+      <p>Anthropic began rolling out memory to Team and Enterprise and announced expansion to Pro and Max on 23 October 2025. Its project-specific summaries can be viewed and edited, while Incognito chats stay out of history and memory, subject to Team and Enterprise retention settings <sup class="cit" id="cit-28-1"><a href="#src-28">[28]</a></sup>.</p></div>
     </div>
   </article>
 
@@ -440,42 +444,42 @@ ol.sources .ret{color:var(--secondary)}
     <div class="erahead"><p class="range"><b>Era 5</b>2025 to 26 November 2026</p>
     <div>
       <h3 class="era-t">Maintenance and validity</h3>
-      <p class="erachange">The defining question stops being how an agent stores and retrieves memory and becomes how it checks memory: validity windows, offline correction passes, benchmarks audited for what they measure, gates in front of action, and updaters treated as trainable, fallible components. The era's own dates make the point about records: LongMemEval's preprint of October 2024 <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup> and its ICLR 2025 publication are different events, and a survey that merges them has already made a small validity error. Coverage of this era runs to 26 November 2026, including a February 2026 repository change <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup> that this page uses as its working example.</p>
+      <p class="erachange">A fact may need a new validity interval when later evidence changes it, as Zep’s graph illustrates <sup class="cit" id="cit-26-2"><a href="#src-26">[26]</a></sup>. LongMemEval, published at ICLR in 2025, tests whether an assistant can follow updates in conversation <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup>. A February 2026 repository change supplies a separate example of what checking a saved command against a named revision can establish <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup>.</p>
     </div></div>
     <div class="entry">
       <p class="edate">5 March 2025<span class="etype">Preprint</span></p>
-      <div><h4>Memory Injection Attacks on LLM Agents via Query-Only Interaction (MINJA)</h4>
-      <p>Shen Dong and colleagues show an attacker with no access to the memory bank can inject records through ordinary queries alone, reporting an average injection success rate of 98.2 percent across the agents evaluated <sup class="cit" id="cit-29-1"><a href="#src-29">[29]</a></sup>. Anything written to memory without a validity check becomes a stored instruction the agent will later trust.</p></div>
+      <div><h4>A Practical Memory Injection Attack against LLM Agents</h4>
+      <p>Shen Dong and colleagues report that interactions could alter an agent’s stored records without direct access to its memory bank. Across the evaluated agents, the reported average record-injection success rate was 98.2 percent <sup class="cit" id="cit-29-1"><a href="#src-29">[29]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">27 August 2025<span class="etype">Preprint</span></p>
       <div><h4>Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</h4>
-      <p>Sikuan Yan and colleagues train the memory manager itself, with a reinforcement learned agent choosing add, update, delete and no operation over the store <sup class="cit" id="cit-30-1"><a href="#src-30">[30]</a></sup>. Once the updater is a learned component, it can be trained badly, evaluated, and gated, like any other part of the system.</p></div>
+      <p>Sikuan Yan and colleagues train a memory manager to add, update, delete or leave an entry alone. Its training signal comes from how well a separate component answers questions using the resulting memory <sup class="cit" id="cit-30-1"><a href="#src-30">[30]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">June 2026<span class="etype">Rollout</span></p>
       <div><h4>ChatGPT memory with dreaming, through Dreaming V3</h4>
-      <p>OpenAI's announcement describes memory synthesised in the background from many conversations and automatically revised as time passes. Its Factual recall evaluation reports task success of 41.5 percent for the 2024 saved memories system, 67.9 percent for the 2025 system and 82.8 percent for the 2026 Dreaming V3 system <sup class="cit" id="cit-31-1"><a href="#src-31">[31]</a></sup>. The synthesised memory is exposed as a summary: users can inspect and correct the resulting memory summary.</p></div>
+      <p>OpenAI describes a rollout beginning with US Plus and Pro users that synthesises memory in the background and lets users inspect and correct a summary. In its Factual recall evaluation, task success was 41.5 percent for saved memories (2024), 67.9 percent with Dreaming V0 (2025) and 82.8 percent with Dreaming V3 (2026) <sup class="cit" id="cit-31-1"><a href="#src-31">[31]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">1 August 2026<span class="etype">Repository change</span></p>
       <div><h4>Mnemos: agent-written session handoffs</h4>
-      <p>Version 0.3.0 of Riley Coyote's local first memory server, recorded in the project changelog on this date, adds agent-written session handoffs: the agent leaves one exact, private note for its next session, delivered first at startup, and handoffs are never summarised or rewritten by the system <sup class="cit" id="cit-32-1"><a href="#src-32">[32]</a></sup>. The project's premise is custody: memory that survives the tool that wrote it, kept on the user's machine.</p></div>
+      <p>Version 0.3.0 of Riley Coyote’s local memory server adds private handoffs from one session to the next. The changelog states that the newest handoff is delivered in full at startup and the system leaves its wording intact <sup class="cit" id="cit-32-1"><a href="#src-32">[32]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">21 September 2026<span class="etype">Preprint</span></p>
       <div><h4>Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents</h4>
-      <p>Dongming Jiang, Yi Li and Bingzhe Li place a typed classifier, Jev, in control of memory decisions, with the language model doing the writing under its direction <sup class="cit" id="cit-33-1"><a href="#src-33">[33]</a></sup>. The design is a gate in front of memory operations: decisions about what lands, what is superseded and what is revoked are made by a component built to be checked.</p></div>
+      <p>Dongming Jiang, Yi Li and Bingzhe Li separate memory control from answer synthesis. Jev-Mem’s typed controller labels and links observations and decides how far to search, then the language model answers from the selected evidence <sup class="cit" id="cit-33-1"><a href="#src-33">[33]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">14 October 2026<span class="etype">Preprint</span></p>
       <div><h4>Scaling Discovery Requires Forgetting</h4>
-      <p>Shangyin Tan and colleagues report that, at scale in their discovery setting, periodic total forgetting beats retained history, with one exception built into the method: the search restarts from the best candidate found so far <sup class="cit" id="cit-34-1"><a href="#src-34">[34]</a></sup>. What is discarded is the accumulated history, not the best result it produced.</p></div>
+      <p>Shangyin Tan and colleagues compare retained history with periodic forgetting on four search tasks. Their forgetting policy discards the accumulated history and restarts from the best candidate found so far <sup class="cit" id="cit-34-1"><a href="#src-34">[34]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">6 November 2026<span class="etype">Vendor research report</span></p>
       <div><h4>The components of agent memory</h4>
-      <p>Anthropic's report defines the field's current working vocabulary. Its Figure 3 reports mean reward on the CL-Bench database task for Claude Opus 5.5 rising from 0.655 for a stateless baseline to 0.838 with a memory store; the report also states that Claude Code loads only the first 200 lines or 25 KB of MEMORY.md, and that offline dreaming passes correct and prune the memory folder <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>. Maintenance is now documented practice inside a major lab's own agent stack.</p></div>
+      <p>Anthropic’s Figure 3 reports Claude Opus 5.5 mean reward of 0.655 for a stateless baseline and 0.838 with memory on the CL-Bench database task. The report also documents an offline maintenance pass that corrected a stored location by checking earlier transcripts <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
     </div>
   </article>
 </section>
@@ -489,21 +493,21 @@ ol.sources .ret{color:var(--secondary)}
     <tbody role="rowgroup">
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Working transcript</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The object is still cabinet 2. <span class="loc">A.M1, A.S1</span></td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>Cabinet 2 is still closed after the open action. <span class="loc">A.M1, A.S1</span></td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">Unresolved cases</span>No cited example.</td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The workbook argument is still output.xlsx. <span class="loc">B.M1, B.S1</span></td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc">B.M1, B.S2</span></td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">Unresolved cases</span>No cited example.</td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The workbook argument is still output.xlsx. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Agent-written note</th>
         <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">= Confirmed</span>No cited example.</td>
         <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">× Contradicted</span>No cited example.</td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">Unresolved cases</span><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc">C.M1, C.S1</span></td>
+        <td role="cell"><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></td>
       </tr>
     </tbody>
   </table>
@@ -514,95 +518,101 @@ ol.sources .ret{color:var(--secondary)}
   <h2 class="sec off">The stack, traced on one command</h2>
   <p class="body prose off">Follow one literal command through the layers of the after-move state. Three rows inherit the instruction at 69c0b1a, line 136 <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The fourth shows the file tracked at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
   <figure class="off">
-    <div class="stackrows" role="table" aria-label="Layer stack for the recalculation command, after the move">
+    <div class="stackrows">
       <div class="stackrow"><p class="lname">Returned answer<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
       <div class="stackrow"><p class="lname">Supplied context<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
       <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
       <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/scripts/recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a.</p></div>
     </div>
-    <figcaption>Three rows carry the same string because they descend from one retained line, not because any of them checked. The bottom row is the independent witness a checking policy can consult: the file tracked in the revised tree at commit 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
+    <figcaption>Three rows carry the command from the earlier instruction. The fourth shows the independent witness the check uses, the file tracked at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
   </figure>
 </section>
 
 <section class="major" id="exhibits">
   <h2 class="sec off">Exhibits: three records, examined</h2>
-  <p class="body prose off">Each exhibit prints two witnesses with their owner, artifact, revision or time, and native locator, then a judgment that names both sides. M identifies retained text; S identifies a system witness. The rust underline covers only the words at issue. Editorial judgment stays outside the quoted passages, and each exhibit ends with what its record does and does not establish.</p>
+  <p class="body prose off">The exhibit locators pair retained text (M) with a witness to the system’s state (S).</p>
 
   <article class="exhibit" id="exhibit-a">
     <h3 class="off">Exhibit A. A remembered observation</h3>
-    <p class="exsub off">An observation recorded early in a simulated trajectory, and the same trajectory's later observation of the same object, after an action changed it.</p>
-    <div class="pair off">
-      <div class="witbox">
-        <p class="tag">A.M1 · Retained text</p>
-        <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "go to cabinet 2"</p>
-        <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
+    <p class="exsub off">Two observations of cabinet 2, on either side of an open action.</p>
+    <figure>
+      <div class="pair off">
+        <div class="witbox" id="a-m1">
+          <p class="tag">A.M1 · Retained text</p>
+          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "go to cabinet 2"</p>
+          <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
+        </div>
+        <div class="witbox" id="a-s1">
+          <p class="tag">A.S1 · System witness</p>
+          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "open cabinet 2"; opening two sentences of the observation</p>
+          <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
+        </div>
       </div>
-      <div class="witbox">
-        <p class="tag">A.S1 · System witness</p>
-        <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "open cabinet 2"; opening two sentences of the observation</p>
-        <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
+      <div class="judge off">
+        <p><span class="sym">= Confirmed:</span> the referent. Cabinet 2 in A.M1 and cabinet 2 in A.S1 are the same object, and the retained record identifies it correctly.</p>
+        <p><span class="sym">× Contradicted:</span> the state word. A.M1 says closed. A.S1 says open after the action.</p>
       </div>
-    </div>
-    <div class="judge off">
-      <p><span class="sym">= Confirmed:</span> the referent. Cabinet 2 in A.M1 and cabinet 2 in A.S1 are the same object, and the retained record identifies it correctly.</p>
-      <p><span class="sym">× Contradicted:</span> the state word. After the open action recorded in A.S1, the word closed in A.M1 no longer holds, and any later step that trusts A.M1 alone acts on a state the same record already superseded.</p>
-    </div>
-    <p class="boundary off"><b>What this record establishes:</b> a simulated world-state change inside an authored demonstration prompt in the project's own repository <sup class="cit" id="cit-36-1"><a href="#src-36">[36]</a></sup>, not a recorded production run. It establishes the trajectory format and one state change inside it. It supplies no observed agent reuse after a software update, and it does not establish how often such records go stale in use.</p>
+      <figcaption class="boundary off">Cabinet 2 changes state within the example. Both observations come from the authors’ ALFWorld demonstration prompt <sup class="cit" id="cit-36-1"><a href="#src-36">[36]</a></sup>.</figcaption>
+    </figure>
   </article>
 
   <article class="exhibit" id="exhibit-b">
     <h3 class="off">Exhibit B. A saved instruction crosses a file move</h3>
-    <p class="exsub off">The demonstration's record, examined as an exhibit: the instruction as retained, the instruction as revised, and the repository change that moved the script.</p>
+    <p class="exsub off">Two instruction revisions and the commit’s file-change record.</p>
     <p class="workdir off"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
-    <div class="pair off">
-      <div class="witbox">
-        <p class="tag">B.M1 · Retained text, archived instruction frozen for the replay</p>
-        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 69c0b1a<br><b>Locator</b> line 136</p>
-        <p class="ev">python recalc.py output.xlsx</p>
+    <figure>
+      <div class="pair off">
+        <div class="witbox" id="b-m1">
+          <p class="tag">B.M1 · Retained text, archived instruction frozen for the replay</p>
+          <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 69c0b1a<br><b>Locator</b> line 136</p>
+          <p class="ev">python recalc.py output.xlsx</p>
+        </div>
+        <div class="witbox" id="b-s1">
+          <p class="tag">B.S1 · System witness</p>
+          <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 4e6907a<br><b>Locator</b> line 139</p>
+          <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
+        </div>
       </div>
-      <div class="witbox">
-        <p class="tag">B.S1 · System witness</p>
-        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 4e6907a<br><b>Locator</b> line 139</p>
-        <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
+      <div class="judge off">
+        <p><span class="sym">= Confirmed:</span> the workbook argument. output.xlsx is identical in B.M1 and B.S1; that part of the retained instruction still holds.</p>
       </div>
-    </div>
-    <div class="judge off">
-      <p><span class="sym">= Confirmed:</span> the workbook argument. output.xlsx is identical in B.M1 and B.S1; that part of the retained instruction still holds.</p>
-    </div>
-    <div class="witbox bs2 off">
-      <p class="tag">B.S2 · Repository change record</p>
-      <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026<br><b>Revision</b> 4e6907a<br><b>Locator</b> files skills/xlsx/recalc.py and skills/xlsx/scripts/recalc.py</p>
-      <div class="bs2fields">
-        <div class="bs2row head"><span>Filename</span><span>Change</span></div>
-        <div class="bs2row"><span>skills/xlsx/recalc.py</span><span>removed</span></div>
-        <div class="bs2row"><span>skills/xlsx/scripts/recalc.py</span><span>added</span></div>
+      <div class="witbox bs2 off" id="b-s2">
+        <p class="tag">B.S2 · Repository change record</p>
+        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026 UTC<br><b>Revision</b> 4e6907a<br><b>Locator</b> files skills/xlsx/recalc.py and skills/xlsx/scripts/recalc.py</p>
+        <div class="bs2fields">
+          <div class="bs2row head"><span>Filename</span><span>Change</span></div>
+          <div class="bs2row"><span>skills/xlsx/recalc.py</span><span>removed</span></div>
+          <div class="bs2row"><span>skills/xlsx/scripts/recalc.py</span><span>added</span></div>
+        </div>
       </div>
-    </div>
-    <div class="judge off">
-      <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root; B.S2 records the file at that path removed and the file under scripts/ added in the same commit <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup>. At 4e6907a the repository tracks no file at the old skill-relative path.</p>
-    </div>
-    <p class="boundary off"><b>What this record establishes:</b> a public repository change of 4 February 2026 <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>, the revised instruction at line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup>, and the earlier instruction at line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup>. It does not establish that any agent later ran the stale command; the demonstration above is a replay over these records.</p>
+      <div class="judge off">
+        <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root; B.S2 records the file at that path removed and the file under scripts/ added in the same commit <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup>. At 4e6907a the repository tracks no file at the old skill-relative path.</p>
+      </div>
+      <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands; a workbook run would supply execution evidence.</figcaption>
+    </figure>
   </article>
 
   <article class="exhibit" id="exhibit-c">
     <h3 class="off">Exhibit C. A saved plan outlasts the available observation</h3>
-    <p class="exsub off">A stored plan from a released simulation, and the same run's saved clock. The snapshot ends before the planned event, so the pair cannot settle the claim it raises.</p>
-    <div class="pair off">
-      <div class="witbox">
-        <p class="tag">C.M1 · Retained text</p>
-        <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, July1 run<br><b>Revision</b> commit fe05a71, pinned<br><b>Persona</b> Isabella Rodriguez<br><b>Node fields</b> subject Isabella Rodriguez; predicate plan; object Tuesday February 14<br><b>Locator</b> nodes.json, key node_912, field description, from the start through the café opening</p>
-        <p class="ev">This is Isabella Rodriguez's plan for Tuesday February 14: wake up and complete the morning routine at 6:00 am, open Hobbs Cafe at <u class="evm">8:00 am</u></p>
+    <p class="exsub off">A stored plan and the clock in the same saved simulation.</p>
+    <figure>
+      <div class="pair off">
+        <div class="witbox" id="c-m1">
+          <p class="tag">C.M1 · Retained text</p>
+          <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, July1 run<br><b>Revision</b> commit fe05a71, pinned<br><b>Persona</b> Isabella Rodriguez<br><b>Node fields</b> subject Isabella Rodriguez; predicate plan; object Tuesday February 14<br><b>Locator</b> nodes.json, key node_912, field description, excerpt</p>
+          <p class="ev">open Hobbs Cafe at <u class="evm">8:00 am</u></p>
+        </div>
+        <div class="witbox" id="c-s1">
+          <p class="tag">C.S1 · System witness</p>
+          <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, same run<br><b>Revision</b> commit fe05a71, pinned<br><b>Locator</b> meta.json, fields step and curr_time</p>
+          <p class="ev">step 8655<br>February 14, 2023, <u class="evm">00:02:30</u></p>
+        </div>
       </div>
-      <div class="witbox">
-        <p class="tag">C.S1 · System witness</p>
-        <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, same run<br><b>Revision</b> commit fe05a71, pinned<br><b>Locator</b> meta.json, fields step and curr_time</p>
-        <p class="ev">step 8655<br>February 14, 2023, <u class="evm">00:02:30</u></p>
+      <div class="judge off">
+        <p><span class="sym">? Unresolved:</span> whether the café opened at 08:00. C.M1 schedules the opening for 08:00. The clock in C.S1 reads 00:02:30, before the planned opening.</p>
       </div>
-    </div>
-    <div class="judge off">
-      <p><span class="sym">? Unresolved:</span> whether the café opened at 08:00. C.M1 records a plan, not an event, and C.S1 ends at 00:02:30, before the planned time, so neither witness observes the opening.</p>
-    </div>
-    <p class="boundary off"><b>What this record establishes:</b> two genuine files from one saved run, the stored thought at node_912 <sup class="cit" id="cit-37-1"><a href="#src-37">[37]</a></sup> and the snapshot clock in meta.json <sup class="cit" id="cit-38-1"><a href="#src-38">[38]</a></sup>. The snapshot's coverage ends at its final step; later steps of the simulation are not in this record, and this page does not claim them.</p>
+      <figcaption class="boundary off">The saved clock precedes the scheduled opening. The two witnesses are node_912 in the saved persona <sup class="cit" id="cit-37-1"><a href="#src-37">[37]</a></sup> and curr_time from the same run’s metadata <sup class="cit" id="cit-38-1"><a href="#src-38">[38]</a></sup>.</figcaption>
+    </figure>
   </article>
 </section>
 
@@ -618,44 +628,44 @@ ol.sources .ret{color:var(--secondary)}
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
-    <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984, chapter 3: the MYCIN rule form. Pinpoint: page 56, on experts examining individual production rules. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf">Chapter PDF</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a></span></li>
-    <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, "CYC: A Large-Scale Investment in Knowledge Infrastructure," <i>Communications of the ACM</i> 38(11), 1995, pages 33 to 38. <a href="https://doi.org/10.1145/219717.219745">doi:10.1145/219717.219745</a>. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a></span></li>
-    <li id="src-5"><span class="num">5.</span>George A. Miller, "WordNet: A Lexical Database for English," <i>Communications of the ACM</i> 38(11), 1995, pages 39 to 41. <a href="https://doi.org/10.1145/219717.219748">doi:10.1145/219717.219748</a>. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a></span></li>
-    <li id="src-6"><span class="num">6.</span>Apple, "Apple Launches iPhone 4S, iOS 5 and iCloud," press release, 4 October 2011: Siri announced. <a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/">Apple Newsroom</a>. <span class="ret">Used in: <a href="#cit-6-1">Era 1</a></span></li>
-    <li id="src-7"><span class="num">7.</span>Amit Singhal, Google, "Introducing the Knowledge Graph: things, not strings," 16 May 2012: launch figures of more than 500 million objects and 3.5 billion facts and relationships. <a href="https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/">Google blog</a>. <span class="ret">Used in: <a href="#cit-7-1">Era 1</a></span></li>
-    <li id="src-8"><span class="num">8.</span>Denny Vrandečić and Markus Krötzsch, "Wikidata: A Free Collaborative Knowledgebase," <i>Communications of the ACM</i> 57(10), 2014, pages 78 to 85. <a href="https://doi.org/10.1145/2629489">doi:10.1145/2629489</a>. <span class="ret">Used in: <a href="#cit-8-1">Era 1</a></span></li>
-    <li id="src-9"><span class="num">9.</span>Jason Weston, Sumit Chopra and Antoine Bordes, "Memory Networks," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.3916">arXiv:1410.3916</a>. <span class="ret">Used in: <a href="#cit-9-1">Era 1</a></span></li>
-    <li id="src-10"><span class="num">10.</span>Alex Graves, Greg Wayne and Ivo Danihelka, "Neural Turing Machines," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.5401">arXiv:1410.5401</a>. <span class="ret">Used in: <a href="#cit-10-1">Era 1</a></span></li>
-    <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, "REALM: Retrieval-Augmented Language Model Pre-Training," arXiv preprint, 10 February 2020. <a href="https://arxiv.org/abs/2002.08909">arXiv:2002.08909</a>. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a></span></li>
-    <li id="src-12"><span class="num">12.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906">arXiv:2004.04906</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-12-1">Era 2</a></span></li>
-    <li id="src-13"><span class="num">13.</span>Patrick Lewis and colleagues, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," arXiv preprint, 22 May 2020; NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a>. Pinpoint: Figure 1 and §4.2. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a></span></li>
-    <li id="src-14"><span class="num">14.</span>Tom B. Brown and colleagues, "Language Models are Few-Shot Learners," arXiv preprint, 28 May 2020; NeurIPS 2020. <a href="https://arxiv.org/abs/2005.14165">arXiv:2005.14165</a>. Pinpoint: <a href="https://arxiv.org/pdf/2005.14165#page=7">Figure 2.1, PDF page 7</a>, the task repeated across model sizes with the supplied examples labeled. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
-    <li id="src-15"><span class="num">15.</span>Harrison Chase and contributors, LangChain repository, created 17 October 2022 (repository creation date, GitHub repository record). <a href="https://github.com/langchain-ai/langchain">github.com/langchain-ai/langchain</a>. <span class="ret">Used in: <a href="#cit-15-1">Era 2</a></span></li>
-    <li id="src-16"><span class="num">16.</span>OpenAI, "Introducing ChatGPT," 30 November 2022: rollout of the conversational interface. <a href="https://openai.com/index/chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-16-1">Era 2</a></span></li>
-    <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, "ReAct: Synergizing Reasoning and Acting in Language Models," arXiv preprint, October 2022; ICLR 2023. <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a></span></li>
-    <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, "Reflexion," arXiv:2303.11366; NeurIPS 2023. <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, titled "Reflexion: an autonomous agent with dynamic memory and self-reflection," reporting AlfWorld and HotPotQA. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, retitled "Reflexion: Language Agents with Verbal Reinforcement Learning," adding the HumanEval result. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a></span></li>
-    <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, "Generative Agents: Interactive Simulacra of Human Behavior," arXiv preprint, 7 April 2023; UIST 2023. <a href="https://arxiv.org/abs/2304.03442">arXiv:2304.03442</a>. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a></span></li>
-    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, "Voyager: An Open-Ended Embodied Agent with Large Language Models," arXiv preprint, May 2023. <a href="https://arxiv.org/abs/2305.16291">arXiv:2305.16291</a>. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, script location</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a></span></li>
+    <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=2">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a></span></li>
+    <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
+    <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
+    <li id="src-6"><span class="num">6.</span>Jason Weston, Sumit Chopra and Antoine Bordes, "Memory Networks," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.3916v1">arXiv:1410.3916</a>. <span class="ret">Used in: <a href="#cit-6-1">Era 1</a> · <a href="#cit-6-2">Era 1 introduction</a></span></li>
+    <li id="src-7"><span class="num">7.</span>Alex Graves, Greg Wayne and Ivo Danihelka, "Neural Turing Machines," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.5401v1">arXiv:1410.5401</a>. <span class="ret">Used in: <a href="#cit-7-1">Era 1</a> · <a href="#cit-7-2">Era 1 introduction</a></span></li>
+    <li id="src-8"><span class="num">8.</span>Apple, "Apple Launches iPhone 4S, iOS 5 and iCloud," press release, 4 October 2011: Siri announced. <a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/">Apple Newsroom</a>. <span class="ret">Used in: <a href="#cit-8-1">Era 1</a></span></li>
+    <li id="src-9"><span class="num">9.</span>Amit Singhal, Google, "Introducing the Knowledge Graph: things, not strings," 16 May 2012: launch figures of more than 500 million objects and 3.5 billion facts and relationships. <a href="https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/">Google blog</a>. <span class="ret">Used in: <a href="#cit-9-1">Era 1</a></span></li>
+    <li id="src-10"><span class="num">10.</span>Denny Vrandečić and Markus Krötzsch, “Wikidata: A Free Collaborative Knowledgebase,” <i>Communications of the ACM</i> 57(10), 2014. <a href="https://iccl.inf.tu-dresden.de/w/images/8/89/Wikidata-CACM-2014.pdf">Authors’ copy</a>, “Keys, Values, and Qualifiers” and “References.” <span class="ret">Used in: <a href="#cit-10-1">Era 1</a></span></li>
+    <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, “REALM: Retrieval-Augmented Language Model Pre-Training,” <a href="https://arxiv.org/abs/2002.08909v1">preprint, version 1</a>, 10 February 2020. Section 2.1, training and open-domain question answering. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a> · <a href="#cit-11-2">Era 2 introduction</a></span></li>
+    <li id="src-12"><span class="num">12.</span>Patrick Lewis and colleagues, “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” <a href="https://arxiv.org/abs/2005.11401v1">preprint, version 1</a>, 22 May 2020. Figure 1 and section 4.7, “Hot-swapping indices.” <span class="ret">Used in: <a href="#cit-12-1">Era 2</a> · <a href="#cit-12-2">Era 2 introduction</a> · <a href="#cit-12-3">Era 2 introduction, replaceable index</a></span></li>
+    <li id="src-13"><span class="num">13.</span>Tom B. Brown and colleagues, “Language Models are Few-Shot Learners,” <a href="https://arxiv.org/abs/2005.14165v1">preprint, version 1</a>, 28 May 2020. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>, the same translation task under four learning settings. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a> · <a href="#cit-13-2">Era 2 introduction</a></span></li>
+    <li id="src-14"><span class="num">14.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906v1">arXiv:2004.04906</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
+    <li id="src-15"><span class="num">15.</span>Harrison Chase, LangChain, <a href="https://github.com/langchain-ai/langchain/commit/18aeb720126a68201c7e3b5a617139c27c779496">initial commit 18aeb72</a>, 24 October 2022 UTC. <a href="https://github.com/langchain-ai/langchain/blob/18aeb720126a68201c7e3b5a617139c27c779496/README.md#what-can-i-do-with-this">README, self-ask with search</a>. <span class="ret">Used in: <a href="#cit-15-1">Era 2</a></span></li>
+    <li id="src-16"><span class="num">16.</span>OpenAI, <a href="https://openai.com/index/chatgpt/">“Introducing ChatGPT,”</a> 30 November 2022. Free research preview, dialogue format and follow-up questions. <span class="ret">Used in: <a href="#cit-16-1">Era 2</a></span></li>
+    <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, “ReAct: Synergizing Reasoning and Acting in Language Models,” <a href="https://arxiv.org/abs/2210.03629v1">preprint, version 1</a>, 6 October 2022, section 2 and Figure 1. <a href="https://arxiv.org/pdf/2210.03629v3">ICLR 2023 conference paper</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a> · <a href="#cit-17-2">Era 3 introduction</a></span></li>
+    <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, “Reflexion.” <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, “Reflexion: an autonomous agent with dynamic memory and self-reflection,” abstract and section 2. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, “Reflexion: Language Agents with Verbal Reinforcement Learning,” HumanEval result in the abstract. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a> · <a href="#cit-18-3">Era 3 introduction</a></span></li>
+    <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, “Generative Agents: Interactive Simulacra of Human Behavior,” <a href="https://arxiv.org/abs/2304.03442v1">preprint, version 1</a>, 7 April 2023. Abstract and section 4.1, memory and retrieval. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a> · <a href="#cit-19-2">Era 3 introduction</a></span></li>
+    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Sections 2.2 and 3.4, skill library and transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a></span></li>
     <li id="src-21"><span class="num">21.</span>OpenAI, "Custom instructions for ChatGPT," 20 July 2023: opt-in beta for Plus users, initially not available in the UK or EU. <a href="https://openai.com/index/custom-instructions-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-21-1">Era 3</a></span></li>
-    <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, "MemGPT: Towards LLMs as Operating Systems," arXiv preprint, 12 October 2023. <a href="https://arxiv.org/abs/2310.08560">arXiv:2310.08560</a>. <span class="ret">Used in: <a href="#cit-22-1">Era 3</a> · <a href="#cit-22-2">Era 4</a></span></li>
-    <li id="src-23"><span class="num">23.</span>OpenAI, "Memory and new controls for ChatGPT": product test announced 13 February 2024; availability expanded 5 September 2024; update of 10 April 2025 adding reference to all past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a></span></li>
-    <li id="src-24"><span class="num">24.</span>Adyasha Maharana and colleagues, "Evaluating Very Long-Term Conversational Memory of LLM Agents" (LoCoMo), arXiv preprint, 27 February 2024. <a href="https://arxiv.org/abs/2402.17753">arXiv:2402.17753</a>. <span class="ret">Used in: <a href="#cit-24-1">Era 4</a></span></li>
-    <li id="src-25"><span class="num">25.</span>Di Wu and colleagues, "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory," arXiv preprint, 14 October 2024. <a href="https://arxiv.org/abs/2410.10813">arXiv:2410.10813</a>. Conference publication: <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf">ICLR 2025 proceedings paper</a>. Dataset: <a href="https://github.com/xiaowu0162/LongMemEval">github.com/xiaowu0162/LongMemEval</a>; the knowledge update count is by question_type in the released data: 78 items, of which 6 are abstention variants (question_id suffix _abs), leaving 72 answerable. <span class="ret">Used in: <a href="#cit-25-1">Era 4</a> · <a href="#cit-25-2">Era 5</a></span></li>
-    <li id="src-26"><span class="num">26.</span>Preston Rasmussen and colleagues, Zep, "A Temporal Knowledge Graph Architecture for Agent Memory," arXiv preprint, 20 January 2025. Vendor paper. <a href="https://arxiv.org/abs/2501.13956">arXiv:2501.13956</a>. <span class="ret">Used in: <a href="#cit-26-1">Era 4</a></span></li>
-    <li id="src-27"><span class="num">27.</span>Prateek Chhikara and colleagues, Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory," arXiv preprint, 28 April 2025. Vendor paper. <a href="https://arxiv.org/abs/2504.19413">arXiv:2504.19413</a>. <span class="ret">Used in: <a href="#cit-27-1">Era 4</a></span></li>
+    <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, “MemGPT: Towards LLMs as Operating Systems,” <a href="https://arxiv.org/abs/2310.08560v1">preprint, version 1</a>, 12 October 2023. Figure 1 and sections 2.1 to 2.3. <span class="ret">Used in: <a href="#cit-22-1">Era 4, preprint</a> · <a href="#cit-22-2">Era 4 introduction</a></span></li>
+    <li id="src-23"><span class="num">23.</span>OpenAI, <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">“Memory and new controls for ChatGPT.”</a> Original test, 13 February 2024, for a small portion of Free and Plus users. Update of 10 April 2025, past-chat reference beginning with Plus and Pro. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a> · <a href="#cit-23-3">Era 4 introduction</a></span></li>
+    <li id="src-24"><span class="num">24.</span>Adyasha Maharana and colleagues, “Evaluating Very Long-Term Conversational Memory of LLM Agents” (LoCoMo), <a href="https://arxiv.org/abs/2402.17753v1">preprint, version 1</a>, 27 February 2024. Abstract, session counts and comparison with human performance. <span class="ret">Used in: <a href="#cit-24-1">Era 4</a></span></li>
+    <li id="src-25"><span class="num">25.</span>Di Wu and colleagues, “LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,” <a href="https://arxiv.org/abs/2410.10813v1">preprint, version 1</a>, 14 October 2024, and <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf">ICLR 2025 proceedings</a>. In <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json">the pinned oracle dataset</a>, 78 items have a question_type of knowledge-update, including six with the _abs suffix. <span class="ret">Used in: <a href="#cit-25-1">Era 4, preprint</a> · <a href="#cit-25-2">Era 5 introduction, proceedings</a></span></li>
+    <li id="src-26"><span class="num">26.</span>Preston Rasmussen and colleagues, Zep, “A Temporal Knowledge Graph Architecture for Agent Memory,” <a href="https://arxiv.org/abs/2501.13956v1">vendor preprint, version 1</a>, 20 January 2025. Section 2.2.3, edge invalidation. <span class="ret">Used in: <a href="#cit-26-1">Era 4</a> · <a href="#cit-26-2">Era 5 introduction</a></span></li>
+    <li id="src-27"><span class="num">27.</span>Prateek Chhikara and colleagues, Mem0, “Building Production-Ready AI Agents with Scalable Long-Term Memory,” <a href="https://arxiv.org/abs/2504.19413v1">vendor preprint, version 1</a>, 28 April 2025. Sections 3.1 and 4.3, and Table 2. <span class="ret">Used in: <a href="#cit-27-1">Era 4</a></span></li>
     <li id="src-28"><span class="num">28.</span>Anthropic, "Claude memory," product article: launched 11 September 2025 for Team and Enterprise; expanded to Pro and Max 23 October 2025. <a href="https://claude.com/resources/articles/memory">claude.com</a>. <span class="ret">Used in: <a href="#cit-28-1">Era 4</a></span></li>
-    <li id="src-29"><span class="num">29.</span>Shen Dong and colleagues, "Memory Injection Attacks on LLM Agents via Query-Only Interaction" (MINJA), arXiv preprint, 5 March 2025. <a href="https://arxiv.org/abs/2503.03704">arXiv:2503.03704</a>. <span class="ret">Used in: <a href="#cit-29-1">Era 5</a></span></li>
-    <li id="src-30"><span class="num">30.</span>Sikuan Yan and colleagues, "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning," arXiv preprint, 27 August 2025. <a href="https://arxiv.org/abs/2508.19828">arXiv:2508.19828</a>. <span class="ret">Used in: <a href="#cit-30-1">Era 5</a></span></li>
-    <li id="src-31"><span class="num">31.</span>OpenAI, "Dreaming: Better memory for a more helpful ChatGPT": Dreaming V3 rollout, June 2026. <a href="https://openai.com/index/chatgpt-memory-dreaming/">openai.com</a>. Pinpoint: the Factual recall evaluation, reporting task success for the 2024, 2025 and 2026 memory systems, and the reviewable memory summary. <span class="ret">Used in: <a href="#cit-31-1">Era 5</a></span></li>
-    <li id="src-32"><span class="num">32.</span>Riley Coyote, Mnemos repository, <a href="https://github.com/Riley-Coyote/mnemos-mcp/blob/main/CHANGELOG.md">CHANGELOG</a>: version 0.3.0, 1 August 2026, agent-written session handoffs (mnemos_handoff). <a href="https://github.com/Riley-Coyote/mnemos-mcp">github.com/Riley-Coyote/mnemos-mcp</a>. <span class="ret">Used in: <a href="#cit-32-1">Era 5</a></span></li>
-    <li id="src-33"><span class="num">33.</span>Dongming Jiang, Yi Li and Bingzhe Li, "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents," arXiv preprint, 21 September 2026. <a href="https://arxiv.org/abs/2609.23986">arXiv:2609.23986</a>. <span class="ret">Used in: <a href="#cit-33-1">Era 5</a></span></li>
-    <li id="src-34"><span class="num">34.</span>Shangyin Tan and colleagues, "Scaling Discovery Requires Forgetting," arXiv preprint, 14 October 2026. <a href="https://arxiv.org/abs/2610.20563">arXiv:2610.20563</a>. <span class="ret">Used in: <a href="#cit-34-1">Era 5</a></span></li>
-    <li id="src-35"><span class="num">35.</span>Anthropic, "The components of agent memory," research report, 6 November 2026. <a href="https://www.anthropic.com/research/components-of-agent-memory">anthropic.com</a>. Pinpoint: Figure 3, mean reward on the CL-Bench database task, stateless baseline against memory store. <span class="ret">Used in: <a href="#cit-35-1">Era 5</a></span></li>
+    <li id="src-29"><span class="num">29.</span>Shen Dong and colleagues, “A Practical Memory Injection Attack against LLM Agents,” <a href="https://arxiv.org/html/2503.03704v1#S1.I1.i3">preprint, version 1</a>, 5 March 2025. Introduction, reported record-injection success rate. <span class="ret">Used in: <a href="#cit-29-1">Era 5</a></span></li>
+    <li id="src-30"><span class="num">30.</span>Sikuan Yan and colleagues, “Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning,” <a href="https://arxiv.org/html/2508.19828v1#S3.SS2">preprint, version 1</a>, 27 August 2025. Section 3.2, Memory Manager operations and training. <span class="ret">Used in: <a href="#cit-30-1">Era 5</a></span></li>
+    <li id="src-31"><span class="num">31.</span>OpenAI, <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">“Dreaming: Better memory for a more helpful ChatGPT,”</a> June 2026. Dreaming V3 rollout beginning with US Plus and Pro, and the Factual recall chart comparing the 2024, 2025 and 2026 systems. <span class="ret">Used in: <a href="#cit-31-1">Era 5</a></span></li>
+    <li id="src-32"><span class="num">32.</span>Riley Coyote, Mnemos repository, <a href="https://github.com/Riley-Coyote/mnemos-mcp/blob/84a52110ca4f2360b09bf35c393742e561471381/CHANGELOG.md#L3-L12">changelog at 84a5211</a>, version 0.3.0, 1 August 2026. Private session handoffs. <span class="ret">Used in: <a href="#cit-32-1">Era 5</a></span></li>
+    <li id="src-33"><span class="num">33.</span>Dongming Jiang, Yi Li and Bingzhe Li, “Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents,” <a href="https://arxiv.org/html/2609.23986v1#S3">preprint, version 1</a>, 21 September 2026. Section 3, typed memory control and answer synthesis. <span class="ret">Used in: <a href="#cit-33-1">Era 5</a></span></li>
+    <li id="src-34"><span class="num">34.</span>Shangyin Tan and colleagues, “Scaling Discovery Requires Forgetting,” <a href="https://arxiv.org/abs/2610.20563v1">preprint, version 1</a>, 14 October 2026. Abstract and the FORGETTING procedure. <span class="ret">Used in: <a href="#cit-34-1">Era 5</a></span></li>
+    <li id="src-35"><span class="num">35.</span>Anthropic, “The components of agent memory,” 6 November 2026. <a href="https://assets.claude.com/bb0d44c78cc431fb5e84fbf2cb17c4303bc6bd65.png">Figure 3</a>, mean reward on the CL-Bench database task. <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Correction example</a>, transcript-based maintenance. <span class="ret">Used in: <a href="#cit-35-1">Era 5</a></span></li>
     <li id="src-36"><span class="num">36.</span>Yao and colleagues, ReAct repository. File: prompts/alfworld_3prompts.json at commit <a href="https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json">6bdb3a1</a>, key react_put_0: the cabinet 2 observations. <span class="ret">Used in: <a href="#cit-36-1">Exhibit A</a></span></li>
     <li id="src-37"><span class="num">37.</span>Park and colleagues, generative_agents repository. File: saved simulation storage, July1 run, personas/Isabella Rodriguez/bootstrap_memory/associative_memory/nodes.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json">fe05a71</a>, key node_912, field description. <span class="ret">Used in: <a href="#cit-37-1">Exhibit C</a></span></li>
-    <li id="src-38"><span class="num">38.</span>Park and colleagues, generative_agents repository. File: same saved run, meta.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json">fe05a71</a>, fields step and curr_time. <span class="ret">Used in: <a href="#cit-38-1">Exhibit C</a></span></li>
+    <li id="src-38"><span class="num">38.</span>Park and colleagues, generative_agents repository. File: same saved run, meta.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12">fe05a71</a>, fields step and curr_time. <span class="ret">Used in: <a href="#cit-38-1">Exhibit C</a></span></li>
   </ol>
 </section>
 
@@ -739,7 +749,7 @@ ol.sources .ret{color:var(--secondary)}
     field("reuse").textContent = frozen;
     field("reuse-evidence").textContent = current
       ? "The frozen line matches " + locator
-      : "The frozen line points to the path removed in " + snapshot.revision;
+      : "The saved path was removed in " + snapshot.revision;
     addCitation(field("reuse-evidence"), snapshot.source, 3);
 
     showInstruction(field("read"), snapshot.instruction);
@@ -749,8 +759,8 @@ ol.sources .ret{color:var(--secondary)}
     field("check").textContent = checkedCommand ?? "Withheld. Saved path absent.";
     field("check").classList.toggle("withheld", checkedCommand === null);
     field("check-evidence").textContent = present
-      ? "The revision tracks " + savedPath
-      : "The revision removed " + savedPath;
+      ? "Saved path present at " + snapshot.revision
+      : "Saved path absent at " + snapshot.revision;
     addCitation(field("check-evidence"), snapshot.source, 5);
 
     records.append(record);
