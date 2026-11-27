@@ -1,0 +1,58 @@
+# V8 design log
+
+27 November 2026. Branch `design/v8`. The available repository, `mmturna/aimemsite`, exposes the v7 import at `a52115212651c627486c27ce3c477f2092f6c6bb` on its remote `main`. The import commit, page and v7 log identify the same v7 snapshot. I set a local `design/v7` ref to that exact object and branched from it.
+
+## Iterations
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| v7 baseline | 18/20 | The phone taxonomy headers overlapped at 390 px (#20). In the before state, blank space between the last visible replay evidence and its caption reached 97 px on desktop and 121 px on the phone (#9). Browser testing also found that four source returns at a time pointed into the absent demo state. |
+| 1. Layout and replay | 19/20 | The phone taxonomy now groups judgments under each retention form. Both replay states use the same recorded inputs and reserve only the larger rendered state. Source returns switch states before navigating. The before-state caption still sat about 49 px below the last evidence on both widths (#9). |
+| 2. Sources and spacing | 20/20 | Both states put the replay caption 8 px below the results table at both widths. Source pinpoints and edition links support the revised claims. Exhibit captions and taxonomy locators link to their evidence. The phone abstract had a single-word final line, and Exhibit B's stacked file-change labels made each path harder to pair with its status. |
+| 3. Final proof | 20/20 | The title and abstract reflow cleanly. Exhibit B keeps each tracked path beside its status on the phone and cites the file-change record directly. The 164 × 44 px revision controls stay in place as selection changes. |
+
+Each pass used full-page Chromium captures at 1440 × 900 and 390 × 844 CSS px, before and after the move, in color and grayscale. Native-size crops supported the detailed review. The local preview relay failed to open its browser port. The captures and interaction checks used isolated Chromium with the self-contained page. Captures stayed outside Git.
+
+## Primary-source checks
+
+- The spreadsheet replay uses the instruction at line 136 and the revised line 139. The complete trees at both commits establish path presence and absence. The commit is dated 4 February 2026 UTC and records a removal and an addition. Source [2] now links to the commit, revised line and revised tree, with distinct returns for the change date, revised instruction and file-change record. [Earlier instruction](https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136) · [Revised instruction](https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139) · [Commit](https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5)
+- The early chronology uses the original chapter and papers for the inspection of MYCIN rules, Cyc contexts and WordNet synonym sets. REALM's question-answering stage uses extraction. The first RAG preprint documents index replacement in section 4.7. The LangChain record distinguishes its repository creation date from the scope described in its pinned initial README. [MYCIN, printed p. 56](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3) · [REALM v1](https://arxiv.org/abs/2002.08909v1) · [RAG v1](https://arxiv.org/abs/2005.11401v1) · [LangChain README](https://github.com/langchain-ai/langchain/blob/18aeb720126a68201c7e3b5a617139c27c779496/README.md#what-can-i-do-with-this)
+- ReAct's preprint and ICLR paper support separate publication events. The Reflexion entries cite the March and May revisions separately for their results. The brief places MemGPT in Era 4. The LongMemEval dataset at the cited revision contains 72 answerable knowledge-update items and six abstention variants. Mem0's Table 2 reports higher judged accuracy than its retrieval baselines and a higher score for full context. [ReAct v1](https://arxiv.org/abs/2210.03629v1) · [ICLR paper](https://arxiv.org/pdf/2210.03629v3) · [Reflexion v1](https://arxiv.org/abs/2303.11366v1) · [Reflexion v2](https://arxiv.org/abs/2303.11366v2) · [LongMemEval data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json) · [Mem0 v1](https://arxiv.org/abs/2504.19413v1)
+- The March memory-injection paper uses its version 1 title and scopes its reported figure to record injection. The Jev-Mem paragraph follows the paper's division between typed memory control and final answer synthesis. The later vendor figures were checked against OpenAI's Factual recall chart and Anthropic's Figure 3. The site keeps the Dreaming rollout at month precision per the research bench. [March preprint](https://arxiv.org/html/2503.03704v1#S1.I1.i3) · [Jev-Mem v1](https://arxiv.org/html/2609.23986v1#S3) · [Factual recall chart](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context) · [Anthropic Figure 3](https://assets.claude.com/bb0d44c78cc431fb5e84fbf2cb17c4303bc6bd65.png)
+- Exhibit A's observations match the published prompt under `react_put_0`. Exhibit C quotes the seven-word opening fragment from `node_912.description` and compares it with `curr_time` at step 8655 in the same saved run. The cutoff precedes the proposed event. The ReAct passages and both repository exhibits stay under the quote limit. [ReAct prompt](https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json) · [Stored plan](https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json) · [Run clock](https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12)
+
+## Final screenshot scorecard
+
+| # | Test | Verdict | Visible evidence at both widths |
+| --- | --- | --- | --- |
+| 1 | Opening | Pass | The first screen contains the title, definition, coverage date and the opening of the 77-word abstract. |
+| 2 | Alignment | Pass | The title, abstract and all five era headings share the reading edge at x=324 desktop and x=20 mobile. |
+| 3 | Measure | Pass | Full abstract lines measure 64 to 73 characters on desktop and 40 to 46 on the phone. |
+| 4 | Typeface | Pass | Headings, controls, commands, captions and source IDs use Arial with a sans-serif fallback. |
+| 5 | Cover furniture | Pass | The opening consists of title, definition, date, abstract and contents. |
+| 6 | Contents | Pass | All 15 links match their visible destination headings, including the five nested eras. |
+| 7 | Era boundaries | Pass | Each era shows its range and change in practice before the first record. The 2023 and 2025 overlaps remain visible. |
+| 8 | Scholarly entries | Pass | The Reflexion v1 and ChatGPT memory test entries each expose the date, event type, credited source and adjacent citation. |
+| 9 | Rhythm | Pass | Era gaps exceed entry gaps. The replay caption starts 8 px below the result table in both demo states at both widths. |
+| 10 | Controlled comparison | Pass | One selected revision changes. The question and the order of the three strategies remain fixed. |
+| 11 | Retained bytes | Pass | The saved command matches character for character between states. The active system command adds only `scripts/`. |
+| 12 | Output provenance | Pass | All three results are visible, the shown revision is explicit and the caption identifies the editorial replay's inputs and execution boundary. |
+| 13 | Taxonomy | Pass | Five populated cells print propositions and exhibit locators. Coverage gaps use italic “No cited example.” The phone repeats judgment labels under each retention form. |
+| 14 | Layer stack | Pass | Four rows display literal content and provenance. Line 136 and the revised tracked path are separately identified. |
+| 15 | Exhibit provenance | Pass | Each pair shows owner, artifact, revision and native locator. B.S2 carries a source at the file-change record. |
+| 16 | Annotation precision | Pass | Paired judgments name both locators. Underlines mark only `closed`, `open`, `scripts/` and the compared times. |
+| 17 | Grayscale | Pass | All three judgments retain their words and symbols. Exhibit C visibly shows 00:02:30. |
+| 18 | Open questions | Pass | Each question ties an existing exhibit to the additional observation or execution it would take to resolve it. |
+| 19 | Citation tracing | Pass | 38 numbered entries follow first citation order. The figures show linked sources. The replay's inactive source returns reveal the cited state before navigating. |
+| 20 | Edges | Pass | All text, paths, table labels and annotations stay inside the frame. The desktop exhibits use paired witnesses and ruled records. |
+
+## Final captures
+
+The full pages measure 1440 × 14719 and 390 × 23725 px in both states. Keyboard arrows switch the revision with a visible focus outline and stable scroll position. Source returns, direct citation URLs and browser Back open the expected revision. Chromium reported zero console errors, duplicate IDs, missing fragment targets or clipped text. A width sweep from 320 to 1440 px found zero horizontal overflow. Pre-commit searches found zero banned page terms, em dashes or en dashes.
+
+[Download the 14-image set](/workspace/scratch/aimemsite-v8/v8-screenshots.zip)
+
+| Viewport | Before the move | After the move |
+| --- | --- | --- |
+| 1440 × 900 | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-before.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-before-gray.png) | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-after.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-after-gray.png) |
+| 390 × 844 | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-before.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-before-gray.png) | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-after.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-after-gray.png) |
