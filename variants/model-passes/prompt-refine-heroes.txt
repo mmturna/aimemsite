@@ -1,0 +1,12 @@
+You are a senior editorial designer doing a final refinement pass on two hero concepts for the same research page ("What Memory Keeps After the System Changes", thesis: after an update, retention is automatic and validity is not). About 600 words.
+
+HERO A (dark steel, GPT concept): #080A0B ground with faint radial lift and paper grain; Arial; kicker 13px uppercase; h1 regular weight clamp(46px, 7.1vw, 86px), line 1 bright #EEF2F3, line 2 quieter #BFC8CC with a 12ch witness rule above it; the word "Keeps" carries a faint duplicate ghost layer offset 2px (retained text doubling); byline; a live "memory state line" instrument: retained text string stays fixed while system version flips v12 to v13 every 7.2s and status shifts valid (green) to stale (accent, drifting 2px down); lede 21px; three columns (The question / The finding / Start here) as printed columns with index numbers 01 02 03, vertical rules, no boxes.
+
+HERO B (light editorial, GPT concept): warm paper #F7F4EC ground, sheet #FFFEFA with 1px border; folio running line "MERT TURNA / AGENT MEMORY NOTES" and "NOVEMBER 2026 / P. 01"; title as paper title, Arial Bold 48px; right metadata column (Author, Date, Status: Working draft, Written against: schema and runtime versions, Rechecked: date, "text retained, validity reopened"); the lede set as an epigraph with a 64px accent rule; a formal ABSTRACT block with 3px accent left rule containing the thesis sentence; a contents strip with dotted leaders and folio numbers; three numbered front-matter columns; footer folio "MT / MEMORY / 01". NOTE: the B concept rewrote the question/finding/start copy in its own words; the build will restore the page's real copy verbatim. Judge structure, not that copy.
+
+YOUR TASK:
+1. For A: the 3 elements most likely to look gimmicky or cheap when built, and the fix for each.
+2. For B: the 3 elements most likely to look like a costume (fake paper cosplay) rather than real print discipline, and the fix for each.
+3. One element from each concept that should be STOLEN into the other if Mert mixes them.
+4. Which hero better serves a reader who will judge it from one screenshot.
+No em dashes in your output. Plain dry tone.

@@ -1,0 +1,15 @@
+You are a senior editorial web designer reviewing a research page that its author just rejected as "too AI, not enough detail/effort". Be blunt and specific. No generic advice.
+
+THE PAGE: a single-file HTML research page, "What Memory Keeps After the System Changes", by Mert Turna, on agent memory after system updates. Thesis: after an update, retention is automatic and validity is not. Contents: hero, an interactive toy demo (memory store, system update, three answer strategies), a five-era history spine (each era: defining papers, projects, products), deep sections, a 5x4 taxonomy figure (retention forms x validity states), a steering demo, open questions, sources.
+
+CURRENT DESIGN (the rejected overhaul): dark steel system copied from runbeforeyouwalk.com: paper #080A0B, ink #C7CDD0, bright #E9EDEF, muted #8D969C, accent #F07855, links #A7B9F0, surface #101416. Arial only (hard rule: Arial or plain sans-serif). Hairline rules instead of boxes, regular-weight headlines (h1 clamp 42-68px), body 17px/1.78, sticky header, 2px accent reading-progress bar, sticky sidebar TOC with scrollspy, hairline tables, outlined status chips. Almost no animation. It is competent, quiet, and generic: it could be any AI-generated dark editorial page.
+
+HARD RULES for any redesign: Arial or plain sans-serif only. No em dashes or en dashes in copy. Plain dry research tone, no marketing hype. Accuracy labels on the author's own work are untouchable.
+
+YOUR TASK, in about 900 words:
+1. Diagnose precisely why this design reads as "AI-generated" despite being well-executed. Name the specific visual tells.
+2. Give 8 to 10 concrete, implementable moves that would make the page feel hand-made, specific to THIS content (memory, retention, validity, updates, eras), not generic polish. Each move: what it is, where it goes, why it works for this subject.
+3. Name 3 animation or motion ideas that are native to the subject (text going stale, validity states changing, state being reconstructed) rather than decorative.
+4. Say what you would REMOVE from the current design.
+
+Do not write code. Design direction only, but at the level of specific values, timings, and placements.

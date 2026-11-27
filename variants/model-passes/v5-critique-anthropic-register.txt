@@ -1,0 +1,91 @@
+# 1. Register
+
+The skeleton reads right — running head, scope block, dotted contents, numbered sections, status labels. The prose keeps breaking it.
+
+**Stock phrases and generated tells, named:**
+
+- **"Everything below is evidence, machinery, and open questions around that gap."** Tricolon with an abstract middle term. "Machinery" is doing no work; nothing below is called machinery again.
+- **"This page is about that gap, how to measure it, and where to repair it."** Second tricolon, same noun ("that gap"), within four lines of the first. Two identically-shaped triples pointing at the same referent is the clearest generated-text signature on the page.
+- **"Scope, stated plainly:"** Throat-clearing. The scope block at the top already says Scope. Delete the preamble, keep the sentence.
+- **"Thesis of this page, in one line:"** — appears **verbatim twice**, once in the Abstract and once in the body after the definition, followed both times by the identical sentence "Everything below is evidence, machinery, and open questions around that gap." This is a copy-paste artifact, not a device.
+- **"Measurement itself must be gated."** Jargon with no referent. Gated by what? The gloss that follows doesn't contain the word.
+- **"Score the instrument against its own design before trusting what it says."** Imperative advice voice. A survey reports that the field does or doesn't do this; it doesn't instruct.
+- **"the highest-leverage layer on the page"** Consultant register, and "on the page" is a category error — it's a layer in the taxonomy, not on the page.
+- **"the field's clearest statement of the steering position"** "Steering position" is undefined here and nowhere earlier. Reads as borrowed vocabulary.
+- **The five threads** are five bolded aphorisms of near-identical length, each with a one-sentence gloss and a parenthetical section pointer. The symmetry is too clean; by the fourth the reader is reading a template. Two of them ("Retention is text", "Maintenance is a separate job") are restatements of the thesis rather than independent threads.
+
+Second-person leakage, which the formal register can't carry: **"what you read here is the code that ran"**, **"Start here"**, **"Run the toy demo below, read the three exhibits... then check any claim"**, **"Pick a scenario, read the memory store..."**. UI instructions can keep the imperative; the editorial frame should not.
+
+# 2. Authorial presence
+
+Four places where a person with a program shows through.
+
+1. **"One section (5.6) covers a realtime interaction layer, Spaceship, that sits on top of the retention core; it is included because it is the field's clearest statement of the steering position, and it is not the thesis of this page."** This is the worst sentence in the opening. A survey does not justify an inclusion to the reader, and "it is not the thesis of this page" is pre-emptive self-defence — the exact move an author makes when the reader might suspect the artifact is theirs. Combined with **Mnemos** appearing in the threads list with no citation while Zep, Mem0 and LongMemEval are named as published work, the page reads as if two of the systems belong to the author.
+2. **"Every system studied here"** — *studied* implies a study conducted. "Surveyed here" or "in the sample in §7".
+3. **"This section is the evidentiary core of the page"** and **"The annotation is the argument."** Self-ranking of sections, and the claim of an argument the author owns.
+4. **"Quotation from this source is kept under fifty words on this page."** An author narrating their own compliance decisions. Belongs in a colophon under §7, not in an exhibit header.
+
+"This page", "this survey", "the demo below" are fine — artifact-level self-reference, not authorial.
+
+# 3. The hero metadata device
+
+The idea is the best thing here: the page is itself a retained artifact, dated, unedited, and now of uncertain validity. **"Rechecked Nov 26, 2026. Text retained, validity reopened."** is the one line that earns the device.
+
+It currently fails on two counts.
+
+**It isn't true.** "Written against: Payments API v1 · Policy set of Nov 10" / "Running on: Payments API v2". The page is not written against a payments API. That API is a *constructed* example inside Scenario 1 of a toy demo the page elsewhere labels as invented twice. So the hero borrows a fictional dependency to dramatise its own staleness — which is the definition of a gimmick. The page does have real dependencies: Anthropic's 6 Nov report, the LongMemEval release, the Zep/Mem0 versions, the state of the Spaceship docs. Name those.
+
+**"Status: Stale" with no referent.** A reader told at the top that the artifact is stale, and not told which part, discounts everything. The device only pays if it is specific and auditable.
+
+Replacement:
+
+> **Written against** Literature as of Nov 10, 2026 · Anthropic, *Components of agent memory* (Nov 6) · LongMemEval v1 · Zep docs rev. Oct 2026
+> **Running on** Same sources as of Nov 25, 2026 · two revised (§7)
+> **Rechecked** Nov 26, 2026. Text retained, validity reopened.
+> **Retained text** Unchanged · **Status** Stale in §2.5 and §5.1; see §7 for what moved
+
+Also: "Rechecked Nov 26, 2026" appears in the dateline *and* in the metadata block. Cut it from the dateline. And "Status: Working draft, not published" contradicts "Version 5" plus a recheck cadence plus a published-survey running head. Choose: either a versioned, maintained artifact, or a draft.
+
+# 4. Structure
+
+**The contents strip is broken.** It lists three unnumbered front items, then **1, 2, 3, 5, 7**. Four and six are missing with no indication they exist. Either label the strip "Selected sections" or complete it. Separately, the strip's order (demo, exhibits, eras, then 1–7) does not match the body order (definition §1, thesis, scope, threads, at-a-glance, demo, exhibits). A contents strip that doesn't predict the sequence is worse than none.
+
+**Three front-matter devices say the same thing.** Hero kicker ("It keeps the text, and the text stops being true"), Abstract ("retention is automatic and validity is not"), and card 02 ("Retention is automatic. Validity is not."), then the body says it a fourth time. Keep the hero kicker and one other. The 01/02/03 triptych is the most cuttable — 02 is a restatement and 03 is reading instructions.
+
+**Card 01 undercounts the taxonomy.** It asks three questions ("still get right / plausibly wrong / must be rebuilt") while §3 and the at-a-glance table have four fates — *inapplicable* is dropped. Add it; the triptych should preview the framework exactly.
+
+**Demo before exhibits inverts the evidence hierarchy.** This is a survey of published artifacts whose first substantive section is invented, and the page knows it: it apologises at the top of the demo ("not a benchmark and none of its outcomes are research results") and again at the top of the exhibits ("The demo above is invented, and it is labelled as invented"). A double apology is the symptom of a wrong order. Either move the demo after Exhibit 1 as an interactive restatement of a real case, or keep it first and cut the second apology to a clause.
+
+**Column voice breaks in the at-a-glance table.** The first three columns describe cases ("An old fact surfaced without its revision"); the fourth gives orders ("Rebuild from source, do not patch", "Re-validate, do not just re-read", "Recompute after revokes and reverts"). Make it descriptive: "Rebuilt from source, not patched." Also **"Synthesis search cannot do"** is compressed past grammar — "A synthesis retrieval cannot produce."
+
+# 5. The five edits
+
+**1. Delete the duplicated thesis paragraph in the body.** The sentence pair "Thesis of this page, in one line: … Everything below is evidence, machinery, and open questions around that gap." runs twice, once in the Abstract and once after the definition. Cut the second occurrence entirely and let the body paragraph run straight on:
+
+> …and which parts must be reconstructed from the underlying record before the agent acts. The page surveys the published record on agent memory: Anthropic's November 2026 memory report, the benchmark literature, and the systems literature, drawn on only where they bear directly on retention after updates.
+
+**2. Make the hero metadata name the page's real dependencies and its real staleness.** Replacement given in §3 above. This converts the device from gimmick to the page's strongest claim on the reader's trust.
+
+**3. Rewrite the §5.6 disclosure as provenance, not defence.** Replace:
+
+> One section (5.6) covers a realtime interaction layer, Spaceship, that sits on top of the retention core; it is included because it is the field's clearest statement of the steering position, and it is not the thesis of this page.
+
+with:
+
+> Section 5.6 covers Spaceship, a realtime interaction layer that sits above the retention core, as the field's most explicit published treatment of steering a running agent. Its relation to this survey, and to the maintainers of this page, is stated in Section 7.
+
+If there is a relation, disclose it there plainly. If there isn't, the defensive clause was never needed. Same treatment for Mnemos: give it a citation and date at first mention in the threads, as Zep and Mem0 get.
+
+**4. Fix the circular finding in card 02.** "Every system studied here keeps the words perfectly and validates them only when a separate process does that work" says validation happens when validation happens. Replace:
+
+> Retention is automatic. Validity is not. Every system surveyed here preserves retained text exactly; none revalidates it as part of retention. Where revalidation happens at all, a separate pass does it, at a separate time (§2.3, §5.3).
+
+**5. Move Exhibit 2's annotation to the file where the damage is.** The annotated MEMORY.md shows four lines tagged *Kept* — the least informative possible use of the device, and the index is not where the failure lives. Annotate `refunds.md` instead, so the first *Stale* tag in the survey lands on the line that causes the error:
+
+> `- To refund an order, call refunds.create(order_id, amount). No other fields are needed.` — **Stale.** Endpoint removed; `reason_code` now required.
+> `- Refunds go back to the original payment method. Customers see them in 3 to 5 days.` — **Kept.**
+> `- Duplicate charge on an order: refund the duplicate amount in full.` — **Kept, inapplicable.** The v2 path for duplicates is a reversal, not a refund.
+
+Keep the index as a one-line note ("index unchanged; all four pointers still resolve") rather than four tags.
+
+**Smaller fixes worth making in the same pass:** "the text stops being true" overstates what §3 carefully subdivides — most retained text stays true; the thesis is that nothing checks. Try "It keeps the text. Whether the text is still true is a separate question, and nothing in the retention path asks it." Change "Words can be valid and still wrong here" to "Valid is not the same as applicable." Cut "wakes the next morning" to "starts the next session". And reconcile "Primary sources only" with "vendor reports" — vendor reports on their own systems are primary and interested, and the page's central definition is taken from one of them; say so where the definition is stipulated.

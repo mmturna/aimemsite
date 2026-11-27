@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant A: Hero, dark steel refined</title>
+<style>
+:root{
+  --bg:#080A0B; --ink:#C7CDD0; --bright:#EEF2F3; --second:#BFC8CC;
+  --muted:#8D989D; --rule:#273035; --rule2:#3A464C; --accent:#F07855;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.variant-tag{position:fixed;top:14px;right:16px;z-index:50;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule2);padding:5px 9px;background:var(--bg)}
+.site-head{border-bottom:1px solid #1B2124}
+.site-head-in{max-width:1180px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--bright)}
+.stamp{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stamp b{color:var(--second);font-weight:400}
+</style>
+<style>
+.hero{padding:clamp(72px,9vw,124px) 24px 0}
+.hero-in{max-width:1180px;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 30px}
+.kicker .kv{color:var(--second)}
+h1{margin:0;font-size:clamp(48px,6.6vw,88px);font-weight:400;line-height:.94;letter-spacing:-.045em}
+h1 span{display:block}
+.t1{color:var(--bright)}
+.t2{color:var(--second);position:relative;padding-top:26px;margin-top:6px}
+.t2::before{content:"";position:absolute;left:2px;top:8px;width:12ch;height:1px;background:var(--rule2)}
+.meta-row{display:flex;gap:64px;flex-wrap:wrap;margin-top:38px;align-items:flex-start}
+.byline{font-size:14px;line-height:1.6;color:#9BA6AA;margin:0}
+.byline b{color:var(--second);font-weight:400}
+.docmeta{font-size:12.5px;line-height:1.75;color:var(--muted);font-variant-numeric:tabular-nums;margin:0}
+.docmeta b{display:inline-block;min-width:118px;color:#778288;font-weight:400}
+</style>
+<style>
+.state-line{margin-top:34px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:13px 0;font-size:13.5px;color:#94A0A5;font-variant-numeric:tabular-nums;display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.state-line .lab{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#687378}
+.state-line .rt{color:#D8DEE1}
+.state-line .sep{color:#3A464C}
+.state-line .ver,.state-line .stat{display:inline-block;min-width:4.5ch}
+.state-line .stat{color:var(--muted)}
+.state-line.stale .stat{color:var(--accent)}
+.lede{font-size:21.5px;line-height:1.5;color:#CDD4D7;max-width:680px;margin:36px 0 0}
+.lede strong{color:var(--bright);font-weight:400;border-bottom:1px solid var(--rule2)}
+.trio{padding:64px 24px 90px}
+.trio-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule2)}
+.col{padding:24px 34px 8px 0;border-right:1px solid var(--rule)}
+.col+.col{padding-left:34px}
+.col:last-child{border-right:0}
+.col-head{display:flex;gap:14px;align-items:baseline;margin-bottom:18px}
+.col-num{font-size:12px;letter-spacing:.12em;color:#687378}
+.col-head h3{margin:0;font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--bright);font-weight:400}
+.col p{margin:0;font-size:16.5px;line-height:1.58;color:#B8C0C4;max-width:31ch}
+.col a{color:#A7B9F0;text-decoration:underline;text-decoration-color:#3A464C;text-underline-offset:4px}
+.foot{max-width:1180px;margin:0 auto;padding:0 24px 44px}
+.foot-in{border-top:1px solid var(--rule);padding-top:16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="variant-tag">Pair 1 · Hero A</div>
+<header class="site-head"><div class="site-head-in">
+  <div class="wordmark">What Memory Keeps</div>
+  <div class="stamp">Page <b>v4</b> · Written against <b>system v12</b> · Running on <b>v13</b></div>
+</div></header>
+<section class="hero"><div class="hero-in">
+  <p class="kicker">A research page on agent memory <span class="kv">/ Retention after updates</span></p>
+  <h1><span class="t1">What Memory Keeps</span><span class="t2">After the System Changes</span></h1>
+  <div class="meta-row">
+    <p class="byline"><b>Mert Turna</b><br>November 2026 · Working draft, not published</p>
+    <p class="docmeta">
+      <b>Written against</b> payments API v1, policy set of Nov 10<br>
+      <b>Rechecked</b> Nov 26, 2026 · text retained, validity reopened<br>
+      <b>Status labels</b> on every claim, sources at the foot of the page
+    </p>
+  </div>
+  <div class="state-line" id="stateLine" aria-hidden="true">
+    <span class="lab">Memory state</span>
+    <span class="rt">&ldquo;To refund an order, call refunds.create(order_id, amount).&rdquo;</span>
+    <span class="sep">|</span>
+    <span>system: <span class="ver" id="verCell">v12</span></span>
+    <span class="sep">|</span>
+    <span>status: <span class="stat" id="statCell">valid</span></span>
+  </div>
+  <p class="lede">An agent does not lose its memory when the system changes. It keeps the text, and <strong>the text stops being true</strong>. This page is about that gap, how to measure it, and where to repair it.</p>
+</div></section>
+<section class="trio"><div class="trio-in">
+  <div class="col">
+    <div class="col-head"><span class="col-num">01</span><h3>The question</h3></div>
+    <p>After an update to a fact, a policy, a tool, or the model itself, what does the retained text still get right, what does it get plausibly wrong, and what must be rebuilt before the agent acts?</p>
+  </div>
+  <div class="col">
+    <div class="col-head"><span class="col-num">02</span><h3>The finding</h3></div>
+    <p>Retention is automatic. Validity is not. Every system studied here keeps the words perfectly and validates them only when a separate process does that work.</p>
+  </div>
+  <div class="col">
+    <div class="col-head"><span class="col-num">03</span><h3>Start here</h3></div>
+    <p>Run the toy demo below, read the retention by validity matrix, then check any claim against the sources and status labels.</p>
+  </div>
+</div></section>
+<footer class="foot"><div class="foot-in">
+  <span>What Memory Keeps After the System Changes · Mert Turna</span>
+  <span>Hero variant A · dark steel, refined</span>
+</div></footer>
+<script>
+(function(){
+  var line=document.getElementById('stateLine'), ver=document.getElementById('verCell'), stat=document.getElementById('statCell');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function goStale(){ ver.textContent='v13'; stat.textContent='stale'; line.classList.add('stale'); }
+  if(reduce){ goStale(); return; }
+  [ver,stat].forEach(function(n){ n.style.transition='opacity 320ms cubic-bezier(.2,.7,.2,1)'; });
+  setTimeout(function(){
+    ver.style.opacity='0'; stat.style.opacity='0';
+    setTimeout(function(){ goStale(); ver.style.opacity='1'; stat.style.opacity='1'; },340);
+  },2600);
+})();
+</script>
+</body>
+</html>

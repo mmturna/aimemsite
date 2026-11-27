@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant A: Eras, vertical time-scaled timeline</title>
+<style>
+:root{
+  --bg:#080A0B; --ink:#C7CDD0; --bright:#E9EDEF; --muted:#8D969C;
+  --accent:#F07855; --line:rgba(199,205,208,.28); --line-soft:rgba(199,205,208,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.variant-tag{position:fixed;top:14px;right:16px;z-index:50;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid #3A464C;padding:5px 9px;background:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:56px 40px 70px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h2.title{font-size:34px;font-weight:400;letter-spacing:-.02em;color:var(--bright);margin:0 0 14px}
+.intro{font-size:16.5px;line-height:1.6;color:var(--ink);max-width:72ch;margin:0 0 8px}
+.intro b{color:var(--bright);font-weight:400}
+.scale-note{font-size:12.5px;color:var(--muted);margin:0 0 34px}
+</style>
+<style>
+.spine{position:relative}
+.era{display:grid;grid-template-columns:170px 1fr;gap:0}
+.rail{position:relative;border-left:2px solid var(--line);padding-left:26px}
+.rail .yr{position:absolute;left:-2px;top:0;font-size:11px;letter-spacing:.1em;color:var(--muted);background:var(--bg);padding-right:8px;transform:translateX(-100%);text-align:right;width:64px;font-variant-numeric:tabular-nums}
+.rail .tick{position:absolute;left:-2px;top:2px;width:9px;height:2px;background:var(--ink)}
+.rail .num{font-size:104px;line-height:.8;font-weight:700;color:rgba(199,205,208,.07);letter-spacing:-.04em;margin:6px 0 0 -6px}
+.rail .dates{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:14px 0 0}
+.rail.dashed{border-left:2px dashed var(--accent)}
+.era-body{padding:26px 0 40px 44px;border-top:1px solid var(--line-soft)}
+.era-body h3{font-size:27px;font-weight:400;color:var(--bright);letter-spacing:-.015em;margin:2px 0 12px;max-width:26ch;line-height:1.16}
+.era-body .what{font-size:15.5px;line-height:1.62;color:var(--ink);max-width:76ch;margin:0 0 22px}
+.defs{display:grid;grid-template-columns:5fr 3fr 3fr;gap:34px}
+.defs h4{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(199,205,208,.5);margin:0 0 12px;font-weight:400}
+.defs ul{list-style:none;margin:0;padding:0}
+.defs li{font-size:14.5px;line-height:1.45;margin-bottom:11px;color:var(--ink)}
+.defs li .y{display:inline-block;min-width:40px;color:rgba(199,205,208,.55);font-variant-numeric:tabular-nums}
+.defs li b{color:var(--bright);font-weight:400}
+.defs li .g{color:var(--muted);font-size:13.5px}
+.defs li.none{color:rgba(199,205,208,.4)}
+.tag{display:inline-block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);padding:1px 5px;color:var(--muted);vertical-align:2px;margin-left:6px}
+</style>
+<style>
+.overlap{display:grid;grid-template-columns:170px 1fr;min-height:34px}
+.overlap .orail{position:relative;border-left:2px solid var(--line);margin-left:0}
+.overlap .orail::after{content:"";position:absolute;left:12px;top:0;bottom:0;border-left:2px solid var(--line)}
+.overlap .onote{padding-left:44px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);align-self:center}
+.now-rule{border-top:3px solid var(--accent);margin:6px 0 0;position:relative}
+.now-rule span{position:absolute;right:0;top:-22px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.work{padding:30px 0 6px 214px}
+.work h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bright);margin:0 0 18px;font-weight:400}
+.work ul{list-style:none;margin:0;padding:0}
+.work li{font-size:15px;line-height:1.5;margin-bottom:15px;max-width:78ch}
+.work li b{color:var(--bright);font-weight:400}
+.work .g{color:var(--muted);font-size:14px}
+.status{display:inline-block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);padding:2px 7px;margin-left:10px;vertical-align:2px;white-space:nowrap}
+.tail{height:90px;border-left:2px dashed var(--accent);margin-left:170px;opacity:.55;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent)}
+.foot{border-top:1px solid var(--line-soft);margin-top:26px;padding-top:16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="variant-tag">Pair 2 · Eras A</div>
+<div class="wrap">
+  <p class="kicker">The eras</p>
+  <h2 class="title">How what an agent keeps has changed</h2>
+  <p class="intro">Five eras, each defined by where retained text lived, who or what maintained it, and what an update did to it. Each names its defining papers, projects, and products, dated and linked to primary sources. <b>The spine is drawn to time scale</b>: quiet years take quiet space.</p>
+  <p class="scale-note">Spine scale: 112 px per year, 2014 to 2026. Papers, projects, and products verified November 26, 2026 against arXiv records, repositories, and vendor announcements.</p>
+  <div class="spine">
+  <article class="era">
+    <div class="rail"><span class="yr">2014</span><span class="tick"></span><div class="num">1</div><p class="dates">Era 1 · To 2019</p></div>
+    <div class="era-body">
+      <h3>Knowledge written by people</h3>
+      <p class="what">Retention lived outside any model: in databases, knowledge bases, runbooks, and documentation that people wrote and people maintained. An update was an edit by a person, and staleness was the ordinary human kind: slow, visible, and owned by someone. The research question of the era was prior and narrower: whether a learned system could use an external memory at all.</p>
+      <div class="defs">
+        <div><h4>Defining papers</h4><ul>
+          <li><span class="y">2014</span><b>Memory Networks</b>, Weston, Chopra and Bordes. <span class="g">A learning model with a long-term memory component it learns to read and write.</span></li>
+          <li><span class="y">2014</span><b>Neural Turing Machines</b>, Graves, Wayne and Danihelka. <span class="g">A network coupled to external memory through attentional processes, trainable end to end.</span></li>
+        </ul></div>
+        <div><h4>Defining projects</h4><ul>
+          <li>Hand-built knowledge bases and expert systems<span class="tag">Category</span> <span class="g">Retention as curated rows and rules, stale when the checking stopped.</span></li>
+        </ul></div>
+        <div><h4>Defining products</h4><ul>
+          <li class="none">None defining. Memory was plumbing inside other software, not a named feature.</li>
+        </ul></div>
+      </div>
+    </div>
+  </article>
+  <article class="era">
+    <div class="rail"><span class="yr">2020</span><span class="tick"></span><div class="num">2</div><p class="dates">Era 2 · 2020-2022</p></div>
+    <div class="era-body">
+      <h3>Memory is the context window</h3>
+      <p class="what">In-context learning made the prompt the only memory a model had: what was not in the window did not exist, and nothing crossed a session boundary except what a person copied back in. Retrieval-augmented generation was the first bridge back. When ChatGPT shipped in November 2022 the pattern became a mass product, and its limit became everyone's: the conversation was the memory, and it ended when the conversation did.</p>
+      <div class="defs">
+        <div><h4>Defining papers</h4><ul>
+          <li><span class="y">2020</span><b>Language Models are Few-Shot Learners</b> (GPT-3), Brown et al. <span class="g">The context window becomes the memory.</span></li>
+          <li><span class="y">2020</span><b>Retrieval-Augmented Generation</b>, Lewis et al. <span class="g">A parametric model coupled to an external document index.</span></li>
+        </ul></div>
+        <div><h4>Defining projects</h4><ul>
+          <li><span class="y">2022</span><b>LangChain</b>. <span class="g">The framework that turned retrieval pipelines into standard practice.</span></li>
+        </ul></div>
+        <div><h4>Defining products</h4><ul>
+          <li><span class="y">2022</span><b>ChatGPT</b>, OpenAI. <span class="g">Shipped November 30, 2022. Its memory was the conversation itself.</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </article>
+  <article class="era">
+    <div class="rail"><span class="yr">2023</span><span class="tick"></span><div class="num">3</div><p class="dates">Era 3 · 2023</p></div>
+    <div class="era-body">
+      <h3>Agents start keeping their own notes</h3>
+      <p class="what">The agent became the writer. Generative agents stored a complete record of their experience in natural language and synthesised it into reflections; Reflexion kept verbal feedback in an episodic buffer instead of updating weights; Voyager grew a skill library as procedural memory. Retention was now text the system itself produced, and the design problem moved to retrieval.</p>
+      <div class="defs">
+        <div><h4>Defining papers</h4><ul>
+          <li><span class="y">2023</span><b>Generative Agents</b>, Park et al. <span class="g">Experience stored in natural language, synthesised into reflections.</span></li>
+          <li><span class="y">2023</span><b>Reflexion</b>, Shinn et al. <span class="g">Verbal feedback in an episodic memory buffer, not weight updates.</span></li>
+          <li><span class="y">2023</span><b>Voyager</b>, Wang et al. <span class="g">An ever-growing skill library as procedural memory.</span></li>
+        </ul></div>
+        <div><h4>Defining projects</h4><ul>
+          <li><span class="y">2023</span><b>Generative Agents, authors' code</b>. <span class="g">The sandbox and agent architecture from the paper, July 2023.</span></li>
+        </ul></div>
+        <div><h4>Defining products</h4><ul>
+          <li><span class="y">2023</span><b>Custom instructions for ChatGPT</b>, OpenAI. <span class="g">A user-written text block carried into every conversation.</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </article>
+  <div class="overlap"><div class="orail"></div><p class="onote">Eras 3 and 4 overlap here. The spine splits rather than pretend they tile.</p></div>
+  <article class="era">
+    <div class="rail"><span class="yr">2023</span><span class="tick"></span><div class="num">4</div><p class="dates">Era 4 · 2023-2025</p></div>
+    <div class="era-body">
+      <h3>Memory becomes a framework, then a feature</h3>
+      <p class="what">Memory became a managed store. MemGPT organised it in tiers; extraction systems such as Mem0 decided at write time what the current fact set is; Zep's Graphiti gave facts bi-temporal validity windows, so an update invalidates rather than deletes. Benchmarks arrived with LoCoMo and LongMemEval, and in February 2024 OpenAI announced memory for ChatGPT: retention was now a consumer feature. The era's shared bet was write time.</p>
+      <div class="defs">
+        <div><h4>Defining papers</h4><ul>
+          <li><span class="y">2023</span><b>MemGPT</b>, Packer et al. <span class="g">Hierarchical memory tiers managed by the model itself.</span></li>
+          <li><span class="y">2024</span><b>LoCoMo</b>, Maharana et al. <span class="g">Very long-term conversational memory, up to 35 sessions.</span></li>
+          <li><span class="y">2025</span><b>LongMemEval</b>, Wu et al. <span class="g">Five hundred questions over five abilities; knowledge-update slice.</span></li>
+          <li><span class="y">2025</span><b>Mem0</b>, Chhikara et al. <span class="g">Add, update, delete decided at write time.</span></li>
+          <li><span class="y">2025</span><b>Zep</b>, Rasmussen et al. <span class="g">Facts as edges with validity windows in two time axes.</span></li>
+        </ul></div>
+        <div><h4>Defining projects</h4><ul>
+          <li><span class="y">2023</span><b>Letta</b>. <span class="g">The MemGPT codebase, now a platform for stateful agents.</span></li>
+          <li><span class="y">2023</span><b>Mem0</b>. <span class="g">A memory layer for AI agents.</span></li>
+          <li><span class="y">2024</span><b>Graphiti</b>. <span class="g">Real-time knowledge graphs for AI agents.</span></li>
+        </ul></div>
+        <div><h4>Defining products</h4><ul>
+          <li><span class="y">2024</span><b>Memory for ChatGPT</b>, OpenAI. <span class="g">Announced February 13, 2024: remembers across chats.</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </article>
+  <article class="era">
+    <div class="rail dashed"><span class="yr">2025</span><span class="tick"></span><div class="num">5</div><p class="dates">Era 5 · 2025-now</p></div>
+    <div class="era-body">
+      <h3>Maintenance and validity</h3>
+      <p class="what">The question moved. Storage and retrieval worked well enough that the failures relocated: retained text that is stale but plausible, correct but inapplicable, or maintained by an updater whose errors almost never heal. The era's machinery is checking machinery: validity windows, offline correction passes, benchmarks audited for leakage, gates in front of action, updaters treated as trainable, fallible components.</p>
+      <div class="defs">
+        <div><h4>Defining papers and reports</h4><ul>
+          <li><span class="y">2026</span><b>The components of agent memory</b>, Anthropic. <span class="g">The definition this page runs on; CL-Bench; dreaming.</span></li>
+          <li><span class="y">2026</span><b>Jev-Mem</b>, Jiang, Li and Li. <span class="g">A typed classifier as the control plane for memory decisions.</span></li>
+          <li><span class="y">2026</span><b>Scaling Discovery Requires Forgetting</b>, Tan et al. <span class="g">Periodic total forgetting beating retained history.</span></li>
+        </ul></div>
+        <div><h4>Defining projects</h4><ul>
+          <li><span class="y">2026</span><b>Mnemos</b>, Riley-Coyote. <span class="g">Local-first memory in one SQLite file that survives uninstall.</span></li>
+          <li><span class="y">2026</span><b>Spaceship</b>, Chuanqi Sun. <span class="g">Realtime steering of generation: an interaction layer, not validity.</span></li>
+        </ul></div>
+        <div><h4>Defining products</h4><ul>
+          <li><span class="y">2026</span><b>Claude Code's memory practice</b>, Anthropic. <span class="g">A MEMORY.md index capped at 200 lines or 25 KB per session.</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </article>
+  </div>
+  <div class="now-rule"><span>Now · 2026</span></div>
+  <div class="work">
+    <h4>This page's work, with its labels on</h4>
+    <ul>
+      <li><b>Paper 2, "Where Should an Agent Reconstruct Operational State?"</b><span class="status">Unpublished revised manuscript</span><br><span class="g">An executable benchmark, a validity gate, and updater forensics. Headline numbers exploratory, confounds labelled.</span></li>
+      <li><b>CORVUS, "Successful but Inapplicable Memories in Tool-Using Support Agents"</b><span class="status">Bounded null</span><br><span class="g">Correct, successful, and wrong here. A bounded null, reported as one.</span></li>
+      <li><b>Post-training: train the updater not to drift</b><span class="status">Run 1 gate failed</span><br><span class="g">A small model trained to maintain state, tested against a predeclared gate it failed.</span></li>
+      <li><b>Jev against the trained helper</b><span class="status">Pinned, no results</span><br><span class="g">Experiment scoped November 25, 2026. Nothing claimed until it produces numbers.</span></li>
+    </ul>
+  </div>
+  <div class="tail"></div>
+  <div class="foot"><span>The eras · What Memory Keeps After the System Changes</span><span>Eras variant A · vertical, time-scaled</span></div>
+</div>
+</body>
+</html>

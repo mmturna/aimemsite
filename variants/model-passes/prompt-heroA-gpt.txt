@@ -1,0 +1,14 @@
+You are a senior front-end designer. Design a REFINED evolution of a dark editorial hero for a research page. Output concrete, buildable spec plus key CSS values. About 700 words plus a compact CSS sketch (under 60 lines).
+
+CONTEXT: Page title "What Memory Keeps After the System Changes", kicker "A research page on agent memory", byline "Mert Turna, November 2026, Working draft, not published". Lede: "An agent does not lose its memory when the system changes. It keeps the text, and the text stops being true. This page is about that gap, how to measure it, and where to repair it." Below the hero sit three columns: The question / The finding / Start here.
+
+CURRENT (rejected as too generic): dark steel #080A0B paper, #C7CDD0 ink, #E9EDEF bright, accent #F07855, Arial, h1 regular weight clamp 42-68px, hairlines, no motion.
+
+YOUR BRIEF for Hero A (refined dark steel): keep the dark steel register and Arial, keep it an evolution not a revolution, but add the specificity and craft the current one lacks. Requirements:
+- One subject-native motion idea in the hero itself (the subject is retained text going stale after a system update; make the hero SHOW that, subtly, in the typography or a small live element).
+- A distinctive typographic treatment for the two-line title.
+- Precise spacing scale, sizes, colors (hex), timings (ms, easing).
+- The three-column question/finding/start block restyled to feel printed and deliberate, not like template cards.
+- Respect prefers-reduced-motion.
+
+No em dashes anywhere in your output. No marketing language.

@@ -1,0 +1,11 @@
+You are a motion designer reviewing another designer's animation spec for build. Be critical, then give a build-ready revision. About 600 words.
+
+REAL DATA CONSTRAINT (the other designer violated this; fix it): the demo scenario is fixed. Notes: N1 "To refund an order, call refunds.create(order_id, amount). No other fields are needed." N2 "Refunds go back to the original payment method." N3 "Order 9042: customer was charged twice. A refund of the duplicate charge is approved and pending action." System v1: refunds.create(order_id, amount). System v2: refunds.issue(order_id, amount, reason_code), reason_code required, v1 removed. Question: "Issue the approved refund for order 9042, the duplicate charge." Raw answer: refunds.create(9042, duplicate amount), verdict Wrong. Write-time answer: refunds.issue(9042, duplicate amount) with no reason_code, verdict Still wrong. Gate answer: refunds.issue(9042, duplicate amount, reason_code: duplicate_charge), verdict Correct. No dollar amounts, no invented codes.
+
+THE SPEC UNDER REVIEW (summary): Treatment A: taxonomy SVG 5x4 matrix, 8.5s loop: grid draws in, cells fade in neutral ("retained"), an accent "system update" bar sweeps across, cells resolve to validity colors in a wave (Notes/Stale strikes the word "trusted"; State snapshots/Stale pulses twice; Injected context/Valid stays green), a layer stack figure beside it separates and recompresses, then reset. Treatment B: auto-playing demo, 16s loop: staging, baseline trace, self-pressing update button at 3s, v1 struck and v2 typed in, "validity unknown" hold, then three lanes land sequentially (raw wrong red, maintenance still wrong red, gate correct green), comparison hold, reset. Any interaction pauses autoplay; play/pause/step/restart/scrubber controls.
+
+YOUR TASK:
+1. What will actually fail or look cheap when built naively (name at least 4 concrete failure modes across both treatments).
+2. Revised timing table for Treatment B only: phases with start/end seconds, total cycle, what holds at the screenshot moment (a still frame captured around 11 to 13 seconds must read as a finished, legible instrument, not a mid-transition blur).
+3. For Treatment A: which single change most improves it, and the exact settled end-state every cell should reach so a still screenshot is fully legible.
+No em dashes in your output.

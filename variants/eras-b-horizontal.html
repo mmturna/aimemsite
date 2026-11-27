@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant B: Eras, horizontal strip</title>
+<style>
+:root{
+  --bg:#080A0B; --ink:#C7CDD0; --bright:#E9EDEF; --muted:#8D969C;
+  --accent:#F07855; --line:rgba(199,205,208,.28); --line-soft:rgba(199,205,208,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.variant-tag{position:fixed;top:14px;right:16px;z-index:50;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid #3A464C;padding:5px 9px;background:var(--bg)}
+.head{max-width:1240px;margin:0 auto;padding:52px 40px 0}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h2.title{font-size:34px;font-weight:400;letter-spacing:-.02em;color:var(--bright);margin:0 0 14px}
+.intro{font-size:16.5px;line-height:1.6;max-width:74ch;margin:0}
+.intro b{color:var(--bright);font-weight:400}
+</style>
+<style>
+.overview{max-width:1240px;margin:34px auto 0;padding:0 40px}
+.ov-box{position:relative;height:96px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ov-band{position:absolute;top:0;bottom:0;border-left:1px solid var(--line-soft);padding:10px 12px;overflow:hidden}
+.ov-band .n{font-size:20px;color:var(--bright);display:block}
+.ov-band .t{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px;line-height:1.3;max-width:16ch}
+.ov-band .y{position:absolute;top:12px;right:12px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ov-window{position:absolute;top:-1px;bottom:-1px;border:2px solid var(--accent);background:rgba(240,120,85,.10);pointer-events:none}
+.ov-note{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:9px}
+.strip-wrap{position:relative;margin-top:26px;border-top:1px solid var(--line)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.panel{flex:0 0 auto;scroll-snap-align:start;border-right:1px solid var(--line);padding:26px 34px 30px;position:relative}
+.panel .dates{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0}
+.panel h3{font-size:25px;font-weight:400;color:var(--bright);letter-spacing:-.015em;margin:8px 0 6px;line-height:1.15}
+.panel .what{font-size:14.5px;line-height:1.55;color:var(--ink);max-width:56ch;margin:0}
+.panel svg{display:block;margin-top:8px}
+</style>
+<style>
+.lists{display:none;grid-template-columns:3fr 2fr 2fr;gap:30px;margin-top:14px;border-top:1px solid var(--line-soft);padding-top:18px}
+.panel.open .lists{display:grid}
+.lists h4{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(199,205,208,.5);margin:0 0 11px;font-weight:400}
+.lists ul{list-style:none;margin:0;padding:0}
+.lists li{font-size:14px;line-height:1.45;margin-bottom:10px}
+.lists li .y{display:inline-block;min-width:38px;color:rgba(199,205,208,.55);font-variant-numeric:tabular-nums}
+.lists li b{color:var(--bright);font-weight:400}
+.lists li .g{color:var(--muted);font-size:13px}
+.lists li.none{color:rgba(199,205,208,.4)}
+.workbox{margin-top:16px;border:1px solid var(--line);padding:16px 18px}
+.workbox h4{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--bright);margin:0 0 12px;font-weight:400}
+.workbox ul{list-style:none;margin:0;padding:0}
+.workbox li{font-size:13.5px;line-height:1.5;margin-bottom:9px}
+.workbox li b{color:var(--bright);font-weight:400}
+.status{display:inline-block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);padding:1px 6px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.counter{position:absolute;right:40px;bottom:14px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.hint{max-width:1240px;margin:14px auto 0;padding:0 40px 46px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="variant-tag">Pair 2 · Eras B</div>
+<div class="head">
+  <p class="kicker">The eras</p>
+  <h2 class="title">How what an agent keeps has changed</h2>
+  <p class="intro">The whole arc on one axis, 2014 to now. <b>Pan across it.</b> Papers stand above the axis, projects sit below it, products land as filled marks: consumer arrival reads as punctuation. Click an era title to open its full lists.</p>
+</div>
+<div class="overview">
+  <div class="ov-box">
+    <div class="ov-band" style="left:0;width:37%"><span class="n">1</span><span class="t">Knowledge written by people</span><span class="y">2014</span></div>
+    <div class="ov-band" style="left:37%;width:22%"><span class="n">2</span><span class="t">Memory is the context window</span><span class="y">2020</span></div>
+    <div class="ov-band" style="left:59%;width:8%"><span class="n">3</span><span class="t">Agents keep notes</span><span class="y">2023</span></div>
+    <div class="ov-band" style="left:67%;width:17%"><span class="n">4</span><span class="t">Framework, then feature</span><span class="y">2024</span></div>
+    <div class="ov-band" style="left:84%;width:16%;background:linear-gradient(90deg,rgba(199,205,208,.06),rgba(199,205,208,0))"><span class="n">5</span><span class="t">Maintenance and validity</span><span class="y">now</span></div>
+    <div class="ov-window" style="left:66.4%;width:33.6%"></div>
+  </div>
+  <div class="ov-note"><span>The whole arc, 2014 to now. The outlined window is what the strip below is showing.</span><span>Drag the window, scroll the strip, or use arrow keys.</span></div>
+</div>
+<div class="strip-wrap">
+<div class="strip" id="strip">
+<section class="panel" style="width:60vw" data-era="1">
+  <p class="dates">Era 1 · To 2019</p>
+  <h3>Knowledge written by people</h3>
+  <p class="what">Retention lived outside any model, in knowledge bases people wrote and maintained. The era's research question: could a learned system use an external memory at all?</p>
+  <svg viewBox="0 0 760 300" width="100%" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <line x1="0" y1="180" x2="760" y2="180" stroke="rgba(199,205,208,.5)" stroke-width="1"/>
+    <line x1="120" y1="166" x2="120" y2="194" stroke="#C7CDD0" stroke-width="1"/><text x="120" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2014</text>
+    <line x1="180" y1="70" x2="180" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="180" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="180" y="58" font-size="13" fill="#E9EDEF" text-anchor="middle">Memory Networks</text>
+    <line x1="330" y1="105" x2="330" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="330" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="330" y="93" font-size="13" fill="#E9EDEF" text-anchor="middle">Neural Turing Machines</text>
+    <circle cx="255" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="255" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Hand-built knowledge bases (category)</text>
+    <text x="255" y="262" font-size="12" fill="rgba(199,205,208,.4)" text-anchor="middle">products: none defining</text>
+    <text x="8" y="60" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PAPERS</text>
+    <text x="8" y="220" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PROJECTS</text>
+    <text x="8" y="262" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PRODUCTS</text>
+  </svg>
+  <div class="lists">
+    <div><h4>Papers</h4><ul>
+      <li><span class="y">2014</span><b>Memory Networks</b>. <span class="g">A long-term memory component the model learns to read and write.</span></li>
+      <li><span class="y">2014</span><b>Neural Turing Machines</b>. <span class="g">External memory through attentional processes.</span></li>
+    </ul></div>
+    <div><h4>Projects</h4><ul>
+      <li><b>Hand-built knowledge bases</b>. <span class="g">Curated rows and rules, as a category.</span></li>
+    </ul></div>
+    <div><h4>Products</h4><ul><li class="none">None defining.</li></ul></div>
+  </div>
+</section>
+<section class="panel" style="width:52vw" data-era="2">
+  <p class="dates">Era 2 · 2020-2022</p>
+  <h3>Memory is the context window</h3>
+  <p class="what">The prompt was the only memory. Retrieval was the first bridge back, and ChatGPT made the pattern a mass product whose memory ended with the conversation.</p>
+  <svg viewBox="0 0 660 300" width="100%" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <line x1="0" y1="180" x2="660" y2="180" stroke="rgba(199,205,208,.5)"/>
+    <line x1="90" y1="166" x2="90" y2="194" stroke="#C7CDD0"/><text x="90" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2020</text>
+    <line x1="560" y1="166" x2="560" y2="194" stroke="#C7CDD0"/><text x="560" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2022</text>
+    <line x1="170" y1="70" x2="170" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="170" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="170" y="58" font-size="13" fill="#E9EDEF" text-anchor="middle">GPT-3, Few-Shot Learners</text>
+    <line x1="330" y1="105" x2="330" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="330" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="330" y="93" font-size="13" fill="#E9EDEF" text-anchor="middle">RAG</text>
+    <circle cx="470" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="470" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">LangChain</text>
+    <rect x="556" y="250" width="8" height="8" fill="#F07855"/><text x="560" y="282" font-size="12" fill="#C7CDD0" text-anchor="middle">ChatGPT, Nov 2022</text>
+    <text x="8" y="60" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PAPERS</text>
+    <text x="8" y="220" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PROJECTS</text>
+    <text x="8" y="262" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PRODUCTS</text>
+  </svg>
+  <div class="lists">
+    <div><h4>Papers</h4><ul>
+      <li><span class="y">2020</span><b>Language Models are Few-Shot Learners</b>. <span class="g">The context window becomes the memory.</span></li>
+      <li><span class="y">2020</span><b>Retrieval-Augmented Generation</b>. <span class="g">Model coupled to an external document index.</span></li>
+    </ul></div>
+    <div><h4>Projects</h4><ul><li><span class="y">2022</span><b>LangChain</b>. <span class="g">Retrieval pipelines as standard practice.</span></li></ul></div>
+    <div><h4>Products</h4><ul><li><span class="y">2022</span><b>ChatGPT</b>. <span class="g">Shipped November 30, 2022.</span></li></ul></div>
+  </div>
+</section>
+<section class="panel" style="width:46vw" data-era="3">
+  <p class="dates">Era 3 · 2023</p>
+  <h3>Agents start keeping their own notes</h3>
+  <p class="what">The agent became the writer: experience records, reflections, episodic buffers, skill libraries. Three papers land in a single year, and the stems crowd.</p>
+  <svg viewBox="0 0 580 300" width="100%" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <line x1="0" y1="180" x2="580" y2="180" stroke="rgba(199,205,208,.5)"/>
+    <line x1="290" y1="166" x2="290" y2="194" stroke="#C7CDD0"/><text x="290" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2023</text>
+    <line x1="215" y1="66" x2="215" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="215" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="205" y="54" font-size="13" fill="#E9EDEF" text-anchor="end">Reflexion, Mar</text>
+    <line x1="290" y1="100" x2="290" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="290" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="290" y="88" font-size="13" fill="#E9EDEF" text-anchor="middle">Generative Agents, Apr</text>
+    <line x1="365" y1="66" x2="365" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="365" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="375" y="54" font-size="13" fill="#E9EDEF">Voyager, May</text>
+    <circle cx="290" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="290" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Generative Agents code, Jul</text>
+    <rect x="426" y="250" width="8" height="8" fill="#F07855"/><text x="430" y="282" font-size="12" fill="#C7CDD0" text-anchor="middle">Custom instructions, Jul</text>
+    <text x="8" y="60" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PAPERS</text>
+    <text x="8" y="220" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PROJECTS</text>
+    <text x="8" y="262" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PRODUCTS</text>
+  </svg>
+  <div class="lists">
+    <div><h4>Papers</h4><ul>
+      <li><span class="y">2023</span><b>Generative Agents</b>. <span class="g">Experience records synthesised into reflections.</span></li>
+      <li><span class="y">2023</span><b>Reflexion</b>. <span class="g">Verbal feedback in an episodic buffer.</span></li>
+      <li><span class="y">2023</span><b>Voyager</b>. <span class="g">A skill library as procedural memory.</span></li>
+    </ul></div>
+    <div><h4>Projects</h4><ul><li><span class="y">2023</span><b>Generative Agents, authors' code</b>.</li></ul></div>
+    <div><h4>Products</h4><ul><li><span class="y">2023</span><b>Custom instructions for ChatGPT</b>. <span class="g">July 20, 2023.</span></li></ul></div>
+  </div>
+</section>
+<section class="panel" style="width:82vw" data-era="4">
+  <p class="dates">Era 4 · 2023-2025</p>
+  <h3>Memory becomes a framework, then a feature</h3>
+  <p class="what">Memory became a managed store with write-time decisions, validity windows in the data model, and benchmarks. Then it became a consumer feature. Five papers spread across three years: the widest panel on the strip.</p>
+  <svg viewBox="0 0 1080 300" width="100%" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <line x1="0" y1="180" x2="1080" y2="180" stroke="rgba(199,205,208,.5)"/>
+    <line x1="120" y1="166" x2="120" y2="194" stroke="#C7CDD0"/><text x="120" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2023</text>
+    <line x1="480" y1="166" x2="480" y2="194" stroke="#C7CDD0"/><text x="480" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2024</text>
+    <line x1="840" y1="166" x2="840" y2="194" stroke="#C7CDD0"/><text x="840" y="292" font-size="11" fill="#8D969C" text-anchor="middle">2025</text>
+    <line x1="150" y1="66" x2="150" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="150" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="150" y="54" font-size="13" fill="#E9EDEF" text-anchor="middle">MemGPT, Oct 2023</text>
+    <line x1="430" y1="100" x2="430" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="430" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="430" y="88" font-size="13" fill="#E9EDEF" text-anchor="middle">LoCoMo, Feb 2024</text>
+    <line x1="760" y1="66" x2="760" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="760" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="760" y="54" font-size="13" fill="#E9EDEF" text-anchor="middle">LongMemEval, 2025</text>
+    <line x1="880" y1="100" x2="880" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="880" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="880" y="88" font-size="13" fill="#E9EDEF" text-anchor="middle">Mem0, Apr 2025</text>
+    <line x1="990" y1="66" x2="990" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="990" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="990" y="54" font-size="13" fill="#E9EDEF" text-anchor="middle">Zep, Jan 2025</text>
+    <circle cx="180" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="180" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Letta</text>
+    <circle cx="330" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="330" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Mem0</text>
+    <circle cx="620" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="620" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Graphiti, Aug 2024</text>
+    <rect x="476" y="250" width="8" height="8" fill="#F07855"/><text x="480" y="282" font-size="12" fill="#C7CDD0" text-anchor="middle">Memory for ChatGPT, Feb 2024</text>
+    <text x="8" y="60" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PAPERS</text>
+    <text x="8" y="220" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PROJECTS</text>
+    <text x="8" y="262" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PRODUCTS</text>
+  </svg>
+  <div class="lists">
+    <div><h4>Papers</h4><ul>
+      <li><span class="y">2023</span><b>MemGPT</b>. <span class="g">Memory tiers managed by the model.</span></li>
+      <li><span class="y">2024</span><b>LoCoMo</b>. <span class="g">Very long-term conversational memory benchmark.</span></li>
+      <li><span class="y">2025</span><b>LongMemEval</b>. <span class="g">Knowledge-update slice, Section 8.1 of the page.</span></li>
+      <li><span class="y">2025</span><b>Mem0</b>. <span class="g">Write-time add, update, delete.</span></li>
+      <li><span class="y">2025</span><b>Zep</b>. <span class="g">Bi-temporal validity windows.</span></li>
+    </ul></div>
+    <div><h4>Projects</h4><ul>
+      <li><span class="y">2023</span><b>Letta</b>. <span class="g">The MemGPT codebase.</span></li>
+      <li><span class="y">2023</span><b>Mem0</b>.</li>
+      <li><span class="y">2024</span><b>Graphiti</b>.</li>
+    </ul></div>
+    <div><h4>Products</h4><ul><li><span class="y">2024</span><b>Memory for ChatGPT</b>. <span class="g">Announced February 13, 2024.</span></li></ul></div>
+  </div>
+</section>
+<section class="panel open" style="width:94vw" data-era="5">
+  <p class="dates">Era 5 · 2025-now</p>
+  <h3>Maintenance and validity</h3>
+  <p class="what">The failures relocated: stale but plausible, correct but inapplicable, maintained by fallible updaters. The era's machinery is checking machinery. This era has no closing tick: past the now line, the axis dashes and fades, and the author's own work sits in the space where the future would be.</p>
+  <svg viewBox="0 0 1180 300" width="100%" font-family="Arial, Helvetica, sans-serif" aria-hidden="true">
+    <defs><linearGradient id="fadeAxis" x1="0" x2="1"><stop offset="0" stop-color="#F07855" stop-opacity=".85"/><stop offset="1" stop-color="#F07855" stop-opacity="0"/></linearGradient></defs>
+    <line x1="0" y1="180" x2="400" y2="180" stroke="rgba(199,205,208,.5)"/>
+    <line x1="400" y1="180" x2="1180" y2="180" stroke="url(#fadeAxis)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <line x1="400" y1="10" x2="400" y2="290" stroke="#F07855" stroke-width="1.5"/>
+    <text x="400" y="26" font-size="12" fill="#F07855" text-anchor="middle" letter-spacing="2">NOW · 2026</text>
+    <line x1="130" y1="66" x2="130" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="130" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="130" y="54" font-size="13" fill="#E9EDEF" text-anchor="middle">Anthropic, components of agent memory</text>
+    <line x1="255" y1="104" x2="255" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="255" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="255" y="92" font-size="13" fill="#E9EDEF" text-anchor="middle">Jev-Mem, Sep 2026</text>
+    <line x1="345" y1="140" x2="345" y2="180" stroke="rgba(199,205,208,.45)"/><circle cx="345" cy="180" r="3" fill="#080A0B" stroke="#C7CDD0"/><text x="345" y="128" font-size="13" fill="#E9EDEF" text-anchor="middle">Forgetting, Oct 2026</text>
+    <circle cx="180" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="180" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Mnemos</text>
+    <circle cx="300" cy="216" r="3.5" fill="#080A0B" stroke="#C7CDD0"/><text x="300" y="238" font-size="12" fill="#C7CDD0" text-anchor="middle">Spaceship</text>
+    <rect x="196" y="250" width="8" height="8" fill="#F07855"/><text x="200" y="282" font-size="12" fill="#C7CDD0" text-anchor="middle">Claude Code memory practice</text>
+    <text x="790" y="150" font-size="13" fill="rgba(240,120,85,.75)" text-anchor="middle">the axis does not close</text>
+    <text x="8" y="168" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PAPERS</text>
+    <text x="8" y="220" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PROJECTS</text>
+    <text x="8" y="262" font-size="10.5" fill="#8D969C" letter-spacing="1.5">PRODUCTS</text>
+  </svg>
+  <div style="display:flex;gap:34px;align-items:flex-start">
+    <div class="lists" style="flex:1;margin-top:0;border-top:0;padding-top:0">
+      <div><h4>Papers and reports</h4><ul>
+        <li><span class="y">2026</span><b>The components of agent memory</b>, Anthropic. <span class="g">Engineering report, Nov 6, 2026.</span></li>
+        <li><span class="y">2026</span><b>Jev-Mem</b>. <span class="g">Typed classifier as control plane.</span></li>
+        <li><span class="y">2026</span><b>Scaling Discovery Requires Forgetting</b>. <span class="g">Forgetting beating retained history.</span></li>
+      </ul></div>
+      <div><h4>Projects</h4><ul>
+        <li><span class="y">2026</span><b>Mnemos</b>. <span class="g">One SQLite file, survives uninstall.</span></li>
+        <li><span class="y">2026</span><b>Spaceship</b>. <span class="g">Realtime steering layer.</span></li>
+      </ul></div>
+      <div><h4>Products</h4><ul><li><span class="y">2026</span><b>Claude Code memory practice</b>. <span class="g">MEMORY.md, 200 lines or 25 KB.</span></li></ul></div>
+    </div>
+    <div class="workbox" style="width:400px;flex:0 0 auto;margin-top:0">
+      <h4>This page's work, with its labels on</h4>
+      <ul>
+        <li><b>Paper 2</b>, "Where Should an Agent Reconstruct Operational State?"<span class="status">Unpublished revised manuscript</span></li>
+        <li><b>CORVUS</b>, "Successful but Inapplicable Memories"<span class="status">Bounded null</span></li>
+        <li><b>Post-training</b>: train the updater not to drift<span class="status">Run 1 gate failed</span></li>
+        <li><b>Jev against the trained helper</b><span class="status">Pinned, no results</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+<div class="counter" id="counter">5 / 5</div>
+</div>
+<div class="hint"><span>Strip state on load: Era 5 open, Era 4 peeking at the left edge.</span><span>Eras variant B · horizontal strip</span></div>
+<script>
+(function(){
+  var strip=document.getElementById('strip');
+  var panels=Array.prototype.slice.call(strip.querySelectorAll('.panel'));
+  var counter=document.getElementById('counter');
+  panels.forEach(function(p){
+    p.querySelector('h3').style.cursor='pointer';
+    p.querySelector('h3').addEventListener('click',function(){
+      panels.forEach(function(q){ if(q!==p) q.classList.remove('open'); });
+      p.classList.toggle('open');
+    });
+  });
+  function current(){
+    var sl=strip.scrollLeft, best=1, bestDist=1e18;
+    panels.forEach(function(p,i){ var d=Math.abs(p.offsetLeft-sl); if(d<bestDist){bestDist=d;best=i+1;} });
+    counter.textContent=best+' / 5';
+  }
+  strip.addEventListener('scroll',function(){ window.requestAnimationFrame(current); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') strip.scrollBy({left:window.innerWidth*0.6,behavior:'smooth'});
+    if(e.key==='ArrowLeft') strip.scrollBy({left:-window.innerWidth*0.6,behavior:'smooth'});
+  });
+  // Presentation state: Era 5 in frame, a 10vw peek of Era 4 at the left edge.
+  var era5=panels[4];
+  strip.scrollLeft = era5.offsetLeft - window.innerWidth*0.06;
+  current();
+})();
+</script>
+</body>
+</html>

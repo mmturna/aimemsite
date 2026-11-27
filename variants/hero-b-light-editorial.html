@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant B: Hero, light editorial</title>
+<style>
+:root{
+  --ground:#F6F3EC; --ink:#141310; --second:#3E3B35; --muted:#6E6A61;
+  --rule:#D8D2C4; --rule2:#B9B2A2; --accent:#8A3B2E;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.variant-tag{position:fixed;top:14px;right:16px;z-index:50;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--rule2);padding:5px 9px;background:var(--ground)}
+.page{max-width:1120px;margin:0 auto;padding:44px 40px 60px}
+.run{display:flex;justify-content:space-between;gap:24px;padding-bottom:11px;border-bottom:2px solid var(--ink);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--second)}
+.run .r{text-align:right;font-variant-numeric:tabular-nums}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:52px;padding-top:40px}
+.kicker{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 20px;font-weight:700}
+h1{margin:0;font-size:51px;line-height:1.0;letter-spacing:-.028em;font-weight:700;max-width:15.5ch}
+h1 .thin{font-weight:400}
+</style>
+<style>
+.meta{border-left:1px solid var(--rule2);padding-left:20px;font-size:12.5px;line-height:1.5;color:var(--second)}
+.meta .row{margin-bottom:13px}
+.meta b{display:block;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+.meta .stale{color:var(--accent);font-weight:700}
+.lede{font-size:20.5px;line-height:1.5;color:var(--ink);max-width:62ch;margin:38px 0 0}
+.lede .u{border-bottom:1px solid var(--rule2)}
+.abstract{margin-top:34px;padding-left:20px;border-left:3px solid var(--accent);max-width:760px}
+.abstract .lab{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-bottom:9px}
+.abstract p{margin:0;font-size:20px;line-height:1.42}
+.abstract p b{font-weight:700}
+.contents{margin-top:44px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule2);padding:18px 0 20px;display:grid;grid-template-columns:230px 1fr;gap:36px}
+.contents .ct{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding-top:4px}
+.crow{display:flex;align-items:baseline;gap:12px;font-size:14.5px;line-height:2.05;color:var(--second)}
+.crow .no{font-variant-numeric:tabular-nums;color:var(--muted);min-width:2.6ch}
+.crow .dots{flex:1;border-bottom:1px dotted #A39C8B;transform:translateY(-4px)}
+.crow .pg{font-variant-numeric:tabular-nums;color:var(--muted)}
+</style>
+<style>
+.sections{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}
+.sec{border-top:1px solid var(--rule2);padding-top:15px}
+.sec .num{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.1em}
+.sec h2{margin:9px 0 9px;font-size:19px;line-height:1.18;font-weight:700}
+.sec p{margin:0;font-size:14.5px;line-height:1.58;color:var(--second)}
+.foot{margin-top:44px;padding-top:13px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="variant-tag">Pair 1 · Hero B</div>
+<div class="page">
+  <div class="run">
+    <span>Mert Turna · Agent Memory</span>
+    <span class="r">November 2026 · Version 4 · Rechecked Nov 26, 2026</span>
+  </div>
+  <div class="head">
+    <div>
+      <p class="kicker">A research page on agent memory</p>
+      <h1>What Memory Keeps <span class="thin">After the System Changes</span></h1>
+    </div>
+    <div class="meta">
+      <div class="row"><b>Author</b>Mert Turna</div>
+      <div class="row"><b>Date</b>November 2026</div>
+      <div class="row"><b>Status</b>Working draft, not published</div>
+      <div class="row"><b>Written against</b>Payments API v1 · Policy set of Nov 10</div>
+      <div class="row"><b>Running on</b>Payments API v2 · Policy set of Nov 25</div>
+      <div class="row"><b>Rechecked</b>Nov 26, 2026. Text retained, validity reopened.</div>
+      <div class="row"><b>Retained text</b>Unchanged &nbsp;·&nbsp; <b style="display:inline;color:var(--muted)">Status</b> <span class="stale">Stale</span></div>
+    </div>
+  </div>
+  <p class="lede">An agent does not lose its memory when the system changes. It keeps the text, and <span class="u">the text stops being true</span>. This page is about that gap, how to measure it, and where to repair it.</p>
+
+  <div class="abstract">
+    <span class="lab">Abstract</span>
+    <p>Thesis of this page, in one line: <b>after an update, retention is automatic and validity is not.</b> Everything below is evidence, machinery, and open questions around that gap.</p>
+  </div>
+
+  <div class="contents">
+    <div class="ct">How this page is organised</div>
+    <div>
+      <div class="crow"><span class="no">&sect;</span><span>The demo: see it happen</span><span class="dots"></span><span class="pg">toy illustration</span></div>
+      <div class="crow"><span class="no">1</span><span>The ground rule: memory is a prediction, written in text</span><span class="dots"></span><span class="pg">definition</span></div>
+      <div class="crow"><span class="no">2</span><span>What survives: five forms of retention, before and today</span><span class="dots"></span><span class="pg">survey</span></div>
+      <div class="crow"><span class="no">3</span><span>The four fates: a taxonomy of retained text after an update</span><span class="dots"></span><span class="pg">framework</span></div>
+      <div class="crow"><span class="no">5</span><span>Paper 2: a benchmark, a validity gate, updater forensics</span><span class="dots"></span><span class="pg">unpublished ms.</span></div>
+      <div class="crow"><span class="no">10</span><span>Sources and status</span><span class="dots"></span><span class="pg">labels</span></div>
+    </div>
+  </div>
+
+  <div class="sections">
+    <div class="sec">
+      <span class="num">01</span>
+      <h2>The question</h2>
+      <p>After an update to a fact, a policy, a tool, or the model itself, what does the retained text still get right, what does it get plausibly wrong, and what must be rebuilt before the agent acts?</p>
+    </div>
+    <div class="sec">
+      <span class="num">02</span>
+      <h2>The finding</h2>
+      <p>Retention is automatic. Validity is not. Every system studied here keeps the words perfectly and validates them only when a separate process does that work.</p>
+    </div>
+    <div class="sec">
+      <span class="num">03</span>
+      <h2>Start here</h2>
+      <p>Run the toy demo below, read the retention by validity matrix, then check any claim against the sources and status labels.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>What Memory Keeps After the System Changes</span>
+    <span>Version 4 · Written against v1 · Running on v2</span>
+    <span>Hero variant B · light editorial</span>
+  </div>
+</div>
+</body>
+</html>

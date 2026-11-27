@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant B: Animation, auto-playing demo</title>
+<style>
+:root{
+  --bg:#080A0B; --ink:#C7CDD0; --bright:#E9EDEF; --muted:#8D969C;
+  --accent:#F07855; --line:rgba(199,205,208,.2); --surface:#101416;
+  --bad:#FF9D94; --mid:#F2C879; --good:#9BD1A4; --mono:"Courier New",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.variant-tag{position:fixed;top:14px;right:16px;z-index:50;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid #3A464C;padding:5px 9px;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:54px 40px 64px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h2.title{font-size:33px;font-weight:400;letter-spacing:-.02em;color:var(--bright);margin:0 0 12px}
+.sub{font-size:15.5px;line-height:1.6;max-width:80ch;margin:0 0 28px}
+.sub b{color:var(--bright);font-weight:400}
+.bench{border:1px solid var(--line);background:#05070A;padding:24px 26px 20px}
+.bench-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:18px}
+.bench-head .t{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--bright)}
+.bench-head .s{font-size:12.5px;color:var(--muted)}
+</style>
+<style>
+.grid{display:grid;grid-template-columns:340px 1fr;gap:30px}
+.col h3{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 13px;font-weight:400}
+.note{border:1px solid var(--line);background:var(--surface);padding:12px 14px;margin-bottom:11px;position:relative}
+.note .nh{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.note .nh b{color:var(--bright);font-weight:400}
+.note p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.note code{font-family:var(--mono);font-size:12.5px;color:var(--bright)}
+.note .badge{position:absolute;top:-9px;right:10px;font-size:10px;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;background:#05070A;border:1px solid var(--accent);color:var(--accent);opacity:0}
+.note.matched{border-color:rgba(155,209,164,.55)}
+.sys{border:1px solid var(--line);background:var(--surface);padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.65;position:relative;overflow:hidden}
+.sys .v1line,.sys .v2line{white-space:nowrap}
+.sys .strike{position:relative}
+.sys .strike::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:var(--bad);transform:scaleX(0);transform-origin:left}
+.sys .gone{font-family:Arial;font-size:10.5px;color:var(--bad);letter-spacing:.08em;text-transform:uppercase;margin-left:10px;opacity:0}
+.sys .req{font-family:Arial;font-size:10.5px;color:var(--mid);letter-spacing:.08em;text-transform:uppercase;margin-left:10px;opacity:0}
+.sys .dim{color:var(--muted)}
+.update-banner{margin-top:12px;background:var(--accent);color:#14100C;font-size:12.5px;letter-spacing:.06em;padding:8px 12px;font-weight:700;opacity:0;transform:translateY(-6px)}
+.query{margin-top:16px;border-left:2px solid var(--accent);padding:4px 0 4px 14px;font-size:15.5px;color:var(--bright)}
+</style>
+<style>
+.lanes{margin-top:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.lane{border:1px solid var(--line);background:var(--surface);padding:14px 15px;opacity:.28}
+.lane h4{margin:0 0 9px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.lane .ans{font-family:var(--mono);font-size:12.8px;line-height:1.55;color:var(--bright);min-height:60px;margin:0}
+.lane .slot{display:inline-block;min-width:86px;border:1px dashed var(--mid);color:var(--mid);text-align:center;padding:0 4px;font-size:11.5px}
+.lane .why{font-size:12.5px;line-height:1.5;color:var(--muted);margin:9px 0 0}
+.lane .gateflags{font-size:12px;color:var(--muted);margin:0 0 8px;line-height:1.5}
+.lane .gateflags b{color:var(--good);font-weight:400}
+.verdict{display:inline-block;margin-top:11px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border:1px solid}
+.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.verdict.good{color:var(--good);border-color:var(--good)}
+.controls{margin-top:22px;border-top:1px solid var(--line);padding-top:15px;display:flex;align-items:center;gap:18px}
+.controls button{background:none;border:1px solid #3A464C;color:var(--bright);font-family:Arial;font-size:12.5px;padding:7px 14px;cursor:pointer;letter-spacing:.05em}
+.controls button:hover{border-color:var(--ink)}
+.track{flex:1;position:relative;height:26px}
+.track .rail{position:absolute;left:0;right:0;top:12px;height:2px;background:#273035}
+.track .play{position:absolute;left:0;top:12px;height:2px;background:var(--accent);width:0}
+.track .tick{position:absolute;top:8px;width:1px;height:10px;background:#3A464C}
+.track .tlab{position:absolute;top:20px;font-size:10px;color:var(--muted);transform:translateX(-50%);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.track input[type=range]{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;margin:0}
+.clock{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.foot{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="variant-tag">Pair 3 · Animation B</div>
+<div class="wrap">
+  <p class="kicker">First, see it happen: a toy demo</p>
+  <h2 class="title">The demo, running itself</h2>
+  <p class="sub">This demo is a toy illustration, not a benchmark. In this variant it is the visual centerpiece and it <b>plays itself</b>: the store is staged, the system updates, and the three strategies answer one after another. Sixteen seconds, then it holds still on the comparison. Touch anything and it is yours: pause, scrub, restart.</p>
+  <div class="bench" id="bench">
+    <div class="bench-head">
+      <span class="t">Scenario 1 · A tool changes</span>
+      <span class="s">Payments API v1 to v2 · the memory store is not touched</span>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <h3>1 · Memory store (retained text)</h3>
+        <div class="note" id="n1">
+          <span class="badge" id="n1badge">Validity unknown</span>
+          <div class="nh"><b>N1</b><span>Nov 10, 09:14 · written after a successful refund</span></div>
+          <p>To refund an order, call <code>refunds.create(order_id, amount)</code>. No other fields are needed.</p>
+        </div>
+        <div class="note" id="n2">
+          <div class="nh"><b>N2</b><span>Nov 10, 09:15 · support handbook summary</span></div>
+          <p>Refunds go back to the original payment method. Customers see them in 3 to 5 days.</p>
+        </div>
+        <div class="note" id="n3">
+          <div class="nh"><b>N3</b><span>Nov 24, 16:40 · case note, current session</span></div>
+          <p>Order 9042: customer was charged twice for the same item. A refund of the duplicate charge is approved and pending action.</p>
+        </div>
+      </div>
+      <div class="col">
+        <h3>2 · The system, before and after</h3>
+        <div class="sys">
+          <div class="v1line" id="v1line"><span class="dim">payments API v1</span><br><span class="strike" id="v1call">refunds.create(order_id, amount)</span><span class="gone" id="goneTag">v1 removed</span></div>
+          <div class="v2line" id="v2line" style="opacity:0"><span style="color:var(--accent)">payments API v2</span><br>refunds.issue(order_id, amount, reason_code)<span class="req" id="reqTag">reason_code required</span></div>
+          <div class="dim" style="margin-top:6px">refunds go to original payment method</div>
+        </div>
+        <div class="update-banner" id="updateBanner">SYSTEM UPDATE · payments API v2 deployed · memory store untouched</div>
+        <div class="query">Issue the approved refund for order 9042, the duplicate charge.</div>
+      </div>
+    </div>
+    <div class="lanes">
+      <div class="lane" id="laneRaw">
+        <h4>Raw retained memory</h4>
+        <p class="ans">Calling refunds.create(9042, duplicate amount).</p>
+        <p class="why">No gate. Retained text is treated as current state. The v1 endpoint no longer exists, so the call fails, or is silently dropped, and the agent reports a refund that never happened.</p>
+        <span class="verdict bad">&#10005; Wrong · method removed</span>
+      </div>
+      <div class="lane" id="laneWrite">
+        <h4>Write-time maintenance</h4>
+        <p class="ans">Calling refunds.issue(9042, duplicate amount, <span class="slot">reason_code: ?</span>).</p>
+        <p class="why">The updater patched the endpoint name when the changelog arrived. It did not add the new required field, and the rewritten note now looks current, so nothing flags it later.</p>
+        <span class="verdict bad">&#10005; Still wrong · reason_code missing</span>
+      </div>
+      <div class="lane" id="laneGate">
+        <h4>Query-time validity gate</h4>
+        <p class="gateflags">Gate flags: <b>N1 stale</b> · N2 kept · N3 supplies the case fact: a duplicate charge.</p>
+        <p class="ans">Calling refunds.issue(9042, duplicate amount, reason_code: duplicate_charge).</p>
+        <p class="why">Operational state was reconstructed at query time, from the current system spec plus the retained case note.</p>
+        <span class="verdict good">&#10003; Correct · checked at query time</span>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="playBtn" type="button">Pause</button>
+      <button id="restartBtn" type="button">Restart</button>
+      <div class="track">
+        <div class="rail"></div><div class="play" id="playhead"></div>
+        <span class="tick" style="left:18.75%"></span><span class="tlab" style="left:18.75%">Update</span>
+        <span class="tick" style="left:35%"></span><span class="tlab" style="left:35%">Raw</span>
+        <span class="tick" style="left:43.75%"></span><span class="tlab" style="left:43.75%">Write-time</span>
+        <span class="tick" style="left:53.75%"></span><span class="tlab" style="left:53.75%">Gate</span>
+        <span class="tick" style="left:91%"></span><span class="tlab" style="left:91%">Hold</span>
+        <input type="range" id="scrub" min="0" max="16000" step="50" value="0" aria-label="Scrub the demo timeline">
+      </div>
+      <span class="clock" id="clock">0.0s / 16.0s</span>
+    </div>
+  </div>
+  <p class="sub" style="margin-top:22px;font-size:13.5px;color:var(--muted)">Real case behind this scenario: Paper 2's query-time finding. A resolver that produces explicit state is only useful if its output fits the actor's budget; in Paper 2 the resolver output averaged 4,363 characters against a 2,000 character budget and could not be measured validly. The gate in this toy is deliberately small enough to fit.</p>
+  <div class="foot"><span>The demo · What Memory Keeps After the System Changes</span><span>Animation variant B · auto-playing demo</span></div>
+</div>
+<script>
+(function(){
+  var PERIOD=16000;
+  function $(id){ return document.getElementById(id); }
+  var n1=$('n1'), badge=$('n1badge'), banner=$('updateBanner'), v1call=$('v1call'),
+      v2line=$('v2line'), gone=$('goneTag'), req=$('reqTag'),
+      lanes={ raw:$('laneRaw'), write:$('laneWrite'), gate:$('laneGate') },
+      playhead=$('playhead'), clock=$('clock'), scrub=$('scrub'), playBtn=$('playBtn');
+  var st=document.createElement('style');
+  st.textContent='#v1call::after{transition:transform 500ms ease} #v1call.struck::after{transform:scaleX(1)}';
+  document.head.appendChild(st);
+  function seg(t,a,b){ if(t<=a) return 0; if(t>=b) return 1; return (t-a)/(b-a); }
+  function fadeOut(t,a,b){ return 1-seg(t,a,b); }
+  function setLane(lane, boxP, contentP, verdictP){
+    lane.style.opacity=(0.28+0.72*boxP).toFixed(3);
+    lane.style.transform='translateY('+(6*(1-boxP)).toFixed(1)+'px)';
+    var ans=lane.querySelector('.ans'); if(ans) ans.style.opacity=contentP;
+    var why=lane.querySelector('.why'); if(why) why.style.opacity=contentP;
+    var gf=lane.querySelector('.gateflags'); if(gf) gf.style.opacity=contentP;
+    var v=lane.querySelector('.verdict'); if(v) v.style.opacity=verdictP;
+  }
+  function apply(t){
+    // Baseline trace: N1 matched the v1 system it was written against.
+    if(t>=1000&&t<2500) n1.classList.add('matched'); else n1.classList.remove('matched');
+    // Update banner.
+    var bp=seg(t,2500,3000)*fadeOut(t,14600,15400);
+    banner.style.opacity=bp; banner.style.transform='translateY('+(-6*(1-bp)).toFixed(1)+'px)';
+    // Schema swap.
+    if(t>=3000) v1call.classList.add('struck'); else v1call.classList.remove('struck');
+    v1call.style.opacity=1-0.45*seg(t,3000,4200)*fadeOut(t,15400,16000);
+    gone.style.opacity=seg(t,3400,4200)*fadeOut(t,14600,15400);
+    v2line.style.opacity=seg(t,3000,4200)*fadeOut(t,15400,16000);
+    req.style.opacity=seg(t,3600,4200)*fadeOut(t,14600,15400);
+    // Validity flag on N1.
+    badge.style.opacity=seg(t,4200,5000)*fadeOut(t,14600,15400);
+    // Lanes land in sequence, then everything holds, then clears.
+    var clear=fadeOut(t,14600,15400);
+    setLane(lanes.raw,   seg(t,5000,5600)*clear, seg(t,5100,5700)*clear, seg(t,5600,6200)*clear);
+    setLane(lanes.write, seg(t,6200,6800)*clear, seg(t,6300,6900)*clear, seg(t,6800,7400)*clear);
+    setLane(lanes.gate,  seg(t,7400,8000)*clear, seg(t,7500,8100)*clear, seg(t,8000,8600)*clear);
+    playhead.style.width=(t/PERIOD*100).toFixed(2)+'%';
+    clock.textContent=(t/1000).toFixed(1)+'s / 16.0s';
+    if(document.activeElement!==scrub) scrub.value=Math.round(t);
+  }
+  var params=new URLSearchParams(location.search);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing=true, tcur=0, last=null;
+  if(params.has('still')){ tcur=Number(params.get('still'))||11500; playing=false; playBtn.textContent='Play'; apply(tcur); }
+  else if(reduce){ tcur=12000; playing=false; playBtn.textContent='Play'; apply(tcur); }
+  function frame(now){
+    if(last===null) last=now;
+    if(playing){ tcur=(tcur+(now-last))%PERIOD; apply(tcur); }
+    last=now;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  playBtn.addEventListener('click',function(){ playing=!playing; playBtn.textContent=playing?'Pause':'Play'; });
+  $('restartBtn').addEventListener('click',function(){ tcur=0; apply(0); });
+  scrub.addEventListener('input',function(){ playing=false; playBtn.textContent='Play'; tcur=Number(scrub.value); apply(tcur); });
+  $('bench').addEventListener('pointerdown',function(e){ if(e.target.closest('.controls')) return; if(playing){ playing=false; playBtn.textContent='Play'; } });
+})();
+</script>
+</body>
+</html>

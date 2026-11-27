@@ -1,0 +1,12 @@
+You are a senior print-minded web designer. Design a LIGHT editorial hero for a research page, in the register of a polished white paper (think a dense Oct 2026 white paper, "Robotics and Embodied Intelligence" by Kamali and Poole: white paper, anchoring quote, numbered sections, how-it-was-before / how-it-is-today structure, inline source URLs, print discipline). Output a concrete buildable spec plus a compact CSS sketch (under 60 lines). About 700 words.
+
+PAGE: "What Memory Keeps After the System Changes", a research page on agent memory by Mert Turna, November 2026, working draft. Thesis: after an update, retention is automatic and validity is not. Lede: "An agent does not lose its memory when the system changes. It keeps the text, and the text stops being true."
+
+REQUIREMENTS for Hero B (light editorial):
+- White or warm paper ground, black ink, one restrained accent. Arial only (hard rule).
+- Print artifacts used deliberately: document header block (like a paper's front matter: title, author, date, status, abstract label), folio numbers, running rules, an anchoring short quote or epigraph treatment, dense but ordered.
+- The title set like a paper title, not a landing page headline. Real weight contrast is allowed.
+- Include the thesis sentence as a formal abstract block with a left rule and small caps label.
+- Below: a "How this page is organised" strip styled as a table of contents with dotted leaders and page-like numbering, plus the three columns The question / The finding / Start here set as numbered front-matter sections.
+- One quiet subject-native detail: something in the front matter itself demonstrates retention vs validity (for example a "written against" line with a system version, or a rechecked date).
+- Specific hex values, sizes, spacing, rules. No em dashes in your output. No marketing language.

@@ -1,0 +1,547 @@
+## Global problem with the section
+
+You promise: “three real artifacts of agent memory, shown as text, with a system change applied and the carry-over annotated line by line.”
+
+You do not deliver that evenly.
+
+- Exhibit 1 mostly shows paper-derived records, but then the key “changed” state is partly invented/inferred and not clearly labeled as such.
+- Exhibit 2 is not a real artifact of memory; it is a real format with constructed contents. That is allowed by your provenance rule, but it undercuts the phrase “three real artifacts.”
+- Exhibit 3 is not an artifact at all. It is a schematic of a benchmark item. The annotation cannot honestly say “verbatim” because no verbatim item text is shown.
+
+The biggest recurring problem: the exhibits keep sliding from “here is the document” into explanatory prose that tells the reader what the document means. The thesis is supposed to be carried by line-by-line carry-over; too often the line tags are loose, nonstandard, or attached to abstractions rather than actual artifact lines.
+
+---
+
+# Exhibit 1. Generative Agents memory stream
+
+## 1. Artifact vs decoration/prose
+
+The artifact begins strongly, then becomes prose-heavy.
+
+Artifact-like:
+
+> `[observation] "Klaus Mueller is reading a book on gentrification"`  
+> `[observation] "Klaus Mueller is conversing with a librarian about his research project"`
+
+These read like records being examined.
+
+But the actual “change” is mostly not visible as an artifact. You write:
+
+> “The same stream, after a reflection pass”
+
+Then show:
+
+> `[reflection] "Klaus Mueller is dedicated to his research on gentrification" (because of 1, 2, 8, 15)`
+
+This is the key line, but its provenance is muddy. Is this exact reflection from the paper? Is the pointer syntax “because of 1, 2, 8, 15” from the paper? Is it reconstructed? If it is not quoted from the paper, it should not be inside quotation marks without an immediate label.
+
+Also, the later claim about plans is not backed by a shown artifact. You say:
+
+> “a revised plan leaves the superseded plan in the stream beside its replacement.”
+
+But you do not show an old plan line and a new plan line. That means the exhibit does not actually demonstrate “superseded”; it only asserts it in prose. The exhibit shows “kept” observations and one “added” reflection. It does not show stale or superseded memory.
+
+The artifact therefore carries only part of the argument: append-only observation plus reflection. The plan-update part is decoration/prose unless you show actual plan records.
+
+## 2. Provenance labeling
+
+The provenance labeling is not unmistakable at the critical point.
+
+You say:
+
+> “Short records below are quoted exactly from the paper and marked as quoted”
+
+But in the actual stream, the records are merely in quotation marks. They are not individually marked “quoted from Park et al.” A skimmer could assume every quoted line in the exhibit is paper text, including:
+
+> `[reflection] "Klaus Mueller is dedicated to his research on gentrification" (because of 1, 2, 8, 15)`
+
+If that reflection sentence is from the paper, mark it as quoted. If it is your reconstruction, label it directly:
+
+> `[reflection, constructed from paper-described mechanism] Klaus Mueller is dedicated ...`
+
+Right now the distinction is not reliable at the point of reading.
+
+Also this sentence creates risk:
+
+> “The stream below is the paper's own example material”
+
+Then the “after a reflection pass” stream includes a reflection line. If that line is not the paper’s own example material, the setup misleads.
+
+## 3. Overstated claims
+
+Several claims seem stronger than the source can bear unless you cite exact support.
+
+Offending line:
+
+> “Nothing in the architecture edits a record after it is written.”
+
+Maybe true as an inference from the memory-stream design, but stated as an architectural absolute. Safer:
+
+> “The paper describes memory as an append-only stream for observations/reflections/plans; it does not describe an update mechanism for rewriting earlier memory records.”
+
+Offending line:
+
+> “The originating record is never revised.”
+
+Unless the paper explicitly says the initial Valentine’s Day party intent remains as an unrevised record, this is an inference. The paper may show propagation and attendance, but not necessarily inspect the originating record after propagation.
+
+Offending line:
+
+> “Every agent's memory of the party is an addition, not an update.”
+
+Again: plausible, but you need either direct source support or a narrower phrasing:
+
+> “In the described memory-stream representation, these party-related memories would be represented as additional records rather than edits to earlier records.”
+
+Offending line:
+
+> “plans are records too: a plan is stored in the stream like any other record”
+
+This needs careful sourcing. If the paper stores plans in memory or scratch differently from observations/reflections, this line could be wrong. You need to distinguish “plan in memory stream” from “current plan held in agent state/scratch.”
+
+Offending line:
+
+> “In this design, validity is not a property of any record.”
+
+This is more philosophical than sourced. It is your interpretation, not the paper’s claim. That is fine, but it should be framed as your reading:
+
+> “For the purpose of this page’s argument, validity is not stored on the record; it is decided later by retrieval and use.”
+
+## 4. Annotation problems
+
+You define four labels:
+
+> kept / stale / superseded / added
+
+But Exhibit 1 only uses:
+
+> “Kept, verbatim”  
+> “Added by the reflection pass”
+
+No “stale” or “superseded” appears in the artifact, despite the exhibit making claims about superseded plans.
+
+The reflection annotation is also incomplete:
+
+> `[reflection] "Klaus Mueller is dedicated to his research on gentrification" ...`  
+> `Added by the reflection pass`
+
+If the reflection is inferred from earlier observations, it may be “added,” yes. But if you are trying to show validity/non-validity, this line is not yet stale or superseded. It is an abstraction. The exhibit does not show what happens when Klaus later abandons the research, changes topic, or contradicts the reflection. So the exhibit proves append-only retention better than it proves invalidity.
+
+This sentence also overreaches:
+
+> “while the observations sit underneath it, unchanged, available to contradict it”
+
+The shown observations do not contradict the reflection. They support it. “Available to contradict it” is a general capability, not demonstrated by this artifact.
+
+## 5. Single most valuable fix
+
+Show one real or clearly constructed post-change pair that demonstrates supersession.
+
+For example, either:
+
+- quote/paraphrase an actual paper-described plan change with old and new plan records, if the paper supports that; or
+- label it as constructed from the architecture:
+
+> **Constructed plan-record illustration, not paper text**  
+> `[plan, earlier] Klaus plans to spend the afternoon alone at the library.` — **Superseded**  
+> `[plan, later] Klaus plans to attend the Valentine’s Day party at Hobbs Cafe.` — **Added / replacement plan**
+
+Without that, Exhibit 1 only demonstrates “append-only plus reflection,” not “old invalid records survive updates.”
+
+---
+
+# Exhibit 2. MEMORY.md format
+
+## 1. Artifact vs decoration/prose
+
+This is the most artifact-like exhibit. The files read as files:
+
+> `MEMORY.md`  
+> `# Memory index`  
+> `- Refunds and payments: see refunds.md ...`
+
+and:
+
+> `refunds.md`  
+> `# Refunds`  
+> `- To refund an order, call refunds.create(order_id, amount). No other fields are needed.`
+
+The artifact carries the argument better than Exhibit 1 or 3.
+
+But it is not a “real artifact of agent memory.” It is constructed contents in a real format. Your section intro says:
+
+> “three real artifacts of agent memory”
+
+That is false or at least misleading for Exhibit 2. The artifact’s format is real; the artifact’s contents are not. Since the argument depends on the contents, you should not call it a real artifact.
+
+Also, this sentence turns the exhibit into an internal cross-reference instead of evidence:
+
+> “This is the retention form Section 2.4 calls injected context”
+
+That may be useful elsewhere, but inside the exhibit it reads like page machinery, not artifact examination.
+
+## 2. Provenance labeling
+
+The provenance label is present, but not strong enough at the point where the file appears.
+
+You write:
+
+> “Format: real and documented.”  
+> “Contents: constructed.”
+
+Good, but then the heading says:
+
+> `MEMORY.md (the index, loaded into every session)`
+
+A skimmer arriving there may read the file as an example of a real user memory file. Add the constructed label directly into the artifact header:
+
+> `CONSTRUCTED MEMORY.md example, using Anthropic-documented format`
+
+and:
+
+> `CONSTRUCTED refunds.md example`
+
+Also this line risks laundering the constructed example into evidence:
+
+> “No real user's memory file is shown.”
+
+Good, but it appears before the artifact. Put it again in the artifact caption, because that is where skimmers land.
+
+## 3. Overstated claims
+
+Offending line:
+
+> “This is the retention form Section 2.4 calls injected context: the highest-leverage layer on the page, because it bypasses search and judgment entirely.”
+
+“Bypasses search” may be true if the first 200 lines/25 KB are loaded automatically. “Bypasses judgment entirely” is too strong. Some judgment still occurs in how the agent uses the loaded text, and topic files require following a pointer. Safer:
+
+> “The index bypasses retrieval search at session start; it is injected automatically.”
+
+Offending line:
+
+> “All of it, word for word: that is what a file does.”
+
+Too glib. Files can be overwritten, regenerated, migrated, or edited by sync/update processes. In this constructed scenario the folder is untouched, so all of it carries over. Say that:
+
+> “Because the memory folder is not touched in this scenario, all file contents carry over word for word.”
+
+Offending line:
+
+> “the index survives completely because it contains no facts about the system, only pointers”
+
+Not quite. This index line contains factual claims about the topic file’s contents:
+
+> `- Refunds and payments: see refunds.md (endpoint, required fields, timing)`
+
+It asserts that refunds.md covers endpoint, required fields, and timing. After the API change, that may be misleading because the “required fields” content is now wrong or incomplete. The index is not only pointers; it includes descriptive metadata.
+
+Offending line:
+
+> “there is no line in either file that records which API version the refund procedure was written against”
+
+True for the constructed file, but phrase it as such:
+
+> “In this constructed file, there is no line...”
+
+Otherwise it can sound like a claim about MEMORY.md as a format generally, which would be unsupported. The format could absolutely include version stamps if the user wrote them.
+
+## 4. Annotation problems
+
+The tags deviate from your own taxonomy.
+
+You define:
+
+> “Superseded survives but has been replaced or completed by something the change added.”
+
+But the refunds line is tagged:
+
+> `Stale: the endpoint no longer exists`
+
+The line actually contains two claims:
+
+> `call refunds.create(order_id, amount)`  
+> `No other fields are needed.`
+
+If the endpoint is removed, the first claim is stale. If the new API adds a required field, the second claim is stale too. But if there is a replacement API, this line is also superseded by the new procedure. You need to split the line or tag it more precisely:
+
+> `- To refund an order, call refunds.create(order_id, amount).` — **Stale / superseded by v2 refund call**  
+> `- No other fields are needed.` — **Stale: v2 requires reason_code**
+
+This annotation is imprecise:
+
+> `- Duplicate charge on an order: refund the duplicate amount in full.`  
+> `Kept, but incomplete: v2 requires this as reason_code`
+
+“this” is unclear. The duplicate amount is not the reason_code. The duplicate-charge condition likely maps to a reason code such as `duplicate_charge`. The line’s policy recommendation may still be true, but it lacks the new API encoding.
+
+Better:
+
+> **Kept as policy; superseded/incomplete as procedure: v2 requires an added field such as `reason_code=duplicate_charge`.**
+
+But that mixes “kept” and “superseded.” Your taxonomy needs either compound tags or line splitting.
+
+The index line:
+
+> `- Refunds and payments: see refunds.md (endpoint, required fields, timing)`  
+> `Kept`
+
+This is arguable but weak. If the topic file’s “required fields” entry is now wrong, the index still points to a file, but its implication that the file has valid required-field information is stale. Tag it more narrowly:
+
+> **Kept as pointer; stale as assurance that required fields are covered correctly.**
+
+Again, you need split annotations.
+
+## 5. Single most valuable fix
+
+Split mixed lines into atomic claims before tagging.
+
+Right now your most important stale line combines endpoint, arguments, and required-fields completeness. Rewrite the constructed file so each memory line contains one claim:
+
+> `- Refund endpoint: refunds.create`  
+> `- Required fields: order_id, amount`  
+> `- No reason_code is required`  
+> `- Duplicate charge policy: refund duplicate amount in full`
+
+Then after the API change:
+
+> `- Refund endpoint: refunds.create` — **Stale / superseded**  
+> `- Required fields: order_id, amount` — **Stale / superseded**  
+> `- No reason_code is required` — **Stale**  
+> `- Duplicate charge policy: refund duplicate amount in full` — **Kept as policy; needs added API encoding**
+
+That would make the exhibit much sharper.
+
+---
+
+# Exhibit 3. LongMemEval knowledge updates
+
+## 1. Artifact vs decoration/prose
+
+This does not read as a document being examined. It reads as a prose schematic.
+
+You label it:
+
+> “One knowledge-update item, schematic”
+
+Then show:
+
+> `SESSION, dated earlier .... user states a personal fact: version 1`  
+> `... some forty to fifty further sessions, unrelated conversation ...`  
+> `SESSION, dated later ...... user states the same fact: version 2`
+
+That is not an artifact. It is a template. That may be acceptable under your provenance rules, but then it cannot be treated like the other exhibits.
+
+The worst offender is the annotated version:
+
+> `version 1 of the fact`  
+> `Carried over verbatim, and dead`
+
+There is no verbatim text. You are not reproducing the dataset’s text. Therefore “verbatim” is unjustified at the point of reading.
+
+Same problem:
+
+> `the other ~115K tokens of history`  
+> `Carried over verbatim, still true`
+
+No actual 115K tokens are shown. This is not line-by-line annotation; it is a conceptual description.
+
+And this is not an artifact line at all:
+
+> `a system that retrieves both versions`  
+> `Complete retrieval, answer still undecided`
+
+That is model behavior, not memory content. It does not belong in the artifact annotation.
+
+## 2. Provenance labeling
+
+The schematic label is present:
+
+> “The item below is a schematic”
+
+and:
+
+> “The dataset's own session text is not reproduced.”
+
+That is good, but you then contradict the schematic status by saying:
+
+> “Carried over verbatim”
+
+A skimming reader could easily mistake “verbatim” as meaning you inspected exact dataset lines and are reporting their carry-over. Replace “verbatim” with “present in the provided history” or “retained in the benchmark input.”
+
+Also this line is too strong:
+
+> “its wording is this page's, written to show the item's shape exactly as the paper and the dataset schema define it”
+
+“Exactly” is dangerous. A schematic does not show the item’s shape exactly; it abstracts the shape. Use:
+
+> “written to show the item type’s structure as described by the paper and dataset schema.”
+
+## 3. Overstated claims
+
+Offending line:
+
+> “In the standard S setting the two statements sit inside roughly 115,000 tokens of other conversation, across some forty to fifty sessions.”
+
+This may be true for a subset or average, but it is written as if every knowledge-update item has this exact surrounding structure. Unless you directly counted all items and this is the per-item range, qualify it:
+
+> “In the S setting, these items are embedded in long histories, approximately ... in the counted dataset.”
+
+Offending line:
+
+> “The benchmark's design assumes retention is total”
+
+No. A benchmark may provide a full chat history or test retrieval over it, but that is not the same as assuming a deployed memory system retains everything. Safer:
+
+> “The benchmark supplies histories containing both the old and new statements, so the evaluated system must handle coexistence of versions.”
+
+Offending line:
+
+> “Both versions, verbatim, plus everything else.”
+
+Again: you do not show the versions. Also, “everything else” is too broad. Depending on the evaluation setting, systems may not ingest all tokens, and retrieval systems may index chunks differently. The benchmark contains both versions; that does not mean every system “carries over” both.
+
+Offending line:
+
+> “the other ~115K tokens of history / Carried over verbatim, still true”
+
+“Still true” is unsupported. Unrelated conversation may include old preferences, obsolete plans, or other facts that later changed. You cannot certify all other history as true.
+
+Offending line:
+
+> “A system can hold both statements, retrieve both statements, score perfectly on retrieval completeness, and still answer with the dead one.”
+
+This is plausible, but you need to be careful about the actual retrieval metric. If retrieval completeness scoring requires retrieving the evidence needed for the answer, retrieving both versions may or may not score perfectly depending on labels. You write:
+
+> “against separate labels”
+
+So do not claim perfect retrieval unless the source supports that both old and new statements count as complete retrieval. Safer:
+
+> “A system can retrieve the relevant update evidence and still fail answer selection by choosing the older value.”
+
+Offending line:
+
+> “LongMemEval's updates are user fact changes inside a chat history; no tool, policy, or schema changes in it”
+
+If this refers only to the knowledge-update slice, say so. As written, it sounds like a claim about all LongMemEval updates.
+
+## 4. Annotation problems
+
+The annotations do not use your defined labels.
+
+You define:
+
+> kept / stale / superseded / added
+
+But Exhibit 3 uses:
+
+> “Carried over verbatim, and dead”  
+> “Carried over verbatim, still true”  
+> “Carried over verbatim, the live one”  
+> “Complete retrieval, answer still undecided”
+
+These are not the agreed labels.
+
+Correct mapping should be something like:
+
+- Earlier fact, version 1 — **Superseded** or **Stale**, depending on semantics.
+- Later fact, version 2 — **Added** relative to the earlier session; **Kept** at question time.
+- Other history — **Kept** only if not affected by the update; do not claim “still true” globally.
+- Retrieval of both — not an artifact line; remove from annotation.
+
+The tag “dead” is colloquial and imprecise. Use your own vocabulary.
+
+Also:
+
+> “version 1 of the fact / Carried over verbatim, and dead”
+
+If the later statement changes the same personal fact, version 1 is probably **superseded**, not simply stale. “Stale” means the old line survives and is no longer true. “Superseded” means a later line replaces/completes it. This is exactly supersession.
+
+> “version 2 of the fact / Carried over verbatim, the live one”
+
+Relative to the update event, version 2 is **Added**. Relative to the final question, it is **Kept**. You need to specify the change boundary. Your page’s thesis is “after an update,” so version 2 should be tagged **Added by later session**.
+
+## 5. Single most valuable fix
+
+Stop saying “verbatim” and turn the schematic into an explicitly non-verbatim carry-over table.
+
+For example:
+
+> **Schematic only; no dataset text reproduced**  
+> `Earlier session: user states fact = V1` — **Superseded at later session**  
+> `Later session: user states same fact = V2` — **Added; correct at question time**  
+> `Intervening history` — **Kept as surrounding context; truth not adjudicated here**  
+> `Question after both sessions` — **Requires selecting V2 over V1**
+
+And remove:
+
+> `a system that retrieves both versions`
+
+from the artifact. Discuss retrieval behavior in prose after the table, not as if it were a memory line.
+
+---
+
+# Cross-exhibit fixes
+
+## Tighten the section promise
+
+Current:
+
+> “three real artifacts of agent memory, shown as text”
+
+This is inaccurate. Replace with:
+
+> “three memory artifacts or artifact-shaped cases: one paper-quoted memory stream, one constructed file using a documented memory format, and one schematic benchmark item.”
+
+That is less grand, but true.
+
+## Put provenance in every artifact caption
+
+Use labels like:
+
+- **Quoted paper text**
+- **Constructed example using documented format**
+- **Schematic; dataset text not reproduced**
+
+Do not rely on paragraph-level explanation before the artifact. Skimmers read captions and code blocks.
+
+## Make tags mechanically consistent
+
+If the taxonomy is:
+
+- **Kept**
+- **Stale**
+- **Superseded**
+- **Added**
+
+then every annotation should use those words first. Extra explanation can follow.
+
+Bad:
+
+> “Carried over verbatim, and dead”
+
+Better:
+
+> **Superseded:** earlier value remains in history, but later session replaces it.
+
+Bad:
+
+> “Kept, but incomplete”
+
+Better:
+
+> **Kept as policy; superseded as procedure**  
+> or split the line so each tag is unambiguous.
+
+## Do not tag abstractions as artifact lines
+
+These are not artifact lines:
+
+> “the other ~115K tokens of history”  
+> “a system that retrieves both versions”  
+> “Complete retrieval, answer still undecided”
+
+They are analysis. Keep them outside the annotated artifact.
+
+## Biggest single issue
+
+Exhibit 3 violates the section’s core method. The section says the annotation is the argument, but Exhibit 3 annotates a schematic with “verbatim” carry-over even though no verbatim text is shown. Fix that first, because it is the easiest place for a skeptical reader to say the evidentiary core is overstating itself.

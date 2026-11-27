@@ -1,0 +1,11 @@
+You are a front-end design engineer stress-testing two timeline treatments for buildability and for how they read as a STATIC screenshot at 1440px wide (the decision will be made from still screenshots, not live browsing). About 600 words.
+
+TREATMENT A (vertical, time-scaled): continuous 1px rule at x=120px; spacing 140px per year 2014 to 2026; era cards right of the rule, unboxed, top border only; Arial Bold 120px era numerals at 8% opacity overlapping the rule; three columns per era (Papers 5fr, Projects 3fr, Products 3fr) with year in a tabular slot; the rule splits into two parallel lines through the 2023-2024 overlap with a margin note "Eras 3 and 4 overlap here"; at 2025 the rule turns dashed accent; a full width "now, 2026" accent rule; the author's work panel under it with outlined status labels (UNPUBLISHED REVISED / BOUNDED NULL / GATE FAILED / PINNED NO RESULTS), all in the same accent, none green or red. Scroll fill brightens the rule segment per era.
+
+TREATMENT B (horizontal scroll-snap strip): a fixed 96px overview band showing the whole 2014 to now arc with an accent window rectangle that can be dragged to pan; main strip 420px tall (640 expanded), scroll-snap panels of varying width (Era 1 64vw, Era 2 56vw, Era 3 48vw, Era 4 88vw, Era 5 100vw); a continuous axis at y=240 with year ticks; papers as stems above the axis with hand-placed labels, projects 32px below, products as filled accent squares 72px below; next panel peeks 10vw; counter "2 / 5"; clicking an era title expands the panel to reveal Papers/Projects/Products lists in a grid; Era 5 has no closing tick, the axis dashes and fades rightward past a full-height "now" line, work panel placed right of the now line.
+
+YOUR TASK:
+1. For each treatment: the top 3 build risks or screenshot risks (what looks broken or empty in a still frame).
+2. For each: 3 specific fixes with values.
+3. Verdict: which treatment survives being judged from still screenshots, and what single screenshot composition (what is in frame) makes the strongest case for the loser.
+No em dashes in your output.

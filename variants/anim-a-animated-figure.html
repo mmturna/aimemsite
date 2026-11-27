@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variant A: Animation, animated figures</title>
+<style>
+:root{
+  --bg:#080A0B; --ink:#C7CDD0; --bright:#E9EDEF; --muted:#8D969C;
+  --accent:#F07855; --line:rgba(199,205,208,.2);
+  --valid:#9BD1A4; --stale:#FF9D94; --inapp:#F2C879; --recon:#C7CDD0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.variant-tag{position:fixed;top:14px;right:16px;z-index:50;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid #3A464C;padding:5px 9px;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:54px 40px 64px}
+.kicker{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+h2.title{font-size:33px;font-weight:400;letter-spacing:-.02em;color:var(--bright);margin:0 0 12px}
+.thesis{font-size:19px;line-height:1.5;margin:0 0 8px;color:var(--ink)}
+.thesis b{color:var(--bright);font-weight:400}
+.sub{font-size:14.5px;line-height:1.6;color:var(--muted);max-width:78ch;margin:0 0 30px}
+.figpanel{border:1px solid var(--line);padding:26px 28px 18px;background:#05070A}
+.figcap{font-size:13px;color:var(--muted);line-height:1.6;margin-top:14px}
+.phase-line{display:flex;gap:0;border:1px solid var(--line);margin-top:22px;font-size:12px}
+.phase-line div{flex:1;padding:9px 12px;border-right:1px solid var(--line);color:var(--muted)}
+.phase-line div:last-child{border-right:0}
+.phase-line b{display:block;color:var(--bright);font-weight:400;font-size:12.5px;margin-bottom:2px}
+.phase-line .on{color:var(--ink);background:#101416}
+</style>
+<style>
+.below{display:grid;grid-template-columns:400px 1fr;gap:44px;margin-top:40px;align-items:start}
+.below h3{font-size:19px;font-weight:400;color:var(--bright);margin:0 0 12px}
+.below p{font-size:15px;line-height:1.65;margin:0 0 14px;color:var(--ink)}
+.below p.small{font-size:13px;color:var(--muted)}
+.stackpanel{border:1px solid var(--line);background:#05070A;padding:20px 22px 10px}
+.foot{border-top:1px solid var(--line);margin-top:44px;padding-top:16px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="variant-tag">Pair 3 · Animation A</div>
+<div class="wrap">
+  <p class="kicker">3. The four fates: a taxonomy of retained text after an update</p>
+  <h2 class="title">The taxonomy, shown changing</h2>
+  <p class="thesis">Thesis of this page, in one line: <b>after an update, retention is automatic and validity is not.</b> The figure below runs that sentence. Every cell survives the update. Only its state changes.</p>
+  <p class="sub">The animation plays once through, then holds its settled state: grid first, then every retained item at neutral, then a system update sweeps the matrix, then each cell resolves to the state the evidence puts it in. Nothing is deleted. Watch the Notes row: the Mt. Moon note keeps its text and loses its standing.</p>
+  <div class="figpanel">
+    <div id="figbox"></div>
+    <p class="figcap">Figure 2, animated. The 5 by 4 taxonomy: five retention forms against the four states a retained item can be in after an update. Colour is a reading aid only; every cell also carries its state as a word. The full cell text, with sources, is the table in Section 3 of the page.</p>
+  </div>
+  <div class="phase-line" id="phaseLine">
+    <div data-ph="0"><b>1 · Retained</b>Every item crosses the update intact, unclassified.</div>
+    <div data-ph="1"><b>2 · The update</b>A system change sweeps the store. No text moves.</div>
+    <div data-ph="2"><b>3 · Resolution</b>Cells settle into validity states, row by row.</div>
+    <div data-ph="3"><b>4 · Settled</b>Memory remains. Classification changed. This state holds.</div>
+  </div>
+  <div class="below">
+    <div class="stackpanel">
+      <svg viewBox="0 0 356 252" width="100%" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="The layer stack, static">
+        <text x="4" y="18" font-size="13" font-weight="bold" fill="#E9EDEF">The layer stack, after the same update</text>
+        <g font-size="12" fill="#E9EDEF">
+          <rect x="30" y="36" width="270" height="30" fill="#101416" stroke="#9BD1A4"/><text x="42" y="55">Transcripts · the record itself</text>
+          <rect x="30" y="74" width="270" height="30" fill="#101416" stroke="#FF9D94"/><text x="42" y="93">Notes · one wrong note, trusted</text>
+          <rect x="30" y="112" width="270" height="30" fill="#101416" stroke="#F2C879"/><text x="42" y="131">Representations · built for one goal</text>
+          <rect x="30" y="150" width="270" height="30" fill="#101416" stroke="#9BD1A4"/><text x="42" y="169">Injected context · verified index</text>
+          <rect x="30" y="188" width="270" height="30" fill="#101416" stroke="#C7CDD0"/><text x="42" y="207">State snapshots · recompute after revokes</text>
+        </g>
+        <text x="4" y="242" font-size="11.5" fill="#8D969C">Static in this variant. The rails carry each layer's worst case.</text>
+      </svg>
+    </div>
+    <div>
+      <h3>What moves, and what deliberately does not</h3>
+      <p>The update is the only fast thing on the page: one accent bar, one pass, under a second. Resolution is slower and staggered by row, because on the real page validity is established item by item, not in a flash. The settled state then holds for most of the cycle. A reader who looks up late sees the conclusion, not a transition.</p>
+      <p>Two cells carry extra marks. In Notes / Stale, the word <b>trusted</b> is struck through as the cell resolves: the note was not wrong when written, it was trusted past its validity. In State snapshots / Stale, the cell border doubles: an updater error that almost never heals is the one cell the figure refuses to let blend in.</p>
+      <p class="small">Under prefers-reduced-motion, and in any still capture, the figure loads directly into its settled state: all twenty cells classified, badges on, strike in place. Motion explains the figure; it is never required to read it.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Section 3 · What Memory Keeps After the System Changes</span><span>Animation variant A · animated figures</span></div>
+</div>
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var COLS=[
+    {name:'Still valid', key:'valid', color:'#9BD1A4', fill:'#14231A', badge:'VALID'},
+    {name:'Stale but plausible', key:'stale', color:'#FF9D94', fill:'#2A1712', badge:'STALE'},
+    {name:'Inapplicable', key:'inapp', color:'#F2C879', fill:'#26200F', badge:'INAPPLICABLE'},
+    {name:'Must reconstruct', key:'recon', color:'#C7CDD0', fill:'#171B1E', badge:'RECONSTRUCT'}
+  ];
+  var ROWS=[
+    {name:'Transcripts', cells:[['Record of what was','said and done'],['Search surfaces an old','fact, not its revision'],['A duplicate re-enters','as if current'],['Current state must be','computed, not retrieved']]},
+    {name:'Notes', cells:[['Verified rules with','their checks attached'],['The Mt. Moon note:','wrong, trusted, used'],['A rule from one scope','applied in another'],['Volatile state: re-read','it, do not retain it']]},
+    {name:'Representations', cells:[['Synthesis no single','document contains'],['Pages not revisited;','facts quietly dropped'],['Built for one goal,','used for another'],['Conflicting writers:','rebuild from source']]},
+    {name:'Injected context', cells:[['A small verified index,','200 lines or 25 KB'],['True at promotion,','unchallenged since'],['Instructions for a past','task governing this one'],['Time sensitive items:','re-validate, not re-read']]},
+    {name:'State snapshots', cells:[['Kept current by a','strong updater'],['An updater error that','almost never heals'],['A global value read','where an override rules'],['After revokes and','reverts: recompute all']]}
+  ];
+  function el(tag, attrs){ var n=document.createElementNS(NS,tag); for(var k in attrs) n.setAttribute(k,attrs[k]); return n; }
+  var box=document.getElementById('figbox');
+  var svg=el('svg',{viewBox:'0 0 900 430', width:'100%', 'font-family':'Arial, Helvetica, sans-serif', role:'img'});
+  svg.setAttribute('aria-label','Taxonomy graphic, animated: five retention forms against four validity states after an update');
+  box.appendChild(svg);
+  var title=el('text',{x:10,y:22,'font-size':15,'font-weight':'bold',fill:'#E9EDEF'});
+  title.textContent='Figure 2. The taxonomy at a glance: every retained item lands in one column';
+  svg.appendChild(title);
+  COLS.forEach(function(c,i){
+    var t=el('text',{x:190+i*175,y:48,'font-size':12.5,'font-weight':'bold',fill:c.color});
+    t.textContent=c.name; svg.appendChild(t);
+  });
+  var NEUTRAL={fill:'#101416',stroke:'#3A464C',text:'#8D969C'};
+  var cells=[];
+  ROWS.forEach(function(r,ri){
+    var lab=el('text',{x:10,y:92+ri*70,'font-size':12.5,'font-weight':'bold',fill:'#E9EDEF'});
+    lab.textContent=r.name; svg.appendChild(lab);
+    r.cells.forEach(function(lines,ci){
+      var x=180+ci*175, y=62+ri*70;
+      var rect=el('rect',{x:x,y:y,width:165,height:58,fill:NEUTRAL.fill,stroke:NEUTRAL.stroke,'stroke-width':1});
+      rect.style.transition='fill 450ms ease, stroke 450ms ease';
+      svg.appendChild(rect);
+      var inner=null;
+      if(ri===4&&ci===1){ inner=el('rect',{x:x+3.5,y:y+3.5,width:158,height:51,fill:'none',stroke:'#FF9D94','stroke-width':1,opacity:0}); inner.style.transition='opacity 450ms ease'; svg.appendChild(inner); }
+      var g=el('g',{'font-size':11,fill:NEUTRAL.text}); g.style.transition='opacity 400ms ease';
+      lines.forEach(function(ln,li){
+        var t=el('text',{x:x+8,y:y+24+li*13});
+        if(ri===1&&ci===1&&li===1){
+          t.textContent='';
+          var a=el('tspan',{}); a.textContent='wrong, '; t.appendChild(a);
+          var b=el('tspan',{id:'trustedWord'}); b.textContent='trusted'; t.appendChild(b);
+          var c2=el('tspan',{}); c2.textContent=', used'; t.appendChild(c2);
+        } else { t.textContent=ln; }
+        g.appendChild(t);
+      });
+      svg.appendChild(g);
+      var badge=el('text',{x:x+157,y:y+13,'font-size':8,'letter-spacing':'.08em',fill:COLS[ci].color,'text-anchor':'end',opacity:0});
+      badge.textContent=COLS[ci].badge; badge.style.transition='opacity 400ms ease';
+      svg.appendChild(badge);
+      cells.push({rect:rect,g:g,badge:badge,inner:inner,row:ri,col:ci});
+    });
+  });
+  var strike=null;
+  var foot=el('text',{x:10,y:422,'font-size':12,fill:'#8D969C'});
+  foot.textContent='Colour is a reading aid only. Every cell also carries its state as a word.';
+  svg.appendChild(foot);
+  var sweep=el('rect',{x:168,y:56,width:3,height:352,fill:'#F07855',opacity:0});
+  svg.appendChild(sweep);
+  var sweepLab=el('text',{x:168,y:52,'font-size':11,fill:'#F07855',opacity:0});
+  sweepLab.textContent='system update'; svg.appendChild(sweepLab);
+
+  // Strike over the word "trusted" in Notes / Stale.
+  var tw=document.getElementById('trustedWord');
+  if(tw){
+    try{
+      var bb=tw.getBBox();
+      strike=el('line',{x1:bb.x-1,x2:bb.x+bb.width+1,y1:bb.y+bb.height*0.58,y2:bb.y+bb.height*0.58,stroke:'#FF9D94','stroke-width':1.4});
+      strike.style.transformOrigin=(bb.x)+'px '+(bb.y)+'px';
+      strike.style.transform='scaleX(0)';
+      strike.style.transition='transform 400ms ease';
+      svg.appendChild(strike);
+    }catch(e){}
+  }
+  var phaseEls=document.querySelectorAll('#phaseLine div');
+  function setPhase(p){ phaseEls.forEach(function(d){ d.classList.toggle('on', Number(d.getAttribute('data-ph'))===p); }); }
+  function resolveCell(c){
+    var col=COLS[c.col];
+    c.rect.setAttribute('fill',col.fill); c.rect.setAttribute('stroke',col.color);
+    c.g.setAttribute('fill','#E9EDEF'); c.badge.setAttribute('opacity','1');
+    if(c.inner) c.inner.setAttribute('opacity','1');
+    if(c.row===1&&c.col===1&&strike) strike.style.transform='scaleX(1)';
+  }
+  function neutralCell(c){
+    c.rect.setAttribute('fill',NEUTRAL.fill); c.rect.setAttribute('stroke',NEUTRAL.stroke);
+    c.g.setAttribute('fill',NEUTRAL.text); c.badge.setAttribute('opacity','0');
+    if(c.inner) c.inner.setAttribute('opacity','0');
+    if(c.row===1&&c.col===1&&strike) strike.style.transform='scaleX(0)';
+  }
+  function settled(){ cells.forEach(resolveCell); sweep.setAttribute('opacity','0'); sweepLab.setAttribute('opacity','0'); setPhase(3); }
+  var params=new URLSearchParams(location.search);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(params.has('still')||reduce){ settled(); return; }
+  var PERIOD=10200, t0=performance.now(), fired={};
+  function frame(now){
+    var t=(now-t0)%PERIOD;
+    if(t<50){ fired={}; }
+    function at(key,time,fn){ if(t>=time&&!fired[key]){ fired[key]=1; fn(); } }
+    if(t<1200) setPhase(0); else if(t<2000) setPhase(1); else if(t<3500) setPhase(2); else setPhase(3);
+    if(t>=1200&&t<2000){
+      var p=(t-1200)/800;
+      var x=168+p*722;
+      sweep.setAttribute('x',x); sweepLab.setAttribute('x',x+8);
+      var op=p<0.08? p/0.08 : (p>0.92? (1-p)/0.08 : 1);
+      sweep.setAttribute('opacity',op*0.9); sweepLab.setAttribute('opacity',op);
+    } else if(!fired.sweepOut){ sweep.setAttribute('opacity','0'); sweepLab.setAttribute('opacity','0'); }
+    cells.forEach(function(c,i){
+      at('r'+i, 2000 + c.row*180 + c.col*60, function(){ resolveCell(c); });
+      at('n'+i, 9300, function(){ neutralCell(c); });
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
+</html>

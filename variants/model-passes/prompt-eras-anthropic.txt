@@ -1,0 +1,14 @@
+You are a senior information designer. Design TWO alternative treatments for the same content: a five-era history spine for a research page on agent memory. For each: layout, typography, interaction, and the one thing that makes it feel hand-made rather than templated. Concrete values throughout. About 800 words total. No code longer than a few lines per treatment.
+
+THE CONTENT (verified, use exactly this data):
+Era 1, to 2019, "Knowledge written by people". Papers: Memory Networks (2014), Neural Turing Machines (2014). Projects: hand-built knowledge bases as a category. Products: none defining.
+Era 2, 2020-2022, "Memory is the context window". Papers: GPT-3 / Few-Shot Learners (2020), RAG (2020). Projects: LangChain (2022). Products: ChatGPT (Nov 30, 2022).
+Era 3, 2023, "Agents start keeping their own notes". Papers: Generative Agents, Reflexion, Voyager (all 2023). Projects: Generative Agents code release (2023). Products: Custom instructions for ChatGPT (Jul 2023).
+Era 4, 2023-2025, "Memory becomes a framework, then a feature". Papers: MemGPT (2023), LoCoMo (2024), LongMemEval (2025), Mem0 (2025), Zep (2025). Projects: Letta, Mem0, Graphiti. Products: Memory for ChatGPT (Feb 2024).
+Era 5, 2025-now, "Maintenance and validity". Papers and reports: Anthropic components of agent memory (2026), Jev-Mem (2026), Scaling Discovery Requires Forgetting (2026). Projects: Mnemos, Spaceship. Products: Claude Code memory practice (2026). Plus a panel: "This page's work, with its labels on" listing the author's Paper 2 (unpublished revised manuscript), CORVUS (bounded null), post-training Run 1 (gate failed), Jev experiment (pinned, no results).
+
+TREATMENT A: a VERTICAL timeline, era cards in reading order, each era with three columns: Papers / Projects / Products. Dark steel page (#080A0B ground, #C7CDD0 ink, #F07855 accent, Arial). It must not look like a generic SaaS timeline with dots and cards. Consider: time-scaled spacing, a continuous rule, era numerals, how the three columns read, what happens visually at the Era 5 boundary (the present).
+
+TREATMENT B: a HORIZONTAL scroll-snap strip: one big timeline graphic the reader pans across, eras as panels, each expandable to reveal its papers/projects/products. Same dark steel system. Specify: the graphic itself (what is drawn: axis, ticks, clusters), panel widths, scroll affordances, the expand interaction, how Era 5 (still open, no end date) is drawn differently, and what the strip looks like before any scrolling (the first viewport must communicate the whole arc).
+
+Rules: Arial only. No em dashes in your output. Plain dry tone.
