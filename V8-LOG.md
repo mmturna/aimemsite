@@ -92,3 +92,42 @@ The diagrams use text, borders and connectors in the page's existing Arial and i
 Chromium verified all ten era and baseline combinations for the overview routes, all five diagram links, 30 chronology states, 13 chapter comparisons, both source readers and both spreadsheet replay states. At 1440 × 900 and 390 × 844 the diagrams and all 38 reciprocal sources stayed readable. The phone opening shows a complete route before the first scroll. The 320 to 1440 px sweep found zero clipping or horizontal overflow. The full-page captures measure 1440 × 21199 and 390 × 35453 px in both replay states. The abstract's original first-screen placement remains the revised opening exception.
 
 [Desktop opening](/workspace/scratch/system-atlas/qa/graphics-final/desktop-opening.png) · [Phone opening](/workspace/scratch/system-atlas/qa/graphics-final/mobile-opening.png) · [System diagram and page captures](/workspace/scratch/system-atlas/system-diagram-screenshots.zip)
+
+## Evidence Room selection and refinement
+
+The selected Evidence Room is now the opening of `index.html`. The instruction, observation and plan each offer full excerpts and a view of the exact words compared. Each of the three pairs links to its exhibit and its existing pinned sources. The added reading controls reuse those records and add five reciprocal citation markers to the existing source list.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Selected prototype | Revise | The enclosing panel, nested control borders and paired boxes repeat edges around the same evidence. The opening uses the wide grid and puts the abstract below the room on phones. |
+| Open spread | Pass | The complete command pair and both findings fit on the opening screen at the two target widths. Witnesses use one divider. Borderless text controls retain visible selection and keyboard focus. |
+| Diagrams and final review | 18/20 against the original brief | Open paths replace the boxed components in the system graphics. All three record pairs and both replay states remain readable. The selected opening changes the placement criteria in tests 1 and 2. |
+
+### Evidence Room screenshot scorecard
+
+| # | Test | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | Opening | Exception | Title, definition and coverage appear on both first screens. The desktop also begins the abstract. On the phone the complete instruction exhibit comes first. |
+| 2 | Alignment | Exception | The mobile title, abstract and eras share x=20. The desktop title and witnesses use the wider grid at x=104, with the abstract and eras at x=314. |
+| 3 | Measure | Pass | Full unbroken abstract lines sample 59 to 64 characters on desktop and 37 to 46 on the phone. |
+| 4 | Typeface | Pass | Labels, headings, commands, captions and source IDs use Arial. |
+| 5 | Cover furniture | Pass | The opening has record controls, two excerpts and their findings. |
+| 6 | Contents | Pass | The full page shows the destination names, including all five eras. |
+| 7 | Era boundaries | Pass | Each era gives its range and what changed. The year bands show the overlaps. |
+| 8 | Scholarly entries | Pass | Reflexion v1 and the February 2024 ChatGPT test both show date, type, source and citation. |
+| 9 | Rhythm | Pass | Era gaps exceed entry gaps. The replay caption stays 8 px below the table at both widths in both states. |
+| 10 | Controlled comparison | Pass | The two replay states show the active revision, fixed question and same three strategies in order. |
+| 11 | Retained bytes | Pass | The frozen command remains identical. The active system command adds `scripts/`. |
+| 12 | Output provenance | Pass | The three responses are readable. The caption identifies the editorial replay and its limits. |
+| 13 | Taxonomy | Pass | Propositions and exhibit locators remain visible. Unillustrated cells read “No cited example.” |
+| 14 | Layer stack | Pass | All four levels show literal content. The archived instruction and revised system record have distinct locators. |
+| 15 | Exhibit provenance | Pass | Both witnesses in each exhibit retain source identity, revision or time and native locators. |
+| 16 | Annotation precision | Pass | The paired judgments identify both locators. The accent marks only compared evidence. |
+| 17 | Grayscale | Pass | The three printed judgment words and symbols remain distinct. The run clock still shows 00:02:30. |
+| 18 | Open questions | Pass | All three questions specify a record and the missing observation. |
+| 19 | Citation tracing | Pass | The 38 numbered sources match 87 reciprocal markers. Source returns reveal the referenced room or replay state before navigating. |
+| 20 | Edges | Pass | Commands, labels, locators and notes fit at both widths. The paired records and system paths stay readable without card outlines. |
+
+The exact final HTML was rendered at 1440 × 900 and 390 × 844. Full-page captures measure 1440 × 21218 and 390 × 35344 in both replay states, in color and grayscale. Chromium verified six room states, 30 chronology combinations, 13 chapter contrasts, the prompt and cabinet readers, both replay states and direct citation navigation. Ten widths from 320 to 1440 px showed zero horizontal overflow. No console errors, missing fragments or duplicate IDs appeared.
+
+[Desktop opening](/workspace/scratch/evidence-refine/qa/first/flow/desktop-opening.png) · [Phone opening](/workspace/scratch/evidence-refine/qa/first/flow/mobile-opening.png) · [24-image capture set](/workspace/scratch/evidence-refine/evidence-room-screenshots.zip)
