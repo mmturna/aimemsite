@@ -188,3 +188,28 @@ New numerical details were checked against the original WebQuestions and transfe
 Chromium passed all fifteen stops forward and backward at 1440 × 900 and 390 × 844, with normal and reduced motion. The four assembly transitions, keyboard and direct links, the finale's return to the file-tree figure, and the script-free narrative all pass. The existing chronology, exhibits and replay pass. The ten-width audit found no horizontal overflow or broken fragments. Full-page captures of both replay states measure 1440 × 31201 and 390 × 46093, in color and grayscale.
 
 [Voyager transfer on desktop](/workspace/scratch/globe-detail/qa/release/globe/desktop-globe-skills-transfer.png) · [GPT-3 prompt on the phone](/workspace/scratch/globe-detail/qa/release/globe/mobile-globe-prompts-pattern.png) · [63-image capture set](/workspace/scratch/globe-detail/globe-detail-screenshots.zip)
+
+## Interactive source readers
+
+Each globe era has an interactive reader for one of its records. The five readers expose fourteen choices through native radio groups. They show the original cases or reported results at each selection.
+
+| Reader | What the selection reveals |
+| --- | --- |
+| MYCIN | Three published interpreter paths. Preview rejects a rule with a known false condition, the unity path can make alternate rules unnecessary, and a written default is considered after the other relevant rules. |
+| GPT-3 | The exact zero-, one- and few-shot translation panels. The unchanged instruction and open last line stay visible. The separate WebQuestions comparison remains in its own stop. The chapter link now leads to this copy of the reader. |
+| Voyager | Four tasks in the published new-world transfer comparison. Common-scale marks show the printed central iteration counts. The exact figures, variation notation and successful trial counts stay visible. The full table is available below the selected task. |
+| ChatGPT | The February 2024 test and April 2025 update, with dated source links and the controls present in each record. |
+| LongMemEval | Two exact benchmark questions, time-stamped evidence links and the reference answer for each. The underline identifies whether the earlier or later record answers the chosen question. |
+
+Fitted puzzle pieces use the same projection as the rendered globe and lead back to their eras. The index remains available for keyboard navigation. Era leads link directly to their three proofs, and the sticky caption gains a direct Evidence Room link. Short phone viewports get the full reading width and a globe that scrolls away. On taller phones, focus moves a covered link or choice below the globe. All source records remain readable when scripts are disabled.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Source readers and navigation | Revise | The five readers, proof links and physical piece selection worked. The desktop framing left too little of the transfer chart caption on the same screen. The mobile audit also reproduced the pre-existing case of focus behind the sticky figure. |
+| Visible source and focus | 18/20 against the original brief | The earlier desktop reading line puts proofs higher in view. Short viewports release the globe, and focused controls stay visible on taller phones. The title grid and abstract placement retain the selected opening's two exceptions. |
+
+These selections draw on the existing numbered primary records. The named links preserve the survey's 38 source numbers and 89 reciprocal markers. [MYCIN interpreter, p. 63](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, Table 2](https://arxiv.org/pdf/2305.16291v1#page=8) · [ChatGPT's dated updates](https://openai.com/index/memory-and-new-controls-for-chatgpt/) · [Pinned LongMemEval oracle data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json)
+
+The final Chromium build passed all fourteen choices, fifteen proof jumps, the completed globe's links to earlier pieces, and the Evidence Room shortcut. The focus audit covers Tab navigation that starts behind the globe. Mouse, touch and keyboard checks include 1440 × 900, 390 × 844, short portrait and landscape. WebGL and Canvas 2D both select fitted pieces. The existing chronology, evidence comparisons and both replay states pass. Full-page captures at both replay revisions measure 1440 × 31967 and 390 × 47037 in color and grayscale.
+
+[Voyager on desktop](/workspace/scratch/memory-workbench/voyager-desktop.png) · [LongMemEval on the phone](/workspace/scratch/memory-workbench/longmemeval-phone.png) · [95-image capture set](/workspace/scratch/memory-workbench/memory-workbench-screenshots.zip)
