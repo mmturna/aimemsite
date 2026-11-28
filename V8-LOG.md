@@ -165,3 +165,26 @@ The globe stays in view during the five steps and releases at the Evidence Room.
 The final tests cover all five steps in both scroll directions at 1440 × 900 and 390 × 844, including continuous motion between steps, direct loads of the finale and the jump from the finale into the Instruction artifact. The six room views, 30 chronology states, 13 chapter comparisons and both replay states pass. The 38 entries and 89 reciprocal citation markers pass the fragment audit, with zero horizontal overflow from 320 to 1440 px. Full-page captures at both widths include both replay states in color and grayscale and measure 1440 × 23574 and 390 × 37478 px.
 
 [Desktop opening](/workspace/scratch/memory-globe/qa/release/globe/desktop-opening.png) · [Assembly at step three](/workspace/scratch/memory-globe/qa/release/globe/desktop-step-3.png) · [Phone finale](/workspace/scratch/memory-globe/qa/release/globe/mobile-step-5.png)
+
+## The records inside each globe era
+
+The opening now has fifteen evidence stops, three per era. Every era names what is kept and when the system uses it. Each stop pairs an original record or a sourced comparison with an explanation. The globe turns to face the record in view. The next piece joins near the end of the era, after the reader has passed the current era's intervening records.
+
+| Era | Three stops |
+| --- | --- |
+| MYCIN | Encoding an expert's explanation as a rule, establishing which rule runs next, and separating the reasoning trace from the initial conditions used to revisit a case. |
+| GPT-3 | Comparing the actual translation examples, assembling bounded prompts for individual evaluation items, and reading the WebQuestions results across the three prompt settings. |
+| GPT-4 in Voyager | Checking the spyglass goal against the game state, indexing programs by their descriptions, and comparing all four transfer tasks in a fresh world. |
+| ChatGPT cross-chat memory | Managing saved entries in the February 2024 test, adding past-chat reference in April 2025, and tracing the separate MemGPT research mechanism that calls external storage. |
+| Memory maintenance | Selecting the earlier or later value in two pinned LongMemEval items, reviewing the Dreaming factual recall series, and separating Claude Code's startup index from a transcript-backed correction in Managed Agents. |
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Fifteen evidence stops | Revise | The sticky caption followed each stop, and piece assembly stayed at the era boundaries. Some tables started near or below the bottom of the jump viewport because the explanation came first. |
+| Records first | 18/20 against the original brief | Each stop opens with its record or comparison. The two percentage series use neutral proportion bars, and underlines mark the changed prompt text or the time that answers each benchmark question. The title alignment and the opening abstract placement remain the selected design exceptions. |
+
+New numerical details were checked against the original WebQuestions and transfer tables, the two pinned benchmark items, and OpenAI's own factual recall chart. Named links beside the new material preserve all 38 catalogue numbers and 89 reciprocal markers in the survey. [GPT-3 v1, Table 3.3](https://arxiv.org/pdf/2005.14165v1#page=13) · [Voyager v1, Table 2](https://arxiv.org/pdf/2305.16291v1#page=8) · [LongMemEval oracle data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json) · [OpenAI factual recall chart](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context)
+
+Chromium passed all fifteen stops forward and backward at 1440 × 900 and 390 × 844, with normal and reduced motion. The four assembly transitions, keyboard and direct links, the finale's return to the file-tree figure, and the script-free narrative all pass. The existing chronology, exhibits and replay pass. The ten-width audit found no horizontal overflow or broken fragments. Full-page captures of both replay states measure 1440 × 31201 and 390 × 46093, in color and grayscale.
+
+[Voyager transfer on desktop](/workspace/scratch/globe-detail/qa/release/globe/desktop-globe-skills-transfer.png) · [GPT-3 prompt on the phone](/workspace/scratch/globe-detail/qa/release/globe/mobile-globe-prompts-pattern.png) · [63-image capture set](/workspace/scratch/globe-detail/globe-detail-screenshots.zip)
