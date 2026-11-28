@@ -784,6 +784,266 @@ header.site-header{padding-top:17px}
   margin:0;padding:9px 0 9px 15px;border-left:1px solid var(--rule);
   font-size:17px;line-height:24px;overflow-wrap:anywhere;
 }
+.globe-proof .prompt-manuscript{
+  margin:8px 0 0;padding:0;border:0;
+  border-block:1px solid var(--rule);
+}
+.prompt-manuscript > div:not([hidden]){
+  display:grid;grid-template-columns:6.3em minmax(0,1fr);
+  gap:3px 8px;align-items:baseline;padding:3px 0;
+}
+.prompt-manuscript > div::before{
+  content:"";color:var(--secondary);font-size:12px;line-height:17px;
+}
+.prompt-manuscript > div:first-child::before{content:"Task"}
+.prompt-manuscript > div:nth-child(2)::before{content:"Examples"}
+.prompt-manuscript > div:last-child::before{content:"To complete"}
+.prompt-manuscript > div:first-child,.prompt-manuscript > div:last-child{padding-block:9px}
+.prompt-manuscript > div:first-child{border-bottom:1px solid var(--rule)}
+.prompt-manuscript:has(> [data-edition]:not([hidden])) > div:last-child{border-top:1px solid var(--rule)}
+.prompt-manuscript > div[data-edition]{background:#F4F4F4}
+.prompt-manuscript > div:nth-child(2){padding-top:7px}
+.prompt-manuscript > [data-edition]:not(:has(~ [data-edition]:not([hidden]))){padding-bottom:7px}
+.prompt-manuscript u{justify-self:start;text-underline-offset:3px}
+.prompt-assembly{margin:0;padding:0;list-style:none}
+.prompt-assembly li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 12px;align-items:baseline;padding:7px 10px;border-top:1px solid var(--rule)}
+.prompt-assembly li:last-child{border-bottom:1px solid var(--rule)}
+.prompt-assembly li > b{font-size:13px;line-height:18px;color:var(--secondary)}
+.prompt-assembly li > span{font-size:15px;line-height:20px}
+.skill-wiring{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:19px;margin:0;
+}
+.skill-wiring > div{min-width:0;border-top:1px solid var(--ink);padding-top:8px}
+.skill-wiring dt,.join-sources dt{font-size:13px;line-height:18px;color:var(--secondary);margin-bottom:4px}
+.skill-wiring dd,.join-sources dd{margin:0;font-size:16px;line-height:22px;overflow-wrap:anywhere}
+.skill-wiring small,.join-sources small{display:block;font-size:13px;line-height:18px;color:var(--secondary);margin-top:4px}
+.skill-query{margin:14px 0 0;padding:6px 0;border-block:1px solid var(--rule);font-size:15px;line-height:21px}
+.skill-query > span{display:block;color:var(--secondary);font-size:13px;line-height:18px}
+.join-sources{display:grid;grid-template-columns:minmax(0,1fr) minmax(98px,.68fr);gap:6px 25px;margin:0;align-items:stretch}
+.join-sources > div{position:relative;border-top:1px solid var(--rule);padding:7px 0 2px}
+.join-sources > div:nth-child(1){grid-column:1;grid-row:1}
+.join-sources > div:nth-child(2){grid-column:1;grid-row:2}
+.join-sources > div:nth-child(3){grid-column:2;grid-row:1 / span 2;align-self:center;border-color:var(--ink)}
+.join-sources > div:nth-child(-n+2)::after{
+  content:"";position:absolute;width:12px;height:calc(50% + 5px);right:-12px;top:-1px;
+  border-top:1px solid var(--rule);border-right:1px solid var(--rule);
+}
+.join-sources > div:nth-child(2)::after{top:auto;bottom:100%;border-top:0;border-bottom:1px solid var(--rule)}
+.join-sources > div:nth-child(3)::before{content:"";position:absolute;top:-1px;right:100%;width:13px;border-top:1px solid var(--rule)}
+.globe-literal.benchmark-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;
+  padding:0;border:0;
+}
+.benchmark-pair > div{position:relative;display:block;border-top:1px solid var(--rule);padding:8px 0}
+.benchmark-pair > div:nth-child(-n+2)::before{
+  content:"";position:absolute;top:-3px;left:0;width:5px;height:5px;border-radius:50%;background:var(--ink);
+}
+.benchmark-pair > div:nth-child(-n+2) dt{font-size:13px;line-height:19px;margin-bottom:3px}
+.benchmark-pair > div:nth-child(-n+2) dd{font-size:17px;line-height:23px;font-variant-numeric:tabular-nums}
+.benchmark-pair > div:last-child{grid-column:1 / -1;display:grid;border-bottom:1px solid var(--rule)}
+@media(max-width:500px){
+  .prompt-manuscript > div:not([hidden]){grid-template-columns:4.1em minmax(0,1fr);font-size:16px;line-height:23px}
+}
+.rule-authoring,.rule-run{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  list-style:none;
+  margin:0 0 12px;
+  padding:0;
+  font-size:14px;
+  line-height:20px;
+}
+.rule-authoring li,.rule-run li{
+  position:relative;
+  padding:6px 0 0;
+  border-top:1px solid var(--rule);
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.rule-authoring li:not(:last-child)::after,.rule-run li:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  inset-block-start:-3px;
+  inset-inline-end:-7px;
+  width:5px;
+  height:5px;
+  border-block-start:1px solid var(--rule);
+  border-inline-end:1px solid var(--rule);
+  transform:rotate(45deg);
+}
+.rule-witness{
+  margin:0;
+  border-inline-start:2px solid var(--ink);
+  padding:3px 0 3px 12px;
+}
+.rule-witness > div{
+  display:grid;
+  grid-template-columns:6.3em minmax(0,1fr);
+  gap:0 10px;
+  padding:4px 0;
+  font-size:15px;
+  line-height:21px;
+}
+.rule-witness dt{
+  font-size:13px;
+  font-weight:700;
+  color:var(--secondary);
+}
+.rule-witness dd{margin:0}
+.rule-reading h4,.rule-reconstruction h4{
+  margin:0 0 8px;
+  font-size:16px;
+  line-height:22px;
+}
+.rule-run li b,.rule-run li span{
+  display:block;
+}
+.rule-run li span,.rule-default > p span{
+  font-size:13px;
+  line-height:19px;
+  color:var(--secondary);
+}
+.rule-default{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+  gap:12px;
+  align-items:center;
+  font-size:14px;
+  line-height:20px;
+}
+.rule-default > p{margin:0}
+.rule-default > p span{display:block}
+.rule-default dl{
+  margin:0;
+  padding-inline-start:10px;
+  border-inline-start:1px solid var(--rule);
+}
+.rule-default dl > div{
+  padding:3px 0;
+}
+.rule-default dl > div + div{
+  border-top:1px solid var(--rule);
+}
+.rule-default dt,.rule-reconstruction > section > p{font-weight:700}
+.rule-default dd{margin:0}
+.rule-reconstruction{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  font-size:14px;
+  line-height:20px;
+}
+.rule-reconstruction > section{
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid var(--ink);
+  padding-top:7px;
+}
+.rule-reconstruction ol{
+  list-style:none;
+  margin:0 0 8px;
+  padding:0 0 0 10px;
+  border-inline-start:1px solid var(--rule);
+}
+.rule-reconstruction li + li{margin-top:3px}
+.rule-reconstruction > section > p{
+  border-top:1px solid var(--rule);
+  margin:auto 0 0;
+  padding-top:5px;
+}
+@media(max-width:380px){
+  .rule-authoring,.rule-run{gap:9px}
+  .rule-authoring li:not(:last-child)::after,.rule-run li:not(:last-child)::after{inset-inline-end:-6px}
+  .rule-witness{padding-inline-start:8px}
+  .rule-witness > div{grid-template-columns:5.4em minmax(0,1fr)}
+}
+#globe-summaries-index .memory-maintenance{
+  display:grid;
+  gap:18px;
+}
+#globe-summaries-index .memory-maintenance h4{
+  margin:0 0 7px;
+  font-size:16px;
+  line-height:22px;
+}
+#globe-summaries-index .memory-maintenance p{
+  margin:0;
+  font-size:14px;
+  line-height:20px;
+}
+#globe-summaries-index .maintenance-file{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:4px 12px;
+  padding:8px 0;
+  margin-bottom:6px;
+  border-block:1px solid var(--rule);
+}
+#globe-summaries-index .maintenance-file b{
+  font-size:22px;
+  font-weight:400;
+  letter-spacing:-.02em;
+}
+#globe-summaries-index .maintenance-file span{
+  color:var(--secondary);
+  font-size:14px;
+}
+#globe-summaries-index .maintenance-trace{
+  display:grid;
+  list-style:none;
+  margin:0;
+  padding:0;
+  border-block-start:1px solid var(--rule);
+}
+#globe-summaries-index .maintenance-trace li{
+  display:grid;
+  grid-template-columns:minmax(100px,.43fr) minmax(0,1fr);
+  align-items:baseline;
+  gap:5px 12px;
+  padding:8px 0;
+  border-block-end:1px solid var(--rule);
+}
+#globe-summaries-index .maintenance-trace li>b{
+  font-size:13px;
+  line-height:18px;
+}
+#globe-summaries-index .memory-maintenance blockquote{
+  margin:0;
+  color:var(--ink);
+  font-size:17px;
+  line-height:23px;
+}
+#globe-summaries-index .maintenance-runs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:11px;
+}
+#globe-summaries-index .maintenance-runs>section{
+  display:grid;
+  grid-template-rows:subgrid;
+  grid-row:span 3;
+  gap:5px;
+  align-items:start;
+  min-width:0;
+  border-block-end:1px solid var(--rule);
+  padding-bottom:9px;
+}
+#globe-summaries-index .maintenance-runs h5{
+  margin:0;
+  color:var(--secondary);
+  font-size:13px;
+  line-height:18px;
+}
+#globe-summaries-index .memory-maintenance figcaption{margin:0}
+
+@media(max-width:359px){
+  #globe-summaries-index .maintenance-trace li{grid-template-columns:1fr}
+  #globe-summaries-index .maintenance-runs{grid-template-columns:1fr;gap:9px}
+  #globe-summaries-index .maintenance-runs>section{grid-template-rows:auto;grid-row:auto}
+}
 .globe-steps :is(a,summary){
   scroll-margin-top:var(--globe-reading-line,20px);
 }
@@ -1746,10 +2006,18 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
-            <ol class="globe-flow"><li>Expert explains a decision</li><li>Developers encode one inference</li><li>Expert inspects its effect in a chain</li></ol>
-            <figcaption>The project authors describe the steps they used to elicit and inspect rules. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a></figcaption>
+            <ol class="rule-authoring" aria-label="How the team made rules">
+              <li>Expert explains a decision</li>
+              <li>Team writes one rule</li>
+              <li>Experts inspect its effect in a chain</li>
+            </ol>
+            <dl class="rule-witness" aria-label="The printed default rule, excerpt">
+              <div><dt>If</dt><dd><q>a value for X is not known</q></dd></div>
+              <div><dt>Then conclude</dt><dd><q>the value of X is Z.</q></dd></div>
+            </dl>
+            <figcaption>The authors describe how experts helped build and inspect individual rules. X and Z are placeholders in the printed example of default reasoning. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></figcaption>
           </figure>
-          <p>The MYCIN team initially tried a semantic network for knowledge about infectious disease. They found it easier to work with their clinical collaborators by discussing difficult cases and asking experts to justify particular questions or decisions. The developers encoded the resulting pieces of knowledge as individual production rules. The experts could critique a rule on its own and see how it affected conclusions reached by a chain of rules. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=2">MYCIN chapter, pp. 55 to 56</a></p>
+          <p>The team discussed difficult cases with its clinical collaborators and asked them to justify a specific question or decision. Developers made each resulting inference a separate production rule. The experts could inspect a rule they had contributed and see how using it in a chain affected the conclusion. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=2">MYCIN chapter, pp. 55 to 56</a></p>
         </section>
         <section class="globe-beat" id="globe-rules-execution" data-globe-focus="Rule execution">
           <h3>Known facts change which rules run</h3>
@@ -1762,34 +2030,63 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
                 <label><input type="radio" name="mycin-evidence" value="default">Value is still unknown</label>
               </div>
             </fieldset>
-            <dl class="globe-literal edition-readings">
-              <div data-edition="preview">
-                <dt>Premise preview</dt>
-                <dd>Reject this rule. A later condition is already known to be false, so the earlier conditions need no evaluation.</dd>
+            <div class="edition-readings" aria-live="polite">
+              <div class="rule-reading" data-edition="preview">
+                <h4>Premise preview</h4>
+                <ol class="rule-run">
+                  <li><b>Known false</b><span>Later condition</span></li>
+                  <li><b>Bypass</b><span>Earlier conditions</span></li>
+                  <li><b>Reject</b><span>This rule</span></li>
+                </ol>
               </div>
-              <div data-edition="unity">
-                <dt>Unity path</dt>
-                <dd>Skip alternate rules for this conclusion. One rule, or a chain of rules each with certainty factor 1, has established it.</dd>
+              <div class="rule-reading" data-edition="unity">
+                <h4>Unity path</h4>
+                <ol class="rule-run">
+                  <li><b>CF = 1</b><span>Each rule on the path</span></li>
+                  <li><b>Conclusion reached</b><span>With certainty</span></li>
+                  <li><b>Skip</b><span>Alternate rules</span></li>
+                </ol>
               </div>
-              <div data-edition="default">
-                <dt>Explicit default</dt>
-                <dd>Use a written default only if it applies. MYCIN tries the other relevant rules first and otherwise keeps the value unknown.</dd>
+              <div class="rule-reading" data-edition="default">
+                <h4>Explicit default</h4>
+                <div class="rule-default">
+                  <p><b>Other relevant rules tried</b><span>Value still unknown</span></p>
+                  <dl>
+                    <div><dt>Written default applies</dt><dd>Use its value</dd></div>
+                    <div><dt>No written default applies</dt><dd>Value remains unknown</dd></div>
+                  </dl>
+                </div>
               </div>
-            </dl>
-            <figcaption>Three paths described in the original interpreter. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
+            </div>
+            <figcaption>Three cases described in the chapter. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
           </figure>
-          <p>MYCIN’s interpreter previews a rule’s premises. If a fact already establishes that a later condition is false, the interpreter can reject the rule before working through the earlier conditions. A rule that can reach certainty gets priority. A successful rule with certainty factor 1 can end the search for that value. A written default waits until the other relevant rules have been tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></p>
+          <p>Preview checks the entire premise for values already known. The rule monitor gives priority to rules that can reach certainty, including a chain whose rules each have a certainty factor of 1. If the path succeeds it can skip the alternatives. Explicit default rules run after the other relevant rules have been tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></p>
         </section>
         <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Consultation records">
           <h3>A trace of the reasoning and a way to rerun it</h3>
           <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>HERSTORY List</dt><dd>Rules tried, their outcomes and why</dd></div>
-              <div><dt>Patient Data Table</dt><dd>Initial case conditions for reevaluation</dd></div>
-            </dl>
-            <figcaption>The first record explained a consultation. The second let the team revisit it. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
+            <div class="rule-reconstruction">
+              <section>
+                <h4>HERSTORY List</h4>
+                <ol>
+                  <li>Rule invoked</li>
+                  <li>Success or failure</li>
+                  <li>Reason for the outcome</li>
+                </ol>
+                <p>Explain the consultation</p>
+              </section>
+              <section>
+                <h4>Patient Data Table</h4>
+                <ol>
+                  <li>Initial case conditions</li>
+                  <li>New information or a changed rule base</li>
+                </ol>
+                <p>Reevaluate the case</p>
+              </section>
+            </div>
+            <figcaption>One path uses the history tree to explain a consultation. The other begins from saved case conditions. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
           </figure>
-          <p>MYCIN recorded what happened when a rule was tried, including success, failure and the reason for the outcome. That history tree supported answers to questions about the consultation. A separate Patient Data Table stored the conditions needed to initialize cases. The team used it to revisit cases when new information arrived and to assess the effect of changes to the knowledge base on cases it had previously handled well. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
+          <p>The consultation trace captured which rules were tried, what happened and why. The Patient Data Table stored the initial conditions needed to evaluate a case again. The team used it to revisit cases when new information arrived and to check the effect of changing the knowledge base on cases it had previously handled well. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
         </section>
       </li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
@@ -1816,7 +2113,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
                 <label><input type="radio" name="gpt3-prompt-edition" value="few">3 · Few-shot</label>
               </div>
             </fieldset>
-            <blockquote class="edition-readings" aria-live="polite">
+            <blockquote class="edition-readings prompt-manuscript" aria-live="polite">
               <div>Translate English to French:</div>
               <div data-edition="one few"><u class="evm">sea otter =&gt; loutre de mer</u></div>
               <div data-edition="few"><u class="evm">peppermint =&gt; menthe poivrée</u></div>
@@ -1830,7 +2127,11 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Context window">
           <h3>The examples have to fit on each call</h3>
           <figure class="globe-proof">
-            <ol class="globe-flow"><li>Draw K examples</li><li>Separate examples with newlines</li><li>Append the item to answer</li></ol>
+            <ol class="prompt-assembly" aria-label="How a few-shot prompt is assembled">
+              <li><b>Draw</b><span>K examples from the task’s training set</span></li>
+              <li><b>Join</b><span>One or two newlines between examples</span></li>
+              <li><b>Append</b><span>The evaluation item to answer</span></li>
+            </ol>
             <figcaption>The input is built again for each evaluation item. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4, evaluation procedure</a></figcaption>
           </figure>
           <p>The context window sets a limit on how much text can enter one call. In a typical few-shot evaluation, the authors drew examples at random from the task’s training set for each evaluation item. They joined the examples with one or two newlines and placed the item to answer after them. Longer examples take up more of the window, which changes how many the prompt can hold. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
@@ -1879,11 +2180,13 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="Descriptions index code">
           <h3>The library keeps code and searches descriptions</h3>
           <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>New task</dt><dd>Craft Iron Pickaxe</dd></div>
-              <div><dt>First two of five retrieved skills</dt><dd>Smelt Iron Ingot<br>Craft Stick</dd></div>
+            <dl class="skill-wiring" aria-label="One library entry in Figure 4">
+              <div><dt>Description</dt><dd>Combat Zombie<small>Its embedding is the search key.</small></dd></div>
+              <div><dt>Stored program excerpt</dt><dd>async function combatZombie(bot) {<small>The library returns programs for reuse.</small></dd></div>
             </dl>
-            <figcaption>The bottom of the authors’ diagram shows the retrieval example. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
+            <p class="skill-query"><span>New task</span>Craft Iron Pickaxe</p>
+            <p class="skill-query"><span>First two of five matches in the figure</span>Smelt Iron Ingot · Craft Stick</p>
+            <figcaption>The authors’ diagram shows how an entry is saved, then shows a separate retrieval example. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
           </figure>
           <p>When the completion check passes, Voyager adds the executable program to its skill library. GPT-3.5 writes a description of the program. Its embedding is the search key, and the code is the stored value. For a new task, GPT-3.5 suggests an approach and Voyager combines it with game feedback to search for five relevant skills. Those programs can enter GPT-4’s next prompt. The system accumulates reusable procedures while leaving GPT-4’s weights fixed. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2 and Figure 4</a></p>
         </section>
@@ -2040,9 +2343,10 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <section class="globe-beat" id="globe-chats-history" data-globe-focus="Past-chat reference">
           <h3>April 2025: earlier conversations become a second source</h3>
           <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Saved memories</dt><dd>Entries the user can review</dd></div>
-              <div><dt>Chat history</dt><dd>Prior conversations the reply can reference</dd></div>
+            <dl class="join-sources" aria-label="Two sources a later response could use">
+              <div><dt>Existing source</dt><dd>Saved memories<small>Entries the user can review</small></dd></div>
+              <div><dt>Added in April 2025</dt><dd>Chat history<small>Prior conversations the reply can reference</small></dd></div>
+              <div><dt>Can inform</dt><dd>A reply in a later chat</dd></div>
             </dl>
             <figcaption>OpenAI describes past-chat reference as an addition to the earlier saved entries. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</figcaption>
           </figure>
@@ -2087,7 +2391,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <div class="edition-readings">
               <section class="edition-reading" data-edition="best">
                 <h4>What was my personal best time in the charity 5K run?</h4>
-                <dl class="globe-literal">
+                <dl class="globe-literal benchmark-pair">
                   <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23015">25 May 2023, 20:21</a></dt><dd>27:12</dd></div>
                   <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23057">27 May 2023, 10:20</a></dt><dd><u class="evm">25:50</u></dd></div>
                   <div><dt>Reference answer · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">item 6a1eabeb</a></dt><dd>25 minutes and 50 seconds (or 25:50)</dd></div>
@@ -2095,7 +2399,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
               </section>
               <section class="edition-reading" data-edition="previous">
                 <h4>What was my previous personal best time for the charity 5K run?</h4>
-                <dl class="globe-literal">
+                <dl class="globe-literal benchmark-pair">
                   <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30060">11 April 2023, 23:44</a></dt><dd><u class="evm">27 minutes and 45 seconds</u></dd></div>
                   <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30152">30 July 2023, 22:59</a></dt><dd>26 minutes and 30 seconds</dd></div>
                   <div><dt>Reference answer · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a></dt><dd>27 minutes and 45 seconds</dd></div>
@@ -2118,16 +2422,44 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           </figure>
           <p>OpenAI describes the April 2025 change retrospectively as the first version of dreaming, a background process that curates memory across conversations. The June 2026 Dreaming V3 rollout began with Plus and Pro users in the US. It made the synthesized memory reviewable through a summary where users could give corrections. OpenAI’s report tests three things separately: carrying facts forward, following preferences and staying current as situations change.</p>
         </section>
-        <section class="globe-beat" id="globe-summaries-index" data-globe-focus="MEMORY.md at startup">
-          <h3>Claude Code limits what starts in context</h3>
-          <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Claude Code startup</dt><dd>First 200 lines or 25 KB of MEMORY.md</dd></div>
-              <div><dt>Managed Agents correction</dt><dd>Session transcript used to check the stored note</dd></div>
-            </dl>
+        <section class="globe-beat" id="globe-summaries-index" data-globe-focus="Claude Code startup">
+          <h3>Loading an index and correcting a note</h3>
+          <figure class="globe-proof memory-maintenance">
+            <section class="maintenance-index" aria-labelledby="maintenance-index-title">
+              <h4 id="maintenance-index-title">Claude Code startup</h4>
+              <div class="maintenance-file">
+                <b>MEMORY.md</b>
+                <span>First 200 lines or 25 KB</span>
+              </div>
+              <p>This header enters each session as an index to notes Claude can consult when needed.</p>
+            </section>
+            <section class="maintenance-test" aria-labelledby="maintenance-test-title">
+              <h4 id="maintenance-test-title">Managed Agents correction test</h4>
+              <ol class="maintenance-trace">
+                <li>
+                  <b>Stored note</b>
+                  <blockquote>Mt Moon DONE.</blockquote>
+                </li>
+                <li>
+                  <b>Independent witness</b>
+                  <p>A dreaming pass checked the PokéCenter’s location against the original session transcript and rewrote the note.</p>
+                </li>
+              </ol>
+              <div class="maintenance-runs" role="group" aria-label="Two reported runs">
+                <section aria-labelledby="maintenance-raw-title">
+                  <h5 id="maintenance-raw-title">Run with the uncorrected note</h5>
+                  <blockquote>Mt Moon is <u class="evm">behind me</u></blockquote>
+                  <p>Fell back to the earlier route. The run ended before Cerulean City.</p>
+                </section>
+                <section aria-labelledby="maintenance-corrected-title">
+                  <h5 id="maintenance-corrected-title">Run with the corrected note</h5>
+                  <blockquote>Now I need to find the Mt Moon <u class="evm">cave entrance</u> to re-enter</blockquote>
+                  <p>Went back into the cave and reached Cerulean City.</p>
+                </section>
+              </div>
+            </section>
             <figcaption>One example documents what enters a new session. The other shows how a stored claim was checked. <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s report, startup index</a> and <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">correction test, Figures 7 and 8</a>.</figcaption>
           </figure>
-          <p>Anthropic’s November 2026 report describes Claude Code using the beginning of MEMORY.md as an index. That part loads at startup and points to notes that can be consulted later. The same report describes a separate Managed Agents test in Pokémon. A dreaming pass checked a stored location against the original session transcript and rewrote the note. Claude reached Cerulean City with the corrected note, while the run with the uncorrected note did not reach it.</p>
         </section>
         <a class="globe-evidence-link" href="#room-instruction">Continue to the instruction exhibit</a>
       </li>
