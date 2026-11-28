@@ -6,11 +6,11 @@
 <title>A history of AI agent memory</title>
 <style>
 :root{
-  --paper:#F8F6F0; --ink:#20221F; --secondary:#50554E; --rule:#A9AAA2; --accent:#863D28;
+  --paper:#FFFFFF; --ink:#111111; --secondary:#515151; --rule:#B7B7B7; --accent:#863D28;
 }
 *{box-sizing:border-box; transition:none !important; animation:none !important}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(32,34,31,.15);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(17,17,17,.15);-webkit-font-smoothing:antialiased}
 .frame{--gutter:24px;--rail:calc((100% + var(--gutter)) / 6);max-width:1200px;width:calc(100% - 96px);margin:0 auto;padding-bottom:80px}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 sup.cit{font-size:11px;line-height:0}
@@ -194,7 +194,7 @@ header.opening{padding-top:40px}
 .timeline-lenses .lens-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 0 12px;border:1px solid var(--rule)}
 .timeline-lens-choice{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;padding:5px 7px;cursor:pointer;font-size:14px;line-height:18px}
 .timeline-lens-choice + .timeline-lens-choice{border-inline-start:1px solid var(--rule)}
-.timeline-lens-choice:has(:checked){box-shadow:inset 0 -3px var(--ink);font-weight:700;background:#F0EEE7}
+.timeline-lens-choice:has(:checked){box-shadow:inset 0 -3px var(--ink);font-weight:700;background:#F5F5F5}
 .timeline-shift{margin:0 0 12px;font-size:18px;line-height:24px}
 .chronology-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 .chronology-case{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--rule);padding-top:8px}
@@ -354,7 +354,7 @@ header.opening{padding-top:40px}
 .era-source-reader-body{padding:6px 0 16px}
 .era-source-reader-body p{margin:0}
 .era-source-reader figure{margin:12px 0 0}
-.era-source-reader blockquote,.era-source-reader output.ev{display:block;margin:0;padding:10px 12px;border-inline-start:2px solid var(--rule);font-size:16px;line-height:24px;background:#F0EEE7}
+.era-source-reader blockquote,.era-source-reader output.ev{display:block;margin:0;padding:10px 12px;border-inline-start:2px solid var(--rule);font-size:16px;line-height:24px;background:#F5F5F5}
 .era-source-reader input[type="range"]{display:block;width:100%;max-width:350px;margin:6px 0;min-height:44px;accent-color:var(--ink)}
 .cabinet-endpoints{display:flex;justify-content:space-between;gap:12px;max-width:350px;font-size:14px;line-height:20px}
 .active-turn{font-size:14px;line-height:20px;color:var(--secondary);margin-bottom:6px}
@@ -458,7 +458,7 @@ header.opening{padding-top:40px}
   margin: 0 0 14px;
   padding: 12px 10px;
   border: 1px solid var(--rule);
-  background: #F0EEE7;
+  background: #F5F5F5;
 }
 .system-split p,.system-split li {
   position: relative;
@@ -526,7 +526,7 @@ header.opening{padding-top:40px}
   position: relative;
   padding: 8px 10px;
   border: 1px solid var(--rule);
-  background: #F0EEE7;
+  background: #F5F5F5;
   font-size: 16px;
   line-height: 22px;
 }
@@ -574,7 +574,7 @@ header.opening{padding-top:40px}
   gap: 8px 16px;
   margin-top: 8px;
   padding: 10px 12px;
-  background: #F0EEE7;
+  background: #F5F5F5;
   border-inline-start: 2px solid var(--ink);
 }
 .system-artifact p {
@@ -601,12 +601,12 @@ header.opening{padding-top:40px}
 }
 /* Evidence Room */
 :root{
-  --paper:#F7F3EA;
-  --ink:#272620;
-  --secondary:#58564C;
-  --rule:#C8BFB0;
+  --paper:#FFFFFF;
+  --ink:#111111;
+  --secondary:#515151;
+  --rule:#B7B7B7;
   --accent:#863D28;
-  --proof-paper:#F0EBE0;
+  --proof-paper:#F5F5F5;
 }
 .frame{--gutter:28px;--rail:calc((100% + var(--gutter)) / 6);max-width:1232px}
 .room-nav{
@@ -617,22 +617,43 @@ header.opening{padding-top:40px}
 .room-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
 .room-nav > a{font-weight:700}
 header.opening{padding-top:17px}
-.room-title{grid-area:intro;padding:34px 0 29px}
+.cover-head{display:grid;align-items:center;gap:24px 64px;padding:32px 0 33px}
+.cover-head:has(.cover-preview:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(160px,21%)}
 .room-title h1{
-  font-size:clamp(45px,5.18vw,78px);font-weight:400;line-height:.96;
+  font-size:clamp(45px,6.15vw,88px);font-weight:400;line-height:.96;
   letter-spacing:-.065em;max-width:none;text-wrap:initial;
 }
 .room-title h1 span{display:block}
-.room-intro .definition{font-size:18px;line-height:26px;margin:20px 0 0;max-width:26em}
+.room-intro .definition{font-size:18px;line-height:26px;margin:20px 0 0;max-width:31em}
 .room-intro .coverage{margin:11px 0 0;font-size:14px;line-height:20px}
+.cover-preview{justify-self:center;width:min(100%,220px);font-size:14px;text-align:center}
+.cover-preview canvas{display:block;width:100%;height:auto;aspect-ratio:1}
+.cover-preview span{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.cover-proof{border-top:1px solid var(--ink);padding:15px 0 0}
+.cover-proof > p{margin:0 0 4px;color:var(--secondary);font-size:14px;line-height:20px}
+.cover-proof h2{margin:0 0 20px;font-size:clamp(26px,3.2vw,45px);line-height:1.07;font-weight:400;letter-spacing:-.035em;text-wrap:balance}
+.cover-witnesses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,4vw,60px)}
+.cover-witness{min-width:0;padding:5px 0 11px}
+.cover-witness + .cover-witness{border-inline-start:1px solid var(--rule);padding-inline-start:clamp(16px,3vw,42px)}
+.cover-witness p{margin:0 0 4px;font-size:14px;line-height:19px}
+.cover-witness .cover-pin{color:var(--secondary)}
+.cover-command{
+  margin:7px 0 0;font-size:clamp(19px,2.45vw,34px);line-height:1.18;
+  letter-spacing:-.032em;overflow-wrap:anywhere;
+}
+.cover-conclusion{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--rule);margin:4px 0 0;padding-top:5px}
+.cover-conclusion p{margin:0;font-size:14px;line-height:21px}
+.cover-conclusion a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:20px}
 .globe-story{margin-bottom:42px}
 .globe-story[data-globe-ready]{
   display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
-  grid-template-areas:"intro stage" "steps stage";grid-template-rows:auto 1fr;
+  grid-template-areas:"intro intro" "steps stage";grid-template-rows:auto 1fr;
   column-gap:clamp(32px,4vw,60px);
 }
-.globe-method{display:none;margin:23px 0 0;max-width:40ch;font-size:15px;line-height:22px;color:var(--secondary)}
+.globe-intro{grid-area:intro}
+.globe-method{display:none;margin:0 0 21px;max-width:60ch;font-size:15px;line-height:22px;color:var(--secondary)}
 .globe-story[data-globe-ready] .globe-method{display:block}
+.globe-method-mobile{display:none}
 .globe-stage{
   grid-area:stage;align-self:start;position:sticky;top:clamp(12px,5vh,52px);
   margin:0;min-width:0;background:var(--paper);z-index:2;
@@ -647,6 +668,7 @@ header.opening{padding-top:17px}
 .globe-position{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:0}
 .globe-position strong{color:var(--ink);font-size:21px;font-weight:400;line-height:1.2;letter-spacing:-.03em}
 .globe-position span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.globe-mobile-toggle{display:none}
 .globe-focus{
   display:flex;align-items:baseline;gap:0 11px;
   min-height:34px;padding:4px 0 5px;margin:4px 0 0;color:var(--secondary);
@@ -954,11 +976,11 @@ header.opening{padding-top:17px}
 .path-leaf{
   display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:6px .65em;
   padding:15px clamp(13px,2.2vw,32px) 17px;min-width:0;
-  border-radius:5px 8px 14px 8px;background:#EAE4D7;transform-style:preserve-3d;
+  border-radius:5px 8px 14px 8px;background:#E8E8E8;transform-style:preserve-3d;
   font-size:clamp(16px,2.15vw,31px);line-height:1.2;letter-spacing:-.035em;
-  box-shadow:inset 0 -1px #C4B9A7,0 7px 0 -3px #DBD0BE,0 16px 25px -15px #796C54;
+  box-shadow:inset 0 -1px #ABABAB,0 7px 0 -3px #D3D3D3,0 16px 25px -15px #565656;
 }
-.path-leaf + .path-leaf{background:#F1EADD}
+.path-leaf + .path-leaf{background:#F1F1F1}
 .path-revision{
   grid-column:1 / -1;color:var(--secondary);font-size:clamp(12px,1.1vw,15px);
   line-height:1.4;letter-spacing:.015em;font-variant-numeric:tabular-nums;
@@ -967,9 +989,9 @@ header.opening{padding-top:17px}
 .path-file{justify-self:start;white-space:nowrap}
 .path-tier{
   position:relative;margin:-5px 0 -5px -.23em;padding:5px .37em 6px .23em;
-  border-radius:4px 6px 10px 5px;background:#FAF5EB;
+  border-radius:4px 6px 10px 5px;background:#FCFCFC;
   transform:translateZ(calc(var(--path-angle) * .46px));
-  box-shadow:inset 0 -1px #C4B9A7,0 5px 0 -2px #D5CAB8,0 9px 16px -7px #8C7D63;
+  box-shadow:inset 0 -1px #ABABAB,0 5px 0 -2px #C9C9C9,0 9px 16px -7px #666666;
 }
 .path-artifact figcaption{grid-column:1;grid-row:1;margin:0;max-width:290px}
 .path-artifact figcaption strong{
@@ -1016,7 +1038,9 @@ header.opening{padding-top:17px}
 }
 @media (max-width:899px){
   .globe-story[data-globe-ready]{display:block}
-  .room-title{padding:25px 0 14px}
+  .globe-method-desktop{display:none}
+  .globe-method-mobile{display:inline}
+  .cover-head{padding:25px 0 23px}
   .room-title h1{font-size:clamp(39px,7.5vw,64px)}
   .globe-stage{
     top:0;padding:4px 0 0;margin:0 0 13px;
@@ -1030,11 +1054,21 @@ header.opening{padding-top:17px}
   header.opening{padding-top:5px}
   .room-nav{gap:9px;font-size:12px}
   .room-nav ul{gap:0 9px;justify-content:flex-end}
-  .room-title{padding:16px 0 10px}
+  .cover-head{padding:16px 0 21px}
   .room-title h1{font-size:clamp(39px,10.7vw,64px);line-height:.97;letter-spacing:-.057em}
   .room-intro .definition{font-size:16px;line-height:22px;margin-top:12px}
   .room-intro .coverage{font-size:12px;line-height:18px;margin-top:6px}
-  .globe-method{font-size:13px;line-height:18px;margin:12px 0 0}
+  .cover-proof{padding-top:12px}
+  .cover-proof > p{font-size:12px;line-height:17px}
+  .cover-proof h2{margin-bottom:12px}
+  .cover-witnesses{grid-template-columns:minmax(0,1fr)}
+  .cover-witness{padding:4px 0 11px}
+  .cover-witness + .cover-witness{border-inline-start:0;border-top:1px solid var(--rule);padding:10px 0 11px}
+  .cover-witness p{font-size:13px;line-height:17px;margin-bottom:2px}
+  .cover-command{font-size:clamp(19px,5.4vw,27px);margin-top:5px}
+  .cover-conclusion{padding-top:10px}
+  .cover-conclusion p,.cover-conclusion a{font-size:13px;line-height:19px}
+  .globe-method{font-size:13px;line-height:18px;margin:0 0 18px}
   .globe-position strong{font-size:19px}
   .globe-focus{gap:0 8px;margin-top:2px}
   .globe-focus > span{display:none}
@@ -1069,8 +1103,199 @@ header.opening{padding-top:17px}
   .room-follow .contents{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
   .opening .chronology{margin-top:36px}
 }
-@media (max-width:899px) and (max-height:570px){
-  .globe-stage{position:relative;top:auto;z-index:auto}
+@media (max-width:359px){
+  .room-nav{gap:8px;font-size:11px}
+  .room-nav > a{white-space:nowrap}
+  .room-nav ul{gap:0 6px}
+}
+.overlap-rail{
+  --overlap-label:clamp(79px,24vw,188px);
+  font-family:Arial,sans-serif;
+  margin-block:32px 42px;
+  color:var(--ink);
+}
+.overlap-rail h2{
+  margin:0 0 14px;
+  font-size:clamp(22px,3.2vw,33px);
+  line-height:1.13;
+  letter-spacing:-.025em;
+  font-weight:400;
+}
+.overlap-header,.overlap-row{
+  display:grid;
+  grid-template-columns:minmax(0,var(--overlap-label)) minmax(0,1fr);
+  gap:12px;
+}
+.overlap-years,.overlap-track{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+}
+.overlap-years{
+  text-align:center;
+  font-size:clamp(11px,1.55vw,14px);
+  line-height:20px;
+  color:var(--secondary);
+  font-variant-numeric:tabular-nums;
+  border-bottom:1px solid var(--rule);
+}
+.overlap-rows{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.overlap-row{
+  min-height:48px;
+}
+.overlap-row a{
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  justify-content:center;
+  gap:1px;
+  min-height:44px;
+  padding:5px 0;
+  font-size:14px;
+  line-height:17px;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+.overlap-row a b{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.overlap-row a span{
+  font-size:12px;
+  line-height:15px;
+  color:var(--secondary);
+}
+.overlap-row a:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+.overlap-track{
+  position:relative;
+  min-width:0;
+  align-items:center;
+}
+.overlap-track::before{
+  content:"";
+  position:absolute;
+  inset:50% 0 auto;
+  border-top:1px solid var(--rule);
+}
+.overlap-span{
+  position:relative;
+  z-index:1;
+  height:5px;
+  background:var(--secondary);
+}
+.overlap-early .overlap-track::before{
+  display:none;
+}
+.overlap-early .overlap-span{
+  grid-column:1;
+  justify-self:start;
+  width:min(100%,38px);
+  background:none;
+  height:10px;
+  border-block:1px solid var(--secondary);
+  border-inline-end:1px solid var(--secondary);
+}
+.overlap-prompts .overlap-span{grid-column:1 / 4}
+.overlap-skills .overlap-span{grid-column:4 / 5}
+.overlap-chats .overlap-span{grid-column:4 / 7}
+.overlap-maintenance .overlap-span{
+  grid-column:6 / 8;
+  /* November 26 is 35 days before the end of the final year bucket. */
+  margin-inline-end:4.79%;
+}
+.overlap-row:has(a:hover,a:focus-visible) .overlap-span{
+  background:var(--ink);
+}
+.overlap-early:has(a:hover,a:focus-visible) .overlap-span{
+  background:none;
+  border-color:var(--ink);
+}
+@media(max-width:400px){
+  .overlap-rail{
+    --overlap-label:96px;
+    margin-block:25px 30px;
+  }
+  .overlap-header,.overlap-row{gap:8px}
+}
+
+/* Compact globe on phones */
+@media (max-width:899px){
+  .globe-stage:not([hidden]){
+    display:grid;
+    grid-template-areas:"caption" "canvas";
+    grid-template-columns:minmax(0,1fr);
+    padding:0;
+    border-block:1px solid var(--rule);
+  }
+  .globe-stage figcaption{
+    grid-area:caption;
+    width:100%;
+  }
+  .globe-stage canvas{
+    grid-area:canvas;
+    width:min(62vw,23svh,207px);
+    margin:0 auto 4px;
+  }
+  .globe-stage:not([data-mobile-open]) :is(canvas,.globe-focus,.globe-index){display:none}
+  .globe-stage-top{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) max-content;
+    align-items:center;
+    gap:12px;
+    min-height:62px;
+    padding-block:7px;
+  }
+  .globe-stage-top .globe-position{display:block;min-width:0}
+  .globe-stage-top .globe-position strong{
+    display:block;
+    font-size:17px;
+    line-height:21px;
+    overflow-wrap:anywhere;
+  }
+  .globe-stage-top .globe-position span{
+    display:block;
+    margin-top:2px;
+    font-size:12px;
+    line-height:16px;
+  }
+  .globe-mobile-toggle:not([hidden]){
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:0 10px;
+    border:0;
+    text-decoration:underline;
+    text-underline-offset:4px;
+    border-radius:0;
+    background:transparent;
+    color:var(--ink);
+    font:inherit;
+    font-size:14px;
+    line-height:18px;
+    cursor:pointer;
+  }
+  .globe-mobile-toggle:focus-visible,.globe-index a:focus-visible{
+    outline:2px solid var(--ink);
+    outline-offset:2px;
+  }
+  .globe-stage[data-mobile-open] .globe-focus{margin:0}
+  .globe-stage[data-mobile-open] .globe-index{
+    justify-content:flex-start;
+    gap:0 clamp(5px,2.5vw,12px);
+  }
+  .globe-stage[data-mobile-open] .globe-index a{padding-inline:3px;min-height:44px}
+}
+
+@media (max-width:279px){
+  .globe-stage-top{grid-template-columns:minmax(0,1fr)}
+  .globe-mobile-toggle{justify-self:start}
 }
 
 /* Quiet controls and proof marks outside the opening spread. */
@@ -1328,24 +1553,91 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 
 <header class="opening">
   <nav class="room-nav" aria-label="Quick links">
-    <a href="#memory-globe">Globe</a>
+    <a href="#memory-globe">Five eras</a>
     <ul><li><a href="#evidence-room">Evidence</a></li><li><a href="#history">History</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
   </nav>
-  <section class="globe-story" id="memory-globe" aria-labelledby="memory-globe-title">
+  <div class="cover-head">
     <div class="room-title">
       <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
       <div class="room-intro">
         <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
         <p class="coverage">Coverage through 26 November 2026.</p>
       </div>
-      <p class="globe-method">Five pieces represent forms of memory from overlapping eras. Scroll to assemble the globe or select a fitted piece to revisit its era.</p>
+    </div>
+    <a class="cover-preview" href="#memory-globe" hidden>
+      <canvas width="220" height="220" aria-hidden="true"></canvas><span>Explore the five eras</span>
+    </a>
+  </div>
+  <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
+    <p>Anthropic skills repository · 4 February 2026 UTC</p>
+    <h2 id="opening-proof-title">A saved instruction crosses a file move</h2>
+    <div class="cover-witnesses">
+      <div class="cover-witness">
+        <p><strong>Archived instruction</strong></p>
+        <p class="cover-pin">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">Line 136</a> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
+        <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
+      </div>
+      <div class="cover-witness">
+        <p><strong>Revised instruction</strong></p>
+        <p class="cover-pin">4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">Line 139</a> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
+        <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
+      </div>
+    </div>
+    <div class="cover-conclusion">
+      <div>
+        <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
+        <p><strong>× Contradicted</strong> · The saved path is absent from the revised tree.</p>
+      </div>
+      <a href="#path-artifact">Inspect the changed paths</a>
+    </div>
+  </section>
+  <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
+    <div class="globe-intro">
+      <section class="overlap-rail" aria-labelledby="overlap-title">
+        <h2 id="overlap-title">Five examples from overlapping eras</h2>
+        <div class="overlap-row overlap-early">
+          <a href="#globe-rules"><b>MYCIN</b><span>Through 2019</span></a>
+          <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+        </div>
+        <div class="overlap-header" aria-hidden="true">
+          <span></span>
+          <div class="overlap-years">
+            <span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+          </div>
+        </div>
+        <ol class="overlap-rows">
+          <li class="overlap-row overlap-prompts">
+            <a href="#globe-prompts"><b>GPT-3</b><span>2020 to 2022</span></a>
+            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+          </li>
+          <li class="overlap-row overlap-skills">
+            <a href="#globe-skills"><b>Voyager</b><span>2023</span></a>
+            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+          </li>
+          <li class="overlap-row overlap-chats">
+            <a href="#globe-chats"><b>Cross-chat memory</b><span>2023 to 2025</span></a>
+            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+          </li>
+          <li class="overlap-row overlap-maintenance">
+            <a href="#globe-summaries" aria-label="Memory maintenance, 2025 to 26 November 2026"><b>Memory maintenance</b><span>2025 to 26 Nov 2026</span></a>
+            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+          </li>
+        </ol>
+      </section>
+      <p class="globe-method">
+        <span class="globe-method-desktop">Scroll to assemble the globe. Select a fitted piece to revisit its era.</span>
+        <span class="globe-method-mobile">Choose an era on the rail, or open the globe as you read.</span>
+      </p>
     </div>
     <figure class="globe-stage" hidden>
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
-        <p class="globe-position"><strong>Written rules</strong><span>1 of 5 forms</span></p>
+        <div class="globe-stage-top">
+          <p class="globe-position"><strong>Written rules</strong><span>Example 1 of 5</span></p>
+          <button class="globe-mobile-toggle" type="button" aria-expanded="false" aria-controls="memory-globe-canvas globe-era-navigation">Open globe</button>
+        </div>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence</a></p>
-        <nav class="globe-index" aria-label="Jump to a form of memory">
+        <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
           <a href="#globe-rules" aria-current="step">Rules</a>
           <a href="#globe-prompts">Prompts</a>
           <a href="#globe-skills">Skills</a>
@@ -1354,7 +1646,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         </nav>
       </figcaption>
     </figure>
-    <ol class="globe-steps" aria-label="Five forms of agent memory">
+    <ol class="globe-steps" aria-label="Five examples of agent memory">
       <li class="globe-step" id="globe-rules" data-globe-focus="Production rule">
         <p class="globe-era-range">Through 2019 · MYCIN</p>
         <h2>Written rules</h2>
@@ -2881,8 +3173,8 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a> · <a href="#cit-1-31">Evidence Room, earlier file tree</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a> · <a href="#cit-2-31">Evidence Room, revised file tree</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a> · <a href="#cit-1-31">Evidence Room, earlier file tree</a> · <a href="#cit-1-32">Opening proof, earlier instruction</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a> · <a href="#cit-2-31">Evidence Room, revised file tree</a> · <a href="#cit-2-32">Opening proof, revised instruction</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a> · <a href="#cit-3-3">Era 1, MYCIN diagram</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
@@ -3246,7 +3538,9 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   }
 
   document.querySelector(".sources").addEventListener("click", prepareRoomJump);
-  document.querySelector(".globe-evidence-link").addEventListener("click", prepareRoomJump);
+  for (const link of document.querySelectorAll('a[href="#path-artifact"]')) {
+    link.addEventListener("click", prepareRoomJump);
+  }
   window.addEventListener("hashchange", () => {
     if (!roomTargets.has(location.hash)) return;
     const target = document.getElementById(location.hash.slice(1));
@@ -3332,11 +3626,11 @@ function createMemoryGlobe(canvas) {
     }
 
     vec3 material(float piece) {
-      if (piece < .5) return vec3(.92, .879, .786);
-      if (piece < 1.5) return vec3(.831, .794, .706);
-      if (piece < 2.5) return vec3(.931, .90, .825);
-      if (piece < 3.5) return vec3(.806, .765, .678);
-      return vec3(.872, .842, .759);
+      if (piece < .5) return vec3(.735);
+      if (piece < 1.5) return vec3(.638);
+      if (piece < 2.5) return vec3(.768);
+      if (piece < 3.5) return vec3(.590);
+      return vec3(.683);
     }
 
     float labelMask(vec4 info) {
@@ -3358,8 +3652,8 @@ function createMemoryGlobe(canvas) {
       float bevel = 1.0 - smoothstep(.008, .038, info.y);
       float valley = 1.0 - smoothstep(.003, .005 + aa, info.y);
       vec3 shaded = material(info.x) * tone + sheen + grain * .018;
-      shaded = mix(shaded, vec3(.282, .263, .219), labelMask(info) * .57);
-      return mix(shaded - bevel * (.055 + .025 * diffuse), vec3(.37, .328, .257), valley * .7);
+      shaded = mix(shaded, vec3(.073), labelMask(info) * .57);
+      return mix(shaded - bevel * (.055 + .025 * diffuse), vec3(.178), valley * .7);
     }
 
     float graticule(float axis, float spacing, float aa) {
@@ -3372,7 +3666,7 @@ function createMemoryGlobe(canvas) {
       float parallel = graticule(info.w, pi / 6.0, aa);
       float rim = .22 * pow(1.0 - n.z, 6.0);
       float alpha = .07 + .19 * max(meridian, parallel) + rim;
-      return color(vec3(.56, .52, .448), alpha);
+      return color(vec3(.392), alpha);
     }
 
     void main() {
@@ -3387,7 +3681,7 @@ function createMemoryGlobe(canvas) {
       vec3 offset = vec3(.46, .235, .36) * (1.0 - arrival);
       vec2 shade = (q - vec2(.08, -1.105)) / vec2(.68, .147);
       float shadow = exp(-dot(shade, shade) * 2.4) * .19;
-      vec4 pixel = color(vec3(.31, .267, .196), shadow);
+      vec4 pixel = color(vec3(.161), shadow);
 
       float baseZ = -2.0;
       float disk = dot(q, q);
@@ -3542,7 +3836,7 @@ function createMemoryGlobe(canvas) {
     const raster = document.createElement("canvas");
     const pixels = raster.getContext("2d");
     if (!context || !pixels) return null;
-    const materials = [[235, 224, 200], [212, 202, 180], [237, 230, 210], [206, 195, 173], [222, 215, 194]];
+    const materials = [[187, 187, 187], [163, 163, 163], [196, 196, 196], [150, 150, 150], [174, 174, 174]];
     let image;
 
     function ease(min, max, value) {
@@ -3590,9 +3884,9 @@ function createMemoryGlobe(canvas) {
           if (d2 >= 1) {
             const shadowX = (sx - .08) / .68;
             const shadowY = (sy + 1.105) / .147;
-            data[pixel] = 79;
-            data[pixel + 1] = 68;
-            data[pixel + 2] = 50;
+            data[pixel] = 41;
+            data[pixel + 1] = 41;
+            data[pixel + 2] = 41;
             data[pixel + 3] = Math.floor(Math.exp(-2.4 * (shadowX * shadowX + shadowY * shadowY)) * 49);
           } else {
             const nz = Math.sqrt(1 - d2);
@@ -3609,9 +3903,9 @@ function createMemoryGlobe(canvas) {
             } else {
               const line = Math.abs(surfaceLat * 6 / Math.PI - Math.round(surfaceLat * 6 / Math.PI)) < .022
                 || Math.abs(surfaceLon * 6 / Math.PI - Math.round(surfaceLon * 6 / Math.PI)) < .022;
-              data[pixel] = 142;
-              data[pixel + 1] = 132;
-              data[pixel + 2] = 114;
+              data[pixel] = 100;
+              data[pixel + 1] = 100;
+              data[pixel + 2] = 100;
               data[pixel + 3] = (line ? 60 : 16) + Math.round(49 * Math.pow(1 - nz, 5));
             }
           }
@@ -3713,9 +4007,9 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   const label = stage.querySelector(".globe-position strong");
   const count = stage.querySelector(".globe-position span");
   const focusLink = stage.querySelector(".globe-focus a");
+  const coverPreview = document.querySelector(".cover-preview");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
-  const compact = matchMedia("(max-width: 899px) and (max-height: 570px)");
   const globe = createMemoryGlobe(canvas);
   if (!globe) return;
   const {draw, pick} = globe;
@@ -3724,11 +4018,62 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   let active = 0;
   let inspected = steps[0];
   let frame = 0;
+  let coverGlobe;
   const inspectionAngles = [0, -.16, .14, -.09];
   stage.hidden = false;
   story.dataset.globeReady = "";
   story.dataset.globeStep = "0";
   story.dataset.globeBeat = "";
+
+  const mobileToggle = stage.querySelector(".globe-mobile-toggle");
+
+  function setMobileGlobe(open) {
+    stage.toggleAttribute("data-mobile-open", open);
+    mobileToggle.setAttribute("aria-expanded", String(open));
+    mobileToggle.textContent = open ? "Close globe" : "Open globe";
+    measure();
+  }
+
+  mobileToggle.hidden = false;
+  mobileToggle.addEventListener("click", () => {
+    setMobileGlobe(!stage.hasAttribute("data-mobile-open"));
+  });
+
+  stage.addEventListener("keydown", event => {
+    if (!stacked.matches || event.key !== "Escape" || !stage.hasAttribute("data-mobile-open")) return;
+    event.preventDefault();
+    setMobileGlobe(false);
+    mobileToggle.focus({preventScroll:true});
+  });
+
+  stage.addEventListener("click", event => {
+    if (!stacked.matches || !stage.hasAttribute("data-mobile-open") || event.defaultPrevented
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const link = event.target.closest('a[href^="#"]');
+    const section = link && document.getElementById(link.hash.slice(1));
+    if (!section) return;
+
+    setMobileGlobe(false);
+
+    // Let the real link set the hash and scroll with the new compact-stage offset.
+    requestAnimationFrame(() => {
+      if (location.hash !== link.hash) return;
+      const heading = section.querySelector("h2,h3") ?? section;
+      if (!heading.hasAttribute("tabindex")) heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    });
+  });
+
+  stacked.addEventListener("change", () => {
+    const currentFocus = document.activeElement;
+    if (stacked.matches) {
+      setMobileGlobe(stage.contains(currentFocus) && currentFocus !== mobileToggle);
+    } else if (currentFocus === mobileToggle) {
+      stage.querySelector('.globe-index [aria-current]')?.focus({preventScroll:true});
+    }
+  });
+
+
 
   function update() {
     frame = 0;
@@ -3742,7 +4087,7 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
       links[active].removeAttribute("aria-current");
       links[index].setAttribute("aria-current", "step");
       label.textContent = steps[index].querySelector("h2").textContent;
-      count.textContent = (index + 1) + " of " + steps.length + " forms";
+      count.textContent = "Example " + (index + 1) + " of " + steps.length;
       story.dataset.globeStep = index;
       active = index;
     }
@@ -3778,9 +4123,12 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   }
 
   function measure() {
+    if (!stacked.matches && !coverGlobe) coverGlobe = createMemoryGlobe(coverPreview.querySelector("canvas"));
+    coverPreview.hidden = stacked.matches || !coverGlobe;
+    if (!coverPreview.hidden) coverGlobe.draw(0, 0);
     let readingLine = Math.max(135, Math.round(innerHeight * 0.36));
     if (stacked.matches) {
-      readingLine = compact.matches ? Math.round(innerHeight * .22) : stage.offsetHeight + 26;
+      readingLine = stage.offsetHeight + 18;
     }
     if (line !== readingLine) {
       line = readingLine;
@@ -3804,7 +4152,8 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   });
 
   narrative.addEventListener("focusin", event => {
-    if (!stacked.matches || compact.matches) return;
+    if (!stacked.matches) return;
+    if (stage.hasAttribute("data-mobile-open")) setMobileGlobe(false);
     requestAnimationFrame(() => {
       const target = event.target;
       if (document.activeElement !== target) return;
