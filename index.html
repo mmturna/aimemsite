@@ -669,12 +669,13 @@ header.site-header{padding-top:17px}
   margin:0;min-width:0;background:var(--paper);z-index:2;
 }
 .globe-stage canvas{
-  display:block;width:min(100%,64svh,624px);height:auto;aspect-ratio:1;
+  display:block;width:min(100%,52svh,536px);height:auto;aspect-ratio:1;
   margin-inline:auto;
 }
 .globe-stage figcaption{
-  width:min(100%,490px);max-width:none;margin:0 auto;
+  width:min(100%,484px);max-width:none;margin:0 auto;
 }
+.globe-stage-top{padding-block:7px 6px;border-top:1px solid var(--ink)}
 .globe-position{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:0}
 .globe-position strong{color:var(--ink);font-size:21px;font-weight:400;line-height:1.2;letter-spacing:-.03em}
 .globe-position span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
@@ -713,11 +714,24 @@ header.site-header{padding-top:17px}
 }
 .globe-step > p:not(.globe-era-range){font-size:17px;line-height:25px;max-width:42ch;margin:0 0 12px}
 .globe-scope{
-  display:grid;grid-template-columns:5.3em 1fr;gap:3px 12px;
-  margin:12px 0 12px;font-size:14px;line-height:21px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+  margin:15px 0 13px;padding-top:7px;
 }
-.globe-scope dt{color:var(--secondary)}
-.globe-scope dd{margin:0}
+.globe-scope > div{position:relative;border-top:1px solid var(--rule);padding-top:11px}
+.globe-scope > div::before{
+  position:absolute;top:-3px;left:0;width:5px;height:5px;
+  background:var(--ink);border-radius:50%;content:"";
+}
+.globe-scope > div:not(:last-child)::after{
+  position:absolute;top:-5px;right:-8px;content:"";
+  border-block:4px solid transparent;border-left:4px solid var(--ink);
+}
+.globe-scope dt{color:var(--secondary);font-size:12px;line-height:17px;margin-bottom:2px}
+.globe-scope dd{margin:0;font-size:15px;line-height:20px;overflow-wrap:anywhere}
+.globe-stage .globe-scope{margin:6px 0 10px}
+@media(min-width:900px){
+  .globe-story[data-globe-ready] .globe-steps .globe-scope{display:none}
+}
 .globe-step-links{display:flex;flex-wrap:wrap;gap:6px 17px}
 .globe-step a{font-size:14px;line-height:21px;text-underline-offset:4px}
 .globe-step-links a + a{color:var(--secondary)}
@@ -1544,7 +1558,9 @@ header.site-header{padding-top:17px}
     gap:12px;
     min-height:62px;
     padding-block:7px;
+    border-top:0;
   }
+  .globe-stage .globe-scope{display:none}
   .globe-stage-top .globe-position{display:block;min-width:0}
   .globe-stage-top .globe-position strong{
     display:block;
@@ -1580,11 +1596,34 @@ header.site-header{padding-top:17px}
     outline-offset:2px;
   }
   .globe-stage[data-mobile-open] .globe-focus{margin:0}
+  .globe-stage[data-mobile-open]:not([hidden]){
+    grid-template-areas:"canvas caption";
+    grid-template-columns:clamp(108px,32vw,180px) minmax(0,1fr);
+    gap:8px;
+    align-items:center;
+  }
+  .globe-stage[data-mobile-open] canvas{width:100%;margin:0}
+  .globe-stage[data-mobile-open] .globe-stage-top{gap:4px;min-height:74px}
+  .globe-stage[data-mobile-open] .globe-mobile-toggle{padding-inline:0}
+  .globe-stage[data-mobile-open] .globe-focus{
+    display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px;
+    min-height:54px;
+  }
+  .globe-stage[data-mobile-open] .globe-focus > span{display:none}
+  .globe-stage[data-mobile-open] .globe-focus a{overflow-wrap:anywhere}
+  .globe-stage[data-mobile-open] .globe-room-jump{margin-inline-start:0}
   .globe-stage[data-mobile-open] .globe-index{
     justify-content:flex-start;
-    gap:0 clamp(5px,2.5vw,12px);
+    gap:0 5px;
   }
-  .globe-stage[data-mobile-open] .globe-index a{padding-inline:3px;min-height:44px}
+  .globe-stage[data-mobile-open] .globe-index a{font-size:12px;min-height:44px}
+}
+
+@media (min-width:280px) and (max-width:350px){
+  .globe-stage[data-mobile-open]:not([hidden]){padding-bottom:44px}
+  .globe-stage[data-mobile-open] .globe-index{
+    position:absolute;inset:auto 0 0;justify-content:space-between;
+  }
 }
 
 @media (max-width:279px){
@@ -1979,6 +2018,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <p class="globe-position"><strong>Written rules</strong><span>Example 1 of 5</span></p>
           <button class="globe-mobile-toggle" type="button" aria-expanded="false" aria-controls="memory-globe-canvas globe-era-navigation">Open globe</button>
         </div>
+        <dl class="globe-scope"></dl>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
           <a href="#globe-rules" aria-current="step">Rules</a>
@@ -1995,8 +2035,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <h2>Written rules</h2>
         <p>MYCIN kept medical knowledge as individual rules that experts could inspect.</p>
         <dl class="globe-scope">
-          <dt>Record</dt><dd>Condition and conclusion</dd>
-          <dt>Used</dt><dd>During a consultation</dd>
+          <div><dt>Record</dt><dd>Production rule</dd></div>
+          <div><dt>Where it sits</dt><dd>Rule base</dd></div>
+          <div><dt>When used</dt><dd>A consultation</dd></div>
         </dl>
         <div class="globe-step-links">
           <a href="#system-era1">Inspect the rule base</a>
@@ -2094,8 +2135,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <h2>Prompt examples</h2>
         <p>GPT-3 could use examples supplied in the current prompt to infer the task.</p>
         <dl class="globe-scope">
-          <dt>Record</dt><dd>Example input and output</dd>
-          <dt>Used</dt><dd>Within the current prompt</dd>
+          <div><dt>Record</dt><dd>Worked translation</dd></div>
+          <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
+          <div><dt>When used</dt><dd>This call’s completion</dd></div>
         </dl>
         <div class="globe-step-links">
           <a href="#system-era2">Examine the prompt</a>
@@ -2157,8 +2199,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <h2>Reusable skills</h2>
         <p>Voyager saved successful Minecraft programs as skills and retrieved them for new tasks.</p>
         <dl class="globe-scope">
-          <dt>Record</dt><dd>Executable program with description</dd>
-          <dt>Used</dt><dd>When writing a program for another task</dd>
+          <div><dt>Record</dt><dd>Action program</dd></div>
+          <div><dt>Where it sits</dt><dd>Skill library</dd></div>
+          <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
         </dl>
         <div class="globe-step-links">
           <a href="#system-era3">Trace how a skill is reused</a>
@@ -2298,8 +2341,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <h2>Saved memories</h2>
         <p>In the February 2024 ChatGPT test, saved details could carry into later chats. Users could view and delete them.</p>
         <dl class="globe-scope">
-          <dt>Record</dt><dd>Detail saved from a conversation</dd>
-          <dt>Used</dt><dd>In a later chat</dd>
+          <div><dt>Record</dt><dd>Saved detail</dd></div>
+          <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
+          <div><dt>When used</dt><dd>A later chat</dd></div>
         </dl>
         <div class="globe-step-links">
           <a href="#system-era4">Compare memory controls</a>
@@ -2370,8 +2414,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <h2>Reviewable summaries</h2>
         <p>Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
         <dl class="globe-scope">
-          <dt>Record</dt><dd>Memories synthesized across chats</dd>
-          <dt>Used</dt><dd>In later chats and a reviewable summary</dd>
+          <div><dt>Record</dt><dd>Synthesized memory</dd></div>
+          <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
+          <div><dt>When used</dt><dd>Later chats</dd></div>
         </dl>
         <div class="globe-step-links">
           <a href="#system-era5">Follow the summary process</a>
@@ -4089,6 +4134,127 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 <script>
 /* Memory globe renderer */
 function createMemoryGlobe(canvas, onUnavailable) {
+  const plateWidth = 400;
+  const plateHeight = 216;
+  const plateCount = 5;
+  const atlasCanvas = document.createElement("canvas");
+  atlasCanvas.width = plateWidth;
+  atlasCanvas.height = plateHeight * plateCount;
+  const engravingInk = atlasCanvas.getContext("2d");
+  if (!engravingInk) return null;
+  let compact = false;
+  let artVersion = 0;
+  const activeEngravings = Array(plateCount).fill(null);
+
+  // Each face carries a small source-derived form. The joins remain editorial.
+  function mark(text, x, y, fontSize, maxWidth, weight = 700) {
+    engravingInk.font = weight + " " + fontSize + "px Arial, sans-serif";
+    engravingInk.fillText(text, x, y, maxWidth);
+  }
+
+  function line(x0, y0, x1, y1, width, opacity = 1) {
+    engravingInk.globalAlpha = opacity;
+    engravingInk.lineWidth = width;
+    engravingInk.beginPath();
+    engravingInk.moveTo(x0, y0);
+    engravingInk.lineTo(x1, y1);
+    engravingInk.stroke();
+    engravingInk.globalAlpha = 1;
+  }
+
+  function plate(index, drawMarks) {
+    engravingInk.save();
+    engravingInk.translate(0, index * plateHeight);
+    engravingInk.clearRect(0, 0, plateWidth, plateHeight);
+    engravingInk.textBaseline = "middle";
+    drawMarks();
+    engravingInk.restore();
+  }
+
+  function rulePlate() {
+    mark("IF", 42, 64, 55, 80);
+    mark("THEN", 42, 151, 47, 133);
+    line(40, 100, 40, 122, 4, .55);
+    line(147, 64, 350, 64, 7, .64);
+    line(185, 151, 350, 151, 7, .64);
+  }
+
+  function promptPlate() {
+    mark("sea otter", 19, 68, 42, 116);
+    mark("=>", 146, 68, 36, 43);
+    mark("loutre de mer", 197, 68, 42, 188);
+    line(19, 108, 382, 108, 4, .5);
+    mark("cheese", 19, 145, 42, 116);
+    mark("=>", 146, 145, 36, 43);
+  }
+
+  function skillPlate() {
+    engravingInk.textAlign = "center";
+    mark("combatZombie(bot)", 200, 52, 47, 356);
+    line(200, 78, 200, 120, 5, .65);
+    line(186, 106, 200, 120, 5, .65);
+    line(214, 106, 200, 120, 5, .65);
+    mark("Combat Zombie", 200, 160, 43, 335);
+  }
+
+  function settingsPlate() {
+    engravingInk.textAlign = "center";
+    mark("Manage Memory", 211, 70, 53, 338);
+    line(52, 110, 370, 110, 4, .55);
+    mark("View", 129, 151, 43, 126, 400);
+    mark("Delete", 296, 151, 43, 126, 400);
+    line(210, 130, 210, 172, 4, .55);
+  }
+
+  function summaryPlate() {
+    textPlate(["Memory summary", "Review and update"]);
+  }
+
+  // OpenAI's June 2026 release: the printed Factual recall results.
+  function recallPlate() {
+    mark("Factual recall", 14, 31, 42, 367);
+    for (const [index, value] of [41.5, 67.9, 82.8].entries()) {
+      const y = 85 + index * 41;
+      const year = String(2024 + index);
+      mark(year, 14, y, 33, 72, 400);
+      line(96, y, 284, y, 5, .36);
+      line(96, y, 96 + 1.88 * value, y, 10);
+      mark(value + "%", 291, y, 32, 100);
+    }
+  }
+
+  const defaultPlates = [rulePlate, promptPlate, skillPlate, settingsPlate, summaryPlate];
+  const smallPlates = [["IF", "THEN"], ["Example", "=>"], ["Code", "Skill"], ["View", "Delete"], ["Memory", "summary"]];
+  function textPlate(rows) {
+    const spacing = rows.length > 2 ? 45 : 76;
+    const fontSize = compact ? 68 : rows.length > 2 ? 38 : 52;
+    engravingInk.textAlign = "center";
+    for (const [i, text] of rows.entries()) {
+      const y = plateHeight / 2 + (i - (rows.length - 1) / 2) * spacing;
+      mark(text, plateWidth / 2, y, fontSize, 364, i === 0 ? 700 : 400);
+    }
+    if (rows.length === 2) line(34, plateHeight / 2, 366, plateHeight / 2, 4, .55);
+  }
+
+  function paintPlate(index) {
+    const current = activeEngravings[index];
+    const rows = compact ? current?.small ?? smallPlates[index] : current?.rows;
+    plate(index, () => {
+      if (rows) textPlate(rows);
+      else if (current?.key === "recall-chart") recallPlate();
+      else defaultPlates[index]();
+    });
+  }
+
+  function inscribe(index, view = null) {
+    if (activeEngravings[index]?.key === view?.key) return;
+    activeEngravings[index] = view;
+    paintPlate(index);
+    artVersion++;
+  }
+
+  for (let i = 0; i < plateCount; i++) paintPlate(i);
+
   const vertexSource = `
     attribute vec2 point;
     void main() { gl_Position = vec4(point, 0.0, 1.0); }
@@ -4166,7 +4332,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (engraving <= 0.0) return 0.0;
       float center = -pi + (info.x + .5) * sector;
       float heading = mod(info.z - center + pi, 2.0 * pi) - pi;
-      vec2 uv = vec2(heading / .66 + .5, info.w / .164 + .5);
+      float inset = info.x > 3.5 ? .155 : (info.x > 2.5 ? .29 : .0);
+      vec2 uv = vec2(heading / .925 + .5, (info.w - inset) / .44 + .5);
       if (uv.x <= .0 || uv.x >= 1.0 || uv.y <= .0 || uv.y >= 1.0) return 0.0;
       return texture2D(labels, vec2(uv.x, (4.0 - info.x + uv.y) / 5.0)).a * engraving;
     }
@@ -4181,21 +4348,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float bevel = 1.0 - smoothstep(.008, .038, info.y);
       float valley = 1.0 - smoothstep(.003, .005 + aa, info.y);
       vec3 shaded = material(info.x) * tone + sheen + grain * .018;
-      shaded = mix(shaded, vec3(.073), labelMask(info) * .57);
+      shaded = mix(shaded, vec3(.073), labelMask(info) * .76);
       return mix(shaded - bevel * (.055 + .025 * diffuse), vec3(.178), valley * .7);
     }
 
-    float graticule(float axis, float spacing, float aa) {
-      float d = abs(fract(axis / spacing + .5) - .5) * spacing;
-      return 1.0 - smoothstep(.0015, .0055 + aa, d);
-    }
-
     vec4 ghost(vec3 n, vec4 info, float aa) {
-      float meridian = graticule(info.z, pi / 6.0, aa) * smoothstep(.0, .18, cos(info.w));
-      float parallel = graticule(info.w, pi / 6.0, aa);
-      float rim = .22 * pow(1.0 - n.z, 6.0);
-      float alpha = .07 + .19 * max(meridian, parallel) + rim;
-      return color(vec3(.392), alpha);
+      float seamLine = 1.0 - smoothstep(.002, .006 + aa, info.y);
+      float rim = .19 * pow(1.0 - n.z, 6.0);
+      return color(vec3(.392), .045 + .21 * seamLine + rim);
     }
 
     void main() {
@@ -4325,31 +4485,22 @@ function createMemoryGlobe(canvas, onUnavailable) {
         const inspectionYaw = gl.getUniformLocation(program, "inspectionYaw");
         const engraving = gl.getUniformLocation(program, "engraving");
 
-        // The labels are surface samples, so they follow the projection and seams.
-        const eras = ["RULES", "PROMPT", "SKILLS", "CHATS", "SUMMARY"];
-        const type = document.createElement("canvas");
-        type.width = 320;
-        type.height = eras.length * 82;
-        const lettering = type.getContext("2d");
-        lettering.font = "700 46px Arial, sans-serif";
-        lettering.textAlign = "center";
-        lettering.textBaseline = "middle";
-        lettering.letterSpacing = "3px";
-        for (let era = 0; era < eras.length; era++) {
-          lettering.fillText(eras[era], type.width / 2, (era + .5) * 82);
-        }
-
         const atlas = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, atlas);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, type);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
         gl.uniform1i(gl.getUniformLocation(program, "labels"), 0);
+        let textureVersion = artVersion;
 
         paint = (width, height, position, labelStrength, yaw) => {
+          if (textureVersion !== artVersion) {
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
+            textureVersion = artVersion;
+          }
           gl.viewport(0, 0, width, height);
           gl.uniform2f(size, width, height);
           gl.uniform1f(progress, position);
@@ -4367,15 +4518,36 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const raster = document.createElement("canvas");
     const pixels = raster.getContext("2d");
     if (!context || !pixels) return null;
-    const materials = [[187, 187, 187], [163, 163, 163], [196, 196, 196], [150, 150, 150], [174, 174, 174]];
+    const materials = [187, 163, 196, 150, 174];
+    let mask;
+    let maskVersion = -1;
     let image;
+
+    function engravedTone(piece, light, strength) {
+      const bevel = (1 - Math.min(edgeDistance / .012, 1)) * 75;
+      const base = materials[piece] * light - bevel;
+      const offset = surfaceLon + Math.PI - (piece + .5) * sector;
+      const angle = Math.abs(offset) <= Math.PI ? offset : offset - Math.sign(offset) * Math.PI * 2;
+      const u = angle / .925 + .5;
+      const inset = piece === 4 ? .155 : (piece === 3 ? .29 : 0);
+      const v = .5 - (surfaceLat - inset) / .44;
+      if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return base;
+      const x = Math.floor(u * plateWidth);
+      const y = piece * plateHeight + Math.floor(v * plateHeight);
+      const depth = mask[(y * plateWidth + x) * 4 + 3] / 255 * strength * .76;
+      return base + (19 - base) * depth;
+    }
 
     function ease(min, max, value) {
       const t = Math.max(0, Math.min(1, (value - min) / (max - min)));
       return t * t * (3 - 2 * t);
     }
 
-    return (width, height, position, _labelStrength, yaw) => {
+    return (width, height, position, labelStrength, yaw) => {
+      if (maskVersion !== artVersion) {
+        mask = engravingInk.getImageData(0, 0, plateWidth, plateHeight * plateCount).data;
+        maskVersion = artVersion;
+      }
       const scale = Math.min(1, 260 / Math.max(width, height));
       const w = Math.max(1, Math.round(width * scale));
       const h = Math.max(1, Math.round(height * scale));
@@ -4425,19 +4597,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
             if (piece <= stage) {
               z = nz;
               const tone = .65 + .43 * Math.max(0, sx * -.485 + sy * .62 + nz * .615);
-              const cut = (1 - Math.min(edgeDistance / .012, 1)) * 75;
-              const rgb = materials[piece];
-              data[pixel] = rgb[0] * tone - cut;
-              data[pixel + 1] = rgb[1] * tone - cut;
-              data[pixel + 2] = rgb[2] * tone - cut;
+              const shade = engravedTone(piece, tone, labelStrength);
+              data[pixel] = shade;
+              data[pixel + 1] = shade;
+              data[pixel + 2] = shade;
               data[pixel + 3] = Math.min(255, Math.round((1 - d2) * radius * 150));
             } else {
-              const line = Math.abs(surfaceLat * 6 / Math.PI - Math.round(surfaceLat * 6 / Math.PI)) < .022
-                || Math.abs(surfaceLon * 6 / Math.PI - Math.round(surfaceLon * 6 / Math.PI)) < .022;
+              const line = 1 - Math.min(edgeDistance / .012, 1);
               data[pixel] = 100;
               data[pixel + 1] = 100;
               data[pixel + 2] = 100;
-              data[pixel + 3] = (line ? 60 : 16) + Math.round(49 * Math.pow(1 - nz, 5));
+              data[pixel + 3] = Math.round(11 + 54 * line + 49 * Math.pow(1 - nz, 6));
             }
           }
 
@@ -4450,15 +4620,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
           if (fz + flyZ <= z || surfacePiece(fx, fy, fz, bx, bz, cc, ss) !== stage + 1) continue;
 
           const tone = .65 + .43 * Math.max(0, fx * -.485 + fy * .62 + fz * .615);
-          const cut = (1 - Math.min(edgeDistance / .012, 1)) * 75;
-          const rgb = materials[stage + 1];
+          const shade = engravedTone(stage + 1, tone, labelStrength);
           const top = Math.min(1, (1 - flightDisk) * radius * .59) * arrivalOpacity;
           const bottom = data[pixel + 3] / 255 * (1 - top);
           const opacity = top + bottom;
           if (opacity <= 0) continue;
-          data[pixel] = ((rgb[0] * tone - cut) * top + data[pixel] * bottom) / opacity;
-          data[pixel + 1] = ((rgb[1] * tone - cut) * top + data[pixel + 1] * bottom) / opacity;
-          data[pixel + 2] = ((rgb[2] * tone - cut) * top + data[pixel + 2] * bottom) / opacity;
+          data[pixel] = (shade * top + data[pixel] * bottom) / opacity;
+          data[pixel + 1] = (shade * top + data[pixel + 1] * bottom) / opacity;
+          data[pixel + 2] = (shade * top + data[pixel + 2] * bottom) / opacity;
           data[pixel + 3] = opacity * 255;
         }
       }
@@ -4483,6 +4652,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   let lastPosition = -1;
   let lastYaw = 0;
+  let lastArtVersion = -1;
   if (!paint) {
     if (!useRaster()) return null;
   } else {
@@ -4503,18 +4673,24 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const cssWidth = canvas.clientWidth;
     const cssHeight = canvas.clientHeight;
     if (!cssWidth || !cssHeight) return;
+    if (compact !== (cssWidth < 258)) {
+      compact = cssWidth < 258;
+      for (let i = 0; i < plateCount; i++) paintPlate(i);
+      artVersion++;
+    }
 
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const width = Math.max(1, Math.round(cssWidth * dpr));
     const height = Math.max(1, Math.round(cssHeight * dpr));
     const nextPosition = Math.max(0, Math.min(4, Number(position) || 0));
-    if (canvas.width === width && canvas.height === height && nextPosition === lastPosition && yaw === lastYaw) return;
+    if (canvas.width === width && canvas.height === height && nextPosition === lastPosition && yaw === lastYaw && artVersion === lastArtVersion) return;
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
-    const labelStrength = Math.max(0, Math.min(1, (Math.min(cssWidth, cssHeight) - 320) / 120));
+    const labelStrength = Math.min(1, .68 + Math.min(cssWidth, cssHeight) / 900);
     paint(width, height, nextPosition, labelStrength, yaw);
     lastPosition = nextPosition;
     lastYaw = yaw;
+    lastArtVersion = artVersion;
   }
 
   function pick(clientX, clientY) {
@@ -4533,7 +4709,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     return piece <= lastPosition ? piece : null;
   }
 
-  return {draw, pick};
+  return {draw, pick, inscribe};
 }
 </script>
 <script>
@@ -4604,6 +4780,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const label = stage.querySelector(".globe-position strong");
   const count = stage.querySelector(".globe-position span");
   const focusLink = stage.querySelector(".globe-focus a");
+  const stageRoute = stage.querySelector(".globe-scope");
+  const stepRoutes = steps.map(step => step.querySelector(".globe-scope"));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
   function showStaticStory() {
@@ -4614,13 +4792,38 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   const globe = createMemoryGlobe(canvas, showStaticStory);
   if (!globe) return;
-  const {draw, pick} = globe;
+  const {draw, pick, inscribe} = globe;
 
   let line = 0;
   let active = 0;
   let inspected = steps[0];
   let frame = 0;
+  let inscriptionKey = "";
   const inspectionAngles = [0, -.16, .14, -.09];
+  const proofRoutes = {
+    "globe-rules-trace": [["Records","History tree and case data"],["From","A consultation"],["When used","Explain or reevaluate"]],
+    "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Current prompt"],["When used","An evaluation item"]],
+    "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
+    "globe-chats-history": [["Record","Prior conversation"],["Where it sits","Chat history"],["When used","A later reply"]],
+    "globe-chats-saved-entry:update": [["Records","Saved detail and past chat"],["Where they sit","Saved memories and chat history"],["When used","A later reply"]],
+    "globe-chats-paging": [["Record","Earlier conversation"],["Where it sits","MemGPT recall storage"],["When used","A page enters main context"]],
+    "globe-summaries-updated-record": [["Benchmark","LongMemEval"],["Evidence","Two dated values"],["Answers","The selected question"]],
+    "globe-summaries-index": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup index to notes"]]
+  };
+
+  function showRoute(index, target, edition) {
+    const route = proofRoutes[target + ":" + edition] ?? proofRoutes[target];
+    const fields = Array.from(stepRoutes[index].children, field => field.cloneNode(true));
+    if (route) {
+      for (const [i, [heading, value]] of route.entries()) {
+        fields[i].querySelector("dt").textContent = heading;
+        fields[i].querySelector("dd").textContent = value;
+      }
+    }
+    stageRoute.replaceChildren(...fields);
+  }
+
+  showRoute(active);
   stage.hidden = false;
   story.dataset.globeReady = "";
   story.dataset.globeStep = "0";
@@ -4628,22 +4831,28 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   const mobileToggle = stage.querySelector(".globe-mobile-toggle");
 
-  function setMobileGlobe(open) {
+  function setMobileGlobe(open, keepReadingPosition = false) {
+    const before = keepReadingPosition ? stage.getBoundingClientRect() : null;
+    const offset = before ? inspected.getBoundingClientRect().top - before.bottom : 0;
     stage.toggleAttribute("data-mobile-open", open);
     mobileToggle.setAttribute("aria-expanded", String(open));
     mobileToggle.textContent = open ? "Close globe" : "Open globe";
+    if (before && before.top <= .5 && before.bottom > 0) {
+      const bottom = stage.getBoundingClientRect().bottom;
+      window.scrollBy({top: inspected.getBoundingClientRect().top - bottom - offset, behavior: "instant"});
+    }
     measure();
   }
 
   mobileToggle.hidden = false;
   mobileToggle.addEventListener("click", () => {
-    setMobileGlobe(!stage.hasAttribute("data-mobile-open"));
+    setMobileGlobe(!stage.hasAttribute("data-mobile-open"), true);
   });
 
   stage.addEventListener("keydown", event => {
     if (!stacked.matches || event.key !== "Escape" || !stage.hasAttribute("data-mobile-open")) return;
     event.preventDefault();
-    setMobileGlobe(false);
+    setMobileGlobe(false, true);
     mobileToggle.focus({preventScroll:true});
   });
 
@@ -4674,7 +4883,56 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   });
 
-
+  function inscriptionFor(target, edition, key) {
+    const choice = edition?.dataset.activeEdition;
+    switch (target.id) {
+      case "globe-rules-execution": {
+        const heading = edition.querySelector("[data-edition]:not([hidden]) h4").textContent;
+        const intervention = {preview:"Reject this rule", unity:"CF = 1", default:"Only after other rules"}[choice];
+        const small = {preview:["Known false", "Reject"], unity:["CF = 1","Skip"], default:["Default","Last"]}[choice];
+        return {key, rows:[heading, intervention], small};
+      }
+      case "globe-rules-trace":
+        return {key, rows:["HERSTORY List", "Patient Data Table"], small:["Trace", "Rerun"]};
+      case "globe-prompts-pattern": {
+        const lines = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden]), .prompt-manuscript > :last-child");
+        const rows = Array.from(lines, node => node.textContent.trim());
+        return {key, rows, small:[String(rows.length - 1), rows.length === 2 ? "example" : "examples"]};
+      }
+      case "globe-prompts-budget":
+        return {key, rows:["Draw K examples", "Append the item"], small:["Examples", "Item"]};
+      case "globe-prompts-measurement":
+        return {key, rows:["WebQuestions", "GPT-3 175B"], small:["GPT-3", "175B"]};
+      case "globe-skills-run":
+        return {key, rows:["Craft a spyglass", "Success: False"], small:["Spyglass", "False"]};
+      case "globe-skills-transfer": {
+        const reading = edition.querySelector("[data-edition]:not([hidden])");
+        const counts = Array.from(reading.querySelectorAll(".voyager-transfer-count"), field => field.firstChild.textContent.trim());
+        const task = reading.querySelector("h4").textContent;
+        const central = counts.map(count => count.split(" ")[0]).join(" → ");
+        return {key, rows:[task, counts.join(" → ")], small:[central, "iterations"]};
+      }
+      case "globe-chats-saved-entry":
+        if (choice !== "update") return null;
+        return {key, rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
+      case "globe-chats-history":
+        return {key, rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
+      case "globe-chats-paging":
+        return {key, rows:["Recall storage", "Main context"], small:["Recall", "Context"]};
+      case "globe-summaries-updated-record": {
+        const answer = edition.querySelector("[data-edition]:not([hidden]) .benchmark-pair u").textContent;
+        const minutes = /^(\d+) minutes and (\d+) seconds$/.exec(answer);
+        const time = minutes ? `${minutes[1]}:${minutes[2].padStart(2, "0")}` : answer;
+        return {key, rows:["Reference answer", time], small:[time]};
+      }
+      case "globe-summaries-dreaming":
+        return {key:"recall-chart", small:["Factual", "recall"]};
+      case "globe-summaries-index":
+        return {key, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
+      default:
+        return null;
+    }
+  }
 
   function update() {
     frame = 0;
@@ -4686,6 +4944,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     let index = 0;
     while (index < steps.length - 1 && tops[index + 1] <= line + 0.5) index++;
     if (index !== active) {
+      inscribe(active);
       links[active].removeAttribute("aria-current");
       links[index].setAttribute("aria-current", "step");
       label.textContent = steps[index].querySelector("h2").textContent;
@@ -4700,6 +4959,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const target = phase ? details[index][phase - 1] : steps[index];
     const edition = phase ? target.querySelector("[data-active-edition-label]") : null;
     const caption = edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
+    const nextInscription = target.id + ":" + (edition?.dataset.activeEdition ?? "");
+    if (nextInscription !== inscriptionKey) {
+      inscribe(index, inscriptionFor(target, edition, nextInscription));
+      showRoute(index, target.id, edition?.dataset.activeEdition);
+      inscriptionKey = nextInscription;
+    }
     if (focusLink.textContent !== caption) focusLink.textContent = caption;
     if (target !== inspected) {
       focusLink.setAttribute("href", "#" + target.id);
@@ -4757,7 +5022,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   narrative.addEventListener("focusin", event => {
     if (!stacked.matches) return;
-    if (stage.hasAttribute("data-mobile-open")) setMobileGlobe(false);
+    if (stage.hasAttribute("data-mobile-open")) setMobileGlobe(false, true);
     requestAnimationFrame(() => {
       const target = event.target;
       if (document.activeElement !== target) return;
