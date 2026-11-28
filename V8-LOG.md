@@ -248,3 +248,46 @@ If the graphics context is lost, the globe switches to the existing two-dimensio
 The final Chromium pass covers 1440 × 900 and 390 × 844, fourteen exact reader URLs, all fifteen stops, both replay states, and all 91 numbered citation returns. All 51 view angles were checked at seven widths for clipping and overlap. Forced graphics loss exercises both the raster recovery and the readable timeline fallback. Script-blocked replay checks follow all eight links directly to their source facts. Color and grayscale full pages measure 1440 × 32410 and 390 × 47319 in both replay states.
 
 [Desktop opening](/workspace/scratch/proof-continuity/qa/final/cover/desktop-proof-first-fold.png) · [Phone opening](/workspace/scratch/proof-continuity/qa/final/cover/mobile-proof-first-fold.png) · [Script-free replay](/workspace/scratch/proof-continuity/final-390-static-replay.png) · [134-image capture set](/workspace/scratch/proof-continuity/proof-continuity-screenshots.zip)
+
+## From an era to its source and back
+
+The opening proof now leads directly to the five-era rail. Each dated bar opens its era, and each adjacent link starts at a primary record. The darker portions show the era ranges, including the overlaps in 2023 and 2025. The open end for written rules sits before the first dated column. The phone rail prints the full ranges beside shorter axis ticks.
+
+Selecting **How it is checked** in the chronology brings the relevant evidence into view. The comparison shows expert rule inspection, the GPT-3 prompt test conditions, Voyager’s transfer setup, the 2024 saved-memory settings or the reviewable Dreaming V3 summary, depending on the eras being compared. Each witness gives a pinpoint for the published record. [MYCIN, p. 56](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, §3.3](https://arxiv.org/pdf/2305.16291v1#page=8) · [ChatGPT product test](https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control) · [Dreaming release](https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved)
+
+A numbered citation opens its source with a named return to the passage that opened it. The return restores focus to that citation and reopens its exhibit, file-tree disclosure or replay revision when needed. All 91 named routes remain available in the catalogue, including when a reader opens a source directly or reads without scripts. Source [2] lists the Exhibit B file-change record and change date under different labels.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Era rail | Revise | All ten era and record links worked at both widths. The record heading came after the MYCIN link. Moving the heading above the rows made the pre-2020 mark appear to enter 2020. |
+| Dates and return | Pass | The pre-2020 mark ends before the first dated column. The named return link fits before the list of uses at both widths. |
+| Comparison and full page | 18/20 against the original brief | Each comparison shows one witness for each visible era, with a source for the selected check. The approved proof-first cover still gives the abstract the following section and uses a wider title edge on desktop. |
+
+### Final screenshot scorecard
+
+| # | Test | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | Opening | Exception | The first screens show the title, definition, cutoff and file-move proof. The abstract follows the opening. |
+| 2 | Alignment | Exception | The phone title, abstract and era headings share x=20. The desktop title starts at x=104, and the abstract and history start at x=314. |
+| 3 | Measure | Pass | Sampled full abstract lines contain 59 to 64 characters on desktop and 37 to 46 on the phone. |
+| 4 | Typeface | Pass | The headings, controls, commands, captions and source IDs all use Arial. |
+| 5 | Cover furniture | Pass | The opening shows pinned excerpts, printed findings and a model of the two actual file paths. |
+| 6 | Contents | Pass | All five era names, printed date ranges and record links appear together in the rail. |
+| 7 | Era boundaries | Pass | Each era starts with its range and form of memory. The 2023 and 2025 overlaps are visible on the same axis. |
+| 8 | Scholarly entries | Pass | The survey prints the date, publication event, credit and citation for the Reflexion preprint and the February 2024 ChatGPT test. |
+| 9 | Rhythm | Pass | Era breaks are larger than entry breaks. The replay caption sits 8 px below the result table. |
+| 10 | Controlled comparison | Pass | Each replay still shows the fixed question, the active revision and all three strategies in the same order. |
+| 11 | Retained bytes | Pass | The saved command remains identical. The revised instruction adds `scripts/`. |
+| 12 | Output provenance | Pass | All three returns are readable and the caption identifies the editorial replay. |
+| 13 | Taxonomy | Pass | Occupied cells name the proposition and exhibit locator. The unillustrated cells read “No cited example.” |
+| 14 | Layer stack | Pass | All four rows have literal content. The saved instruction and current system record have separate locators. |
+| 15 | Exhibit provenance | Pass | Both witnesses in each exhibit give the source, revision or time, and a native locator. |
+| 16 | Annotation precision | Pass | Each note names both locators. The accent underlines only compared words. |
+| 17 | Grayscale | Pass | The three judgment words and symbols remain legible. The saved clock still reads 00:02:30. |
+| 18 | Open questions | Pass | All three questions name the record and the missing observation. |
+| 19 | Citation tracing | Pass | All 38 sources resolve. The 91 matching markers and return links include direct returns to both replay revisions and the file-tree figure. |
+| 20 | Edges | Pass | Commands, locators and notes fit at both target widths. The width sweep found zero horizontal overflow. |
+
+Chromium verified the five era bars and five record links at 1440 × 900 and 390 × 844. The source and comparison checks also ran at 320 × 568, including source returns after reload and history navigation, both replay revisions, and all 30 chronology combinations. The script-free checks followed a static citation return and a rail record link. The final full-page captures measure 1440 × 33144 and 390 × 48087 in both replay revisions. The browser compositor clipped an initial grayscale capture at approximately 16,384 px. The final grayscale files convert the complete color captures and preserve content through the last source at both widths.
+
+[Desktop era rail](/workspace/scratch/rail-reading/qa/release/rail/desktop-cover-to-rail.png) · [Phone era rail](/workspace/scratch/rail-reading/qa/release/rail/mobile-cover-to-rail.png) · [Phone source return](/workspace/scratch/rail-reading/qa/release/sources/mobile-source-context.png) · [Voyager check](/workspace/scratch/rail-reading/qa/release/lenses/desktop-timeline-3-check.png) · [Full capture set](/workspace/scratch/rail-reading/rail-reading-screenshots.zip)
