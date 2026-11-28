@@ -213,7 +213,7 @@ header.site-header{padding-top:40px}
 .chronology-reading{margin:0 0 10px;font-size:16px;line-height:23px}
 .chronology-witness{margin:auto 0 8px;padding:8px 0;border-block-start:1px solid var(--rule)}
 .chronology-witness figcaption{margin:0 0 4px;font-size:13px;line-height:18px}
-.chronology-witness blockquote{margin:0;font-size:16px;line-height:22px;overflow-wrap:anywhere}
+.chronology-witness :is(blockquote,.witness-note){margin:0;font-size:16px;line-height:22px;overflow-wrap:anywhere}
 .chronology-case .timeline-deeper{align-self:flex-start;font-size:14px;line-height:20px}
 @supports (grid-template-rows:subgrid){
   @media (min-width:768px){
@@ -1539,7 +1539,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
   font-size: 13px;
   line-height: 18px;
 }
-#timeline .chronology-witness blockquote {
+#timeline .chronology-witness :is(blockquote,.witness-note) {
   font-size: 17px;
   line-height: 24px;
 }
@@ -2352,9 +2352,13 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <p class="chronology-reading" data-lens="record">The rule base holds medical knowledge as individual production rules.</p>
             <p class="chronology-reading" data-lens="writer" hidden>People encode domain knowledge as rules that experts can examine individually.</p>
             <p class="chronology-reading" data-lens="check" hidden>The chapter reports that domain experts could <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">inspect and critique individual rules</a>.</p>
-            <figure class="chronology-witness">
+            <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>Illustrated default rule · <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">MYCIN chapter, p. 61</a></figcaption>
               <blockquote>IF a value for X is not known (after trying to establish one),<br>THEN conclude that the value of X is Z.</blockquote>
+            </figure>
+            <figure class="chronology-witness" data-witness-lens="check" hidden>
+              <figcaption>Expert inspection · <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a></figcaption>
+              <p class="witness-note">Inspect and critique rules individually.</p>
             </figure>
             <a class="timeline-deeper" href="#compare-era-1-title">Compare the written stores</a>
           </article>
@@ -2364,9 +2368,13 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <p class="chronology-reading" data-lens="record">GPT-3 can use examples supplied in the current prompt to infer the task.</p>
             <p class="chronology-reading" data-lens="writer" hidden>The person preparing the prompt supplies examples for the task.</p>
             <p class="chronology-reading" data-lens="check" hidden>The authors compare how the model performs with different numbers of examples in the prompt.</p>
-            <figure class="chronology-witness">
+            <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>One-shot prompt · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
               <blockquote>sea otter =&gt; loutre de mer<br>cheese =&gt;</blockquote>
+            </figure>
+            <figure class="chronology-witness" data-witness-lens="check" hidden>
+              <figcaption>Test conditions · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
+              <p class="witness-note">Compare zero-shot, one-shot and few-shot prompts.</p>
             </figure>
             <a class="timeline-deeper" href="#compare-era-2-title">Compare prompt and retrieval</a>
           </article>
@@ -2376,9 +2384,13 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <p class="chronology-reading" data-lens="record">Voyager stores executable Minecraft skills and retrieves them from a library for new tasks.</p>
             <p class="chronology-reading" data-lens="writer" hidden>GPT-4 writes the programs that Voyager saves as skills.</p>
             <p class="chronology-reading" data-lens="check" hidden>The authors <a href="https://arxiv.org/pdf/2305.16291v1#page=8">test transfer</a> by giving the agent its learned skill library in a new Minecraft world.</p>
-            <figure class="chronology-witness">
+            <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>Added skill in the authors’ diagram · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
               <blockquote>async function combatZombie(bot) {<br>Combat Zombie</blockquote>
+            </figure>
+            <figure class="chronology-witness" data-witness-lens="check" hidden>
+              <figcaption>Transfer test · <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3</a></figcaption>
+              <p class="witness-note">Carry the skill library into a new world and test it on unseen tasks.</p>
             </figure>
             <a class="timeline-deeper" href="#compare-era-3-title">Compare transcripts, notes and skills</a>
           </article>
@@ -2400,9 +2412,13 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <p class="chronology-reading" data-lens="record">The 2026 rollout synthesizes and updates memory in the background from conversations.</p>
             <p class="chronology-reading" data-lens="writer" hidden>ChatGPT builds the memory summary. Users can review and correct it.</p>
             <p class="chronology-reading" data-lens="check" hidden>The product exposes a memory summary for review. <a href="#demo">The file-move replay</a> shows a separate check against a repository revision.</p>
-            <figure class="chronology-witness">
+            <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>2024, 2025 and 2026 system labels · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory">OpenAI’s comparison</a></figcaption>
               <blockquote>Saved memories<br>Saved memories + Dreaming V0<br>Dreaming V3</blockquote>
+            </figure>
+            <figure class="chronology-witness" data-witness-lens="check" hidden>
+              <figcaption>Review control · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Dreaming V3 release</a></figcaption>
+              <blockquote>memory summary page</blockquote>
             </figure>
             <a class="timeline-deeper" href="#compare-era-5-title">Compare different checks on stored memory</a>
           </article>
@@ -3490,6 +3506,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
       role.textContent = era === selected ? "Selected era" : era === later ? "Following era" : baseline.checked ? "Baseline era" : "Earlier era";
       for (const reading of record.querySelectorAll("[data-lens]")) {
         reading.hidden = reading.dataset.lens !== lens;
+      }
+      for (const witness of record.querySelectorAll("[data-witness-lens]")) {
+        witness.hidden = !witness.dataset.witnessLens.split(" ").includes(lens);
       }
     }
     for (const wire of wires) {
