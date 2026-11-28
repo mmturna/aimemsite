@@ -4249,7 +4249,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     let phase = 0;
     while (phase < detailTops.length && detailTops[phase] <= line + 0.5) phase++;
     const target = phase ? details[index][phase - 1] : steps[index];
-    const edition = target.querySelector("[data-active-edition-label]");
+    const edition = phase ? target.querySelector("[data-active-edition-label]") : null;
     const caption = edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
     if (focusLink.textContent !== caption) focusLink.textContent = caption;
     if (target !== inspected) {
