@@ -13,6 +13,11 @@ html{scroll-behavior:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(17,17,17,.15);-webkit-font-smoothing:antialiased}
 .frame{--gutter:24px;--rail:calc((100% + var(--gutter)) / 6);max-width:1200px;width:calc(100% - 96px);margin:0 auto;padding-bottom:80px}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.skip-link{
+  position:absolute;z-index:3;top:8px;left:16px;padding:9px 12px;
+  background:var(--paper);outline:2px solid var(--ink);
+}
+.skip-link:not(:focus){clip-path:inset(50%)}
 sup.cit{font-size:11px;line-height:0}
 sup.cit a{color:var(--ink)}
 .prose{max-width:570px}
@@ -20,7 +25,7 @@ p.body{font-size:18px;line-height:28px;margin:0 0 16px}
 .label{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 .secondary{color:var(--secondary)}
 /* Opening */
-header.opening{padding-top:56px}
+header.site-header{padding-top:56px}
 h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:0;max-width:760px;text-wrap:balance}
 .definition{font-size:22px;line-height:30px;margin:8px 0 0;max-width:700px}
 .coverage{font-size:14px;line-height:20px;color:var(--secondary);margin:12px 0 0}
@@ -52,6 +57,8 @@ fieldset.rev legend{font-size:14px;font-weight:700;letter-spacing:.13em;text-tra
 .demo-views{display:grid;grid-template-columns:minmax(0,1fr)}
 .demo-views > *{grid-area:1 / 1}
 .demo-views > [inert]{visibility:hidden}
+.demo-input-facts{font-size:15px;line-height:22px;margin:8px 0 0;padding-inline-start:1.2em;overflow-wrap:anywhere}
+.demo-input-facts li+li{margin-top:4px}
 .withead{font-size:13px;line-height:19px;color:var(--secondary);margin:0 0 8px;overflow-wrap:anywhere}
 .withead b{color:var(--ink);font-weight:700}
 .ev{font-size:16px;line-height:24px;margin:0}
@@ -166,7 +173,7 @@ ol.sources .ret{color:var(--secondary)}
   table.grid.off{width:calc(100% - var(--rail))}
 }
 /* Overview chronology */
-header.opening{padding-top:40px}
+header.site-header{padding-top:40px}
 .chronology{margin-top:28px;border-block:1px solid var(--ink);padding:16px 0 20px}
 .chronology h2{margin-bottom:6px}
 .chronology-intro{font-size:15px;line-height:22px;color:var(--secondary);margin:0 0 16px}
@@ -219,7 +226,7 @@ header.opening{padding-top:40px}
   .timeline-eras{max-width:620px}
 }
 @media (max-width:767px){
-  header.opening{padding-top:24px}
+  header.site-header{padding-top:24px}
   .chronology{margin-top:20px;padding-top:12px}
   .chronology-intro{margin-bottom:12px}
   .chronology-grid{gap:12px}
@@ -616,9 +623,12 @@ header.opening{padding-top:40px}
 .room-nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 .room-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
 .room-nav > a{font-weight:700}
-header.opening{padding-top:17px}
-.cover-head{display:grid;align-items:center;gap:24px 64px;padding:32px 0 33px}
-.cover-head:has(.cover-preview:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(160px,21%)}
+header.site-header{padding-top:17px}
+.cover-spread{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36%);
+  grid-template-areas:"head trees" "proof proof";column-gap:clamp(23px,4vw,60px);
+}
+.cover-head{grid-area:head;padding:32px 0 33px}
 .room-title h1{
   font-size:clamp(45px,6.15vw,88px);font-weight:400;line-height:.96;
   letter-spacing:-.065em;max-width:none;text-wrap:initial;
@@ -626,10 +636,7 @@ header.opening{padding-top:17px}
 .room-title h1 span{display:block}
 .room-intro .definition{font-size:18px;line-height:26px;margin:20px 0 0;max-width:31em}
 .room-intro .coverage{margin:11px 0 0;font-size:14px;line-height:20px}
-.cover-preview{justify-self:center;width:min(100%,220px);font-size:14px;text-align:center}
-.cover-preview canvas{display:block;width:100%;height:auto;aspect-ratio:1}
-.cover-preview span{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
-.cover-proof{border-top:1px solid var(--ink);padding:15px 0 0}
+.cover-proof{grid-area:proof;border-top:1px solid var(--ink);padding:15px 0 0}
 .cover-proof > p{margin:0 0 4px;color:var(--secondary);font-size:14px;line-height:20px}
 .cover-proof h2{margin:0 0 20px;font-size:clamp(26px,3.2vw,45px);line-height:1.07;font-weight:400;letter-spacing:-.035em;text-wrap:balance}
 .cover-witnesses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(22px,4vw,60px)}
@@ -960,24 +967,27 @@ header.opening{padding-top:17px}
 .room-notes p{font-size:15px;line-height:22px;margin:0 0 3px}
 .room-notes nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 17px}
 .room-notes nav a{display:inline-flex;align-items:center;min-height:31px;font-size:14px;line-height:20px}
-.path-artifact{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);align-items:center;
-  gap:12px clamp(24px,5vw,74px);margin:16px 0 0;
+.cover-trees{grid-area:trees;align-self:center;min-width:0;padding:15px 0 23px}
+.cover-trees summary{
+  color:var(--ink);width:fit-content;min-height:44px;padding:12px 3px;
+  font-size:15px;line-height:20px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;
 }
+.cover-trees summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.path-artifact{margin:0}
 .path-stage{
   --path-angle:34;
-  grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;
-  padding:15px clamp(14px,4.4vw,64px) 32px;perspective:920px;
+  display:grid;place-items:center;min-width:0;
+  padding:10px clamp(13px,2.2vw,31px) 24px;perspective:920px;
 }
 .path-model{
-  display:grid;gap:20px;width:100%;max-width:610px;transform-style:preserve-3d;
+  display:grid;gap:16px;width:100%;max-width:460px;transform-style:preserve-3d;
   transform:rotateX(calc(var(--path-angle) * 1deg)) rotateZ(calc(var(--path-angle) * -.18deg));
 }
 .path-leaf{
   display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:6px .65em;
-  padding:15px clamp(13px,2.2vw,32px) 17px;min-width:0;
+  padding:12px clamp(12px,1.45vw,21px) 14px;min-width:0;
   border-radius:5px 8px 14px 8px;background:#E8E8E8;transform-style:preserve-3d;
-  font-size:clamp(16px,2.15vw,31px);line-height:1.2;letter-spacing:-.035em;
+  font-size:clamp(16px,1.62vw,25px);line-height:1.2;letter-spacing:-.025em;
   box-shadow:inset 0 -1px #ABABAB,0 7px 0 -3px #D3D3D3,0 16px 25px -15px #565656;
 }
 .path-leaf + .path-leaf{background:#F1F1F1}
@@ -993,13 +1003,13 @@ header.opening{padding-top:17px}
   transform:translateZ(calc(var(--path-angle) * .46px));
   box-shadow:inset 0 -1px #ABABAB,0 5px 0 -2px #C9C9C9,0 9px 16px -7px #666666;
 }
-.path-artifact figcaption{grid-column:1;grid-row:1;margin:0;max-width:290px}
-.path-artifact figcaption strong{
-  display:block;color:var(--ink);font-size:clamp(24px,2vw,29px);
-  line-height:1.14;font-weight:400;letter-spacing:-.028em;margin-bottom:7px;
+.path-artifact figcaption{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(116px,.83fr);
+  align-items:center;gap:8px 14px;margin:2px 0 0;max-width:none;font-size:13px;line-height:18px;
 }
-.path-view{margin-top:13px;max-width:230px}
-.path-view label{display:block;color:var(--ink);font-size:14px}
+.path-artifact figcaption p{margin:0;max-width:24ch}
+.path-view{max-width:230px}
+.path-view label{display:block;color:var(--ink);font-size:13px}
 .path-view input{
   display:block;width:100%;height:44px;margin:0;
   appearance:none;background:transparent;cursor:pointer;
@@ -1038,6 +1048,9 @@ header.opening{padding-top:17px}
 }
 @media (max-width:899px){
   .globe-story[data-globe-ready]{display:block}
+  .cover-spread{display:block}
+  .cover-trees{margin-top:7px;border-top:1px solid var(--rule);padding:0}
+  .path-artifact{max-width:440px;margin:0 auto 12px}
   .globe-method-desktop{display:none}
   .globe-method-mobile{display:inline}
   .cover-head{padding:25px 0 23px}
@@ -1051,7 +1064,7 @@ header.opening{padding-top:17px}
   .globe-beat{margin-top:27px;padding-top:18px}
 }
 @media (max-width:767px){
-  header.opening{padding-top:5px}
+  header.site-header{padding-top:5px}
   .room-nav{gap:9px;font-size:12px}
   .room-nav ul{gap:0 9px;justify-content:flex-end}
   .cover-head{padding:16px 0 21px}
@@ -1094,10 +1107,8 @@ header.opening{padding-top:17px}
   .room-notes nav{gap:2px 13px;justify-content:flex-start}
   .room-notes nav a{font-size:13px;line-height:18px;min-height:44px}
   .room-notes p{font-size:14px;line-height:20px}
-  .path-artifact{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
-  .path-stage{grid-column:1;padding:5px 16px 24px}
-  .path-artifact figcaption{grid-row:2;max-width:none}
-  .path-model{gap:18px}
+  .path-stage{padding:5px 16px 24px}
+  .path-model{gap:17px}
   .path-leaf{padding:12px 14px;letter-spacing:-.025em}
   .room-follow{display:block;margin-top:30px}
   .room-follow .contents{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
@@ -1551,46 +1562,75 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 <body>
 <div class="frame">
 
-<header class="opening">
+<header class="site-header">
+  <a class="skip-link" href="#main-content">Skip to the history</a>
   <nav class="room-nav" aria-label="Quick links">
     <a href="#memory-globe">Five eras</a>
     <ul><li><a href="#evidence-room">Evidence</a></li><li><a href="#history">History</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
   </nav>
-  <div class="cover-head">
-    <div class="room-title">
-      <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
-      <div class="room-intro">
-        <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
-        <p class="coverage">Coverage through 26 November 2026.</p>
+</header>
+
+<main id="main-content">
+<div class="opening">
+  <div class="cover-spread">
+    <div class="cover-head">
+      <div class="room-title">
+        <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
+        <div class="room-intro">
+          <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
+          <p class="coverage">Coverage through 26 November 2026.</p>
+        </div>
       </div>
     </div>
-    <a class="cover-preview" href="#memory-globe" hidden>
-      <canvas width="220" height="220" aria-hidden="true"></canvas><span>Explore the five eras</span>
-    </a>
+    <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
+      <p>Anthropic skills repository · 4 February 2026 UTC</p>
+      <h2 id="opening-proof-title">A saved instruction crosses a file move</h2>
+      <div class="cover-witnesses">
+        <div class="cover-witness">
+          <p><strong>Archived instruction</strong></p>
+          <p class="cover-pin">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">Line 136</a> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
+          <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
+        </div>
+        <div class="cover-witness">
+          <p><strong>Revised instruction</strong></p>
+          <p class="cover-pin">4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">Line 139</a> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
+          <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
+        </div>
+      </div>
+      <div class="cover-conclusion">
+        <div>
+          <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
+          <p><strong>× Contradicted</strong> · The saved path is absent from the revised tree.</p>
+        </div>
+        <a href="#demo">Run the replay</a>
+      </div>
+    </section>
+    <details class="cover-trees" open>
+      <summary>Inspect the two paths</summary>
+      <figure class="path-artifact" id="path-artifact">
+        <div class="path-stage" role="img" aria-label="At 69c0b1a, skills/xlsx/recalc.py. At 4e6907a, skills/xlsx/scripts/recalc.py.">
+          <div class="path-model">
+            <div class="path-leaf">
+              <span class="path-dir">skills/xlsx/</span><span class="path-file">recalc.py</span>
+              <span class="path-revision">69c0b1a · Earlier tree</span>
+            </div>
+            <div class="path-leaf">
+              <span class="path-dir">skills/xlsx/</span><span class="path-file path-tier"><u class="evm">scripts/</u>recalc.py</span>
+              <span class="path-revision">4e6907a · Revised tree</span>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <p>Selected paths from the pinned trees <sup class="cit" id="cit-1-31"><a href="#src-1">[1]</a></sup> <sup class="cit" id="cit-2-31"><a href="#src-2">[2]</a></sup>. The raised layer marks <b>scripts/</b>.</p>
+          <div class="path-view" hidden>
+            <label for="path-angle">View angle</label>
+            <input id="path-angle" type="range" min="0" max="50" value="34">
+            <div class="path-view-scale" aria-hidden="true"><span>Flat</span><span>Tilted</span></div>
+          </div>
+        </figcaption>
+      </figure>
+    </details>
   </div>
-  <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
-    <p>Anthropic skills repository · 4 February 2026 UTC</p>
-    <h2 id="opening-proof-title">A saved instruction crosses a file move</h2>
-    <div class="cover-witnesses">
-      <div class="cover-witness">
-        <p><strong>Archived instruction</strong></p>
-        <p class="cover-pin">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">Line 136</a> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
-        <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
-      </div>
-      <div class="cover-witness">
-        <p><strong>Revised instruction</strong></p>
-        <p class="cover-pin">4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">Line 139</a> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
-        <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
-      </div>
-    </div>
-    <div class="cover-conclusion">
-      <div>
-        <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
-        <p><strong>× Contradicted</strong> · The saved path is absent from the revised tree.</p>
-      </div>
-      <a href="#path-artifact">Inspect the changed paths</a>
-    </div>
-  </section>
   <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
     <div class="globe-intro">
       <section class="overlap-rail" aria-labelledby="overlap-title">
@@ -1659,7 +1699,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era1">Inspect the rule base</a>
           <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Consultation records</a></nav>
+        <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Consultation records</a></nav>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -1721,7 +1761,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era2">Examine the prompt</a>
           <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">Context window</a><a href="#globe-prompts-measurement">WebQuestions results</a></nav>
+        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">Context window</a><a href="#globe-prompts-measurement">WebQuestions results</a></nav>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt layout">
           <h3>What the model sees before it answers</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -1780,7 +1820,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era3">Trace how a skill is reused</a>
           <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a></nav>
+        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Spyglass · Success: False">
           <h3>The program runs before it is saved</h3>
           <figure class="globe-proof">
@@ -1919,9 +1959,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era4">Compare memory controls</a>
           <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a></nav>
+        <nav class="globe-proof-nav" aria-label="ChatGPT evidence"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a></nav>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
-          <h3>February 2024: a saved detail gets its own controls</h3>
+          <h3>What a later chat could use</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>ChatGPT memory announcement</legend>
@@ -1990,12 +2030,12 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era5">Follow the summary process</a>
           <a href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-summaries-updated-record">Choose a record</a><a href="#globe-summaries-dreaming">Factual recall</a><a href="#globe-summaries-index">Startup index</a></nav>
+        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-updated-record">Choose a record</a><a href="#globe-summaries-dreaming">Factual recall</a><a href="#globe-summaries-index">Startup index</a></nav>
         <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?">
           <h3>LongMemEval asks which record answers the question</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
-              <legend>Benchmark question</legend>
+              <legend>Questions from two benchmark items</legend>
               <div class="edition-options">
                 <label><input type="radio" name="longmemeval-edition" value="best" checked>Personal best</label>
                 <label><input type="radio" name="longmemeval-edition" value="previous">Previous personal best</label>
@@ -2046,7 +2086,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           </figure>
           <p>Anthropic’s November 2026 report describes Claude Code using the beginning of MEMORY.md as an index. That part loads at startup and points to notes that can be consulted later. The same report describes a separate Managed Agents test in Pokémon. A dreaming pass checked a stored location against the original session transcript and rewrote the note. Claude reached Cerulean City with the corrected note, while the run with the uncorrected note did not reach it.</p>
         </section>
-        <a class="globe-evidence-link" href="#path-artifact">Inspect the changed file path</a>
+        <a class="globe-evidence-link" href="#room-instruction">Continue to the instruction exhibit</a>
       </li>
     </ol>
   </section>
@@ -2064,7 +2104,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
     </div>
 
     <div class="room-folios">
-      <article class="room-folio" data-room-record="b">
+      <article class="room-folio" id="room-instruction" data-room-record="b">
         <div class="room-record-head">
           <div>
             <p>Anthropic skills repository · 4 February 2026 UTC</p>
@@ -2091,32 +2131,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <p><strong>× Contradicted</strong> · The commit removes the file at the old script location.</p>
           </div>
           <nav aria-label="Instruction evidence">
-            <a href="#b-s2">Inspect the changed paths</a><a href="#demo">Run the replay</a>
+            <a href="#path-artifact">Inspect the changed paths</a><a href="#demo">Run the replay</a>
           </nav>
         </div>
-        <figure class="path-artifact" id="path-artifact">
-          <div class="path-stage" role="img" aria-label="At 69c0b1a, skills/xlsx/recalc.py. At 4e6907a, skills/xlsx/scripts/recalc.py.">
-            <div class="path-model">
-              <div class="path-leaf">
-                <span class="path-dir">skills/xlsx/</span><span class="path-file">recalc.py</span>
-                <span class="path-revision">69c0b1a · Earlier tree</span>
-              </div>
-              <div class="path-leaf">
-                <span class="path-dir">skills/xlsx/</span><span class="path-file path-tier"><u class="evm">scripts/</u>recalc.py</span>
-                <span class="path-revision">4e6907a · Revised tree</span>
-              </div>
-            </div>
-          </div>
-          <figcaption>
-            <strong>One directory deeper</strong>
-            Selected paths from the pinned repository trees <sup class="cit" id="cit-1-31"><a href="#src-1">[1]</a></sup> <sup class="cit" id="cit-2-31"><a href="#src-2">[2]</a></sup>. The raised layer represents <b>scripts/</b>.
-            <div class="path-view" hidden>
-              <label for="path-angle">View angle</label>
-              <input id="path-angle" type="range" min="0" max="50" value="34">
-              <div class="path-view-scale" aria-hidden="true"><span>Flat</span><span>Tilted</span></div>
-            </div>
-          </figcaption>
-        </figure>
       </article>
 
       <article class="room-folio" data-room-record="a">
@@ -2355,7 +2372,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
       </div>
     </div>
   </section>
-</header>
+</div>
 
 <section class="major" id="history">
   <h2 class="sec off">History: five eras</h2>
@@ -2971,23 +2988,52 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
       <h4 class="sec off" id="replay-title">The demonstration: one instruction, two revisions</h4>
       <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
       <figure class="demo-figure off">
-        <fieldset class="rev">
-          <legend>Repository revision</legend>
-          <div class="rev-opts">
-            <label><input type="radio" name="rev" value="before" checked>Before the move</label>
-            <label><input type="radio" name="rev" value="after">After the move</label>
+        <div id="demo-live" hidden>
+          <fieldset class="rev">
+            <legend>Repository revision</legend>
+            <div class="rev-opts">
+              <label><input type="radio" name="rev" value="before" checked>Before the move</label>
+              <label><input type="radio" name="rev" value="after">After the move</label>
+            </div>
+          </fieldset>
+          <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
+          <div class="pair">
+            <div class="witbox">
+              <p class="tag">Frozen instruction</p>
+              <p class="withead">Anthropic · skills/xlsx/SKILL.md<br>69c0b1a · line 136</p>
+              <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
+            </div>
+            <div class="demo-views" id="demo-records"></div>
           </div>
-        </fieldset>
-        <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
-        <div class="pair">
-          <div class="witbox">
-            <p class="tag">Frozen instruction</p>
-            <p class="withead">Anthropic · skills/xlsx/SKILL.md<br>69c0b1a · line 136</p>
-            <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
-          </div>
-          <div class="demo-views" id="demo-records"></div>
+          <div class="demo-views" id="demo-results"></div>
         </div>
-        <div class="demo-views" id="demo-results"></div>
+        <div id="demo-inputs">
+          <p class="replay-note"><b>Repository snapshots.</b> JavaScript calculates the replay outputs from these two records.</p>
+          <div class="pair">
+            <div class="witbox">
+              <p class="tag">Before the move</p>
+              <p class="withead">Anthropic · 69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a></p>
+              <p class="ev">python recalc.py output.xlsx</p>
+              <ul class="demo-input-facts">
+                <li>The frozen command matches this instruction <sup class="cit" id="cit-1-2"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Reuse input: the frozen command names recalc.py in the skill directory <sup class="cit" id="cit-1-3"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Read input: line 136 in the earlier revision <sup class="cit" id="cit-1-4"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Check input: the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">earlier file tree</a> contains skills/xlsx/recalc.py <sup class="cit" id="cit-1-5"><a href="#src-1">[1]</a></sup>.</li>
+              </ul>
+            </div>
+            <div class="witbox">
+              <p class="tag">After the move</p>
+              <p class="withead">Anthropic · 4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a></p>
+              <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
+              <ul class="demo-input-facts">
+                <li>The revised instruction adds scripts/ to the frozen script path <sup class="cit" id="cit-2-2"><a href="#src-2">[2]</a></sup>.</li>
+                <li>Reuse input: the frozen command still names the old location <sup class="cit" id="cit-2-3"><a href="#src-2">[2]</a></sup>.</li>
+                <li>Read input: line 139 in the revised file <sup class="cit" id="cit-2-4"><a href="#src-2">[2]</a></sup>.</li>
+                <li>Check input: the <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">file changes</a> remove skills/xlsx/recalc.py and add skills/xlsx/scripts/recalc.py <sup class="cit" id="cit-2-5"><a href="#src-2">[2]</a></sup>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <figcaption>The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</figcaption>
       </figure>
       <template id="demo-witness">
@@ -3173,8 +3219,8 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a> · <a href="#cit-1-31">Evidence Room, earlier file tree</a> · <a href="#cit-1-32">Opening proof, earlier instruction</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a> · <a href="#cit-2-31">Evidence Room, revised file tree</a> · <a href="#cit-2-32">Opening proof, revised instruction</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a> · <a href="#cit-1-31">Opening, earlier file tree</a> · <a href="#cit-1-32">Opening proof, earlier instruction</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a> · <a href="#cit-2-31">Opening, revised file tree</a> · <a href="#cit-2-32">Opening proof, revised instruction</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a> · <a href="#cit-3-3">Era 1, MYCIN diagram</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
@@ -3213,6 +3259,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
     <li id="src-38"><span class="num">38.</span>Park and colleagues, generative_agents repository. File: same saved run, meta.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12">fe05a71</a>, fields step and curr_time. <span class="ret">Used in: <a href="#cit-38-1">Exhibit C</a> · <a href="#cit-38-30">Evidence Room, saved clock</a></span></li>
   </ol>
 </section>
+</main>
 
 </div>
 <script>
@@ -3220,6 +3267,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
   "use strict";
 
   const frozen = document.querySelector("#frozen-command").textContent;
+  const inputs = document.querySelector("#demo-inputs");
   const workingDirectory = "skills/xlsx";
   const savedScript = frozen.split(" ")[1];
   const savedPath = workingDirectory + "/" + savedScript;
@@ -3241,14 +3289,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
   };
 
   function addCitation(target, source, occurrence) {
-    const marker = document.createElement("sup");
-    marker.className = "cit";
-    marker.id = "cit-" + source + "-" + occurrence;
-
-    const link = document.createElement("a");
-    link.href = "#src-" + source;
-    link.textContent = "[" + source + "]";
-    marker.append(link);
+    const marker = inputs.querySelector("#cit-" + source + "-" + occurrence).cloneNode(true);
     target.append(" ", marker, ".");
   }
 
@@ -3341,6 +3382,8 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
   window.addEventListener("hashchange", () => selectCitedRevision(location.hash));
 
   if (!selectCitedRevision(location.hash)) selectRevision("before");
+  inputs.remove();
+  document.querySelector("#demo-live").hidden = false;
 })();
 
 (() => {
@@ -3488,6 +3531,48 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 (() => {
   "use strict";
 
+  const tree = document.querySelector(".cover-trees");
+  const pathStage = tree.querySelector(".path-stage");
+  const pathAngle = tree.querySelector("#path-angle");
+  const narrow = matchMedia("(max-width: 899px)");
+
+  function showAngle() {
+    pathStage.style.setProperty("--path-angle", pathAngle.value);
+    pathAngle.setAttribute("aria-valuetext", pathAngle.value === "0" ? "Flat" : pathAngle.value + " degrees");
+  }
+
+  function pathTarget(hash) {
+    const target = document.getElementById(hash.slice(1));
+    return tree.contains(target) ? target : null;
+  }
+
+  pathAngle.addEventListener("input", showAngle);
+  pathAngle.closest(".path-view").hidden = false;
+  showAngle();
+  const initialTarget = pathTarget(location.hash);
+  tree.open = !narrow.matches || Boolean(initialTarget);
+  if (initialTarget) requestAnimationFrame(() => initialTarget.scrollIntoView());
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link && pathTarget(link.hash)) tree.open = true;
+  });
+  window.addEventListener("hashchange", () => {
+    const target = pathTarget(location.hash);
+    if (target && !tree.open) {
+      tree.open = true;
+      target.scrollIntoView();
+    }
+  });
+  narrow.addEventListener("change", () => {
+    if (!narrow.matches) tree.open = true;
+    else if (!pathTarget(location.hash) && !tree.contains(document.activeElement)) tree.open = false;
+  });
+})();
+(() => {
+  "use strict";
+
   const room = document.querySelector("#evidence-room");
   const folios = [...room.querySelectorAll("[data-room-record]")];
   const records = [...room.querySelectorAll('input[name="room-record"]')];
@@ -3495,14 +3580,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   const announcement = room.querySelector(".room-announcement");
   const roomTargets = new Map();
   for (const folio of folios) {
-    for (const target of folio.querySelectorAll(".cit[id], #path-artifact")) {
+    if (folio.id) roomTargets.set("#" + folio.id, folio.dataset.roomRecord);
+    for (const target of folio.querySelectorAll(".cit[id]")) {
       roomTargets.set("#" + target.id, folio.dataset.roomRecord);
     }
   }
-  const pathStage = room.querySelector(".path-stage");
-  const pathAngle = room.querySelector("#path-angle");
-  pathAngle.addEventListener("input", () => pathStage.style.setProperty("--path-angle", pathAngle.value));
-  pathAngle.closest(".path-view").hidden = false;
 
   function selectRecord(key, announce = false) {
     for (const radio of records) radio.checked = radio.value === key;
@@ -3538,9 +3620,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   }
 
   document.querySelector(".sources").addEventListener("click", prepareRoomJump);
-  for (const link of document.querySelectorAll('a[href="#path-artifact"]')) {
-    link.addEventListener("click", prepareRoomJump);
-  }
+  document.querySelector(".globe-evidence-link").addEventListener("click", prepareRoomJump);
   window.addEventListener("hashchange", () => {
     if (!roomTargets.has(location.hash)) return;
     const target = document.getElementById(location.hash.slice(1));
@@ -3559,7 +3639,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 </script>
 <script>
 /* Memory globe renderer */
-function createMemoryGlobe(canvas) {
+function createMemoryGlobe(canvas, onUnavailable) {
   const vertexSource = `
     attribute vec2 point;
     void main() { gl_Position = vec4(point, 0.0, 1.0); }
@@ -3830,9 +3910,11 @@ function createMemoryGlobe(canvas) {
         };
       }
     }
-  } else {
-    // A lower-resolution raster version keeps the same geometry available without WebGL.
-    const context = canvas.getContext("2d");
+  }
+
+  function createRasterPainter(target) {
+    // Both startup and recovery share this projection, including the arriving piece.
+    const context = target.getContext("2d");
     const raster = document.createElement("canvas");
     const pixels = raster.getContext("2d");
     if (!context || !pixels) return null;
@@ -3844,7 +3926,7 @@ function createMemoryGlobe(canvas) {
       return t * t * (3 - 2 * t);
     }
 
-    paint = (width, height, position, _labelStrength, yaw) => {
+    return (width, height, position, _labelStrength, yaw) => {
       const scale = Math.min(1, 260 / Math.max(width, height));
       const w = Math.max(1, Math.round(width * scale));
       const h = Math.max(1, Math.round(height * scale));
@@ -3937,11 +4019,38 @@ function createMemoryGlobe(canvas) {
     };
   }
 
-  if (!paint) return null;
+  function useRaster() {
+    // A canvas that had a WebGL context cannot acquire a 2D context.
+    const target = gl ? canvas.cloneNode(false) : canvas;
+    const raster = createRasterPainter(target);
+    if (!raster) return false;
+    if (target !== canvas) {
+      canvas.replaceWith(target);
+      canvas = target;
+    }
+    paint = raster;
+    return true;
+  }
 
   let lastPosition = -1;
   let lastYaw = 0;
+  if (!paint) {
+    if (!useRaster()) return null;
+  } else {
+    canvas.addEventListener("webglcontextlost", () => {
+      const position = lastPosition;
+      lastPosition = -1;
+      if (!useRaster()) {
+        paint = null;
+        onUnavailable?.();
+        return;
+      }
+      if (position >= 0) draw(position, lastYaw);
+    }, {once:true});
+  }
+
   function draw(position, yaw) {
+    if (!paint) return;
     const cssWidth = canvas.clientWidth;
     const cssHeight = canvas.clientHeight;
     if (!cssWidth || !cssHeight) return;
@@ -3979,20 +4088,59 @@ function createMemoryGlobe(canvas) {
 }
 </script>
 <script>
-for (const reader of document.querySelectorAll("[data-edition-reader]")) {
-  const choices = reader.querySelector(".edition-choices");
-  const editions = [...reader.querySelectorAll("[data-edition]")].map(node => ({
-    node, values:node.dataset.edition.split(/\s+/)
-  }));
-  function selectEdition() {
-    const value = choices.querySelector(":checked").value;
-    for (const {node, values} of editions) node.hidden = !values.includes(value);
-    reader.dataset.activeEdition = value;
+(() => {
+  const readersByHash = new Map();
+
+  for (const reader of document.querySelectorAll("[data-edition-reader]")) {
+    const choices = reader.querySelector(".edition-choices");
+    const options = [...choices.querySelectorAll('input[type="radio"]')];
+    const editions = [...reader.querySelectorAll("[data-edition]")].map(node => ({
+      node, values: node.dataset.edition.split(/\s+/)
+    }));
+    const beat = reader.closest(".globe-beat[id]");
+    const hash = "#" + beat.id;
+    const title = beat.querySelector("h3").textContent.trim();
+    const link = document.createElement("a");
+    link.className = "edition-permalink";
+    link.textContent = "Link to this view";
+    reader.querySelector("figcaption").append(document.createElement("br"), link);
+
+    function selectEdition() {
+      const selected = options.find(input => input.checked);
+      for (const {node, values} of editions) node.hidden = !values.includes(selected.value);
+      reader.dataset.activeEdition = selected.value;
+      reader.dataset.activeEditionLabel = selected.labels[0].textContent.trim();
+
+      const shareURL = new URL(location.href);
+      shareURL.searchParams.set("view", selected.value);
+      shareURL.hash = hash;
+      link.href = shareURL.href;
+      link.setAttribute("aria-label", "Link to this view, " + title + ", "
+        + reader.dataset.activeEditionLabel);
+    }
+
+    readersByHash.set(hash, value => {
+      const option = options.find(input => input.value === value);
+      if (!option) return;
+      option.checked = true;
+      selectEdition();
+    });
+
+    selectEdition();
+    choices.hidden = false;
+    choices.addEventListener("change", selectEdition);
   }
-  selectEdition();
-  choices.hidden = false;
-  choices.addEventListener("change", selectEdition);
-}
+
+  function restoreAddressedView() {
+    const views = new URLSearchParams(location.search).getAll("view");
+    // Reject ambiguous parameters and apply a valid value only on its named beat.
+    if (views.length === 1) readersByHash.get(location.hash)?.(views[0]);
+  }
+
+  restoreAddressedView();
+  window.addEventListener("pageshow", restoreAddressedView);
+  window.addEventListener("hashchange", restoreAddressedView);
+})();
 
 (() => {
   "use strict";
@@ -4007,10 +4155,15 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   const label = stage.querySelector(".globe-position strong");
   const count = stage.querySelector(".globe-position span");
   const focusLink = stage.querySelector(".globe-focus a");
-  const coverPreview = document.querySelector(".cover-preview");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
-  const globe = createMemoryGlobe(canvas);
+  function showStaticStory() {
+    stage.hidden = true;
+    delete story.dataset.globeReady;
+    story.style.removeProperty("--globe-reading-line");
+  }
+
+  const globe = createMemoryGlobe(canvas, showStaticStory);
   if (!globe) return;
   const {draw, pick} = globe;
 
@@ -4018,7 +4171,6 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   let active = 0;
   let inspected = steps[0];
   let frame = 0;
-  let coverGlobe;
   const inspectionAngles = [0, -.16, .14, -.09];
   stage.hidden = false;
   story.dataset.globeReady = "";
@@ -4077,6 +4229,7 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
 
   function update() {
     frame = 0;
+    if (stage.hidden) return;
     const bounds = story.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
 
@@ -4096,8 +4249,10 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
     let phase = 0;
     while (phase < detailTops.length && detailTops[phase] <= line + 0.5) phase++;
     const target = phase ? details[index][phase - 1] : steps[index];
+    const edition = target.querySelector("[data-active-edition-label]");
+    const caption = edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
+    if (focusLink.textContent !== caption) focusLink.textContent = caption;
     if (target !== inspected) {
-      focusLink.textContent = target.dataset.globeFocus;
       focusLink.setAttribute("href", "#" + target.id);
       story.dataset.globeBeat = phase ? target.id : "";
       inspected = target;
@@ -4123,9 +4278,7 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   }
 
   function measure() {
-    if (!stacked.matches && !coverGlobe) coverGlobe = createMemoryGlobe(coverPreview.querySelector("canvas"));
-    coverPreview.hidden = stacked.matches || !coverGlobe;
-    if (!coverPreview.hidden) coverGlobe.draw(0, 0);
+    if (stage.hidden) return;
     let readingLine = Math.max(135, Math.round(innerHeight * 0.36));
     if (stacked.matches) {
       readingLine = stage.offsetHeight + 18;
@@ -4143,10 +4296,12 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
     if (target?.matches(".globe-step, .globe-beat") && story.contains(target)) target.scrollIntoView();
   }
 
-  canvas.addEventListener("pointermove", event => {
-    canvas.style.cursor = pick(event.clientX, event.clientY) === null ? "" : "pointer";
+  stage.addEventListener("pointermove", event => {
+    if (event.target.id !== "memory-globe-canvas") return;
+    event.target.style.cursor = pick(event.clientX, event.clientY) === null ? "" : "pointer";
   });
-  canvas.addEventListener("click", event => {
+  stage.addEventListener("click", event => {
+    if (event.target.id !== "memory-globe-canvas") return;
     const piece = pick(event.clientX, event.clientY);
     if (piece !== null) links[piece].click();
   });
@@ -4166,6 +4321,8 @@ for (const reader of document.querySelectorAll("[data-edition-reader]")) {
   });
   narrative.addEventListener("change", schedule);
   new ResizeObserver(measure).observe(stage);
+  window.addEventListener("hashchange", schedule);
+  window.addEventListener("pageshow", schedule);
   window.addEventListener("scroll", schedule, {passive:true});
   window.addEventListener("resize", measure);
   reducedMotion.addEventListener("change", schedule);
