@@ -291,3 +291,47 @@ A numbered citation opens its source with a named return to the passage that ope
 Chromium verified the five era bars and five record links at 1440 × 900 and 390 × 844. The source and comparison checks also ran at 320 × 568, including source returns after reload and history navigation, both replay revisions, and all 30 chronology combinations. The script-free checks followed a static citation return and a rail record link. The final full-page captures measure 1440 × 33144 and 390 × 48087 in both replay revisions. The browser compositor clipped an initial grayscale capture at approximately 16,384 px. The final grayscale files convert the complete color captures and preserve content through the last source at both widths.
 
 [Desktop era rail](/workspace/scratch/rail-reading/qa/release/rail/desktop-cover-to-rail.png) · [Phone era rail](/workspace/scratch/rail-reading/qa/release/rail/mobile-cover-to-rail.png) · [Phone source return](/workspace/scratch/rail-reading/qa/release/sources/mobile-source-context.png) · [Voyager check](/workspace/scratch/rail-reading/qa/release/lenses/desktop-timeline-3-check.png) · [Full capture set](/workspace/scratch/rail-reading/rail-reading-screenshots.zip)
+
+## The globe carries the record
+
+The stage follows how a record reaches its next use. A rule sits in a rule base before it informs a consultation. A translation example sits in the current prompt. A Voyager program waits in the skill library until a new task retrieves it. ChatGPT's saved details can inform later chats. The stage uses a different path when the proof concerns a benchmark, MemGPT or Claude Code. The dates on the rail still show overlapping eras.
+
+The five pieces carry source-based engravings. The same drawings appear in WebGL and Canvas 2D. As readers change a rule case, prompt, transfer task, release or benchmark question, the engraving reflects that selection. For example, the GPT-3 piece shows exactly the examples currently included before `cheese =>`. The phone uses shorter inscriptions, and the proof underneath keeps its full text and sources. [MYCIN chapter, pp. 61 to 63](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, Figure 4](https://arxiv.org/pdf/2305.16291v1#page=4) · [Voyager v1, Table 2](https://arxiv.org/pdf/2305.16291v1#page=8) · [ChatGPT's dated releases](https://openai.com/index/memory-and-new-controls-for-chatgpt/) · [LongMemEval oracle data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json)
+
+The proofs distinguish record structure from use. The MYCIN figures separate making a rule, rejecting or applying rules during consultation, and saving evidence to explain or rerun a case. The GPT-3 manuscript separates the fixed instruction, supplied examples and unfinished line. A Voyager entry shows a searchable description beside executable code. The ChatGPT diagram shows the two sources available to a later reply after the April 2025 release. The LongMemEval reader gives both dated values their own locators. The last stop gives Claude Code's startup index its own section, followed by the separate Managed Agents note, transcript check and two reported runs. [MYCIN chapter, pp. 55 to 65](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, Figure 4](https://arxiv.org/pdf/2305.16291v1#page=4) · [OpenAI’s April 2025 update](https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update) · [Anthropic’s startup index](https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy) · [Anthropic’s correction test](https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory)
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Baseline | Revise | A 576 px desktop canvas outweighed the first proofs. On the phone, the 341 px open panel covered the heading and record the reader had been reading. |
+| Record diagrams and smaller stage | Revise | The detailed proofs stayed in view. At 320 px, moving focus into an open reader could still switch the globe to the previous proof. Applying the same reading-position preservation used by the explicit close action resolved that handoff. |
+| Live engravings | Revise | The selected records and engravings matched. The audit found a cross-system mismatch between the Claude Code engraving and the Dreaming V3 path in the caption. A continuously scrolled open phone stage could also alternate between GPT-3 and Voyager at the era boundary. |
+| Source-specific captions and fixed reading space | Pass | Each independent proof keeps its own source context. The open phone caption reserves space for its longest labels, and the era links span the narrow stage. Opening, closing or reading through the stage preserves the active proof. |
+
+### Final transformation scorecard
+
+| # | Test | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | Opening | Exception | Both first screens include the title, definition and cutoff. The approved proof leads, with the abstract below it. |
+| 2 | Alignment | Exception | Title, abstract and era headings share the phone edge. The approved desktop title remains on the wider cover grid. |
+| 3 | Measure | Pass | Sampled full lines of abstract prose are within the target measures at both widths. |
+| 4 | Typeface | Pass | Records, controls, engraved text and captions use Arial. |
+| 5 | Cover furniture | Pass | The file tree is a model of the pinned paths. The cover provides the actual instruction pair and the printed findings. |
+| 6 | Contents | Pass | All five era names, range marks and separate record links are visible in the rail. |
+| 7 | Era boundaries | Pass | The 2023 and 2025 overlaps remain on one axis. Each era starts with its date and a change in practice. |
+| 8 | Scholarly entries | Pass | The Reflexion preprint and February 2024 ChatGPT test each have a date, type, credit and adjacent source. |
+| 9 | Rhythm | Pass | Era gaps exceed entry gaps. The replay caption sits 8 px below the table. |
+| 10 | Controlled comparison | Pass | Both demo captures contain the same question and three strategies in order, with one active revision each. |
+| 11 | Retained bytes | Pass | The saved command stays identical across both states. `scripts/` appears only in the revised path. |
+| 12 | Output provenance | Pass | The three responses and the editorial replay caption are visible in each state. |
+| 13 | Taxonomy | Pass | Every occupied cell shows the claim and its locator. Blank cells read “No cited example.” |
+| 14 | Layer stack | Pass | The four payloads remain readable. The instruction and system record have distinct locators. |
+| 15 | Exhibit provenance | Pass | Each exhibit has two identified witnesses with a version or time and native locators. |
+| 16 | Annotation precision | Pass | Compared excerpts carry precise marks and the exhibit notes name the locators on both sides. |
+| 17 | Grayscale | Pass | `=`, `×` and `?` remain legible with the verdict words. The saved clock shows 00:02:30. |
+| 18 | Open questions | Pass | Each question names its existing record and the missing evidence. |
+| 19 | Citation tracing | Pass | The 38 numbered sources and 91 reciprocal markers resolve. The proofs retain their pinned sources. |
+| 20 | Edges | Pass | Figure labels, commands and locators fit at both target widths. Expanded and folded phone states keep the recorded proof visible. |
+
+The final Chromium runs verified all 14 selected engravings at 1440 × 900 and 390 × 844 in both renderers. Opening the phone globe preserves the reading position. At 390 × 844 its expanded height is 175 px, and folding it restores the 64 px locator. Across 320, 390 and 720 px widths, all 45 open and close cycles and all 15 reader focus handoffs kept the proof in view. The final full pages measure 1440 × 33180 and 390 × 48599 in both replay states. The grayscale files come from the complete color captures.
+
+The revised page scores **18/20** against the original brief, with the approved exceptions for abstract placement and desktop title alignment. [Desktop GPT-3 prompt](/workspace/scratch/transformation/qa/final-source/review/1440-prompt.png) · [Phone GPT-3 prompt](/workspace/scratch/transformation/qa/final-source/review/390-prompt-open.png) · [Claude Code and Managed Agents](/workspace/scratch/transformation/qa/final-source/review/1440-correction.png) · [Full capture set](/workspace/scratch/transformation/transformation-screenshots.zip)
