@@ -131,3 +131,19 @@ The selected Evidence Room is now the opening of `index.html`. The instruction, 
 The exact final HTML was rendered at 1440 × 900 and 390 × 844. Full-page captures measure 1440 × 21218 and 390 × 35344 in both replay states, in color and grayscale. Chromium verified six room states, 30 chronology combinations, 13 chapter contrasts, the prompt and cabinet readers, both replay states and direct citation navigation. Ten widths from 320 to 1440 px showed zero horizontal overflow. No console errors, missing fragments or duplicate IDs appeared.
 
 [Desktop opening](/workspace/scratch/evidence-refine/qa/first/flow/desktop-opening.png) · [Phone opening](/workspace/scratch/evidence-refine/qa/first/flow/mobile-opening.png) · [24-image capture set](/workspace/scratch/evidence-refine/evidence-room-screenshots.zip)
+
+## Three-dimensional file-tree exhibit
+
+The Instruction view adds an editorial model of two repository paths. The model shows `skills/xlsx/recalc.py` at `69c0b1a` and `skills/xlsx/scripts/recalc.py` at `4e6907a`. The raised surface marks the added directory level. Both complete trees support the paths, and their different blob identifiers are why the figure presents separate snapshots. Sources [1] and [2] add a return to the figure from each entry. [Earlier tree](https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx) · [Revised tree](https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx)
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| First model | Revise | The raised layer covered part of the revised commit label. |
+| Layer spacing | Pass | Moving the labels below their paths and adjusting the height and separation kept them legible at every angle. |
+| Focus and full page | 18/20 against the original brief | The view control's focus outline clears its label and scale. The selected opening continues to use its wider title grid and to give the evidence priority over the abstract. |
+
+The angle control works with touch, pointer and keyboard. With scripts disabled, the figure still shows both paths and their sources at the default angle. The seven-width sweep checks all 51 angles from 320 to 1440 px. This addition preserves the six room views and both replay states. The source list now contains 38 entries and 89 reciprocal citation markers.
+
+The final 1440 × 900 and 390 × 844 Chromium captures include the flat and tilted views in color and grayscale. Both replay states render at 1440 × 21516 and 390 × 35756 in full-page captures. The replay caption stays 8 px from the result table at both widths. The abstract starts below the opening screen at both widths.
+
+[Desktop exhibit](/workspace/scratch/evidence-3d/qa/release/artifact/desktop-default-angle.png) · [Phone exhibit](/workspace/scratch/evidence-3d/qa/release/artifact/mobile-default-angle.png) · [Flat view](/workspace/scratch/evidence-3d/qa/release/artifact/desktop-flat.png) · [Full capture set](/workspace/scratch/evidence-3d/path-artifact-screenshots.zip)
