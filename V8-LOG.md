@@ -147,3 +147,21 @@ The angle control works with touch, pointer and keyboard. With scripts disabled,
 The final 1440 × 900 and 390 × 844 Chromium captures include the flat and tilted views in color and grayscale. Both replay states render at 1440 × 21516 and 390 × 35756 in full-page captures. The replay caption stays 8 px from the result table at both widths. The abstract starts below the opening screen at both widths.
 
 [Desktop exhibit](/workspace/scratch/evidence-3d/qa/release/artifact/desktop-default-angle.png) · [Phone exhibit](/workspace/scratch/evidence-3d/qa/release/artifact/mobile-default-angle.png) · [Flat view](/workspace/scratch/evidence-3d/qa/release/artifact/desktop-flat.png) · [Full capture set](/workspace/scratch/evidence-3d/path-artifact-screenshots.zip)
+
+## The memory globe
+
+The opening globe follows five examples from overlapping eras. Scrolling rotates the globe and adds a piece for written rules, prompt examples, reusable skills, saved memories and reviewable summaries. The pieces represent forms of memory. The assembly is an editorial model, and its geometry carries no measurements. Each example links to the detailed chapter figure and a named primary source. Named links in the opening preserve the catalogue's first-citation order and all 38 source numbers.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Rotating shell | Revise | The five poses and the first arriving piece read clearly at desktop scale. The first phone globe was too small for the opening. Numeric markers also interrupted first-citation order and sometimes wrapped to their own line. |
+| Integrated opening | Pass | The larger phone globe keeps the first caption and era index in the opening. Named primary links sit beside each chapter link. The fitted pieces carry short engravings on desktop. |
+| Evidence handoff | 18/20 against the original brief | The fifth step leads into the Evidence Room and links to the file-tree artifact. The opening still gives evidence priority over the abstract, and the desktop title still starts outside the abstract's reading column. |
+
+Source checks covered the MYCIN authors' account of experts examining their rules, GPT-3's original prompt panels, Voyager's skill library in section 2.2, the February 2024 ChatGPT test and the 2026 Dreaming release's description of background synthesis and the memory summary. [MYCIN, p. 56](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3) · [GPT-3 v1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1](https://arxiv.org/pdf/2305.16291v1#page=4) · [February 2024 test](https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control) · [2026 rollout](https://openai.com/index/chatgpt-memory-dreaming/)
+
+The globe stays in view during the five steps and releases at the Evidence Room. The five index links use direct URLs and respond to the keyboard. Reduced motion uses the five still poses. Chromium also verified a Canvas 2D fallback with WebGL disabled and the five source-linked steps with scripts disabled.
+
+The final tests cover all five steps in both scroll directions at 1440 × 900 and 390 × 844, including continuous motion between steps, direct loads of the finale and the jump from the finale into the Instruction artifact. The six room views, 30 chronology states, 13 chapter comparisons and both replay states pass. The 38 entries and 89 reciprocal citation markers pass the fragment audit, with zero horizontal overflow from 320 to 1440 px. Full-page captures at both widths include both replay states in color and grayscale and measure 1440 × 23574 and 390 × 37478 px.
+
+[Desktop opening](/workspace/scratch/memory-globe/qa/release/globe/desktop-opening.png) · [Assembly at step three](/workspace/scratch/memory-globe/qa/release/globe/desktop-step-3.png) · [Phone finale](/workspace/scratch/memory-globe/qa/release/globe/mobile-step-5.png)
