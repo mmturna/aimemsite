@@ -213,3 +213,20 @@ These selections draw on the existing numbered primary records. The named links 
 The final Chromium build passed all fourteen choices, fifteen proof jumps, the completed globe's links to earlier pieces, and the Evidence Room shortcut. The focus audit covers Tab navigation that starts behind the globe. Mouse, touch and keyboard checks include 1440 × 900, 390 × 844, short portrait and landscape. WebGL and Canvas 2D both select fitted pieces. The existing chronology, evidence comparisons and both replay states pass. Full-page captures at both replay revisions measure 1440 × 31967 and 390 × 47037 in color and grayscale.
 
 [Voyager on desktop](/workspace/scratch/memory-workbench/voyager-desktop.png) · [LongMemEval on the phone](/workspace/scratch/memory-workbench/longmemeval-phone.png) · [95-image capture set](/workspace/scratch/memory-workbench/memory-workbench-screenshots.zip)
+
+## White palette and approved reading changes
+
+The review approved the opening proof, overlapping era ranges, and a compact phone globe. The page uses a pure white background and near-black type. The globe, its fallback and the raised file-tree figure use neutral grayscale. The rust underline still marks only exact compared text.
+
+The first screen now compares the archived instruction at `69c0b1a`, line 136, with the revised instruction at `4e6907a`, line 139. Both commands are selectable and link to their native locators. The revised repository tree supports the old-path judgment, and the identical workbook argument supports the confirmation. The link opens the Instruction artifact from any Evidence Room selection. Two named back links under [1] and [2] bring the total to 91 markers for 38 numbered sources. [Archived instruction](https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136) · [Revised instruction](https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139) · [File change](https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5)
+
+The era rail shares a year scale from 2020 to 2026. It shows the 2023 and 2025 overlaps and marks the coverage cutoff on the final range. Its labels link into the five existing examples. On desktop a small globe links from the cover to the rail. The phone globe starts as a 64 px locator, compared with 319 px in the preceding draft. Readers can open the art and era links when needed. Choosing a link or pressing Escape folds the locator and leaves focus visible.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Proof and rail | Revise | Both source lines and their judgments fit above the fold at 1440 × 900 and 390 × 844. At 320 px the navigation wrapped a link onto a second row. The phone proof title left its last word on its own line. |
+| Narrow-screen proof | 18/20 against the original brief | The navigation stays on one row at 320 px and the title wraps across balanced lines. The abstract remains below the proof and the desktop title uses the wider cover edge. These are the two original opening exceptions. |
+
+The final Chromium captures show both commands and their pinned links at 1440 × 900 and 390 × 844. Both commands also fit at 320 × 568. The checks cover the 64 px locator, expansion, Escape focus restoration, all five rail links, the new citation returns and direct jumps into the Instruction figure. The existing chronology, fifteen detail stops, fourteen interactive reader states, Evidence Room and both replay revisions pass. The full-page captures of both replay states measure 1440 × 32612 and 390 × 47565 in color and grayscale.
+
+[Desktop opening](/workspace/scratch/white-proof/final-1440-opening.png) · [Phone opening](/workspace/scratch/white-proof/final-390-opening.png) · [Phone locator](/workspace/scratch/white-proof/final-390-collapsed.png) · [Full capture set](/workspace/scratch/white-proof/white-proof-screenshots.zip)
