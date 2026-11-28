@@ -355,13 +355,11 @@ header.opening{padding-top:40px}
 .era-source-reader-body p{margin:0}
 .era-source-reader figure{margin:12px 0 0}
 .era-source-reader blockquote,.era-source-reader output.ev{display:block;margin:0;padding:10px 12px;border-inline-start:2px solid var(--rule);font-size:16px;line-height:24px;background:#F0EEE7}
-.prompt-setting{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:14px;line-height:20px}
-.prompt-setting select{border:1px solid var(--rule);border-radius:0;color:var(--ink);background:var(--paper);font:inherit;min-height:44px;padding:4px 10px}
 .era-source-reader input[type="range"]{display:block;width:100%;max-width:350px;margin:6px 0;min-height:44px;accent-color:var(--ink)}
 .cabinet-endpoints{display:flex;justify-content:space-between;gap:12px;max-width:350px;font-size:14px;line-height:20px}
 .active-turn{font-size:14px;line-height:20px;color:var(--secondary);margin-bottom:6px}
 .era-comparer .era-overview-link{margin:10px 0 0;font-size:14px;line-height:20px}
-.era-overview-link[hidden],.prompt-setting[hidden],.era-source-reader [hidden]{display:none}
+.era-overview-link[hidden],.era-source-reader [hidden]{display:none}
 /* Selectable memory routes in the overview. */
 .memory-circuit {
   margin: 0 0 24px;
@@ -655,6 +653,7 @@ header.opening{padding-top:17px}
   font-size:13px;line-height:18px;
 }
 .globe-focus a{font-size:14px;line-height:19px;text-underline-offset:4px}
+.globe-focus .globe-room-jump{margin-inline-start:auto;white-space:nowrap}
 .globe-index{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 9px;
   margin:0;border-top:1px solid var(--rule);
@@ -690,6 +689,11 @@ header.opening{padding-top:17px}
 .globe-step-links{display:flex;flex-wrap:wrap;gap:6px 17px}
 .globe-step a{font-size:14px;line-height:21px;text-underline-offset:4px}
 .globe-step-links a + a{color:var(--secondary)}
+.globe-proof-nav{
+  display:flex;flex-wrap:wrap;gap:2px 15px;margin-top:10px;
+  padding-top:4px;border-top:1px solid var(--rule);
+}
+.globe-proof-nav a{display:inline-flex;align-items:center;min-height:34px}
 .globe-step > a{display:table}
 .globe-step .globe-evidence-link{margin-top:16px}
 .globe-beat{
@@ -747,6 +751,137 @@ header.opening{padding-top:17px}
 .globe-proof blockquote{
   margin:0;padding:9px 0 9px 15px;border-left:1px solid var(--rule);
   font-size:17px;line-height:24px;overflow-wrap:anywhere;
+}
+.globe-steps :is(a,summary){
+  scroll-margin-top:var(--globe-reading-line,20px);
+}
+.globe-steps :is(a,summary):focus-visible{
+  outline:2px solid var(--ink);outline-offset:3px;
+}
+.edition-reader [data-edition][hidden],.edition-reader .edition-choices[hidden]{display:none}
+.edition-choices{border:0;min-width:0;margin:0 0 8px;padding:0}
+.edition-choices legend{
+  color:var(--secondary);font-size:13px;line-height:19px;
+  margin:0 0 2px;padding:0;
+}
+.edition-options{
+  display:flex;flex-wrap:wrap;gap:0 16px;
+}
+.edition-options label{
+  position:relative;display:inline-flex;align-items:center;min-height:44px;
+  color:var(--secondary);font-size:14px;line-height:19px;cursor:pointer;
+}
+.edition-options label:has(:checked){
+  color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;
+}
+.edition-options label:has(:focus-visible){
+  outline:2px solid var(--ink);outline-offset:2px;border-radius:2px;
+}
+.edition-options input{position:absolute;width:1px;height:1px;opacity:0}
+.edition-reading h4{
+  font-size:16px;line-height:22px;font-weight:700;margin:0 0 9px;
+}
+.edition-reading > p{margin:7px 0 0;color:var(--secondary);font-size:13px;line-height:19px}
+.edition-reading:not([hidden]) ~ .edition-reading:not([hidden]){margin-top:16px}
+.edition-reading dl a{font-size:inherit;line-height:inherit}
+.era-source-link{font-size:15px;line-height:22px;margin-top:13px;scroll-margin-top:18px}
+#globe-skills-transfer .voyager-transfer-reading {
+  padding: 11px 0;
+  font-variant-numeric: tabular-nums;
+}
+#globe-skills-transfer .voyager-transfer-reading:not([hidden]) ~ .voyager-transfer-reading:not([hidden]) {
+  border-block-start: 1px solid var(--rule);
+}
+#globe-skills-transfer .voyager-transfer-reading h4 {
+  font-size: 17px;
+  line-height: 23px;
+  margin: 0 0 11px;
+}
+.voyager-transfer[data-active-edition] .voyager-transfer-reading h4{display:none}
+#globe-skills-transfer .voyager-transfer-scale {
+  margin: 0 0 10px;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+#globe-skills-transfer .voyager-transfer-scale span {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  border-block-end: 1px solid var(--rule);
+}
+#globe-skills-transfer .voyager-transfer-scale b {
+  font-weight: 400;
+}
+#globe-skills-transfer .voyager-transfer-results {
+  margin: 0;
+}
+#globe-skills-transfer .voyager-transfer-results > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  margin: 0 0 12px;
+}
+#globe-skills-transfer .voyager-transfer-results > div:last-child {
+  margin-bottom: 0;
+}
+#globe-skills-transfer .voyager-transfer-results dt,
+#globe-skills-transfer .voyager-transfer-count {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+#globe-skills-transfer .voyager-transfer-results dd {
+  margin: 0;
+}
+#globe-skills-transfer .voyager-transfer-trace,
+#globe-skills-transfer .voyager-transfer-trials {
+  grid-column: 1 / -1;
+}
+#globe-skills-transfer .voyager-transfer-trials {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--secondary);
+}
+#globe-skills-transfer .voyager-transfer-trace meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rule);
+}
+#globe-skills-transfer .voyager-transfer-trace meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+#globe-skills-transfer .voyager-transfer-trace meter::-webkit-meter-optimum-value {
+  border-radius: 0;
+  background: var(--ink);
+}
+#globe-skills-transfer .voyager-transfer-trace meter::-moz-meter-bar {
+  background: var(--ink);
+}
+#globe-skills-transfer .voyager-transfer-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#globe-skills-transfer .voyager-transfer-table summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+}
+#globe-skills-transfer .voyager-transfer-table summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 #path-artifact{scroll-margin-top:16px}
 .room-stage{scroll-margin-top:16px}
@@ -902,6 +1037,8 @@ header.opening{padding-top:17px}
   .globe-method{font-size:13px;line-height:18px;margin:12px 0 0}
   .globe-position strong{font-size:19px}
   .globe-focus{gap:0 8px;margin-top:2px}
+  .globe-focus > span{display:none}
+  .globe-focus a{font-size:13px}
   .globe-index a{font-size:13px}
   .globe-story{margin-bottom:20px}
   .room-stage-head{gap:0 14px;padding-top:8px}
@@ -932,6 +1069,9 @@ header.opening{padding-top:17px}
   .room-follow .contents{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
   .opening .chronology{margin-top:36px}
 }
+@media (max-width:899px) and (max-height:570px){
+  .globe-stage{position:relative;top:auto;z-index:auto}
+}
 
 /* Quiet controls and proof marks outside the opening spread. */
 section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
@@ -955,7 +1095,6 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 .time-choice:has(:checked){background:none;color:var(--ink);border-color:var(--ink)}
 .time-choice:has(:checked) .period-track{color:var(--rule)}
 .time-choice:has(:checked) .period-track::after{background:var(--ink)}
-.prompt-setting select{background:none;border:0;border-bottom:1px solid var(--rule);padding-inline:0 6px}
 .witbox{border-top-color:var(--rule)}
 .era-comparer{border-bottom:0}
 @media(max-width:359px){.timeline-lenses .lens-options{column-gap:12px}}
@@ -1199,13 +1338,13 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
         <p class="coverage">Coverage through 26 November 2026.</p>
       </div>
-      <p class="globe-method">The pieces represent five forms of memory from overlapping eras. Scroll to inspect each one and see the next piece join.</p>
+      <p class="globe-method">Five pieces represent forms of memory from overlapping eras. Scroll to assemble the globe or select a fitted piece to revisit its era.</p>
     </div>
     <figure class="globe-stage" hidden>
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
         <p class="globe-position"><strong>Written rules</strong><span>1 of 5 forms</span></p>
-        <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a></p>
+        <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence</a></p>
         <nav class="globe-index" aria-label="Jump to a form of memory">
           <a href="#globe-rules" aria-current="step">Rules</a>
           <a href="#globe-prompts">Prompts</a>
@@ -1228,6 +1367,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era1">Inspect the rule base</a>
           <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
         </div>
+        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Consultation records</a></nav>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -1238,13 +1378,30 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         </section>
         <section class="globe-beat" id="globe-rules-execution" data-globe-focus="Rule execution">
           <h3>Known facts change which rules run</h3>
-          <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Known false condition</dt><dd>Skip the rule</dd></div>
-              <div><dt>Conclusion reached with CF = 1</dt><dd>Skip alternate rules</dd></div>
-              <div><dt>Value still unknown after other rules</dt><dd>Use a written default if one applies</dd></div>
+          <figure class="globe-proof edition-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>What the interpreter knows</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="mycin-evidence" value="preview" checked>Later condition is false</label>
+                <label><input type="radio" name="mycin-evidence" value="unity">Conclusion has CF = 1</label>
+                <label><input type="radio" name="mycin-evidence" value="default">Value is still unknown</label>
+              </div>
+            </fieldset>
+            <dl class="globe-literal edition-readings">
+              <div data-edition="preview">
+                <dt>Premise preview</dt>
+                <dd>Reject this rule. A later condition is already known to be false, so the earlier conditions need no evaluation.</dd>
+              </div>
+              <div data-edition="unity">
+                <dt>Unity path</dt>
+                <dd>Skip alternate rules for this conclusion. One rule, or a chain of rules each with certainty factor 1, has established it.</dd>
+              </div>
+              <div data-edition="default">
+                <dt>Explicit default</dt>
+                <dd>Use a written default only if it applies. MYCIN tries the other relevant rules first and otherwise keeps the value unknown.</dd>
+              </div>
             </dl>
-            <figcaption>Three cases change the interpreter’s next action. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
+            <figcaption>Three paths described in the original interpreter. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
           </figure>
           <p>MYCIN’s interpreter previews a rule’s premises. If a fact already establishes that a later condition is false, the interpreter can reject the rule before working through the earlier conditions. A rule that can reach certainty gets priority. A successful rule with certainty factor 1 can end the search for that value. A written default waits until the other relevant rules have been tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></p>
         </section>
@@ -1272,16 +1429,26 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era2">Examine the prompt</a>
           <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
+        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">Context window</a><a href="#globe-prompts-measurement">WebQuestions results</a></nav>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt layout">
           <h3>What the model sees before it answers</h3>
-          <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Zero-shot</dt><dd>No completed translations</dd></div>
-              <div><dt>One-shot adds</dt><dd><u class="evm">sea otter =&gt; loutre de mer</u></dd></div>
-              <div><dt>Few-shot adds two more</dt><dd><u class="evm">peppermint =&gt; menthe poivrée</u><br><u class="evm">plush girafe =&gt; girafe peluche</u></dd></div>
-              <div><dt>Unchanged last line</dt><dd>cheese =&gt;</dd></div>
-            </dl>
-            <figcaption>The figure holds the task and last line fixed. Underlines mark the completed examples added to the prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
+          <figure class="globe-proof edition-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Examples printed in the translation prompt</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="gpt3-prompt-edition" value="zero">0 · Zero-shot</label>
+                <label><input type="radio" name="gpt3-prompt-edition" value="one" checked>1 · One-shot</label>
+                <label><input type="radio" name="gpt3-prompt-edition" value="few">3 · Few-shot</label>
+              </div>
+            </fieldset>
+            <blockquote class="edition-readings" aria-live="polite">
+              <div>Translate English to French:</div>
+              <div data-edition="one few"><u class="evm">sea otter =&gt; loutre de mer</u></div>
+              <div data-edition="few"><u class="evm">peppermint =&gt; menthe poivrée</u></div>
+              <div data-edition="few"><u class="evm">plush girafe =&gt; girafe peluche</u></div>
+              <div>cheese =&gt;</div>
+            </blockquote>
+            <figcaption>The instruction and last line stay fixed. Underlines mark the examples reproduced from <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>. <a href="#globe-prompts-measurement">Read the separate WebQuestions evaluation</a>.</figcaption>
           </figure>
           <p>Brown and colleagues illustrate three settings with the same English-to-French task. Each prompt gives the task description and leaves the translation of the last word open. The one-shot prompt puts one completed translation before that last line, and the few-shot prompt puts several there. The completed lines show the model both the task and the answer format. All three settings run with the same trained weights. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></p>
         </section>
@@ -1321,6 +1488,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era3">Trace how a skill is reused</a>
           <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
+        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Spyglass · Success: False">
           <h3>The program runs before it is saved</h3>
           <figure class="globe-proof">
@@ -1346,17 +1514,103 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         </section>
         <section class="globe-beat" id="globe-skills-transfer" data-globe-focus="Test in a fresh world">
           <h3>The skill library crosses into a fresh world</h3>
-          <figure class="globe-proof">
-            <table class="globe-table" aria-label="Reported prompting iterations and successful attempts in Voyager’s transfer test">
-              <thead><tr><th scope="col">Task</th><th scope="col">Without library</th><th scope="col">With library</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Diamond Pickaxe</th><td>36 (2/3)</td><td>19 ± 3 (3/3)</td></tr>
-                <tr><th scope="row">Golden Sword</th><td>30 ± 9 (3/3)</td><td>18 ± 7 (3/3)</td></tr>
-                <tr><th scope="row">Lava Bucket</th><td>27 ± 9 (3/3)</td><td>21 ± 5 (3/3)</td></tr>
-                <tr><th scope="row">Compass</th><td>26 ± 3 (3/3)</td><td>18 ± 2 (3/3)</td></tr>
-              </tbody>
-            </table>
-            <figcaption>Reported prompting iterations, with successful attempts in parentheses. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, Table 2</a></figcaption>
+          <figure class="globe-proof edition-reader voyager-transfer" data-edition-reader aria-label="Voyager’s transfer test">
+            <fieldset class="edition-choices" hidden>
+              <legend>Transfer task</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="voyager-transfer-task" value="diamond" checked>Diamond Pickaxe</label>
+                <label><input type="radio" name="voyager-transfer-task" value="gold">Golden Sword</label>
+                <label><input type="radio" name="voyager-transfer-task" value="lava">Lava Bucket</label>
+                <label><input type="radio" name="voyager-transfer-task" value="compass">Compass</label>
+              </div>
+            </fieldset>
+            <div class="edition-readings" aria-live="polite">
+              <div class="edition-reading voyager-transfer-reading" data-edition="diamond">
+                <h4>Diamond Pickaxe</h4>
+                <p class="voyager-transfer-scale">Prompting iterations <span aria-hidden="true"><b>0</b><b>25</b><b>50</b></span></p>
+                <dl class="voyager-transfer-results">
+                  <div>
+                    <dt>Without the library</dt>
+                    <dd class="voyager-transfer-count">36 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="36"></meter></dd>
+                    <dd class="voyager-transfer-trials">2/3 successful attempts</dd>
+                  </div>
+                  <div>
+                    <dt>With the library</dt>
+                    <dd class="voyager-transfer-count">19 ± 3 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="19"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="edition-reading voyager-transfer-reading" data-edition="gold">
+                <h4>Golden Sword</h4>
+                <p class="voyager-transfer-scale">Prompting iterations <span aria-hidden="true"><b>0</b><b>25</b><b>50</b></span></p>
+                <dl class="voyager-transfer-results">
+                  <div>
+                    <dt>Without the library</dt>
+                    <dd class="voyager-transfer-count">30 ± 9 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="30"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                  <div>
+                    <dt>With the library</dt>
+                    <dd class="voyager-transfer-count">18 ± 7 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="18"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="edition-reading voyager-transfer-reading" data-edition="lava">
+                <h4>Lava Bucket</h4>
+                <p class="voyager-transfer-scale">Prompting iterations <span aria-hidden="true"><b>0</b><b>25</b><b>50</b></span></p>
+                <dl class="voyager-transfer-results">
+                  <div>
+                    <dt>Without the library</dt>
+                    <dd class="voyager-transfer-count">27 ± 9 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="27"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                  <div>
+                    <dt>With the library</dt>
+                    <dd class="voyager-transfer-count">21 ± 5 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="21"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="edition-reading voyager-transfer-reading" data-edition="compass">
+                <h4>Compass</h4>
+                <p class="voyager-transfer-scale">Prompting iterations <span aria-hidden="true"><b>0</b><b>25</b><b>50</b></span></p>
+                <dl class="voyager-transfer-results">
+                  <div>
+                    <dt>Without the library</dt>
+                    <dd class="voyager-transfer-count">26 ± 3 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="26"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                  <div>
+                    <dt>With the library</dt>
+                    <dd class="voyager-transfer-count">18 ± 2 <span class="voyager-transfer-visually-hidden">prompting iterations</span></dd>
+                    <dd class="voyager-transfer-trace" aria-hidden="true"><meter max="50" value="18"></meter></dd>
+                    <dd class="voyager-transfer-trials">3/3 successful attempts</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+            <details class="voyager-transfer-table">
+              <summary>Read all four task results</summary>
+              <table class="globe-table" aria-label="Reported prompting iterations, with successful attempts in parentheses">
+                <thead><tr><th scope="col">Task</th><th scope="col">Without library</th><th scope="col">With library</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Diamond Pickaxe</th><td>36 (2/3)</td><td>19 ± 3 (3/3)</td></tr>
+                  <tr><th scope="row">Golden Sword</th><td>30 ± 9 (3/3)</td><td>18 ± 7 (3/3)</td></tr>
+                  <tr><th scope="row">Lava Bucket</th><td>27 ± 9 (3/3)</td><td>21 ± 5 (3/3)</td></tr>
+                  <tr><th scope="row">Compass</th><td>26 ± 3 (3/3)</td><td>18 ± 2 (3/3)</td></tr>
+                </tbody>
+              </table>
+            </details>
+            <figcaption>Each trace marks the first number printed for prompting iterations. The table reports three attempts per task with a limit of 50 iterations per attempt in the new Minecraft world. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, Table 2</a></figcaption>
           </figure>
           <p>The authors clear the agent’s inventory and start it in a newly created Minecraft world on tasks it has yet to see. They compare Voyager with its accumulated skill library against a version without the library. With the library, Voyager solves every task in all three attempts. Without the library, one attempt fails on Diamond Pickaxe. The paper reports fewer prompting iterations with the library on each of the four tasks. The experiment allows up to 50 prompting iterations per attempt within this Minecraft setup. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
         </section>
@@ -1373,15 +1627,38 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era4">Compare memory controls</a>
           <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
         </div>
+        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a></nav>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
           <h3>February 2024: a saved detail gets its own controls</h3>
-          <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Named setting</dt><dd>Manage Memory</dd></div>
-              <div><dt>Delete the original chat</dt><dd>The saved item remains.</dd></div>
-              <div><dt>Delete the saved item</dt><dd>Use the memory controls.</dd></div>
-            </dl>
-            <figcaption>The test announcement explains why the stored detail and its original chat could be managed separately. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s February 2024 product test, memory controls</a>.</figcaption>
+          <figure class="globe-proof edition-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>ChatGPT memory announcement</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="chat-memory-edition" value="test" checked>February 2024 test</label>
+                <label><input type="radio" name="chat-memory-edition" value="update">April 2025 update</label>
+              </div>
+            </fieldset>
+            <div class="edition-readings">
+              <section class="edition-reading" data-edition="test">
+                <h4>13 February 2024 · Limited product test</h4>
+                <dl class="globe-literal">
+                  <div><dt>A later chat could use</dt><dd>A detail saved during a previous conversation.</dd></div>
+                  <div><dt>Review or remove it</dt><dd>Open Manage Memory under Personalization to view or delete a saved item.</dd></div>
+                  <div><dt>Delete the original chat</dt><dd>The saved memory remains until it is separately deleted.</dd></div>
+                </dl>
+                <p>OpenAI announced a test for a small portion of Free and Plus users. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s February 2024 test and controls</a>.</p>
+              </section>
+              <section class="edition-reading" data-edition="update">
+                <h4>10 April 2025 · Rollout</h4>
+                <dl class="globe-literal">
+                  <div><dt>A later chat could use</dt><dd>Saved memories and details gathered through <u class="evm">chat history</u>.</dd></div>
+                  <div><dt>Manage what is referenced</dt><dd>Settings name saved memories and chat history as sources users can turn off.</dd></div>
+                <div><dt>Use Temporary Chat</dt><dd>The conversation bypasses memory use and updates.</dd></div>
+                </dl>
+                <p>OpenAI announced the update for Plus and Pro users. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</p>
+              </section>
+            </div>
+            <figcaption>Compare the sources a later reply could draw on and the controls named at each date. The records are OpenAI’s original announcement and its dated update.</figcaption>
           </figure>
           <p>OpenAI’s limited test started with a small portion of Free and Plus users. A user could ask ChatGPT to remember a detail, and ChatGPT could also pick up information during a chat. A saved preference could then inform a new conversation. The management screen made an individual memory reviewable and deletable, even after the conversation that supplied it was gone.</p>
         </section>
@@ -1421,19 +1698,38 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era5">Follow the summary process</a>
           <a href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
         </div>
+        <nav class="globe-proof-nav" aria-label="Evidence in this era"><a href="#globe-summaries-updated-record">Choose a record</a><a href="#globe-summaries-dreaming">Factual recall</a><a href="#globe-summaries-index">Startup index</a></nav>
         <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?">
           <h3>LongMemEval asks which record answers the question</h3>
-          <figure class="globe-proof">
-            <table class="globe-table">
-              <thead><tr><th scope="col">Asked for</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Reference</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Personal best</th><td>27:12</td><td><u class="evm">25:50</u></td><td>25:50</td></tr>
-                <tr><th scope="row">Previous best</th><td><u class="evm">27:45</u></td><td>26:30</td><td>27:45</td></tr>
-              </tbody>
-            </table>
-            <figcaption>Underlines match each reference answer to the earlier or later value in the pinned dataset. <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">LongMemEval item 6a1eabeb</a> and <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a>.</figcaption>
+          <figure class="globe-proof edition-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Benchmark question</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="longmemeval-edition" value="best" checked>Personal best</label>
+                <label><input type="radio" name="longmemeval-edition" value="previous">Previous personal best</label>
+              </div>
+            </fieldset>
+            <div class="edition-readings">
+              <section class="edition-reading" data-edition="best">
+                <h4>What was my personal best time in the charity 5K run?</h4>
+                <dl class="globe-literal">
+                  <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23015">25 May 2023, 20:21</a></dt><dd>27:12</dd></div>
+                  <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23057">27 May 2023, 10:20</a></dt><dd><u class="evm">25:50</u></dd></div>
+                  <div><dt>Reference answer · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">item 6a1eabeb</a></dt><dd>25 minutes and 50 seconds (or 25:50)</dd></div>
+                </dl>
+              </section>
+              <section class="edition-reading" data-edition="previous">
+                <h4>What was my previous personal best time for the charity 5K run?</h4>
+                <dl class="globe-literal">
+                  <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30060">11 April 2023, 23:44</a></dt><dd><u class="evm">27 minutes and 45 seconds</u></dd></div>
+                  <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30152">30 July 2023, 22:59</a></dt><dd>26 minutes and 30 seconds</dd></div>
+                  <div><dt>Reference answer · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a></dt><dd>27 minutes and 45 seconds</dd></div>
+                </dl>
+              </section>
+            </div>
+            <figcaption>The underline locates the source value that matches the dataset’s reference answer. The authors created these evidence sessions with language models and edited them by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">LongMemEval proceedings, Figure 2</a>.</figcaption>
           </figure>
-          <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each row below is a separate benchmark item.</p>
+          <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each selection shows one item from the benchmark.</p>
         </section>
         <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Factual recall · 41.5% to 82.8%">
           <h3>Dreaming can revise what is carried forward</h3>
@@ -1959,29 +2255,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
       <p class="era-overview-link" hidden><a href="#timeline" data-overview-era="2">Compare this era in the overview</a></p>
       <p class="era-compare-status" role="status"></p>
     </aside>
-    <details class="era-source-reader off" id="prompt-reader">
-      <summary>Inspect the published translation prompts</summary>
-      <div class="era-source-reader-body">
-        <div class="prompt-setting" hidden>
-          <label for="prompt-setting">Examples shown in the figure</label>
-          <select id="prompt-setting">
-            <option value="zero">Zero-shot</option>
-            <option value="one">One-shot</option>
-            <option value="few">Few-shot</option>
-          </select>
-        </div>
-        <figure>
-          <blockquote aria-live="polite">
-            <p>Translate English to French:</p>
-            <p data-prompt-example="one" hidden><u class="evm">sea otter =&gt; loutre de mer</u></p>
-            <p data-prompt-example="few" hidden><u class="evm">peppermint =&gt; menthe poivrée</u></p>
-            <p data-prompt-example="few" hidden><u class="evm">plush girafe =&gt; girafe peluche</u></p>
-            <p>cheese =&gt;</p>
-          </blockquote>
-          <figcaption>The task and final prompt stay fixed across the three panels. The underlined lines are the demonstrations printed in <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
-        </figure>
-      </div>
-    </details>
+    <p class="era-source-link off" id="prompt-reader"><a href="#globe-prompts-pattern">Compare the published translation prompts</a></p>
     <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
       <p class="edate">10 February 2020<span class="etype">Preprint</span></p>
@@ -2896,20 +3170,6 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   controls.addEventListener("change", (event) => showRecord(event.target.value, true));
 }
 (() => {
-  const setting = document.querySelector("#prompt-setting");
-  const prompt = setting.closest(".era-source-reader");
-  const examples = [...prompt.querySelectorAll("[data-prompt-example]")];
-
-  setting.parentElement.hidden = false;
-  setting.addEventListener("change", () => {
-    for (const example of examples) {
-      example.hidden = setting.value === "zero"
-        || (setting.value === "one" && example.dataset.promptExample === "few");
-    }
-  });
-})();
-
-(() => {
   const seek = document.querySelector("#cabinet-turn");
   const activeTurn = document.querySelector("#cabinet-active-turn");
   const observation = document.querySelector("#cabinet-observation");
@@ -3169,6 +3429,44 @@ function createMemoryGlobe(canvas) {
   });
   let paint;
 
+  const sector = Math.PI * .4;
+  const segmentCenters = [-.25, .32, -.31, .15, -.07];
+  function softMin(a, b, softness) {
+    const weight = Math.max(softness - Math.abs(a - b), 0) / softness;
+    return Math.min(a, b) - weight * weight * softness * .25;
+  }
+
+  function seam(x, lat, index) {
+    index %= 5;
+    const direction = index % 2 === 0 ? -1 : 1;
+    const y = lat - segmentCenters[index];
+    x *= direction;
+    const boxX = Math.abs(x - .048) - .078;
+    const boxY = Math.abs(y) - .071;
+    const neck = Math.min(Math.max(boxX, boxY), 0) + Math.hypot(Math.max(boxX, 0), Math.max(boxY, 0));
+    const head = Math.hypot(x - .18, y) - .137;
+    return softMin(softMin(x, neck, .022), head, .047) * direction;
+  }
+
+  let edgeDistance;
+  let surfaceLat;
+  let surfaceLon;
+
+  function surfacePiece(x, y, z, cosYaw, sinYaw, cosTilt, sinTilt) {
+    const py = cosTilt * y + sinTilt * z;
+    const pz = cosTilt * z - sinTilt * y;
+    surfaceLat = Math.asin(Math.max(-1, Math.min(1, py)));
+    surfaceLon = Math.atan2(cosYaw * x + sinYaw * pz, cosYaw * pz - sinYaw * x);
+    const band = (surfaceLon + Math.PI) / sector;
+    const index = Math.floor(band);
+    const span = (band - index) * sector;
+    const parallel = Math.sqrt(Math.max(0, 1 - py * py));
+    const left = seam(span * parallel, surfaceLat, index);
+    const right = seam((span - sector) * parallel, surfaceLat, index + 1);
+    edgeDistance = Math.min(Math.abs(left), Math.abs(right));
+    return (5 + index + (left < 0 ? -1 : right >= 0 ? 1 : 0)) % 5;
+  }
+
   if (gl) {
     function compile(type, source) {
       const shader = gl.createShader(type);
@@ -3244,46 +3542,8 @@ function createMemoryGlobe(canvas) {
     const raster = document.createElement("canvas");
     const pixels = raster.getContext("2d");
     if (!context || !pixels) return null;
-    const sector = Math.PI * .4;
-    const segmentCenters = [-.25, .32, -.31, .15, -.07];
     const materials = [[235, 224, 200], [212, 202, 180], [237, 230, 210], [206, 195, 173], [222, 215, 194]];
     let image;
-
-    function softMin(a, b, softness) {
-      const weight = Math.max(softness - Math.abs(a - b), 0) / softness;
-      return Math.min(a, b) - weight * weight * softness * .25;
-    }
-
-    function seam(x, lat, index) {
-      index %= 5;
-      const direction = index % 2 === 0 ? -1 : 1;
-      const y = lat - segmentCenters[index];
-      x *= direction;
-      const boxX = Math.abs(x - .048) - .078;
-      const boxY = Math.abs(y) - .071;
-      const neck = Math.min(Math.max(boxX, boxY), 0) + Math.hypot(Math.max(boxX, 0), Math.max(boxY, 0));
-      const head = Math.hypot(x - .18, y) - .137;
-      return softMin(softMin(x, neck, .022), head, .047) * direction;
-    }
-
-    let edgeDistance;
-    let surfaceLat;
-    let surfaceLon;
-
-    function surfacePiece(x, y, z, cosYaw, sinYaw, cosTilt, sinTilt) {
-      const py = cosTilt * y + sinTilt * z;
-      const pz = cosTilt * z - sinTilt * y;
-      surfaceLat = Math.asin(Math.max(-1, Math.min(1, py)));
-      surfaceLon = Math.atan2(cosYaw * x + sinYaw * pz, cosYaw * pz - sinYaw * x);
-      const band = (surfaceLon + Math.PI) / sector;
-      const index = Math.floor(band);
-      const span = (band - index) * sector;
-      const parallel = Math.sqrt(Math.max(0, 1 - py * py));
-      const left = seam(span * parallel, surfaceLat, index);
-      const right = seam((span - sector) * parallel, surfaceLat, index + 1);
-      edgeDistance = Math.min(Math.abs(left), Math.abs(right));
-      return (5 + index + (left < 0 ? -1 : right >= 0 ? 1 : 0)) % 5;
-    }
 
     function ease(min, max, value) {
       const t = Math.max(0, Math.min(1, (value - min) / (max - min)));
@@ -3387,7 +3647,7 @@ function createMemoryGlobe(canvas) {
 
   let lastPosition = -1;
   let lastYaw = 0;
-  return (position, yaw) => {
+  function draw(position, yaw) {
     const cssWidth = canvas.clientWidth;
     const cssHeight = canvas.clientHeight;
     if (!cssWidth || !cssHeight) return;
@@ -3403,15 +3663,50 @@ function createMemoryGlobe(canvas) {
     paint(width, height, nextPosition, labelStrength, yaw);
     lastPosition = nextPosition;
     lastYaw = yaw;
-  };
+  }
+
+  function pick(clientX, clientY) {
+    // The arriving piece is in a different projection. Pick once it has settled.
+    if (lastPosition < 0 || !Number.isInteger(lastPosition)) return null;
+    const bounds = canvas.getBoundingClientRect();
+    const radius = Math.min(bounds.width, bounds.height) * .407;
+    if (!radius) return null;
+    const x = (clientX - bounds.left - bounds.width * .5) / radius;
+    const y = (bounds.top + bounds.height * .465 - clientY) / radius;
+    const disk = x * x + y * y;
+    if (disk >= 1) return null;
+    const yaw = -Math.PI + (lastPosition + .5) * sector + .11 + lastYaw;
+    const tilt = .185 + .032 * Math.cos(lastPosition * 1.7);
+    const piece = surfacePiece(x, y, Math.sqrt(1 - disk), Math.cos(yaw), Math.sin(yaw), Math.cos(tilt), Math.sin(tilt));
+    return piece <= lastPosition ? piece : null;
+  }
+
+  return {draw, pick};
 }
 </script>
 <script>
+for (const reader of document.querySelectorAll("[data-edition-reader]")) {
+  const choices = reader.querySelector(".edition-choices");
+  const editions = [...reader.querySelectorAll("[data-edition]")].map(node => ({
+    node, values:node.dataset.edition.split(/\s+/)
+  }));
+  function selectEdition() {
+    const value = choices.querySelector(":checked").value;
+    for (const {node, values} of editions) node.hidden = !values.includes(value);
+    reader.dataset.activeEdition = value;
+  }
+  selectEdition();
+  choices.hidden = false;
+  choices.addEventListener("change", selectEdition);
+}
+
 (() => {
   "use strict";
 
   const story = document.querySelector("#memory-globe");
   const stage = story.querySelector(".globe-stage");
+  const canvas = stage.querySelector("canvas");
+  const narrative = story.querySelector(".globe-steps");
   const steps = [...story.querySelectorAll(".globe-step")];
   const details = steps.map(step => [...step.querySelectorAll(".globe-beat")]);
   const links = [...stage.querySelectorAll(".globe-index a")];
@@ -3420,8 +3715,10 @@ function createMemoryGlobe(canvas) {
   const focusLink = stage.querySelector(".globe-focus a");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
-  const draw = createMemoryGlobe(story.querySelector("canvas"));
-  if (!draw) return;
+  const compact = matchMedia("(max-width: 899px) and (max-height: 570px)");
+  const globe = createMemoryGlobe(canvas);
+  if (!globe) return;
+  const {draw, pick} = globe;
 
   let line = 0;
   let active = 0;
@@ -3481,7 +3778,10 @@ function createMemoryGlobe(canvas) {
   }
 
   function measure() {
-    const readingLine = stacked.matches ? stage.offsetHeight + 26 : Math.max(135, Math.round(innerHeight * 0.45));
+    let readingLine = Math.max(135, Math.round(innerHeight * 0.36));
+    if (stacked.matches) {
+      readingLine = compact.matches ? Math.round(innerHeight * .22) : stage.offsetHeight + 26;
+    }
     if (line !== readingLine) {
       line = readingLine;
       story.style.setProperty("--globe-reading-line", line + "px");
@@ -3495,6 +3795,27 @@ function createMemoryGlobe(canvas) {
     if (target?.matches(".globe-step, .globe-beat") && story.contains(target)) target.scrollIntoView();
   }
 
+  canvas.addEventListener("pointermove", event => {
+    canvas.style.cursor = pick(event.clientX, event.clientY) === null ? "" : "pointer";
+  });
+  canvas.addEventListener("click", event => {
+    const piece = pick(event.clientX, event.clientY);
+    if (piece !== null) links[piece].click();
+  });
+
+  narrative.addEventListener("focusin", event => {
+    if (!stacked.matches || compact.matches) return;
+    requestAnimationFrame(() => {
+      const target = event.target;
+      if (document.activeElement !== target) return;
+      const figure = stage.getBoundingClientRect();
+      if (figure.top > .5 || figure.bottom <= 0) return;
+      const field = target.closest(".edition-options label") ?? target;
+      const top = field.getBoundingClientRect().top;
+      if (top < figure.bottom + 12) window.scrollBy(0, top - figure.bottom - 12);
+    });
+  });
+  narrative.addEventListener("change", schedule);
   new ResizeObserver(measure).observe(stage);
   window.addEventListener("scroll", schedule, {passive:true});
   window.addEventListener("resize", measure);
