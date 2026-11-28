@@ -650,6 +650,7 @@ header.site-header{padding-top:17px}
 }
 .cover-conclusion{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--rule);margin:4px 0 0;padding-top:5px}
 .cover-conclusion p{margin:0;font-size:14px;line-height:21px}
+.cover-conclusion nav{display:flex;flex-wrap:wrap;gap:0 18px}
 .cover-conclusion a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:20px}
 .globe-story{margin-bottom:42px}
 .globe-story[data-globe-ready]{
@@ -1120,26 +1121,32 @@ header.site-header{padding-top:17px}
   .room-nav ul{gap:0 6px}
 }
 .overlap-rail{
-  --overlap-label:clamp(79px,24vw,188px);
+  --overlap-label:clamp(100px,19vw,188px);
+  --overlap-record:clamp(158px,19vw,216px);
+  --overlap-gap:clamp(9px,2vw,26px);
   font-family:Arial,sans-serif;
-  margin-block:32px 42px;
+  margin-block:32px 28px;
   color:var(--ink);
 }
 .overlap-rail h2{
-  margin:0 0 14px;
+  margin:0 0 6px;
   font-size:clamp(22px,3.2vw,33px);
   line-height:1.13;
   letter-spacing:-.025em;
   font-weight:400;
 }
-.overlap-header,.overlap-row{
+.overlap-help{margin:0 0 12px;color:var(--secondary);font-size:14px;line-height:20px}
+.overlap-row,.overlap-header{
+  display:grid;grid-template-columns:minmax(0,1fr) var(--overlap-record);gap:var(--overlap-gap);
+}
+.overlap-scale,.overlap-example{
   display:grid;
   grid-template-columns:minmax(0,var(--overlap-label)) minmax(0,1fr);
   gap:12px;
 }
 .overlap-years,.overlap-track{
   display:grid;
-  grid-template-columns:repeat(7,minmax(0,1fr));
+  grid-template-columns:clamp(12px,2vw,32px) repeat(7,minmax(0,1fr));
 }
 .overlap-years{
   text-align:center;
@@ -1149,6 +1156,9 @@ header.site-header{padding-top:17px}
   font-variant-numeric:tabular-nums;
   border-bottom:1px solid var(--rule);
 }
+.overlap-years::before{content:""}
+.overlap-header > span{color:var(--secondary);font-size:13px;line-height:20px}
+.overlap-year-short,.overlap-record-short{display:none}
 .overlap-rows{
   margin:0;
   padding:0;
@@ -1157,27 +1167,32 @@ header.site-header{padding-top:17px}
 .overlap-row{
   min-height:48px;
 }
-.overlap-row a{
+.overlap-example{
+  align-items:stretch;min-height:44px;text-decoration:none;
+}
+.overlap-name{
   display:flex;
   flex-direction:column;
   align-items:start;
   justify-content:center;
   gap:1px;
-  min-height:44px;
   padding:5px 0;
   font-size:14px;
   line-height:17px;
-  text-decoration:none;
   overflow-wrap:anywhere;
 }
-.overlap-row a b{
+.overlap-name b{
   text-decoration:underline;
   text-underline-offset:3px;
 }
-.overlap-row a span{
+.overlap-name span{
   font-size:12px;
   line-height:15px;
   color:var(--secondary);
+}
+.overlap-record{
+  display:flex;align-items:center;min-height:44px;
+  font-size:14px;line-height:18px;text-underline-offset:3px;
 }
 .overlap-row a:focus-visible{
   outline:2px solid var(--ink);
@@ -1205,34 +1220,40 @@ header.site-header{padding-top:17px}
 }
 .overlap-early .overlap-span{
   grid-column:1;
-  justify-self:start;
-  width:min(100%,38px);
+  margin-inline-end:4px;
   background:none;
   height:10px;
   border-block:1px solid var(--secondary);
   border-inline-end:1px solid var(--secondary);
 }
-.overlap-prompts .overlap-span{grid-column:1 / 4}
-.overlap-skills .overlap-span{grid-column:4 / 5}
-.overlap-chats .overlap-span{grid-column:4 / 7}
+.overlap-prompts .overlap-span{grid-column:2 / 5}
+.overlap-skills .overlap-span{grid-column:5 / 6}
+.overlap-chats .overlap-span{grid-column:5 / 8}
 .overlap-maintenance .overlap-span{
-  grid-column:6 / 8;
+  grid-column:7 / 9;
   /* November 26 is 35 days before the end of the final year bucket. */
   margin-inline-end:4.79%;
 }
-.overlap-row:has(a:hover,a:focus-visible) .overlap-span{
+.overlap-example:is(:hover,:focus-visible) .overlap-span{
   background:var(--ink);
 }
-.overlap-early:has(a:hover,a:focus-visible) .overlap-span{
+.overlap-early .overlap-example:is(:hover,:focus-visible) .overlap-span{
   background:none;
   border-color:var(--ink);
 }
-@media(max-width:400px){
+@media(max-width:650px){
   .overlap-rail{
-    --overlap-label:96px;
-    margin-block:25px 30px;
+    --overlap-label:clamp(85px,27vw,138px);
+    --overlap-record:57px;
+    --overlap-gap:9px;
+    margin-block:25px 22px;
   }
-  .overlap-header,.overlap-row{gap:8px}
+  .overlap-scale,.overlap-example{gap:8px}
+  .overlap-year-wide,.overlap-record-wide{display:none}
+  .overlap-year-short,.overlap-record-short{display:inline}
+  .overlap-record,.overlap-header > span{font-size:12px}
+  .overlap-record{justify-content:flex-end}
+  .overlap-header > span{text-align:right}
 }
 
 /* Compact globe on phones */
@@ -1633,37 +1654,54 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
   </div>
   <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
     <div class="globe-intro">
-      <section class="overlap-rail" aria-labelledby="overlap-title">
+      <div class="overlap-rail">
         <h2 id="overlap-title">Five examples from overlapping eras</h2>
-        <div class="overlap-row overlap-early">
-          <a href="#globe-rules"><b>MYCIN</b><span>Through 2019</span></a>
-          <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
-        </div>
+        <p class="overlap-help">Bars show era ranges. Open an era or go straight to a record.</p>
         <div class="overlap-header" aria-hidden="true">
-          <span></span>
-          <div class="overlap-years">
-            <span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+          <div class="overlap-scale">
+            <span></span>
+            <div class="overlap-years"><span><span class="overlap-year-wide">2020</span><span class="overlap-year-short">20</span></span><span><span class="overlap-year-wide">2021</span><span class="overlap-year-short">21</span></span><span><span class="overlap-year-wide">2022</span><span class="overlap-year-short">22</span></span><span><span class="overlap-year-wide">2023</span><span class="overlap-year-short">23</span></span><span><span class="overlap-year-wide">2024</span><span class="overlap-year-short">24</span></span><span><span class="overlap-year-wide">2025</span><span class="overlap-year-short">25</span></span><span><span class="overlap-year-wide">2026</span><span class="overlap-year-short">26</span></span></div>
           </div>
+          <span><span class="overlap-record-wide">Evidence to start with</span><span class="overlap-record-short">Evidence</span></span>
         </div>
         <ol class="overlap-rows">
+          <li class="overlap-row overlap-early">
+            <a class="overlap-example" href="#globe-rules">
+              <span class="overlap-name"><b>Written rules</b><span>Through 2019 · MYCIN</span></span>
+              <span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span>
+            </a>
+            <a class="overlap-record" href="#globe-rules-execution" aria-label="MYCIN rule paths"><span class="overlap-record-wide">MYCIN rule paths</span><span class="overlap-record-short">Rules</span></a>
+          </li>
           <li class="overlap-row overlap-prompts">
-            <a href="#globe-prompts"><b>GPT-3</b><span>2020 to 2022</span></a>
-            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+            <a class="overlap-example" href="#globe-prompts">
+              <span class="overlap-name"><b>Prompt examples</b><span>2020 to 2022 · GPT-3</span></span>
+              <span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span>
+            </a>
+            <a class="overlap-record" href="#globe-prompts-pattern" aria-label="GPT-3 translation prompt"><span class="overlap-record-wide">GPT-3 translation prompt</span><span class="overlap-record-short">Prompt</span></a>
           </li>
           <li class="overlap-row overlap-skills">
-            <a href="#globe-skills"><b>Voyager</b><span>2023</span></a>
-            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+            <a class="overlap-example" href="#globe-skills">
+              <span class="overlap-name"><b>Reusable skills</b><span>2023 · Voyager</span></span>
+              <span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span>
+            </a>
+            <a class="overlap-record" href="#globe-skills-transfer" aria-label="Voyager transfer test"><span class="overlap-record-wide">Voyager transfer test</span><span class="overlap-record-short">Test</span></a>
           </li>
           <li class="overlap-row overlap-chats">
-            <a href="#globe-chats"><b>Cross-chat memory</b><span>2023 to 2025</span></a>
-            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+            <a class="overlap-example" href="#globe-chats">
+              <span class="overlap-name"><b>Saved memories</b><span>2023 to 2025 · ChatGPT</span></span>
+              <span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span>
+            </a>
+            <a class="overlap-record" href="#globe-chats-saved-entry" aria-label="ChatGPT’s dated releases"><span class="overlap-record-wide">ChatGPT’s dated releases</span><span class="overlap-record-short">Releases</span></a>
           </li>
           <li class="overlap-row overlap-maintenance">
-            <a href="#globe-summaries" aria-label="Memory maintenance, 2025 to 26 November 2026"><b>Memory maintenance</b><span>2025 to 26 Nov 2026</span></a>
-            <div class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></div>
+            <a class="overlap-example" href="#globe-summaries" aria-label="Reviewable summaries, 2025 to 26 November 2026">
+              <span class="overlap-name"><b>Reviewable summaries</b><span>2025 to 26 Nov 2026</span></span>
+              <span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span>
+            </a>
+            <a class="overlap-record" href="#globe-summaries-updated-record" aria-label="LongMemEval’s two questions"><span class="overlap-record-wide">LongMemEval’s two questions</span><span class="overlap-record-short">Questions</span></a>
           </li>
         </ol>
-      </section>
+      </div>
       <p class="globe-method">
         <span class="globe-method-desktop">Scroll to assemble the globe. Select a fitted piece to revisit its era.</span>
         <span class="globe-method-mobile">Choose an era on the rail, or open the globe as you read.</span>
