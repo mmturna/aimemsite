@@ -619,17 +619,70 @@ header.opening{padding-top:40px}
 .room-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
 .room-nav > a{font-weight:700}
 header.opening{padding-top:17px}
-.room-title{
-  display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);
-  gap:22px 54px;align-items:end;padding:32px 0 35px;
-}
+.room-title{grid-area:intro;padding:34px 0 29px}
 .room-title h1{
-  font-size:clamp(50px,6.6vw,98px);font-weight:400;line-height:.96;
+  font-size:clamp(45px,5.18vw,78px);font-weight:400;line-height:.96;
   letter-spacing:-.065em;max-width:none;text-wrap:initial;
 }
 .room-title h1 span{display:block}
-.room-intro .definition{font-size:19px;line-height:28px;margin:0;max-width:28em}
+.room-intro .definition{font-size:18px;line-height:26px;margin:20px 0 0;max-width:26em}
 .room-intro .coverage{margin:11px 0 0;font-size:14px;line-height:20px}
+.globe-story{margin-bottom:42px}
+.globe-story[data-globe-ready]{
+  display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-areas:"intro stage" "steps stage";grid-template-rows:auto 1fr;
+  column-gap:clamp(32px,4vw,60px);
+}
+.globe-method{display:none;margin:23px 0 0;max-width:40ch;font-size:15px;line-height:22px;color:var(--secondary)}
+.globe-story[data-globe-ready] .globe-method{display:block}
+.globe-stage{
+  grid-area:stage;align-self:start;position:sticky;top:clamp(12px,5vh,52px);
+  margin:0;min-width:0;background:var(--paper);z-index:2;
+}
+.globe-stage canvas{
+  display:block;width:min(100%,64svh,624px);height:auto;aspect-ratio:1;
+  margin-inline:auto;
+}
+.globe-stage figcaption{
+  width:min(100%,490px);max-width:none;margin:0 auto;
+}
+.globe-position{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;margin:0}
+.globe-position strong{color:var(--ink);font-size:21px;font-weight:400;line-height:1.2;letter-spacing:-.03em}
+.globe-position span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.globe-index{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 9px;
+  margin:7px 0 0;border-top:1px solid var(--rule);
+}
+.globe-index a{
+  display:inline-flex;align-items:center;min-height:44px;
+  text-decoration:none;font-size:14px;line-height:1.2;color:var(--secondary);
+}
+.globe-index a[aria-current],.globe-index a:hover{
+  color:var(--ink);text-decoration:underline;text-underline-offset:5px;
+}
+.globe-index a[aria-current]{text-decoration-thickness:2px}
+.globe-steps{grid-area:steps;list-style:none;padding:0;margin:0}
+.globe-step{
+  scroll-margin-top:var(--globe-reading-line,20px);
+  max-width:28em;padding:24px 0 33px;border-top:1px solid var(--rule);
+}
+.globe-story[data-globe-ready] .globe-step{min-height:clamp(264px,42svh,445px)}
+.globe-story[data-globe-ready] .globe-step:last-child{min-height:clamp(250px,39svh,410px)}
+.globe-step .globe-era-range{
+  font-size:14px;line-height:20px;margin:0 0 5px;color:var(--secondary);
+  font-variant-numeric:tabular-nums;
+}
+.globe-step h2{
+  font-size:clamp(31px,3.22vw,47px);line-height:1.02;letter-spacing:-.043em;
+  font-weight:400;margin:0 0 8px;
+}
+.globe-step p:not(.globe-era-range){font-size:17px;line-height:25px;max-width:38ch;margin:0 0 12px}
+.globe-step-links{display:flex;flex-wrap:wrap;gap:6px 17px}
+.globe-step a{font-size:14px;line-height:21px;text-underline-offset:4px}
+.globe-step-links a + a{color:var(--secondary)}
+.globe-step > a{display:table}
+.globe-step .globe-evidence-link{margin-top:16px}
+#path-artifact{scroll-margin-top:16px}
 .room-stage{scroll-margin-top:16px}
 .room-stage-head{
   display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
@@ -760,17 +813,32 @@ header.opening{padding-top:17px}
   .room-follow{margin-left:var(--rail)}
   .frame .room-follow .off{margin-inline-start:0}
 }
-@media (max-width:1050px){
-  .room-title{gap:18px 31px}
+@media (max-width:899px){
+  .globe-story[data-globe-ready]{display:block}
+  .room-title{padding:25px 0 14px}
+  .room-title h1{font-size:clamp(39px,7.5vw,64px)}
+  .globe-stage{
+    top:0;padding:4px 0 0;margin:0 0 13px;
+  }
+  .globe-stage canvas{width:min(79vw,30svh,286px)}
+  .globe-stage figcaption{width:min(100%,440px)}
+  .globe-step{padding:17px 0 28px}
+  .globe-story[data-globe-ready] .globe-step{min-height:clamp(208px,31svh,325px)}
+  .globe-story[data-globe-ready] .globe-step:last-child{min-height:clamp(244px,33svh,340px)}
 }
 @media (max-width:767px){
   header.opening{padding-top:5px}
   .room-nav{gap:9px;font-size:12px}
   .room-nav ul{gap:0 9px;justify-content:flex-end}
-  .room-title{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0 24px}
+  .room-title{padding:16px 0 10px}
   .room-title h1{font-size:clamp(39px,10.7vw,64px);line-height:.97;letter-spacing:-.057em}
-  .room-intro .definition{font-size:16px;line-height:22px}
+  .room-intro .definition{font-size:16px;line-height:22px;margin-top:12px}
   .room-intro .coverage{font-size:12px;line-height:18px;margin-top:6px}
+  .globe-method{font-size:13px;line-height:18px;margin:12px 0 0}
+  .globe-position strong{font-size:19px}
+  .globe-index{margin-top:5px}
+  .globe-index a{font-size:13px}
+  .globe-story{margin-bottom:20px}
   .room-stage-head{gap:0 14px;padding-top:8px}
   .room-stage-head h2{font-size:20px;line-height:29px}
   .room-options{gap:0 clamp(9px,3vw,15px)}
@@ -1056,16 +1124,80 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 
 <header class="opening">
   <nav class="room-nav" aria-label="Quick links">
-    <a href="#evidence-room">Evidence</a>
-    <ul><li><a href="#history">History</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
+    <a href="#memory-globe">Globe</a>
+    <ul><li><a href="#evidence-room">Evidence</a></li><li><a href="#history">History</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
   </nav>
-  <div class="room-title">
-    <h1>A history of <span>AI agent memory</span></h1>
-    <div class="room-intro">
-      <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
-      <p class="coverage">Coverage through 26 November 2026.</p>
+  <section class="globe-story" id="memory-globe" aria-labelledby="memory-globe-title">
+    <div class="room-title">
+      <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
+      <div class="room-intro">
+        <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
+        <p class="coverage">Coverage through 26 November 2026.</p>
+      </div>
+      <p class="globe-method">The pieces represent five forms of memory from overlapping eras. Scroll to assemble them.</p>
     </div>
-  </div>
+    <figure class="globe-stage" hidden>
+      <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
+      <figcaption>
+        <p class="globe-position"><strong>Written rules</strong><span>1 of 5 forms</span></p>
+        <nav class="globe-index" aria-label="Jump to a form of memory">
+          <a href="#globe-rules" aria-current="step">Rules</a>
+          <a href="#globe-prompts">Prompts</a>
+          <a href="#globe-skills">Skills</a>
+          <a href="#globe-chats">Chats</a>
+          <a href="#globe-summaries">Summaries</a>
+        </nav>
+      </figcaption>
+    </figure>
+    <ol class="globe-steps" aria-label="Five forms of agent memory">
+      <li class="globe-step" id="globe-rules">
+        <p class="globe-era-range">Through 2019 · MYCIN</p>
+        <h2>Written rules</h2>
+        <p>MYCIN kept medical knowledge as individual rules that experts could inspect.</p>
+        <div class="globe-step-links">
+          <a href="#system-era1">Inspect the rule base</a>
+          <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
+        </div>
+      </li>
+      <li class="globe-step" id="globe-prompts">
+        <p class="globe-era-range">2020 to 2022 · GPT-3</p>
+        <h2>Prompt examples</h2>
+        <p>GPT-3 could use examples supplied in the current prompt to infer the task.</p>
+        <div class="globe-step-links">
+          <a href="#system-era2">Examine the prompt</a>
+          <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
+        </div>
+      </li>
+      <li class="globe-step" id="globe-skills">
+        <p class="globe-era-range">2023 · GPT-4 in Voyager</p>
+        <h2>Reusable skills</h2>
+        <p>Voyager saved successful Minecraft programs as skills and retrieved them for new tasks.</p>
+        <div class="globe-step-links">
+          <a href="#system-era3">Trace how a skill is reused</a>
+          <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
+        </div>
+      </li>
+      <li class="globe-step" id="globe-chats">
+        <p class="globe-era-range">2023 to 2025 · ChatGPT</p>
+        <h2>Saved memories</h2>
+        <p>In the February 2024 ChatGPT test, saved details could carry into later chats. Users could view and delete them.</p>
+        <div class="globe-step-links">
+          <a href="#system-era4">Compare memory controls</a>
+          <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
+        </div>
+      </li>
+      <li class="globe-step" id="globe-summaries">
+        <p class="globe-era-range">2025 to November 2026 · ChatGPT</p>
+        <h2>Reviewable summaries</h2>
+        <p>Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
+        <div class="globe-step-links">
+          <a href="#system-era5">Follow the summary process</a>
+          <a href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
+        </div>
+        <a class="globe-evidence-link" href="#path-artifact">Inspect the changed file path</a>
+      </li>
+    </ol>
+  </section>
   <section class="room-stage" id="evidence-room" aria-labelledby="evidence-room-title">
     <div class="room-stage-head">
       <h2 id="evidence-room-title">Evidence Room</h2>
@@ -1110,7 +1242,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <a href="#b-s2">Inspect the changed paths</a><a href="#demo">Run the replay</a>
           </nav>
         </div>
-        <figure class="path-artifact">
+        <figure class="path-artifact" id="path-artifact">
           <div class="path-stage" role="img" aria-label="At 69c0b1a, skills/xlsx/recalc.py. At 4e6907a, skills/xlsx/scripts/recalc.py.">
             <div class="path-model">
               <div class="path-leaf">
@@ -2545,10 +2677,10 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   const records = [...room.querySelectorAll('input[name="room-record"]')];
   const mode = room.querySelector("#room-mode");
   const announcement = room.querySelector(".room-announcement");
-  const sourceRecords = new Map();
+  const roomTargets = new Map();
   for (const folio of folios) {
-    for (const citation of folio.querySelectorAll(".cit[id]")) {
-      sourceRecords.set("#" + citation.id, folio.dataset.roomRecord);
+    for (const target of folio.querySelectorAll(".cit[id], #path-artifact")) {
+      roomTargets.set("#" + target.id, folio.dataset.roomRecord);
     }
   }
   const pathStage = room.querySelector(".path-stage");
@@ -2568,8 +2700,8 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     }
   }
 
-  function followCitation(hash) {
-    const key = sourceRecords.get(hash);
+  function revealRoomTarget(hash) {
+    const key = roomTargets.get(hash);
     if (key) selectRecord(key);
   }
 
@@ -2583,19 +2715,497 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     });
   }
 
-  document.querySelector(".sources").addEventListener("click", event => {
+  function prepareRoomJump(event) {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href^="#cit-"]');
-    if (link) followCitation(link.hash);
-  });
-  window.addEventListener("hashchange", () => followCitation(location.hash));
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealRoomTarget(link.hash);
+  }
 
-  selectRecord(sourceRecords.get(location.hash) ?? "b");
+  document.querySelector(".sources").addEventListener("click", prepareRoomJump);
+  document.querySelector(".globe-evidence-link").addEventListener("click", prepareRoomJump);
+  window.addEventListener("hashchange", () => {
+    if (!roomTargets.has(location.hash)) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const wasHidden = !target.getClientRects().length;
+    revealRoomTarget(location.hash);
+    if (wasHidden) target.scrollIntoView();
+  });
+
+  selectRecord(roomTargets.get(location.hash) ?? "b");
   mode.hidden = false;
   room.querySelector(".room-tabs").hidden = false;
-  if (sourceRecords.has(location.hash)) {
-    requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
+  if (roomTargets.has(location.hash)) {
+    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
+})();
+</script>
+<script>
+/* Memory globe renderer */
+function createMemoryGlobe(canvas) {
+  const vertexSource = `
+    attribute vec2 point;
+    void main() { gl_Position = vec4(point, 0.0, 1.0); }
+  `;
+  const fragmentSource = `
+    precision highp float;
+    uniform vec2 size;
+    uniform float progress;
+    uniform sampler2D labels;
+    uniform float engraving;
+    const float pi = 3.14159265359;
+    const float sector = 1.25663706144;
+
+    vec4 over(vec4 top, vec4 bottom) {
+      return top + bottom * (1.0 - top.a);
+    }
+
+    vec4 color(vec3 rgb, float alpha) {
+      return vec4(rgb * alpha, alpha);
+    }
+
+    float softMin(float a, float b, float softness) {
+      float h = max(softness - abs(a - b), 0.0) / softness;
+      return min(a, b) - h * h * softness * .25;
+    }
+
+    float boxDistance(vec2 pos, vec2 extents) {
+      vec2 d = abs(pos) - extents;
+      return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
+    }
+
+    float seam(float x, float latitude, float index) {
+      index = mod(index, 5.0);
+      float direction = mod(index, 2.0) < .5 ? -1.0 : 1.0;
+      float center = index < .5 ? -.25 : (index < 1.5 ? .32 : (index < 2.5 ? -.31 : (index < 3.5 ? .15 : -.07)));
+      float y = latitude - center;
+      x *= direction;
+      float neck = boxDistance(vec2(x - .048, y), vec2(.078, .071));
+      float head = length(vec2(x - .18, y)) - .137;
+      return softMin(softMin(x, neck, .022), head, .047) * direction;
+    }
+
+    vec3 localNormal(vec3 n, float angle, float tilt) {
+      float c = cos(tilt), s = sin(tilt);
+      n = vec3(n.x, c * n.y + s * n.z, c * n.z - s * n.y);
+      c = cos(angle);
+      s = sin(angle);
+      return vec3(c * n.x + s * n.z, n.y, c * n.z - s * n.x);
+    }
+
+    vec4 surface(vec3 n, float angle, float tilt) {
+      vec3 local = localNormal(n, angle, tilt);
+      float latitude = asin(clamp(local.y, -1.0, 1.0));
+      float longitude = atan(local.x, local.z);
+      float x = (longitude + pi) / sector;
+      float index = floor(x);
+      float t = fract(x) * sector;
+      float scale = sqrt(max(0.0, 1.0 - local.y * local.y));
+      float left = seam(t * scale, latitude, index);
+      float right = seam((t - sector) * scale, latitude, index + 1.0);
+      float piece = left < 0.0 ? index - 1.0 : (right >= 0.0 ? index + 1.0 : index);
+      return vec4(mod(piece, 5.0), min(abs(left), abs(right)), longitude, latitude);
+    }
+
+    vec3 material(float piece) {
+      if (piece < .5) return vec3(.92, .879, .786);
+      if (piece < 1.5) return vec3(.831, .794, .706);
+      if (piece < 2.5) return vec3(.931, .90, .825);
+      if (piece < 3.5) return vec3(.806, .765, .678);
+      return vec3(.872, .842, .759);
+    }
+
+    float labelMask(vec4 info) {
+      if (engraving <= 0.0) return 0.0;
+      float center = -pi + (info.x + .5) * sector;
+      float heading = mod(info.z - center + pi, 2.0 * pi) - pi;
+      vec2 uv = vec2(heading / .66 + .5, info.w / .164 + .5);
+      if (uv.x <= .0 || uv.x >= 1.0 || uv.y <= .0 || uv.y >= 1.0) return 0.0;
+      return texture2D(labels, vec2(uv.x, (4.0 - info.x + uv.y) / 5.0)).a * engraving;
+    }
+
+    vec3 ivory(vec3 n, vec4 info, float aa) {
+      vec3 lightDirection = vec3(-.485, .62, .615);
+      float diffuse = max(dot(n, lightDirection), 0.0);
+      float rimLight = pow(max(dot(n, vec3(.58, -.34, .74)), 0.0), 6.0);
+      float sheen = pow(max(dot(n, vec3(-.22, .32, .921)), 0.0), 15.0) * .085;
+      float grain = fract(sin(dot(gl_FragCoord.xy, vec2(127.1, 311.7))) * 43758.5453) - .5;
+      float tone = .64 + .37 * diffuse + .10 * rimLight;
+      float bevel = 1.0 - smoothstep(.008, .038, info.y);
+      float valley = 1.0 - smoothstep(.003, .005 + aa, info.y);
+      vec3 shaded = material(info.x) * tone + sheen + grain * .018;
+      shaded = mix(shaded, vec3(.282, .263, .219), labelMask(info) * .57);
+      return mix(shaded - bevel * (.055 + .025 * diffuse), vec3(.37, .328, .257), valley * .7);
+    }
+
+    float graticule(float axis, float spacing, float aa) {
+      float d = abs(fract(axis / spacing + .5) - .5) * spacing;
+      return 1.0 - smoothstep(.0015, .0055 + aa, d);
+    }
+
+    vec4 ghost(vec3 n, vec4 info, float aa) {
+      float meridian = graticule(info.z, pi / 6.0, aa) * smoothstep(.0, .18, cos(info.w));
+      float parallel = graticule(info.w, pi / 6.0, aa);
+      float rim = .22 * pow(1.0 - n.z, 6.0);
+      float alpha = .07 + .19 * max(meridian, parallel) + rim;
+      return color(vec3(.56, .52, .448), alpha);
+    }
+
+    void main() {
+      float radius = min(size.x, size.y) * .407;
+      vec2 q = (gl_FragCoord.xy - vec2(size.x * .5, size.y * .535)) / radius;
+      float aa = 1.1 / radius;
+      float stage = floor(progress);
+      float angle = -pi + (progress + .5) * sector + .11;
+      float tilt = .185 + .032 * cos(progress * 1.7);
+      float phase = fract(progress);
+      float arrival = smoothstep(.12, .98, phase);
+      vec3 offset = vec3(.46, .235, .36) * (1.0 - arrival);
+      vec2 shade = (q - vec2(.08, -1.105)) / vec2(.68, .147);
+      float shadow = exp(-dot(shade, shade) * 2.4) * .19;
+      vec4 pixel = color(vec3(.31, .267, .196), shadow);
+
+      float baseZ = -2.0;
+      float disk = dot(q, q);
+      if (disk < 1.0 + 2.0 * aa) {
+        vec3 n = vec3(q, sqrt(max(0.0, 1.0 - disk)));
+        vec4 info = surface(n, angle, tilt);
+        float coverage = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, disk);
+        vec4 sampleColor;
+        if (info.x <= stage) {
+          baseZ = n.z;
+          sampleColor = color(ivory(n, info, aa), coverage);
+        } else {
+          sampleColor = ghost(n, info, aa) * coverage;
+        }
+        pixel = over(sampleColor, pixel);
+      }
+
+      if (stage < 4.0 && phase > .12) {
+        vec2 flight = q - offset.xy;
+        float flightDisk = dot(flight, flight);
+        if (flightDisk < 1.0 + 2.0 * aa) {
+          vec3 n = vec3(flight, sqrt(max(0.0, 1.0 - flightDisk)));
+          vec4 info = surface(n, angle - .24 * (1.0 - arrival), tilt + .17 * (1.0 - arrival));
+          if (abs(info.x - stage - 1.0) < .1 && n.z + offset.z > baseZ) {
+            float coverage = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, flightDisk);
+            pixel = over(color(ivory(n, info, aa), coverage * smoothstep(.12, .34, phase)), pixel);
+          }
+        }
+      }
+      gl_FragColor = pixel;
+    }
+  `;
+
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: false,
+    depth: false,
+    premultipliedAlpha: true
+  });
+  let paint;
+
+  if (gl) {
+    function compile(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        return null;
+      }
+      return shader;
+    }
+
+    const vertex = compile(gl.VERTEX_SHADER, vertexSource);
+    const supportsHighp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT)?.precision;
+    const fragment = compile(gl.FRAGMENT_SHADER, supportsHighp
+      ? fragmentSource
+      : fragmentSource.replace("precision highp float", "precision mediump float"));
+
+    if (vertex && fragment) {
+      const program = gl.createProgram();
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        gl.useProgram(program);
+        const geometry = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+        const point = gl.getAttribLocation(program, "point");
+        gl.enableVertexAttribArray(point);
+        gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
+        const size = gl.getUniformLocation(program, "size");
+        const progress = gl.getUniformLocation(program, "progress");
+        const engraving = gl.getUniformLocation(program, "engraving");
+
+        // The labels are surface samples, so they follow the projection and seams.
+        const eras = ["RULES", "PROMPT", "SKILLS", "CHATS", "SUMMARY"];
+        const type = document.createElement("canvas");
+        type.width = 320;
+        type.height = eras.length * 82;
+        const lettering = type.getContext("2d");
+        lettering.font = "700 46px Arial, sans-serif";
+        lettering.textAlign = "center";
+        lettering.textBaseline = "middle";
+        lettering.letterSpacing = "3px";
+        for (let era = 0; era < eras.length; era++) {
+          lettering.fillText(eras[era], type.width / 2, (era + .5) * 82);
+        }
+
+        const atlas = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, atlas);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, type);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.uniform1i(gl.getUniformLocation(program, "labels"), 0);
+
+        paint = (width, height, position, labelStrength) => {
+          gl.viewport(0, 0, width, height);
+          gl.uniform2f(size, width, height);
+          gl.uniform1f(progress, position);
+          gl.uniform1f(engraving, labelStrength);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        };
+      }
+    }
+  } else {
+    // A lower-resolution raster version keeps the same geometry available without WebGL.
+    const context = canvas.getContext("2d");
+    const raster = document.createElement("canvas");
+    const pixels = raster.getContext("2d");
+    if (!context || !pixels) return null;
+    const sector = Math.PI * .4;
+    const segmentCenters = [-.25, .32, -.31, .15, -.07];
+    const materials = [[235, 224, 200], [212, 202, 180], [237, 230, 210], [206, 195, 173], [222, 215, 194]];
+    let image;
+
+    function softMin(a, b, softness) {
+      const weight = Math.max(softness - Math.abs(a - b), 0) / softness;
+      return Math.min(a, b) - weight * weight * softness * .25;
+    }
+
+    function seam(x, lat, index) {
+      index %= 5;
+      const direction = index % 2 === 0 ? -1 : 1;
+      const y = lat - segmentCenters[index];
+      x *= direction;
+      const boxX = Math.abs(x - .048) - .078;
+      const boxY = Math.abs(y) - .071;
+      const neck = Math.min(Math.max(boxX, boxY), 0) + Math.hypot(Math.max(boxX, 0), Math.max(boxY, 0));
+      const head = Math.hypot(x - .18, y) - .137;
+      return softMin(softMin(x, neck, .022), head, .047) * direction;
+    }
+
+    let edgeDistance;
+    let surfaceLat;
+    let surfaceLon;
+
+    function surfacePiece(x, y, z, cosYaw, sinYaw, cosTilt, sinTilt) {
+      const py = cosTilt * y + sinTilt * z;
+      const pz = cosTilt * z - sinTilt * y;
+      surfaceLat = Math.asin(Math.max(-1, Math.min(1, py)));
+      surfaceLon = Math.atan2(cosYaw * x + sinYaw * pz, cosYaw * pz - sinYaw * x);
+      const band = (surfaceLon + Math.PI) / sector;
+      const index = Math.floor(band);
+      const span = (band - index) * sector;
+      const parallel = Math.sqrt(Math.max(0, 1 - py * py));
+      const left = seam(span * parallel, surfaceLat, index);
+      const right = seam((span - sector) * parallel, surfaceLat, index + 1);
+      edgeDistance = Math.min(Math.abs(left), Math.abs(right));
+      return (5 + index + (left < 0 ? -1 : right >= 0 ? 1 : 0)) % 5;
+    }
+
+    function ease(min, max, value) {
+      const t = Math.max(0, Math.min(1, (value - min) / (max - min)));
+      return t * t * (3 - 2 * t);
+    }
+
+    paint = (width, height, position) => {
+      const scale = Math.min(1, 260 / Math.max(width, height));
+      const w = Math.max(1, Math.round(width * scale));
+      const h = Math.max(1, Math.round(height * scale));
+      if (!image || image.width !== w || image.height !== h) {
+        raster.width = w;
+        raster.height = h;
+        image = pixels.createImageData(w, h);
+      }
+      const radius = Math.min(w, h) * .407;
+      const angle = -Math.PI + (position + .5) * sector + .11;
+      const tilt = .185 + .032 * Math.cos(position * 1.7);
+      const ax = Math.cos(angle);
+      const az = Math.sin(angle);
+      const c = Math.cos(tilt);
+      const s = Math.sin(tilt);
+      const stage = Math.floor(position);
+      const phase = position - stage;
+      const phaseVisible = stage < 4 && phase > .12;
+      const distance = 1 - ease(.12, .98, phase);
+      const arrivalOpacity = ease(.12, .34, phase);
+      const flyX = .46 * distance;
+      const flyY = .235 * distance;
+      const flyZ = .36 * distance;
+      const bx = Math.cos(angle - .24 * distance);
+      const bz = Math.sin(angle - .24 * distance);
+      const cc = Math.cos(tilt + .17 * distance);
+      const ss = Math.sin(tilt + .17 * distance);
+      const data = image.data;
+
+      for (let y = 0; y < h; y++) {
+        const sy = (h * .465 - y - .5) / radius;
+        for (let x = 0; x < w; x++) {
+          const sx = (x + .5 - w * .5) / radius;
+          const d2 = sx * sx + sy * sy;
+          const pixel = (y * w + x) * 4;
+          let z = -2;
+          if (d2 >= 1) {
+            const shadowX = (sx - .08) / .68;
+            const shadowY = (sy + 1.105) / .147;
+            data[pixel] = 79;
+            data[pixel + 1] = 68;
+            data[pixel + 2] = 50;
+            data[pixel + 3] = Math.floor(Math.exp(-2.4 * (shadowX * shadowX + shadowY * shadowY)) * 49);
+          } else {
+            const nz = Math.sqrt(1 - d2);
+            const piece = surfacePiece(sx, sy, nz, ax, az, c, s);
+            if (piece <= stage) {
+              z = nz;
+              const tone = .65 + .43 * Math.max(0, sx * -.485 + sy * .62 + nz * .615);
+              const cut = (1 - Math.min(edgeDistance / .012, 1)) * 75;
+              const rgb = materials[piece];
+              data[pixel] = rgb[0] * tone - cut;
+              data[pixel + 1] = rgb[1] * tone - cut;
+              data[pixel + 2] = rgb[2] * tone - cut;
+              data[pixel + 3] = Math.min(255, Math.round((1 - d2) * radius * 150));
+            } else {
+              const line = Math.abs(surfaceLat * 6 / Math.PI - Math.round(surfaceLat * 6 / Math.PI)) < .022
+                || Math.abs(surfaceLon * 6 / Math.PI - Math.round(surfaceLon * 6 / Math.PI)) < .022;
+              data[pixel] = 142;
+              data[pixel + 1] = 132;
+              data[pixel + 2] = 114;
+              data[pixel + 3] = (line ? 60 : 16) + Math.round(49 * Math.pow(1 - nz, 5));
+            }
+          }
+
+          if (!phaseVisible) continue;
+          const fx = sx - flyX;
+          const fy = sy - flyY;
+          const flightDisk = fx * fx + fy * fy;
+          if (flightDisk >= 1) continue;
+          const fz = Math.sqrt(1 - flightDisk);
+          if (fz + flyZ <= z || surfacePiece(fx, fy, fz, bx, bz, cc, ss) !== stage + 1) continue;
+
+          const tone = .65 + .43 * Math.max(0, fx * -.485 + fy * .62 + fz * .615);
+          const cut = (1 - Math.min(edgeDistance / .012, 1)) * 75;
+          const rgb = materials[stage + 1];
+          const top = Math.min(1, (1 - flightDisk) * radius * .59) * arrivalOpacity;
+          const bottom = data[pixel + 3] / 255 * (1 - top);
+          const opacity = top + bottom;
+          if (opacity <= 0) continue;
+          data[pixel] = ((rgb[0] * tone - cut) * top + data[pixel] * bottom) / opacity;
+          data[pixel + 1] = ((rgb[1] * tone - cut) * top + data[pixel + 1] * bottom) / opacity;
+          data[pixel + 2] = ((rgb[2] * tone - cut) * top + data[pixel + 2] * bottom) / opacity;
+          data[pixel + 3] = opacity * 255;
+        }
+      }
+      pixels.putImageData(image, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.drawImage(raster, 0, 0, width, height);
+    };
+  }
+
+  if (!paint) return null;
+
+  let lastPosition = -1;
+  return position => {
+    const cssWidth = canvas.clientWidth;
+    const cssHeight = canvas.clientHeight;
+    if (!cssWidth || !cssHeight) return;
+
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const width = Math.max(1, Math.round(cssWidth * dpr));
+    const height = Math.max(1, Math.round(cssHeight * dpr));
+    const nextPosition = Math.max(0, Math.min(4, Number(position) || 0));
+    if (canvas.width === width && canvas.height === height && nextPosition === lastPosition) return;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    const labelStrength = Math.max(0, Math.min(1, (Math.min(cssWidth, cssHeight) - 320) / 120));
+    paint(width, height, nextPosition, labelStrength);
+    lastPosition = nextPosition;
+  };
+}
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const story = document.querySelector("#memory-globe");
+  const stage = story.querySelector(".globe-stage");
+  const steps = [...story.querySelectorAll(".globe-step")];
+  const links = [...stage.querySelectorAll(".globe-index a")];
+  const label = stage.querySelector(".globe-position strong");
+  const count = stage.querySelector(".globe-position span");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const stacked = matchMedia("(max-width: 899px)");
+  const draw = createMemoryGlobe(story.querySelector("canvas"));
+  if (!draw) return;
+
+  let line = 0;
+  let active = 0;
+  let frame = 0;
+  stage.hidden = false;
+  story.dataset.globeReady = "";
+  story.dataset.globeStep = "0";
+
+  function update() {
+    frame = 0;
+    const bounds = story.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+
+    const tops = steps.map(step => step.getBoundingClientRect().top);
+    let index = 0;
+    while (index < steps.length - 1 && tops[index + 1] <= line + 0.5) index++;
+    if (index !== active) {
+      links[active].removeAttribute("aria-current");
+      links[index].setAttribute("aria-current", "step");
+      label.textContent = steps[index].querySelector("h2").textContent;
+      count.textContent = (index + 1) + " of " + steps.length + " forms";
+      story.dataset.globeStep = index;
+      active = index;
+    }
+
+    const next = tops[index + 1];
+    const offset = next === undefined ? 0 : Math.max(0, (line - tops[index]) / (next - tops[index]));
+    draw(reducedMotion.matches ? index : index + offset);
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  function measure() {
+    const readingLine = stacked.matches ? stage.offsetHeight + 26 : Math.max(135, Math.round(innerHeight * 0.45));
+    if (line !== readingLine) {
+      line = readingLine;
+      story.style.setProperty("--globe-reading-line", line + "px");
+    }
+    schedule();
+  }
+
+  function jumpToHash() {
+    const hash = location.hash;
+    const step = steps.find(item => "#" + item.id === hash);
+    if (step) step.scrollIntoView();
+  }
+
+  new ResizeObserver(measure).observe(stage);
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize", measure);
+  reducedMotion.addEventListener("change", schedule);
+  measure();
+  jumpToHash();
 })();
 </script>
 </body>
