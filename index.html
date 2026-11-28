@@ -684,6 +684,63 @@ header.opening{padding-top:17px}
 .room-notes p{font-size:15px;line-height:22px;margin:0 0 3px}
 .room-notes nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 17px}
 .room-notes nav a{display:inline-flex;align-items:center;min-height:31px;font-size:14px;line-height:20px}
+.path-artifact{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);align-items:center;
+  gap:12px clamp(24px,5vw,74px);margin:16px 0 0;
+}
+.path-stage{
+  --path-angle:34;
+  grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;
+  padding:15px clamp(14px,4.4vw,64px) 32px;perspective:920px;
+}
+.path-model{
+  display:grid;gap:20px;width:100%;max-width:610px;transform-style:preserve-3d;
+  transform:rotateX(calc(var(--path-angle) * 1deg)) rotateZ(calc(var(--path-angle) * -.18deg));
+}
+.path-leaf{
+  display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:6px .65em;
+  padding:15px clamp(13px,2.2vw,32px) 17px;min-width:0;
+  border-radius:5px 8px 14px 8px;background:#EAE4D7;transform-style:preserve-3d;
+  font-size:clamp(16px,2.15vw,31px);line-height:1.2;letter-spacing:-.035em;
+  box-shadow:inset 0 -1px #C4B9A7,0 7px 0 -3px #DBD0BE,0 16px 25px -15px #796C54;
+}
+.path-leaf + .path-leaf{background:#F1EADD}
+.path-revision{
+  grid-column:1 / -1;color:var(--secondary);font-size:clamp(12px,1.1vw,15px);
+  line-height:1.4;letter-spacing:.015em;font-variant-numeric:tabular-nums;
+}
+.path-dir{color:var(--secondary)}
+.path-file{justify-self:start;white-space:nowrap}
+.path-tier{
+  position:relative;margin:-5px 0 -5px -.23em;padding:5px .37em 6px .23em;
+  border-radius:4px 6px 10px 5px;background:#FAF5EB;
+  transform:translateZ(calc(var(--path-angle) * .46px));
+  box-shadow:inset 0 -1px #C4B9A7,0 5px 0 -2px #D5CAB8,0 9px 16px -7px #8C7D63;
+}
+.path-artifact figcaption{grid-column:1;grid-row:1;margin:0;max-width:290px}
+.path-artifact figcaption strong{
+  display:block;color:var(--ink);font-size:clamp(24px,2vw,29px);
+  line-height:1.14;font-weight:400;letter-spacing:-.028em;margin-bottom:7px;
+}
+.path-view{margin-top:13px;max-width:230px}
+.path-view label{display:block;color:var(--ink);font-size:14px}
+.path-view input{
+  display:block;width:100%;height:44px;margin:0;
+  appearance:none;background:transparent;cursor:pointer;
+}
+.path-view input::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+.path-view input::-moz-range-track{height:2px;background:var(--rule)}
+.path-view input::-webkit-slider-thumb{
+  appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--ink);
+}
+.path-view input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
+.path-view input:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.path-view-scale{display:flex;justify-content:space-between;font-size:12px}
+@media (forced-colors:active){
+  .path-view input{appearance:auto}
+  .path-view input::-webkit-slider-thumb{appearance:auto}
+  .path-view input::-moz-range-thumb{background:ButtonText}
+}
 .room-follow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin:44px 0 0;border-top:1px solid var(--rule)}
 .room-follow .abstract,.room-follow .contents{margin:0;border:0;padding:18px 0 0}
 .room-follow .abstract > p:not(.label){font-size:17px;line-height:26px}
@@ -733,6 +790,11 @@ header.opening{padding-top:17px}
   .room-notes nav{gap:2px 13px;justify-content:flex-start}
   .room-notes nav a{font-size:13px;line-height:18px;min-height:44px}
   .room-notes p{font-size:14px;line-height:20px}
+  .path-artifact{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:8px}
+  .path-stage{grid-column:1;padding:5px 16px 24px}
+  .path-artifact figcaption{grid-row:2;max-width:none}
+  .path-model{gap:18px}
+  .path-leaf{padding:12px 14px;letter-spacing:-.025em}
   .room-follow{display:block;margin-top:30px}
   .room-follow .contents{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
   .opening .chronology{margin-top:36px}
@@ -1048,6 +1110,29 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <a href="#b-s2">Inspect the changed paths</a><a href="#demo">Run the replay</a>
           </nav>
         </div>
+        <figure class="path-artifact">
+          <div class="path-stage" role="img" aria-label="At 69c0b1a, skills/xlsx/recalc.py. At 4e6907a, skills/xlsx/scripts/recalc.py.">
+            <div class="path-model">
+              <div class="path-leaf">
+                <span class="path-dir">skills/xlsx/</span><span class="path-file">recalc.py</span>
+                <span class="path-revision">69c0b1a · Earlier tree</span>
+              </div>
+              <div class="path-leaf">
+                <span class="path-dir">skills/xlsx/</span><span class="path-file path-tier"><u class="evm">scripts/</u>recalc.py</span>
+                <span class="path-revision">4e6907a · Revised tree</span>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            <strong>One directory deeper</strong>
+            Selected paths from the pinned repository trees <sup class="cit" id="cit-1-31"><a href="#src-1">[1]</a></sup> <sup class="cit" id="cit-2-31"><a href="#src-2">[2]</a></sup>. The raised layer represents <b>scripts/</b>.
+            <div class="path-view" hidden>
+              <label for="path-angle">View angle</label>
+              <input id="path-angle" type="range" min="0" max="50" value="34">
+              <div class="path-view-scale" aria-hidden="true"><span>Flat</span><span>Tilted</span></div>
+            </div>
+          </figcaption>
+        </figure>
       </article>
 
       <article class="room-folio" data-room-record="a">
@@ -2126,8 +2211,8 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a> · <a href="#cit-1-31">Evidence Room, earlier file tree</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a> · <a href="#cit-2-31">Evidence Room, revised file tree</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a> · <a href="#cit-3-3">Era 1, MYCIN diagram</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
@@ -2460,10 +2545,16 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   const records = [...room.querySelectorAll('input[name="room-record"]')];
   const mode = room.querySelector("#room-mode");
   const announcement = room.querySelector(".room-announcement");
-  const sourceRecords = {
-    "#cit-1-30": "b", "#cit-2-30": "b", "#cit-36-30": "a",
-    "#cit-37-30": "c", "#cit-38-30": "c"
-  };
+  const sourceRecords = new Map();
+  for (const folio of folios) {
+    for (const citation of folio.querySelectorAll(".cit[id]")) {
+      sourceRecords.set("#" + citation.id, folio.dataset.roomRecord);
+    }
+  }
+  const pathStage = room.querySelector(".path-stage");
+  const pathAngle = room.querySelector("#path-angle");
+  pathAngle.addEventListener("input", () => pathStage.style.setProperty("--path-angle", pathAngle.value));
+  pathAngle.closest(".path-view").hidden = false;
 
   function selectRecord(key, announce = false) {
     for (const radio of records) radio.checked = radio.value === key;
@@ -2478,7 +2569,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   }
 
   function followCitation(hash) {
-    const key = sourceRecords[hash];
+    const key = sourceRecords.get(hash);
     if (key) selectRecord(key);
   }
 
@@ -2499,10 +2590,10 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   });
   window.addEventListener("hashchange", () => followCitation(location.hash));
 
-  selectRecord(sourceRecords[location.hash] ?? "b");
+  selectRecord(sourceRecords.get(location.hash) ?? "b");
   mode.hidden = false;
   room.querySelector(".room-tabs").hidden = false;
-  if (sourceRecords[location.hash]) {
+  if (sourceRecords.has(location.hash)) {
     requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
   }
 })();
