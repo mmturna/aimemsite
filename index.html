@@ -1574,7 +1574,9 @@ header.site-header{padding-top:17px}
 
 @media (min-width:280px) and (max-width:350px){
   .globe-stage:not([data-mobile-open]) .globe-position strong{font-size:16px;line-height:18px}
-  .globe-stage[data-mobile-open] .globe-focus{min-height:66px}
+  .globe-stage[data-mobile-open] .globe-focus{
+    grid-template-columns:minmax(0,1fr);gap:0;min-height:66px;
+  }
 }
 @media (min-width:280px) and (max-width:599px){
   .globe-stage[data-mobile-open]:not([hidden]){padding-bottom:44px}
@@ -8299,7 +8301,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, form:"comparison", rows:["Without library · " + counts[0], "With library · " + counts[1]], small:["Transfer", "Trial"]};
       }
       case "globe-chats-saved-entry":
-        if (key.endsWith(":temporary")) return {key, form:"chat", state:"temporary", rows:["Temporary Chat", "Memory unavailable"], small:["Temporary", "Chat"]};
+        if (key.endsWith(":temporary")) {
+          const omitted = choice === "update" ? "Both sources unused" : "Saved detail unused";
+          return {key, form:"chat", state:"temporary", rows:["Temporary Chat", omitted], small:["Temporary", "Chat"]};
+        }
         if (choice !== "update") return {key, form:"chat", state:"saved", rows:["Saved memory", "Can inform a reply"], small:["Saved", "Reply"]};
         return {key, form:"chat", state:"history", rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
       case "globe-chats-history":
