@@ -3983,6 +3983,21 @@ table.decision-index{
 .reply-question p{margin:4px 0 0;max-width:43ch}
 .reply-reader .edition-reading{margin-block-start:10px}
 
+
+/* Fit the complete working definition beside its first two witnesses. */
+@media(min-width:1100px){
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-head{padding-block:10px 7px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-intro .definition{margin-block-start:8px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-proof h2{margin-block-end:4px}
+  .opening:has(#memory-globe[data-globe-ready]) .time-workbench{margin-block-start:12px}
+}
+@media(max-width:599px){
+  .cover-spread .cover-head{padding-block:5px 3px}
+  .cover-spread .room-intro .definition{margin-block-start:8px;line-height:20px}
+  .cover-spread .cover-proof{padding-block-start:5px}
+  .cover-spread .cover-proof > h2{margin-block-start:0}
+}
+
 </style>
 </head>
 <body>
@@ -4003,7 +4018,7 @@ table.decision-index{
       <div class="room-title">
         <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
         <div class="room-intro">
-          <p class="definition">Agent memory is information that carries an earlier observation, instruction or conclusion into a later decision.</p>
+          <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
           <p class="coverage">Coverage through 26 November 2026.</p>
         </div>
       </div>
