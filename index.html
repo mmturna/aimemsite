@@ -2074,6 +2074,280 @@ table.decision-index{
   font-weight:700;
 }
 
+.cover-spread{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"head proof";
+  gap:0 clamp(26px,4vw,58px);
+}
+.cover-spread .cover-head{padding:28px 0 14px}
+.cover-spread .room-title h1{font-size:clamp(49px,6.2vw,86px)}
+.cover-spread .cover-proof{
+  border:0;
+  border-inline-start:1px solid var(--rule);
+  padding:28px 0 3px clamp(19px,3vw,34px);
+}
+.cover-spread .cover-proof h2{font-size:clamp(26px,3.05vw,39px);margin-bottom:10px;text-wrap:initial}
+.cover-spread .cover-witnesses{display:block}
+.cover-spread .cover-witness{
+  display:grid;
+  grid-template-columns:minmax(95px,.9fr) minmax(0,1.7fr);
+  grid-template-areas:"name command" "pin command";
+  align-items:baseline;
+  padding:4px 0 6px;
+  border:0;
+}
+.cover-spread .cover-witness > p:first-child{grid-area:name}
+.cover-spread .cover-witness > .cover-pin{grid-area:pin}
+.cover-spread .cover-command{
+  grid-area:command;margin:0;
+  font-size:clamp(15px,1.75vw,24px);line-height:1.22;
+}
+.cover-spread .cover-conclusion{gap:7px 15px;padding-top:4px}
+.cover-spread .cover-conclusion nav{gap:0 16px}
+.globe-intro .cover-trees{
+  border:0;
+  margin:0;
+  align-self:start;
+  padding:0;
+}
+.globe-intro .cover-trees summary{padding-inline:0;text-decoration:none;font-size:14px;min-height:36px;padding-block:7px;cursor:pointer}
+@media (max-width:899px){
+  .cover-spread{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "proof";
+  }
+  .cover-spread .cover-head{padding:15px 0 12px}
+  .cover-spread .room-title h1{font-size:clamp(39px,10.2vw,64px)}
+  .cover-spread .room-intro .definition{margin-top:10px}
+  .cover-spread .cover-proof{
+    padding:9px 0 0;
+    border-inline-start:0;
+    border-top:1px solid var(--ink);
+  }
+  .cover-spread .cover-proof h2{font-size:clamp(24px,5.6vw,30px);margin-bottom:5px}
+  .cover-spread .cover-command{font-size:clamp(14px,4vw,19px)}
+  .cover-spread .cover-witness{grid-template-columns:125px minmax(0,1fr)}
+  .cover-spread .cover-witness > p{font-size:12px;line-height:17px;margin:0}
+  .cover-spread .cover-conclusion{gap:0 12px}
+  .cover-spread .cover-conclusion nav a{min-height:34px}
+}
+@media(max-width:370px){
+  .cover-spread .cover-witness{
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"name pin" "command command";
+    gap:3px 8px;
+  }
+  .cover-spread .cover-witness .cover-pin{text-align:end}
+}
+.time-workbench{
+  margin:25px 0 12px;
+  border-block-start:1px solid var(--ink);
+  padding-block:18px 0;
+}
+.records-lead{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 20px;
+}
+.records-lead h2{
+  margin:0;
+  font-size:clamp(28px,3.65vw,49px);
+  line-height:1;
+  font-weight:400;
+  letter-spacing:-.048em;
+}
+.records-lead p{
+  margin:0;
+  max-width:42ch;
+  font-size:14px;
+  line-height:20px;
+  color:var(--secondary);
+}
+.time-choices{border:0;margin:8px 0 0;padding:0;min-width:0}
+.time-choices[hidden],.time-panel[hidden]{display:none}
+.time-choices legend,.time-status{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)
+}
+.time-axis{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  position:relative;
+}
+.time-axis::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 6px;
+  border-block-end:1px solid var(--rule);
+  pointer-events:none;
+}
+.time-axis label{
+  display:flex;
+  align-items:start;
+  flex-direction:column;
+  min-width:0;
+  position:relative;
+  padding:7px 10px 19px;
+  cursor:pointer;
+}
+.time-axis label::after{
+  content:"";
+  position:absolute;
+  inset:auto auto 3px 10px;
+  width:7px;
+  height:7px;
+  border:1px solid var(--ink);
+  background:var(--paper);
+  border-radius:50%;
+  z-index:1;
+}
+.time-axis label:has(:checked)::after{
+  background:var(--ink);
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+}
+.time-axis label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:-2px;border-radius:5px}
+.time-axis input{position:absolute;width:1px;height:1px;opacity:0}
+.time-axis time{font-size:14px;line-height:18px;color:var(--secondary);font-variant-numeric:tabular-nums}
+.time-axis label > b{font-size:clamp(17px,1.7vw,25px);line-height:1.15;font-weight:400;letter-spacing:-.04em}
+.time-axis label:has(:checked) > b{font-weight:700}
+.time-axis label > span{font-size:13px;line-height:18px;color:var(--secondary)}
+
+.time-panel{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);
+  grid-template-areas:"head specimen" "reading specimen";
+  align-content:start;
+  gap:14px clamp(28px,5vw,72px);
+  margin-block-start:12px;
+  padding-block:13px 20px;
+}
+.time-panel > header{grid-area:head;align-self:start}
+.time-panel > header h3{
+  margin:2px 0 0;
+  font-weight:400;
+  font-size:clamp(35px,5vw,72px);
+  line-height:1;
+  letter-spacing:-.06em;
+}
+.time-panel > header p{margin:0;font-size:14px;line-height:20px;color:var(--secondary)}
+.time-reading{grid-area:reading;min-width:0;align-self:start}
+.time-route{
+  margin:0;
+  display:grid;
+  grid-template-columns:minmax(80px,1fr) minmax(0,3.2fr);
+  align-items:baseline;
+  gap:4px 9px;
+  font-size:15px;
+  line-height:22px;
+  max-width:53ch;
+}
+.time-route > div{display:contents}
+.time-route dt{font-weight:700;font-size:13px;line-height:17px}
+.time-route dd{margin:0}
+.time-shift{
+  margin:12px 0 0;
+  max-width:53ch;
+  font-size:14px;
+  line-height:21px;
+  color:var(--secondary);
+}
+.time-action{margin:5px 0 0}
+.time-action a{
+  font-size:14px;
+  line-height:20px;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-underline-offset:4px;
+}
+
+.time-specimen{
+  grid-area:specimen;
+  align-self:start;
+  min-width:0;
+  margin:0;
+  padding:clamp(11px,2vw,24px) clamp(14px,2.6vw,38px);
+  border-inline-start:2px solid var(--ink);
+  background:#FFFFFF;
+  border-radius:0 10px 10px 0;
+}
+.time-specimen figcaption{
+  color:var(--secondary);
+  font-size:13px;
+  line-height:18px;
+  margin:10px 0 0;
+}
+.time-specimen dl{margin:0}
+.time-specimen dt,.time-case span,.summary-slip span{
+  font-size:13px;
+  line-height:19px;
+  font-weight:400;
+  color:var(--secondary);
+}
+.time-specimen dd{margin:0;overflow-wrap:anywhere}
+.time-case > div,.time-specimen dl > div{
+  padding:9px 0 9px;
+  border-block-end:1px solid var(--rule);
+}
+.time-case b,.time-manuscript dd,.time-skill dd,.time-setting dd:first-of-type,.summary-slip b{
+  display:block;
+  font-weight:400;
+  font-size:clamp(23px,3vw,42px);
+  line-height:1.05;
+  letter-spacing:-.045em;
+}
+.time-skill dd{font-size:clamp(20px,2.7vw,39px)}
+.time-setting dd:last-child{font-size:13px;line-height:18px;margin-top:5px}
+.summary-slip span,.summary-slip small{display:block}
+.summary-slip small{margin-top:8px;font-size:14px;line-height:20px;border-block-start:1px solid var(--rule);padding-top:8px}
+.workbench-ranges{margin-bottom:7px}
+.workbench-ranges summary{cursor:pointer;padding:9px 0;font-size:14px;line-height:20px}
+.workbench-ranges > .overlap-rail{margin-block-start:0}
+@media (max-width:899px){
+  .time-workbench{margin-top:14px;padding-block-start:12px}
+  .records-lead p{font-size:13px;line-height:18px}
+  .time-choices{margin-block-start:4px}
+  .time-axis label{padding:5px 3px 15px}
+  .time-axis label::after{inset-inline-start:3px}
+  .time-axis label > b{font-size:clamp(12px,3.75vw,17px);letter-spacing:-.035em}
+  .time-axis time{font-size:12px;line-height:16px}
+  .time-axis label > span{display:none}
+  .time-panel{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "specimen" "reading";
+    gap:9px;
+    margin-block-start:7px;
+    padding-block:6px 10px;
+  }
+  .time-panel > header h3{font-size:35px}
+  .time-panel > header p{font-size:12px;line-height:17px}
+  .time-specimen figcaption{font-size:12px;line-height:17px;margin:6px 0 0}
+  .time-specimen dt,.time-case span,.summary-slip span{font-size:12px;line-height:17px}
+  .time-case > div,.time-specimen dl > div{padding-block:4px 5px}
+  .time-route{grid-template-columns:minmax(70px,1fr) minmax(0,3.2fr);font-size:14px;line-height:20px}
+}
+@media (max-width:359px){
+  .time-axis label > b{font-size:12px}
+}
+
+@media (max-width:899px){
+  .cover-spread .cover-head{padding-block:10px 9px}
+  .cover-spread .room-intro .definition{margin-block-start:9px;line-height:23px}
+  .cover-spread .room-intro .coverage{margin-block-start:5px}
+  .cover-spread .cover-proof{padding-block-start:9px}
+  .cover-spread .cover-proof > p{font-size:12px;line-height:17px}
+  .cover-spread .cover-proof h2{margin-bottom:3px}
+  .cover-spread .cover-witness{padding-block:3px}
+  .cover-spread .cover-conclusion{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+  }
+  .cover-spread .cover-conclusion a{min-height:31px}
+  .cover-spread .cover-conclusion p{font-size:13px;line-height:18px}
+  .time-axis label{min-height:54px}
+}
 </style>
 </head>
 <body>
@@ -2082,7 +2356,7 @@ table.decision-index{
 <header class="site-header">
   <a class="skip-link" href="#main-content">Skip to the history</a>
   <nav class="room-nav" aria-label="Quick links">
-    <a href="#memory-globe">Examples</a>
+    <a href="#memory-globe">Eras</a>
     <ul><li><a href="#evidence-room" aria-label="Evidence Room"><span class="room-nav-room-long">Evidence Room</span><span class="room-nav-room-short">Evidence</span></a></li><li><a href="#history">Chronology</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
   </nav>
 </header>
@@ -2094,14 +2368,14 @@ table.decision-index{
       <div class="room-title">
         <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
         <div class="room-intro">
-          <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
+          <p class="definition">Agent memory is information that carries an earlier observation, instruction or conclusion into a later decision.</p>
           <p class="coverage">Coverage through 26 November 2026.</p>
         </div>
       </div>
     </div>
     <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
       <p>Anthropic skills repository · 4 February 2026 UTC</p>
-      <h2 id="opening-proof-title">A saved instruction crosses a file move</h2>
+      <h2 id="opening-proof-title">One instruction, two revisions</h2>
       <div class="cover-witnesses">
         <div class="cover-witness">
           <p><strong>Archived instruction</strong></p>
@@ -2116,16 +2390,126 @@ table.decision-index{
       </div>
       <div class="cover-conclusion">
         <div>
-          <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
-          <p><strong>× Contradicted</strong> · The saved path is absent from the revised tree.</p>
+          <p><strong>= Confirmed</strong> · The argument stays <b>output.xlsx</b>.</p>
+          <p><strong>× Contradicted</strong> · The old path is absent in the revised tree.</p>
         </div>
         <nav aria-label="Continue from the opening proof">
-          <a href="#memory-globe">Explore five examples</a>
           <a href="#demo">Run the replay</a>
         </nav>
       </div>
     </section>
-    <details class="cover-trees" open>
+  </div>
+  <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
+    <div class="globe-intro">
+      <section class="time-workbench" aria-labelledby="overlap-title" data-time-workbench>
+        <header class="records-lead">
+          <h2 id="overlap-title">What can the next step read?</h2>
+          <p>Five dated records. The eras overlap.</p>
+        </header>
+        <fieldset class="time-choices" hidden>
+          <legend>Choose a dated system</legend>
+          <div class="time-axis">
+            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN"><time datetime="1984">1984</time><b>MYCIN</b><span>Consultation</span></label>
+            <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span>Prompt</span></label>
+            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager" checked><time datetime="2023">2023</time><b>Voyager</b><span>GPT-4 agent</span></label>
+            <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><time datetime="2024">2024</time><b>ChatGPT</b><span>Cross-chat</span></label>
+            <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span>ChatGPT</span></label>
+          </div>
+        </fieldset>
+        <div class="time-panels">
+          <article class="time-panel" data-time-panel="mycin" aria-labelledby="workbench-mycin">
+            <header><p>Case record · Documented in 1984</p><h3 id="workbench-mycin">MYCIN</h3></header>
+            <figure class="time-specimen time-case">
+              <div><b>Patient Data Table</b><span>Starting conditions</span></div>
+              <div><b>HERSTORY List</b><span>Rules tried, outcomes and reasons</span></div>
+              <figcaption>The data table supports reevaluation and the trace supports explanation. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></figcaption>
+            </figure>
+            <div class="time-reading">
+              <dl class="time-route">
+                <div><dt>Record</dt><dd>Initial case conditions.</dd></div>
+                <div><dt>Where it sits</dt><dd>In a table of previous cases.</dd></div>
+                <div><dt>What reads it</dt><dd>A reevaluation of the case can start with the same conditions.</dd></div>
+              </dl>
+              <p class="time-action"><a href="#globe-rules-trace">See how cases were reevaluated</a></p>
+            </div>
+          </article>
+          <article class="time-panel" data-time-panel="gpt3" aria-labelledby="workbench-gpt3">
+            <header><p>Model paper · 28 May 2020</p><h3 id="workbench-gpt3">GPT-3</h3></header>
+            <figure class="time-specimen time-manuscript">
+              <dl>
+                <div><dt>Worked translation</dt><dd>sea otter =&gt; loutre de mer</dd></div>
+                <div><dt>Unfinished translation</dt><dd>cheese =&gt;</dd></div>
+              </dl>
+              <figcaption>Excerpt from the printed one-shot prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
+            </figure>
+            <div class="time-reading">
+              <dl class="time-route">
+                <div><dt>Record</dt><dd>A worked translation.</dd></div>
+                <div><dt>Where it sits</dt><dd>In the current text input.</dd></div>
+                <div><dt>What reads it</dt><dd>The model reads the example and query in a single call.</dd></div>
+              </dl>
+              <p class="time-shift">MYCIN can save case conditions for reevaluation. This example reaches GPT-3 inside a request.</p>
+              <p class="time-action"><a href="#globe-prompts-pattern">Put examples in the prompt</a></p>
+            </div>
+          </article>
+          <article class="time-panel" data-time-panel="voyager" aria-labelledby="workbench-voyager">
+            <header><p>Research agent · 25 May 2023</p><h3 id="workbench-voyager">GPT-4 in Voyager</h3></header>
+            <figure class="time-specimen time-skill">
+              <dl>
+                <div><dt>Searchable description</dt><dd>Combat Zombie</dd></div>
+                <div><dt>Payload</dt><dd>The executable program</dd></div>
+              </dl>
+              <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
+            </figure>
+            <div class="time-reading">
+              <dl class="time-route">
+                <div><dt>Record</dt><dd>A program saved after a task succeeds.</dd></div>
+                <div><dt>Where it sits</dt><dd>In a skill library indexed by description.</dd></div>
+                <div><dt>What reads it</dt><dd>A new task can retrieve related programs.</dd></div>
+              </dl>
+              <p class="time-shift">The GPT-3 example sits in one input. A Voyager program can return on a new task.</p>
+              <p class="time-action"><a href="#globe-skills-store">Trace a write and a retrieval</a></p>
+            </div>
+          </article>
+          <article class="time-panel" data-time-panel="chatgpt" aria-labelledby="workbench-chatgpt">
+            <header><p>Product test · 13 February 2024</p><h3 id="workbench-chatgpt">ChatGPT memory</h3></header>
+            <figure class="time-specimen time-setting">
+              <dl>
+                <div><dt>February 2024 · Limited test</dt><dd>Saved memories</dd><dd><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">Original test and controls</a></dd></div>
+                <div><dt>April 2025 · Plus and Pro rollout</dt><dd>Saved memories + <u class="evm">chat history</u></dd><dd><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">Dated update</a></dd></div>
+              </dl>
+              <figcaption>Records available to a later reply.</figcaption>
+            </figure>
+            <div class="time-reading">
+              <dl class="time-route">
+                <div><dt>Record</dt><dd>A detail from a conversation.</dd></div>
+                <div><dt>Where it sits</dt><dd>In saved memories, or in past chats from April 2025.</dd></div>
+                <div><dt>What reads it</dt><dd>A response in a later chat.</dd></div>
+              </dl>
+              <p class="time-shift">Voyager stores programs for new tasks. ChatGPT carries details between conversations.</p>
+              <p class="time-action"><a href="#globe-chats-saved-entry">Compare the releases and their controls</a></p>
+            </div>
+          </article>
+          <article class="time-panel" data-time-panel="dreaming" aria-labelledby="workbench-dreaming">
+            <header><p>Product rollout · June 2026</p><h3 id="workbench-dreaming">Dreaming V3</h3></header>
+            <figure class="time-specimen time-recall">
+              <div class="summary-slip"><span>ChatGPT</span><b>Memory summary</b><small>Make a correction</small></div>
+              <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>.</figcaption>
+            </figure>
+            <div class="time-reading">
+              <dl class="time-route">
+                <div><dt>Record</dt><dd>Information from many earlier chats.</dd></div>
+                <div><dt>Where it sits</dt><dd>In memory synthesized in the background.</dd></div>
+                <div><dt>What reads it</dt><dd>A later conversation. The user can inspect the summary.</dd></div>
+              </dl>
+              <p class="time-shift">The 2024 test offered individual saved details. The 2026 rollout adds a way to inspect and update information in a synthesized summary.</p>
+              <p class="time-action"><a href="#dreaming-summary-controls">Inspect the summary and correction controls</a></p>
+            </div>
+          </article>
+        </div>
+        <p class="time-status" role="status"></p>
+      </section>
+    <details class="cover-trees">
       <summary>Inspect the two paths</summary>
       <figure class="path-artifact" id="path-artifact">
         <div class="path-stage" role="img" aria-label="At 69c0b1a, skills/xlsx/recalc.py. At 4e6907a, skills/xlsx/scripts/recalc.py.">
@@ -2150,11 +2534,9 @@ table.decision-index{
         </figcaption>
       </figure>
     </details>
-  </div>
-  <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
-    <div class="globe-intro">
+      <details class="workbench-ranges" open>
+        <summary>See overlapping years</summary>
       <div class="overlap-rail">
-        <h2 id="overlap-title">Five examples from overlapping eras</h2>
         <p class="overlap-help">Bars show era ranges. Choose an example or jump to its evidence.</p>
         <div class="overlap-header" aria-hidden="true">
           <div class="overlap-scale">
@@ -2201,9 +2583,10 @@ table.decision-index{
           </li>
         </ol>
       </div>
+      </details>
       <p class="globe-method">
         <span class="globe-method-desktop">Scroll from one record to the next. At an era opening, the globe shows the two forms at their join. Select a fitted piece to revisit its era.</span>
-        <span class="globe-method-mobile">Choose an era on the rail, or open the globe as you read.</span>
+        <span class="globe-method-mobile">Open the globe as you read through the evidence.</span>
       </p>
     </div>
     <figure class="globe-stage" hidden>
@@ -3583,11 +3966,11 @@ table.decision-index{
       <h4 id="system-era5-title">What gets revised, and what gets loaded?</h4>
       <div class="system-paths">
         <section class="system-path">
-          <h5>ChatGPT with Dreaming V3</h5>
+          <h5 id="dreaming-summary-controls">ChatGPT with Dreaming V3</h5>
           <ol class="system-flow">
             <li><b>Chat history</b><span>Past conversations supply information for memory synthesis.</span></li>
             <li><b>Background synthesis</b><span>Dreaming combines details from multiple conversations.</span></li>
-            <li><b>Memory summary</b><span>Users can review the summary and correct information in it.</span></li>
+            <li><b>Memory summary</b><span>Users can review the summary and correct information in it. <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">OpenAI’s published summary shows the correction control</a>.</span></li>
           </ol>
           <p class="system-boundary">The <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">June 2026 OpenAI release</a> describes the first rollout to Plus and Pro users in the US.</p>
         </section>
@@ -5360,6 +5743,59 @@ function createMemoryGlobe(canvas, onUnavailable) {
   reducedMotion.addEventListener("change", schedule);
   measure();
   jumpToHash();
+})();
+(() => {
+  const bench = document.querySelector("[data-time-workbench]");
+  const choices = bench.querySelector(".time-choices");
+  const inputs = [...choices.querySelectorAll("input")];
+  const panels = [...bench.querySelectorAll("[data-time-panel]")];
+  const status = bench.querySelector(".time-status");
+  const directPanels = new Map(panels.map(panel => [
+    "#" + panel.querySelector("h3").id, panel
+  ]));
+
+  function showSystem(announce = false) {
+    const selected = inputs.find(input => input.checked).value;
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.timePanel !== selected;
+      if (!panel.hidden && announce) status.textContent = panel.querySelector("h3").textContent;
+    }
+    bench.dataset.selectedSystem = selected;
+  }
+
+  function restore() {
+    const direct = directPanels.get(location.hash);
+    const wasHidden = direct?.hidden;
+    const value = history.state?.workbenchSystem ?? direct?.dataset.timePanel;
+    const selected = inputs.find(input => input.value === value);
+    if (selected) selected.checked = true;
+    showSystem();
+    if (wasHidden && !direct.hidden) direct.scrollIntoView();
+  }
+
+  choices.addEventListener("change", () => {
+    showSystem(true);
+    history.replaceState({ ...history.state, workbenchSystem: bench.dataset.selectedSystem }, "");
+  });
+  choices.hidden = false;
+  restore();
+  bench.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target.closest(".time-specimen a[href^=https]")) {
+      const workbenchSourceY = { top: scrollY, width: innerWidth };
+      history.replaceState({ ...history.state, workbenchSourceY }, "");
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    restore();
+    const previous = history.state?.workbenchSourceY;
+    const navigation = performance.getEntriesByType("navigation")[0];
+    if (!event.persisted && navigation?.type === "back_forward"
+      && previous?.width === innerWidth && Number.isFinite(previous.top)) {
+      requestAnimationFrame(() => scrollTo(0, previous.top));
+    }
+  });
+  window.addEventListener("hashchange", restore);
 })();
 </script>
 </body>
