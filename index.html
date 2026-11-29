@@ -6558,6 +6558,16 @@ table.decision-index{
 
 </div>
 <script>
+function replaceReadingFragment(state, hash) {
+  try {
+    history.replaceState(state, "", hash);
+  } catch (error) {
+    if (!hash || location.protocol !== "file:" || error.name !== "SecurityError") throw error;
+    location.replace(hash);
+    history.replaceState(state, "");
+  }
+}
+
 (() => {
   "use strict";
 
@@ -6892,7 +6902,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     radio.addEventListener("change", () => {
       selectRecord(radio.value, true);
       const folio = folios.find(profile => profile.dataset.roomRecord === radio.value);
-      history.replaceState(history.state, "", "#" + folio.id);
+      replaceReadingFragment(history.state, "#" + folio.id);
     });
   }
   for (const input of mode.querySelectorAll("input")) {
@@ -8644,7 +8654,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const anchor = directPanels.has(location.hash)
       ? "#" + panels.find(panel => !panel.hidden).querySelector("h3").id
       : undefined;
-    history.replaceState({ ...history.state, workbenchSystem: selected }, "", anchor);
+    replaceReadingFragment({ ...history.state, workbenchSystem: selected }, anchor);
   });
   choices.hidden = false;
   restore();
