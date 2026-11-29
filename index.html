@@ -3807,6 +3807,20 @@ table.decision-index{
   font-size: 15px;
   line-height: 1.28;
 }
+/* On a wide opening, date choices sit at the base of the moving artifact. */
+@media(min-width:1100px){
+  #memory-globe .globe-stage > .time-choices{
+    width:min(100%,484px);
+    margin-block-start:-2px;justify-self:center;
+  }
+  #memory-globe .globe-stage:not([data-top-record]) > .time-choices{display:none}
+  #memory-globe .globe-stage[data-top-record] .globe-index{display:none}
+  #memory-globe .globe-stage[data-top-record] figcaption{margin-block-start:10px}
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel > header h3{
+    font-size:clamp(35px,3.2vw,46px)
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7535,6 +7549,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const canvas = stage.querySelector("canvas");
   const narrative = story.querySelector(".globe-steps");
   const bench = story.querySelector("[data-time-workbench]");
+  const choices = bench.querySelector(".time-choices");
+  const systemInputs = [...choices.querySelectorAll("input")];
+  const stageChooser = matchMedia("(min-width: 1100px)");
   const steps = [...story.querySelectorAll(".globe-step")];
   const details = steps.map(step => [...step.querySelectorAll(".globe-beat")]);
   const links = [...stage.querySelectorAll(".globe-index a")];
@@ -7545,10 +7562,20 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const stepRoutes = steps.map(step => step.querySelector(".globe-scope"));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
+  function placeChoices() {
+    const host = stageChooser.matches && !stage.hidden ? stage : bench;
+    if (choices.parentElement === host) return;
+    const focus = choices.contains(document.activeElement) ? document.activeElement : null;
+    if (host === stage) stage.insertBefore(choices, stage.querySelector("figcaption"));
+    else bench.querySelector(".records-lead").after(choices);
+    focus?.focus({preventScroll:true});
+  }
+
   function showStaticStory() {
     stage.hidden = true;
     delete story.dataset.globeReady;
     story.style.removeProperty("--globe-reading-line");
+    placeChoices();
   }
 
   const globe = createMemoryGlobe(canvas, showStaticStory);
@@ -7840,7 +7867,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (stage.hasAttribute("data-top-record")) {
         openingTurn = null;
         openingPose = null;
-        const top = [...bench.querySelectorAll(".time-choices input")].findIndex(input => input.value === stage.dataset.topRecord);
+        const top = systemInputs.findIndex(input => input.value === stage.dataset.topRecord);
         if (top >= 0) inscribe(top, retainedInscription(top));
         stage.removeAttribute("data-top-record");
         inscriptionKey = "";
@@ -7849,7 +7876,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       return false;
     }
 
-    const inputs = [...bench.querySelectorAll(".time-choices input")];
+    const inputs = systemInputs;
     const index = inputs.findIndex(input => input.checked);
     const panel = bench.querySelector(".time-panel:not([hidden])");
     const host = stacked.matches ? panel.querySelector(".time-globe-preview") : stage;
@@ -8027,13 +8054,21 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
     schedule();
   });
-  bench.addEventListener("change", event => {
+  choices.addEventListener("change", event => {
     if (!reducedMotion.matches && openingPose && event.target.matches('input[name="workbench-era"]')) {
       openingTurn = {from:openingPose, to:null};
     }
     schedule();
   });
-  bench.addEventListener("memory-boundaries-ready", schedule);
+  bench.addEventListener("change", schedule);
+  bench.addEventListener("memory-boundaries-ready", () => {
+    placeChoices();
+    schedule();
+  });
+  stageChooser.addEventListener("change", () => {
+    placeChoices();
+    schedule();
+  });
   const cover = story.parentElement.querySelector(".cover-spread");
   const updateCoverSize = () => story.style.setProperty("--cover-block-size", cover.offsetHeight + "px");
   new ResizeObserver(updateCoverSize).observe(cover);
