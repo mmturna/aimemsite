@@ -7109,6 +7109,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
       return;
     }
 
+    if (state === "storage") {
+      outline(82,30,236,66,8,.68);
+      outline(82,118,236,66,8,.68);
+      mark(rows[0],200,63,compact ? 52 : 41,210);
+      mark(rows[1],200,151,compact ? 52 : 41,210);
+      return;
+    }
+
     if (state === "history") {
       engravingInk.save();
       engravingInk.translate(22, 0);
@@ -7161,6 +7169,15 @@ function createMemoryGlobe(canvas, onUnavailable) {
     mark(rows[1],188,149,43,250,400);
   }
 
+  function printedReply(rows) {
+    engravingInk.textAlign = "center";
+    outline(84,23,232,61,7,.62);
+    mark(rows[0],200,54,compact ? 53 : 43,209);
+    arrow(200,91,200,125,compact ? 7 : 4);
+    outline(84,132,232,61,7,.62);
+    mark(rows[1],200,162,compact ? 53 : 42,209);
+  }
+
   function printedSkill(rows, retrieving) {
     engravingInk.textAlign = "center";
     if (retrieving) {
@@ -7211,6 +7228,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return;
       case "chat":
         printedChat(rows,current.state);
+        return;
+      case "reply":
+        printedReply(rows);
         return;
       case "paging":
         printedPaging(rows,current.arrived);
@@ -7947,17 +7967,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const readingInscriptions = Array(steps.length).fill(null);
   const chosenInscriptions = new Map();
   const openingFaces = {
-    "mycin:carry": {form:"ledger", rows:["Case table","Trace"], small:["Case","Trace"]},
+    "mycin:carry": {form:"ledger", rows:["Case inputs","Rule log"], small:["Inputs","Rule log"]},
     "mycin:where": {form:"ledger", rows:["Case table","History tree"], small:["Table","History"]},
     "mycin:read": {form:"ledger", rows:["Case reevaluation","Consultation explanation"], small:["Rerun","Explain"]},
     "gpt3:where": {form:"prompt", count:1, rows:["Current prompt","Worked example"], small:["Prompt","Example"]},
     "gpt3:read": {form:"prompt", count:1, rows:["GPT-3","One completion"], small:["GPT-3","This call"]},
     "voyager:where": {form:"index", rows:["Skill library","Description key"], small:["Library","Index"]},
     "voyager:read": {form:"skill", retrieving:true, rows:["Library search","Relevant programs"], small:["Search","Programs"]},
-    "chatgpt:where": {form:"chat", state:"history", rows:["Saved memories","Chat history"], small:["Saved","History"]},
+    "chatgpt:where": {form:"chat", state:"storage", rows:["Saved memories","Chat history"], small:["Saved","History"]},
     "chatgpt:read": {form:"chat", state:"history", rows:["Saved memories","Chat history"], small:["Saved","History"]},
     "dreaming:where": {form:"sheet", rows:["Background synthesis","Reviewable text"], small:["Synthesize","Summary"]},
-    "dreaming:read": {form:"sheet", rows:["Earlier camera setup","A later reply"], small:["Setup","Reply"]}
+    "dreaming:read": {form:"reply", rows:["Earlier camera","Later reply"], small:["Setup","Reply"]}
   };
 
   function retainedInscription(index) {
