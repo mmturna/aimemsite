@@ -7383,14 +7383,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     void main() {
-      float radius = min(size.x, size.y) * .407;
-      vec2 q = (gl_FragCoord.xy - vec2(size.x * .5, size.y * .535)) / radius;
-      float aa = 1.1 / radius;
       float stage = floor(progress);
-      float angle = -pi + (progress + .5) * sector + .11 + inspectionYaw;
-      float tilt = .185 + .032 * cos(progress * 1.7);
       float phase = fract(progress);
       float arrival = smoothstep(.12, .98, phase);
+      // Frame the arriving face with the installed ones. At rest the framing is unchanged.
+      float framing = (1.0 - arrival) * smoothstep(0.0, .15, phase);
+      float radius = min(size.x, size.y) * .407 * (1.0 - .04 * framing);
+      vec2 center = vec2(size.x * .5, size.y * .535) - radius * framing * vec2(.23, .1175);
+      vec2 q = (gl_FragCoord.xy - center) / radius;
+      float aa = 1.1 / radius;
+      float angle = -pi + (progress + .5) * sector + .11 + inspectionYaw;
+      float tilt = .185 + .032 * cos(progress * 1.7);
       vec3 offset = vec3(.46, .235, .36) * (1.0 - arrival);
       vec2 shade = (q - vec2(.08, -1.105)) / vec2(.68, .147);
       float reflection = exp(-dot(shade, shade) * 2.6) * .074;
@@ -7638,17 +7641,20 @@ function createMemoryGlobe(canvas, onUnavailable) {
         raster.height = h;
         image = pixels.createImageData(w, h);
       }
-      const radius = Math.min(w, h) * .407;
+      const stage = Math.floor(position);
+      const phase = position - stage;
+      const phaseVisible = stage < 4 && phase > .12;
+      const distance = 1 - ease(.12, .98, phase);
+      const framing = distance * ease(0, .15, phase);
+      const radius = Math.min(w, h) * .407 * (1 - .04 * framing);
+      const centerX = w * .5 - radius * framing * .23;
+      const centerY = h * .465 + radius * framing * .1175;
       const angle = -Math.PI + (position + .5) * sector + .11 + yaw;
       const tilt = .185 + .032 * Math.cos(position * 1.7);
       const ax = Math.cos(angle);
       const az = Math.sin(angle);
       const c = Math.cos(tilt);
       const s = Math.sin(tilt);
-      const stage = Math.floor(position);
-      const phase = position - stage;
-      const phaseVisible = stage < 4 && phase > .12;
-      const distance = 1 - ease(.12, .98, phase);
       const arrivalOpacity = ease(.12, .34, phase);
       const flyX = .46 * distance;
       const flyY = .235 * distance;
@@ -7660,9 +7666,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const data = image.data;
 
       for (let y = 0; y < h; y++) {
-        const sy = (h * .465 - y - .5) / radius;
+        const sy = (centerY - y - .5) / radius;
         for (let x = 0; x < w; x++) {
-          const sx = (x + .5 - w * .5) / radius;
+          const sx = (x + .5 - centerX) / radius;
           const d2 = sx * sx + sy * sy;
           const pixel = (y * w + x) * 4;
           let z = -2;
