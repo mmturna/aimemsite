@@ -5033,13 +5033,22 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
     selectEdition();
     choices.hidden = false;
-    choices.addEventListener("change", selectEdition);
+    choices.addEventListener("change", () => {
+      selectEdition();
+      const state = history.state;
+      const editionViews = { ...state?.editionViews, [hash]: reader.dataset.activeEdition };
+      history.replaceState({ ...state, editionViews }, "");
+    });
   }
 
   function restoreAddressedView() {
+    const saved = history.state?.editionViews ?? {};
+    for (const [hash, value] of Object.entries(saved)) readersByHash.get(hash)?.(value);
     const views = new URLSearchParams(location.search).getAll("view");
-    // Reject ambiguous parameters and apply a valid value only on its named beat.
-    if (views.length === 1) readersByHash.get(location.hash)?.(views[0]);
+    // A shared URL sets its reader until the visitor changes that view.
+    if (views.length === 1 && !Object.hasOwn(saved, location.hash)) {
+      readersByHash.get(location.hash)?.(views[0]);
+    }
   }
 
   restoreAddressedView();
