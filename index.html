@@ -7388,7 +7388,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float arrival = smoothstep(.12, .98, phase);
       // Frame the arriving face with the installed ones. At rest the framing is unchanged.
       float framing = (1.0 - arrival) * smoothstep(0.0, .15, phase);
-      float radius = min(size.x, size.y) * .407 * (1.0 - .04 * framing);
+      float span = min(size.x, size.y);
+      float squeeze = clamp(3.0 / span, .04, .10);
+      float radius = span * .407 * (1.0 - squeeze * framing);
       vec2 center = vec2(size.x * .5, size.y * .535) - radius * framing * vec2(.23, .1175);
       vec2 q = (gl_FragCoord.xy - center) / radius;
       float aa = 1.1 / radius;
@@ -7646,7 +7648,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const phaseVisible = stage < 4 && phase > .12;
       const distance = 1 - ease(.12, .98, phase);
       const framing = distance * ease(0, .15, phase);
-      const radius = Math.min(w, h) * .407 * (1 - .04 * framing);
+      const span = Math.min(w, h);
+      const squeeze = Math.max(.04, Math.min(.10, 3 / span));
+      const radius = span * .407 * (1 - squeeze * framing);
       const centerX = w * .5 - radius * framing * .23;
       const centerY = h * .465 + radius * framing * .1175;
       const angle = -Math.PI + (position + .5) * sector + .11 + yaw;
