@@ -8672,7 +8672,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const disclosure = document.getElementById(visit.disclosure);
     if (disclosure) disclosure.open = true;
     const restoreOffset = visit.width === innerWidth && Number.isFinite(visit.top);
-    const target = restoreOffset ? null : document.getElementById(visit.target);
+    const target = document.getElementById(visit.target);
     const isSource = pin => pin && pin.href === visit.href && pin.getClientRects().length;
     requestAnimationFrame(() => {
       if (restoreOffset) scrollTo(0, visit.top);
@@ -8680,6 +8680,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       requestAnimationFrame(() => {
         const index = restoreOffset ? visit.focus : visit.linkIndex ?? visit.focus;
         let pin = primaryLinks()[index];
+        // The sticky guide may still be updating for the restored scroll position.
         if (!isSource(pin) && target) {
           const record = target.closest(".time-panel") ?? target;
           pin = [...record.querySelectorAll("a[href]")].find(isSource);
