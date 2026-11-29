@@ -2765,12 +2765,12 @@ table.decision-index{
 .time-globe-preview{display:none}
 @media (width < 900px){
   #memory-globe[data-globe-ready] .time-panel{
-    grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+    grid-template-columns:min(36%,255px) minmax(0,1fr);
     grid-template-areas:"head head" "art specimen" "reading reading";
     gap:8px 7px;
   }
   #memory-globe[data-globe-ready] .time-globe-preview{
-    grid-area:art;display:grid;align-content:start;justify-items:center;width:100%;min-width:0;aspect-ratio:1;align-self:start;
+    grid-area:art;display:grid;align-content:start;justify-items:center;width:100%;min-width:0;align-self:start;
   }
   .time-globe-preview canvas{
     display:block;
@@ -3212,7 +3212,7 @@ table.decision-index{
     grid-template-areas:"head" "probe" "pin" "specimen" "reading";
   }
   #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
-    grid-template-columns:minmax(0,.71fr) minmax(0,1.29fr);
+    grid-template-columns:min(36%,255px) minmax(0,1fr);
     grid-template-areas:"head head" "probe probe" "pin pin" "art specimen" "reading reading";
     gap:7px 9px;
   }
@@ -3239,9 +3239,6 @@ table.decision-index{
   .boundary-readout{font-size:13px;line-height:17px}
 }
 @media(max-width:350px){
-  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
-    grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr);
-  }
   .boundary-options label{font-size:12px}
   .boundary-diagram b{font-size:15px}
 }
@@ -3601,11 +3598,6 @@ table.decision-index{
   #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{gap:3px 9px}
   .time-panel > header h3{font-size:clamp(30px,8.4vw,36px)}
 }
-@media(min-width:372px) and (max-width:599px){
-  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
-    grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
-  }
-}
 
 /* The first view of the artifact occupies the page beside the two fixed instructions. */
 @media (min-width:1100px){
@@ -3915,25 +3907,19 @@ table.decision-index{
 /* Enlarge the active opening globe in the phone reading column. */
 .opening-globe-toggle{display:none}
 @media(max-width:599px){
-  #memory-globe[data-globe-ready] .boundary-pins:has(>.opening-globe-toggle){column-gap:6px}
   #memory-globe[data-globe-ready] .opening-globe-toggle{
     display:inline-flex;align-items:center;justify-content:center;
-    min-height:36px;min-width:44px;padding:0;border:0;background:none;
-    color:var(--ink);font:inherit;font-size:13px;line-height:17px;white-space:pre;
+    min-height:44px;min-width:44px;padding:0 3px;border:0;background:none;
+    color:var(--ink);font:inherit;font-size:13px;line-height:17px;text-align:center;
     text-decoration:underline;text-underline-offset:4px;cursor:pointer;
   }
   .opening-globe-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-  #memory-globe[data-globe-ready] .boundary-pins:has(>.opening-globe-toggle) .time-action{text-align:right}
   #memory-globe[data-globe-ready] [data-opening-globe-expanded] .time-panel{
     grid-template-areas:"head head" "probe probe" "pin pin" "art art" "specimen specimen" "reading reading";
   }
   #memory-globe[data-globe-ready] [data-opening-globe-expanded] .time-globe-preview{
     width:min(100%,380px,max(240px,48svh));margin-inline:auto;
   }
-}
-@media(max-width:359px){
-  .opening-globe-toggle span{display:none}
-  #memory-globe[data-globe-ready] .opening-globe-toggle{font-size:12px}
 }
 
 
@@ -4099,10 +4085,18 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
 .boundary-diagram:is(.boundary-prompt,.boundary-chat):not([data-boundary-axis="read"]){
   grid-template-columns:minmax(0,1fr);
 }
+.boundary-case:not([data-boundary-axis="read"]){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
 .boundary-prompt-line > span{overflow-wrap:anywhere}
 @media(max-width:420px){
-  .boundary-diagram:is(.boundary-prompt,.boundary-chat){grid-template-columns:minmax(0,1fr)}
+  .boundary-diagram:is(.boundary-prompt,.boundary-chat),.boundary-case[data-boundary-axis="read"]{
+    grid-template-columns:minmax(0,1fr);
+  }
   .boundary-chat-read::before{display:none}
+}
+@media(max-width:359px){
+  .boundary-case:not([data-boundary-axis="read"]){grid-template-columns:minmax(0,1fr)}
 }
 .opening-delta > [hidden]{display:none}
 @media(max-width:390px){
@@ -4333,13 +4327,13 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       <li class="globe-step" id="globe-rules" data-globe-focus="Case and consultation records">
         <p class="globe-era-range">Through 2019</p>
         <h2>MYCIN</h2>
-        <p>MYCIN kept starting conditions so it could reevaluate a case. A separate trace recorded which rules it tried, their outcomes and why they succeeded or failed. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
+        <p>MYCIN kept starting conditions so it could reevaluate a case. A separate trace recorded which rules it used, their outcomes and the reasons for those outcomes. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
         <details class="globe-era-explanation" id="globe-rules-explanation">
           <summary>When the saved case is read again</summary>
           <p>The authors describe two triggers for reevaluation. New information can arrive about the case, or a change to the rule base can call for checking earlier cases. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
           <dl class="globe-scope">
             <div><dt>Record</dt><dd>Starting conditions</dd></div>
-            <div><dt>Where it sits</dt><dd>Patient Data Table</dd></div>
+            <div><dt>Where it sits</dt><dd>Case table</dd></div>
             <div><dt>When used</dt><dd>Case reevaluation</dd></div>
           </dl>
           <div class="globe-step-links">
@@ -4523,10 +4517,10 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
         <p class="globe-era-range">2020 to 2022</p>
         <h2>GPT-3</h2>
-        <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, examples and the item to answer went into the same prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
+        <p><a href="#globe-rules-trace">MYCIN could revisit a saved case.</a> In GPT-3’s one-shot example, a worked translation and the line to complete share one prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></p>
         <details class="globe-era-explanation" id="globe-prompts-explanation">
           <summary>What stays in one model call</summary>
-          <p>A worked translation and the unfinished translation appear in the same input. The prompt itself supplies that example. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
+          <p>The paper keeps the translation task fixed across prompts with zero, one or several worked examples. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
           <dl class="globe-scope">
             <div><dt>Record</dt><dd>Worked translation</dd></div>
             <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
@@ -4644,10 +4638,10 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
         <p class="globe-era-range">2023</p>
         <h2>GPT-4 in Voyager</h2>
-        <p>Voyager saves a program when GPT-4’s completion check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. A later task can retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
+        <p><a href="#globe-prompts-pattern">GPT-3 received its example in the current prompt.</a> Voyager saved a program when GPT-4’s completion check reported success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. A later task could retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
         <details class="globe-era-explanation" id="globe-skills-explanation">
           <summary>What can be reused on another task</summary>
-          <p>Voyager saves a program when its completion check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>. A separate library search can retrieve related programs for another task. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>.</p>
+          <p>The library indexes each program by its description. In the separate search example, a suggested plan and observations supply the query. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</p>
           <dl class="globe-scope">
             <div><dt>Record</dt><dd>Action program</dd></div>
             <div><dt>Where it sits</dt><dd>Skill library</dd></div>
@@ -4897,10 +4891,10 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
         <p class="globe-era-range">2023 to 2025</p>
         <h2>ChatGPT memory</h2>
-        <p><a href="#globe-skills-store">Voyager saved reusable code.</a> In the February 2024 ChatGPT test, a saved detail could inform a later chat. Users could view or delete the saved entry.</p>
+        <p><a href="#globe-skills-store">Voyager kept programs for later tasks.</a> In the February 2024 ChatGPT test, a saved detail could inform another chat. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February controls</a>. The April 2025 rollout added past chats as another source. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April update</a>.</p>
         <details class="globe-era-explanation" id="globe-chats-explanation">
           <summary>What can reach another conversation</summary>
-          <p>A saved detail can remain after its source chat is deleted. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>. The April 2025 rollout also lets a later reply draw on past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April 2025 update</a>.</p>
+          <p>Deleting the conversation that supplied a detail leaves the saved entry in place. The February 2024 announcement shows where to remove it. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>.</p>
           <dl class="globe-scope">
             <div><dt>Record</dt><dd>Saved detail</dd></div>
             <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
@@ -5050,10 +5044,10 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
         <p class="globe-era-range">2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
-        <p><a href="#globe-chats-saved-entry">The 2024 ChatGPT test carried individual saved details into a later chat.</a> Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
+        <p><a href="#globe-chats-history">The April 2025 update brought past chats into later replies.</a> By June 2026, Dreaming V3 let users review and correct a summary of memory synthesized in the background. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">June rollout</a>.</p>
         <details class="globe-era-explanation" id="globe-summaries-explanation">
           <summary>What the summary carries forward</summary>
-          <p>The June 2026 rollout describes synthesizing information from earlier conversations in the background. A user can review or correct the summary. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">OpenAI’s June 2026 rollout</a>.</p>
+          <p>The published example shows a time since the last update, a correction menu and a field for supplying a detail. <a href="#globe-summaries-controls">Inspect the original screen</a>.</p>
           <dl class="globe-scope">
             <div><dt>Record</dt><dd>Synthesized memory</dd></div>
             <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
@@ -7941,7 +7935,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const chosenInscriptions = new Map();
   const openingFaces = {
     "mycin:carry": {form:"ledger", rows:["Starting conditions","Consultation trace"], small:["Case","Trace"]},
-    "mycin:where": {form:"ledger", rows:["Patient Data Table","HERSTORY List"], small:["Table","History"]},
+    "mycin:where": {form:"ledger", rows:["Case table","History tree"], small:["Table","History"]},
     "mycin:read": {form:"ledger", rows:["Case reevaluation","Consultation explanation"], small:["Rerun","Explain"]},
     "gpt3:where": {form:"prompt", count:1, rows:["Current prompt","Worked example"], small:["Prompt","Example"]},
     "gpt3:read": {form:"prompt", count:1, rows:["GPT-3","One completion"], small:["GPT-3","This call"]},
@@ -8039,8 +8033,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
   openingToggle.type = "button";
   openingToggle.className = "opening-globe-toggle";
   openingToggle.setAttribute("aria-controls", "opening-globe-preview");
-  const openingWord = document.createElement("span");
-  openingWord.textContent = " globe";
   let openingScroll = null;
 
   function setOpeningGlobe(open, keepSight = false) {
@@ -8049,8 +8041,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const before = scrollY;
     bench.toggleAttribute("data-opening-globe-expanded", open);
     openingToggle.setAttribute("aria-expanded", String(open));
-    openingToggle.setAttribute("aria-label", open ? "Shrink globe" : "Enlarge globe");
-    openingToggle.replaceChildren(open ? "Shrink" : "Enlarge", openingWord);
+    openingToggle.textContent = open ? "Shrink globe" : "Enlarge globe";
     schedule();
     if (!keepSight || !host) return;
     history.replaceState({ ...history.state, openingGlobeExpanded: open }, "");
@@ -8304,16 +8295,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const index = inputs.findIndex(input => input.checked);
     const panel = bench.querySelector(".time-panel:not([hidden])");
     const host = stacked.matches ? panel.querySelector(".time-globe-preview") : stage;
-    if (stacked.matches && openingToggle.closest(".time-panel") !== panel) {
-      bench.querySelector("#opening-globe-preview")?.removeAttribute("id");
+    if (stacked.matches && openingToggle.parentElement !== host) {
+      const previous = bench.querySelector("#opening-globe-preview");
+      previous?.removeAttribute("id");
+      previous?.setAttribute("aria-hidden", "true");
       host.removeAttribute("aria-hidden");
       host.id = "opening-globe-preview";
-      const pins = panel.querySelector(".boundary-pins");
-      pins?.querySelector(".boundary-pin")?.after(openingToggle);
+      host.append(openingToggle);
     }
     if (sculpture.parentElement !== host) {
       if (host === stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
-      else host.append(sculpture);
+      else host.prepend(sculpture);
     }
     const title = panel.querySelector("h3").textContent;
     const source = panel.querySelector("[data-record-source]") ?? panel.querySelector(".time-specimen a");
@@ -8557,7 +8549,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   choices.addEventListener("change", () => {
     showSystem(true);
-    history.replaceState({ ...history.state, workbenchSystem: bench.dataset.selectedSystem }, "");
+    const address = new URL(location.href);
+    if (directPanels.has(address.hash)) {
+      address.hash = panels.find(panel => !panel.hidden).querySelector("h3").id;
+    }
+    history.replaceState({ ...history.state, workbenchSystem: bench.dataset.selectedSystem }, "", address);
   });
   choices.hidden = false;
   restore();
@@ -8826,6 +8822,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       panel.querySelector("header p").textContent = index
         ? "Product rollout · 10 April 2025"
         : "Product test · 13 February 2024";
+      const year = bench.querySelector('.time-axis input[value="chatgpt"]').labels[0].querySelector("time");
+      year.dateTime = later ? "2025" : "2024";
+      year.textContent = year.dateTime;
     }
     const chosen = ordered[index];
     if (chosen) {
