@@ -759,3 +759,48 @@ Selected HTML commit `c813255`, SHA-256 `4b0d9c0b67a7613e9dfdfe3fee6bf6d4de159bc
 | 18. Open questions | All three name the existing record and the additional observation. | Pending |
 | 19. Citation tracing | The 38 sources and 91 reciprocal citation routes remain accessible, including the folded abstract. | Pending |
 | 20. Edges | The commands sit on separate rows. The native shader movie retains the incoming pieces inside its frame. | Pending |
+
+## Pass 62. Opening, joins and stress checks
+
+Started from `2198066` (HTML SHA-256 `4b0d9c0b67a7613e9dfdfe3fee6bf6d4de159bc827e732a62f4853236cff4a54`) on `design/devin-cinematic`. Browser: Playwright Chromium 159.0.8154.6, headless, device scale factor 1 unless stated. Viewports: 1440 × 900, 390 × 844, 320 × 640, 844 × 390, plus 720 × 450 and 195 × 422 at scale factor 2 for 200 percent zoom. Pages are opened from a file URL; the managed preview relay was not used. Capture binaries are kept outside the branch.
+
+**Iteration 1, opening.** Issue: at 1440 × 900 the first screen cut the dated chooser in half (bottom 939 px), and "Scroll to assemble the globe" gave no reason for the globe. At 320 px the two instruction pins were right aligned, away from the command they label, and "UTC" wrapped alone. Change: the title is 4.6vw (66 px at 1440), the abstract and the Five eras block are 30 px closer together, and on desktop the method line moves under the globe as "Each era adds one piece: the record its system kept." The phone line reads "Scroll to assemble the globe, one piece per era." The pins start at the command's edge, and the date stays on one line. Capture: the chooser now ends at 883 px, inside the first desktop screen. The 390 and 320 px openings keep the chooser in view. Verdict: kept.
+
+**Iteration 2, joins.** Issue: on the phone the era label changed only when the next scene reached the compact header. Four stretches of 240 px showed the new era's record in the reading center under the old era's label. On desktop, scene rules ended 178 px short of the opening column. At 390 × 844 the selected revision showed a box with no inner padding after a click, and at 1440 the revision choices were centered inside 164 px boxes, away from the column edge. Change: on stacked layouts the era switches at 40 percent of the viewport height, capped at the viewport height minus 280 px so that the lead record stays in view on short screens. Desktop scenes span the full reading column. Revision choices start at the column edge, and the focus ring appears for keyboard focus only. Capture: no wrong-era stretches remain at any of the three viewports, in forward, fast or reverse scrolling. At the moment of switching, the lead record's top is at 69 to 86 percent of the phone viewport and 57 to 78 percent of the desktop viewport. Verdict: kept.
+
+**Iteration 3, stress.** Issue: at 200 percent zoom on a phone (195 CSS px) the page overflowed by 3 px. The chooser's last column, the demo and taxonomy headers and the chronology's 2026 tick extended past the edge. This was the same on the baseline. Change: below 240 px the quick links stack, the chooser wraps three plus two, the two tables become scroll boxes, and the middle chronology tick is hidden. Verdict: kept.
+
+**Final checks at `82d871e`** (HTML SHA-256 `36aa311eb38623a894633e2bd7e38b552a11d5ae684243c05829b5b96bbc8e33`):
+- 0 occurrences of the owner's name, Paper 2, CORVUS, post-training, or em and en dashes and their entities.
+- Document overflow is 0 px at every viewport, including both 200 percent zoom profiles. The only clipped text is the visually hidden chooser legend.
+- Direct jumps: 31 targets at four viewports, each measured on load, on reload and after Back. 0 covered headings, 0 closed disclosures, 0 half-finished reveals and 0 era label mismatches.
+- Citations: all 91 markers and 38 sources make the round trip in both directions, and no marker is covered by the stage.
+- 16 disclosures (holding the 18 folded records), the 15 opening views and the 40 edition and mode routes pass at 1440 × 900 and 390 × 844.
+- Focus partway through a reveal shows the record at rest.
+- With JavaScript off, all five scenes, the replay section and the 38 sources remain visible.
+- Reduced-motion captures settle at all five eras.
+
+Full page height is 15,024 px at 1440, from 15,100. At 390 it is unchanged at 19,828 px.
+
+| Screenshot criterion | Evidence in the final captures | Result |
+| --- | --- | --- |
+| 1. Opening | Definition, cutoff, both pinned commands and the full dated chooser are on the first 1440 × 900 screen. The phone shows the chooser at 727 to 785 px. | Pass |
+| 2. Alignment | Title, proof, abstract, chooser and the five scenes share the left edge and, on desktop, the right edge of the reading column. The pins align with their commands at 320 px. | Pass |
+| 3. Measure | Lead and beat paragraphs keep their 54ch desktop cap after the scenes widen. Phone prose reads in a single column. | Pass |
+| 4. Typeface | Arial and plain sans-serif only, unchanged. | Pass |
+| 5. Cover furniture | The globe is in the left column, with the pinned revisions and the source-linked era labels. | Pass |
+| 6. Contents | Quick links, the dated chooser and the globe index name their destinations. All 31 direct targets land uncovered. | Pass |
+| 7. Era boundaries | Each scene prints its range. The era label now changes when the scene reaches the reading line on every viewport. | Pass |
+| 8. Scholarly entries | Lead records keep their event labels and exact source links. No copy was changed. | Pass |
+| 9. Rhythm | Scenes keep their boundary spacing. The largest gap between visible text is 150 px on desktop and 103 px on the phone, and no sweep sample is blank. | Pass |
+| 10. Controlled comparison | Both replay states keep the fixed question and the policy order at both widths. | Pass |
+| 11. Retained bytes | The same frozen line appears in both states. The After state underlines only `scripts/`. | Pass |
+| 12. Output provenance | The editorial replay label and the execution boundary note are present in both states. | Pass |
+| 13. Taxonomy | Populated cells name a proposition and its exhibit locators. Empty cells read "No cited example." The phone stacks the three judgments. | Pass |
+| 14. Layer stack | The four rows carry literal content, with separate archived and current locators. | Pass |
+| 15. Exhibit provenance | Each witness prints its owner, artifact, revision and locator. | Pass |
+| 16. Annotation precision | Only the compared words are underlined: closed and open, and `scripts/`. | Pass |
+| 17. Grayscale | In the grayscale full pages, the judgments still read = Confirmed, × Contradicted and ? Unresolved, and the underlines remain visible. | Pass |
+| 18. Open questions | All three questions name their exhibit and the missing observation. | Pass |
+| 19. Citation tracing | 91 of 91 round trips, including citations in the folded abstract and in the hidden replay state. | Pass |
+| 20. Edges | 0 px overflow at every viewport, including 200 percent zoom. Incoming pieces stay inside the globe frame in the joins recording. | Pass |
