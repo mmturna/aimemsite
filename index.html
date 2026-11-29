@@ -7735,6 +7735,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let lastPosition = -1;
   let lastYaw = 0;
   let lastArtVersion = -1;
+  let lastLabelStrength = -1;
   if (!paint) {
     if (!useRaster()) return null;
   } else {
@@ -7765,14 +7766,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const width = Math.max(1, Math.round(cssWidth * dpr));
     const height = Math.max(1, Math.round(cssHeight * dpr));
     const nextPosition = Math.max(0, Math.min(4, Number(position) || 0));
-    if (canvas.width === width && canvas.height === height && nextPosition === lastPosition && yaw === lastYaw && artVersion === lastArtVersion) return;
+    const labelStrength = Math.min(1, .68 + Math.min(cssWidth, cssHeight) / 900);
+    if (canvas.width === width && canvas.height === height &&
+        nextPosition === lastPosition && yaw === lastYaw &&
+        artVersion === lastArtVersion && labelStrength === lastLabelStrength) return;
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
-    const labelStrength = Math.min(1, .68 + Math.min(cssWidth, cssHeight) / 900);
     paint(width, height, nextPosition, labelStrength, yaw);
     lastPosition = nextPosition;
     lastYaw = yaw;
     lastArtVersion = artVersion;
+    lastLabelStrength = labelStrength;
   }
 
   function pick(clientX, clientY) {
