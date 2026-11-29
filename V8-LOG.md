@@ -626,3 +626,19 @@ The phone gives more width to the literal record. The enlargement button sits un
 I compared narrow and wide projection settings at 148 and 460 px. A taller engraving reads more clearly with the original width. The GPT-3 bracket and the two wide ChatGPT-related forms move inside their joins. A linear fallback sampler gave little extra help at the compact size, so the change keeps the existing sampler. [Native artwork trials and clipping measurements](/workspace/scratch/v8-clarity/plate-study/uv-study/NOTES.md) · [Committed interaction profiles](/workspace/scratch/v8-clarity/pass-29-dom.json) · [Fallback pixel and contrast checks](/workspace/scratch/v8-clarity/pass-29-pixels.json)
 
 The managed preview relay timed out again after the environment became ready. These passes have exact-source DOM tests and standalone artwork renders. Current browser screenshots and screenshot scoring still need the managed preview.
+
+### Pass 30. Give the compact record its own source row
+
+The two opening source actions each keep a full-height target. At intermediate desktop widths they can use two rows. An enlarged phone globe uses the full navigation row. The smaller opening stacks the synthesis and later-reply labels. [Compact interaction checks](/workspace/scratch/v8-clarity/pass-30-dom.json)
+
+### Pass 31. Separate empty sockets from installed records
+
+The globe shows unfilled slots as fine outlines. A narrow edge highlight marks the installed piece in view. The shortest inscriptions keep the case, prompt, program, saved detail or summary recognizable. The camera proof passes its exact trigger identifier into the engraving. [Four material treatments](/workspace/scratch/v8-clarity/material-study/material-compact.png) · [Scoped proof and artwork poses](/workspace/scratch/v8-clarity/permalink-review/artwork/artwork.json)
+
+### Pass 32. Keep chat engravings inside the joins
+
+Three words or phrases in the saved and Temporary Chat states lost part of their weight at the edges. The revision narrows their text areas within the same form. Across 285 samples at three artwork sizes, no engraving loses more than one percent of its strong pixels at a join. [Edge measurements](/workspace/scratch/v8-clarity/engraving-audit/chat-fit.json)
+
+### Passes 33 and 34. Enlarge comparison controls and keep the years fixed
+
+The opening modes use 15 px type and primary actions use 14 px. The paired source links have 18.43 px of estimated space at the tightest 320 px width. ChatGPT's timeline label stays at 2024/25 while its selected record gives the exact February or April date. Its comparison disclosure now names the pair in view. All 15 opening views passed at six simulated widths, including the year rail, source and disclosure changes. [Font width audit](/workspace/scratch/v8-clarity/fit-audit/fit-da30d31-phone.json) · [Interaction results](/workspace/scratch/v8-clarity/pass-34-dom.json)
