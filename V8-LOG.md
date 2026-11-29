@@ -188,3 +188,18 @@ URL #cit-2-2 but left Before selected, so the marker did not exist. A hashchange
 now switches to the state that owns the fragment before scrolling. Checked: forward
 chain ends #cit-1-2 Before; Back twice gives #cit-2-2 After with the marker 56 px from
 the top; Forward twice gives #cit-1-2 Before.
+
+## Iteration 8: section against era
+
+The History heading and the Era 1 heading sat under identical 1 px ink rules at the same
+size, so the eras read as siblings of the major sections. Major sections now open on a
+2 px ink rule; eras and exhibits keep 1 px. The difference holds in grayscale.
+Harness: 0 broken, 0 one-way citations, 0 overflow, 0 clipped, 0 px shift. Height
+17,358 px desktop, 28,542 px phone.
+
+## Scorecard after iterations 6 to 8
+
+All 20 tests still pass. Changed evidence: 9 Rhythm (section and era breaks now differ
+by rule weight), 19 Citation tracing (target outline, grouped returns for [1] and [2],
+Back and Forward keep the right demo state), 20 Edges (running head checked at 1440,
+900, 390 and 320 px, no truncation).
