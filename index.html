@@ -3070,6 +3070,7 @@ table.decision-index{
 
 [data-boundary-workbench] .time-panel{
   grid-template-areas:"head probe" "reading pin" "reading specimen";
+  padding-block-end:6px;
 }
 #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
   grid-template-areas:"head" "probe" "pin" "specimen" "reading";
@@ -3761,7 +3762,7 @@ table.decision-index{
   font-size: 15px;
   line-height: 1.28;
 }
-/* On a wide opening, date choices sit at the base of the moving artifact. */
+/* The wide opening uses the date controls beside the record. */
 @media(min-width:1100px){
   #memory-globe .globe-stage[data-top-record] .globe-index{display:none}
   #memory-globe .globe-stage[data-top-record] figcaption{margin-block-start:10px}
@@ -4033,6 +4034,7 @@ table.decision-index{
   outline:2px solid var(--ink);outline-offset:2px;
 }
 .opening-explanation > .opening-delta{margin:0 0 8px}
+.opening-explanation:not([open]){margin-block:6px 3px}
 .globe-era-explanation > p{margin:0 0 10px;max-width:56ch;font-size:16px;line-height:24px}
 #memory-globe .globe-era-explanation > .globe-scope{display:grid;margin-block:10px 14px}
 
