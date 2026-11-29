@@ -3311,6 +3311,9 @@ table.decision-index{
   }
   .time-axis label{min-height:61px}
 }
+@media(max-width:371px){
+  .time-axis label:last-child{padding-inline-end:0}
+}
 
 @media(max-width:599px){
   [data-boundary-workbench] .records-lead p{display:none}
@@ -4082,10 +4085,13 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
   }
   .boundary-chat-read::before{display:none}
 }
-@media(max-width:359px){
-  .boundary-case:not([data-boundary-axis="read"]),.boundary-summary[data-boundary-axis="read"]{
+@media(max-width:371px){
+  .boundary-case:not([data-boundary-axis="read"]){
     grid-template-columns:minmax(0,1fr);
   }
+}
+@media(max-width:359px){
+  .boundary-summary[data-boundary-axis="read"]{grid-template-columns:minmax(0,1fr)}
 }
 .opening-delta > [hidden]{display:none}
 @media(max-width:390px){
@@ -4118,7 +4124,7 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       </div>
     </div>
     <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
-      <p>Anthropic skills repository · 4 February 2026 UTC</p>
+      <p>anthropics/skills · 4 February 2026 UTC</p>
       <h2 id="opening-proof-title">One instruction, two revisions</h2>
       <div class="cover-witnesses">
         <div class="cover-witness">
