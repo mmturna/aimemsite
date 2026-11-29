@@ -3520,6 +3520,7 @@ table.decision-index{
   line-height:16px;
   margin-block-end:4px;
 }
+.index-path small{display:block;font-size:12px;line-height:16px;color:var(--secondary);margin-top:3px}
 .index-path b{
   font-weight:400;
   display:block;
@@ -3860,7 +3861,7 @@ table.decision-index{
               <li>Experts inspect its effect in a chain</li>
             </ol>
             <dl class="rule-witness" aria-label="The default rule, paraphrased">
-              <div><dt>If</dt><dd>X remains unknown</dd></div>
+              <div><dt>If</dt><dd>Other relevant rules leave X unknown</dd></div>
               <div><dt>Then conclude</dt><dd>Apply the value specified by the rule</dd></div>
             </dl>
             <figcaption>The authors describe how experts helped build and inspect individual rules. X and Z are placeholders in the printed example of default reasoning. <a data-stage-source="MYCIN, p. 56" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></figcaption>
@@ -4104,7 +4105,7 @@ table.decision-index{
               <li><span>Text fetched from the corpus</span><b>Passage containing <u class="evm">pyramidion</u></b></li>
               <li><span>Answer shown in the figure</span><b><u class="evm">pyramidion</u></b></li>
             </ol>
-            <figcaption>The authors show a masked training example and the word supplied by the retrieved passage. <a data-stage-source="REALM, Fig. 1" href="https://arxiv.org/pdf/2002.08909v1#page=1">REALM v1, Figure 1</a> · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
+            <figcaption>The retrieved passage contains the word the encoder predicts in the shown training example. <a data-stage-source="REALM, Fig. 1" href="https://arxiv.org/pdf/2002.08909v1#page=1">REALM v1, Figure 1</a> · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
           </figure>
         </section>
         <section class="globe-beat decision-witness" id="globe-prompts-index-swap" data-globe-focus="RAG’s dated index swap" data-globe-title="RAG index swap">
@@ -4346,7 +4347,7 @@ table.decision-index{
         <section class="globe-beat related-specimen" id="globe-skills-reflexion" data-globe-focus="A note for another attempt" data-globe-title="Reflexion">
           <p class="decision-kicker">Related system · Reflexion v1, March 2023</p>
           <h3>Reflexion carries a note into the next attempt</h3>
-          <p>Voyager’s library stores reusable programs. Reflexion’s agent can carry written feedback from a failure into a later attempt. One published ALFWorld trace shows how the note affects where the agent goes.</p>
+          <p>Voyager’s library stores reusable programs. Reflexion’s agent can carry written feedback from a failure into a later attempt. One published ALFWorld trace pairs a reflection with the first action in the retry.</p>
           <figure class="globe-proof">
             <ol class="record-sequence">
               <li><span>First attempt</span><b>The trace ends in failure.</b></li>
@@ -4546,7 +4547,7 @@ table.decision-index{
                 </dl>
               </section>
             </div>
-            <figcaption>Times are shown as minutes:seconds. The underline marks the message value that matches the reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">LongMemEval proceedings, Figure 2</a>.</figcaption>
+            <figcaption>Times are shown as minutes:seconds. The underline marks the message value that matches the reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">The paper’s example of item construction, Figure 2</a>.</figcaption>
           </figure>
           <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each selection shows one item from the benchmark.</p>
         </section>
@@ -4578,10 +4579,10 @@ table.decision-index{
                 <h4>Auto memory at startup</h4>
                 <ol class="index-path">
                   <li><span>Memory folder</span><b>MEMORY.md</b></li>
-                  <li class="index-boundary"><span>Part loaded into context</span><b>First 200 lines or 25 KB</b></li>
+                  <li class="index-boundary"><span>Part loaded into context</span><b>First 200 lines or 25 KB</b><small>Whichever limit comes first</small></li>
                   <li><span>Current session</span><b>The header serves as an index</b></li>
                 </ol>
-                <p>The index can direct Claude to other notes. The dated report describes a bounded header as the material loaded for a new session.</p>
+                <p>The header directs Claude to other notes. <a data-stage-source="Anthropic, index" data-stage-for="startup" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s 6 November 2026 report, memory hierarchy</a>.</p>
               </section>
               <section class="edition-reading index-reading" data-edition="note">
                 <h4>Find a note during the session</h4>
@@ -4590,10 +4591,10 @@ table.decision-index{
                   <li class="index-boundary"><span>Referenced record</span><b>A topic note from the memory folder</b></li>
                   <li><span>When read</span><b>As needed during the session</b></li>
                 </ol>
-                <p>Anthropic describes topic files in the memory folder that Claude can read as needed.</p>
+                <p>Claude uses its ordinary file tools to read the topic file. <a data-stage-source="Claude Code docs" data-stage-for="note" href="https://code.claude.com/docs/en/memory#how-it-works">Claude Code documentation, How it works</a>.</p>
               </section>
             </div>
-            <figcaption>Two reads in Anthropic’s account of Claude Code auto memory. <a data-stage-source="Anthropic, index" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s 6 November 2026 report, memory hierarchy</a>.</figcaption>
+            <figcaption>The <a href="https://code.claude.com/docs/en/memory#how-it-works">official docs</a> specify which startup limit applies and when topic files enter context.</figcaption>
           </figure>
         </section>
         <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
