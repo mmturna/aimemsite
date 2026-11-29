@@ -4152,11 +4152,10 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
       <div class="cover-conclusion">
         <div>
           <p><strong>= Confirmed</strong> · The argument stays <b>output.xlsx</b>.</p>
-          <p><strong>× Contradicted</strong> · The old path is absent in the revised tree.</p>
+          <p><strong>× Contradicted</strong> · The old path is absent in the <a href="#path-artifact">revised tree</a>.</p>
         </div>
         <nav aria-label="Continue from the opening proof">
           <a href="#demo">Run the replay</a>
-          <a href="#path-artifact">File change</a>
         </nav>
       </div>
     </section>
@@ -7048,11 +7047,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   const defaultPlates = [
-    {form:"ledger", rows:["Starting conditions","Consultation trace"], small:["Case","Trace"]},
-    {form:"prompt", count:1, rows:["Worked example","Unfinished translation"], small:["Example","=>"]},
-    {form:"skill", rows:["combatZombie(bot)","Skill library"], small:["Program","Library"]},
-    {form:"chat", state:"saved", rows:["Saved memory","A later reply"], small:["Saved","Reply"]},
-    {form:"sheet", rows:["Reviewable summary","Inspect or update"], small:["Memory","Summary"]}
+    {form:"ledger", rows:["Case table","Trace"], small:["Case","Trace"]},
+    {form:"prompt", count:1, rows:["Example","=>"], small:["Example","=>"]},
+    {form:"skill", rows:["combatZombie","Library"], small:["Program","Library"]},
+    {form:"chat", state:"saved", rows:["Saved entry","Later reply"], small:["Saved","Reply"]},
+    {form:"sheet", rows:["Summary","Review or edit"], small:["Memory","Summary"]}
   ];
   function textPlate(rows) {
     const spacing = rows.length > 2 ? 45 : 76;
@@ -7350,14 +7349,15 @@ function createMemoryGlobe(canvas, onUnavailable) {
       vec3 shaded = alloy * (.45 + .76 * diffuse) * mix(.84, 1.14, focus)
         + .28 * rimLight + .13 * grazing + .089 * highlight;
       shaded = mix(shaded,vec3(.96),labelMask(info) * mix(.70, .93, focus));
-      shaded += edge * (.12 + .16 * diffuse + .09 * focus);
+      float activeEdge = 1.0 - smoothstep(.006 + aa, .017 + aa, info.y);
+      shaded += edge * (.12 + .16 * diffuse + .09 * focus) + .28 * focus * activeEdge;
       return mix(shaded,vec3(.111),seam * .84);
     }
 
     vec4 ghost(vec3 n, vec4 info, float aa) {
       float seamLine = 1.0 - smoothstep(.002, .006 + aa, info.y);
-      float rim = .31 * pow(1.0 - n.z, 4.0);
-      return color(vec3(.73), .035 + .23 * seamLine + rim);
+      float rim = .25 * pow(1.0 - n.z, 8.0);
+      return color(vec3(.73), .23 * seamLine + rim);
     }
 
     void main() {
@@ -7529,8 +7529,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const focus = Math.max(0, 1 - Math.abs(piece - position));
       const bevel = Math.max(0, 1 - edgeDistance / .028);
       const alloy = 107 + .32 * (materials[piece] - 107);
-      const base = alloy * light * (.84 + .30 * focus) + bevel * (28 + 19 * focus);
-      const seam = .84 * (1 - ease(.004, .008 + 1.1 / radius, edgeDistance));
+      const aa = 1.1 / radius;
+      const activeEdge = 1 - ease(.006 + aa, .017 + aa, edgeDistance);
+      const base = alloy * light * (.84 + .30 * focus) + bevel * (28 + 19 * focus) + 71 * focus * activeEdge;
+      const seam = .84 * (1 - ease(.004, .008 + aa, edgeDistance));
       const surface = base + (28 - base) * seam;
       const offset = surfaceLon + Math.PI - (piece + .5) * sector;
       const angle = Math.abs(offset) <= Math.PI ? offset : offset - Math.sign(offset) * Math.PI * 2;
@@ -7613,7 +7615,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
               data[pixel] = 194;
               data[pixel + 1] = 194;
               data[pixel + 2] = 194;
-              data[pixel + 3] = Math.round(9 + 59 * line + 79 * Math.pow(1 - nz, 4));
+              data[pixel + 3] = Math.round(59 * line + 64 * Math.pow(1 - nz, 8));
             }
           }
 
@@ -7948,7 +7950,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const readingInscriptions = Array(steps.length).fill(null);
   const chosenInscriptions = new Map();
   const openingFaces = {
-    "mycin:carry": {form:"ledger", rows:["Starting conditions","Consultation trace"], small:["Case","Trace"]},
+    "mycin:carry": {form:"ledger", rows:["Case table","Trace"], small:["Case","Trace"]},
     "mycin:where": {form:"ledger", rows:["Case table","History tree"], small:["Table","History"]},
     "mycin:read": {form:"ledger", rows:["Case reevaluation","Consultation explanation"], small:["Rerun","Explain"]},
     "gpt3:where": {form:"prompt", count:1, rows:["Current prompt","Worked example"], small:["Prompt","Example"]},
@@ -8204,7 +8206,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, ...shapes[choice]};
       }
       case "globe-skills-store": {
-        if (choice !== "retrieve") return {key, form:"skill", rows:["combatZombie(bot)", "Skill library"], small:["Program", "Library"]};
+        if (choice !== "retrieve") return {key, form:"skill", rows:["combatZombie", "Library"], small:["Program", "Library"]};
         const view = edition.querySelector('[data-edition="retrieve"]');
         const count = view.querySelectorAll('.skill-return li').length;
         return {key, form:"skill", retrieving:true, rows:["Library search", count + " programs"], small:["Search", String(count)]};
@@ -8232,10 +8234,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
         };
         return {key, form:"sheet", ...readout[choice]};
       }
-      case "globe-summaries-reply":
-        return choice === "setup"
-          ? {key, form:"sheet", rows:["Known camera", "Named trigger"], small:["Camera", "Trigger"]}
-          : {key, form:"sheet", rows:["Camera types", "Equipment checklist"], small:["Types", "Checklist"]};
+      case "globe-summaries-reply": {
+        if (choice !== "setup") return {key, form:"sheet", rows:["Camera types", "Equipment checklist"], small:["Types", "Checklist"]};
+        const trigger = edition.querySelector('[data-edition="setup"] .globe-literal > div:last-child dd').textContent.trim();
+        return {key, form:"sheet", rows:["Earlier setup", trigger], small:["Setup", "Trigger"]};
+      }
       case "globe-summaries-updated-record": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .benchmark-pair u").textContent;
         const minutes = /^(\d+) minutes and (\d+) seconds$/.exec(answer);
