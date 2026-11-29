@@ -208,7 +208,7 @@ header.site-header{padding-top:40px}
 .timeline-lenses .lens-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:5px 0 12px;border:1px solid var(--rule)}
 .timeline-lens-choice{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;padding:5px 7px;cursor:pointer;font-size:14px;line-height:18px}
 .timeline-lens-choice + .timeline-lens-choice{border-inline-start:1px solid var(--rule)}
-.timeline-lens-choice:has(:checked){box-shadow:inset 0 -3px var(--ink);font-weight:700;background:#F5F5F5}
+.timeline-lens-choice:has(:checked){box-shadow:inset 0 -3px var(--ink);font-weight:700;background:var(--proof-paper)}
 .timeline-shift{margin:0 0 12px;font-size:18px;line-height:24px}
 .chronology-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 .chronology-case{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--rule);padding-top:8px}
@@ -368,7 +368,7 @@ header.site-header{padding-top:40px}
 .era-source-reader-body{padding:6px 0 16px}
 .era-source-reader-body p{margin:0}
 .era-source-reader figure{margin:12px 0 0}
-.era-source-reader blockquote,.era-source-reader output.ev{display:block;margin:0;padding:10px 12px;border-inline-start:2px solid var(--rule);font-size:16px;line-height:24px;background:#F5F5F5}
+.era-source-reader blockquote,.era-source-reader output.ev{display:block;margin:0;padding:10px 12px;border-inline-start:2px solid var(--rule);font-size:16px;line-height:24px;background:var(--proof-paper)}
 .era-source-reader input[type="range"]{display:block;width:100%;max-width:350px;margin:6px 0;min-height:44px;accent-color:var(--ink)}
 .cabinet-endpoints{display:flex;justify-content:space-between;gap:12px;max-width:350px;font-size:14px;line-height:20px}
 .active-turn{font-size:14px;line-height:20px;color:var(--secondary);margin-bottom:6px}
@@ -472,7 +472,7 @@ header.site-header{padding-top:40px}
   margin: 0 0 14px;
   padding: 12px 10px;
   border: 1px solid var(--rule);
-  background: #F5F5F5;
+  background: var(--proof-paper);
 }
 .system-split p,.system-split li {
   position: relative;
@@ -540,7 +540,7 @@ header.site-header{padding-top:40px}
   position: relative;
   padding: 8px 10px;
   border: 1px solid var(--rule);
-  background: #F5F5F5;
+  background: var(--proof-paper);
   font-size: 16px;
   line-height: 22px;
 }
@@ -588,7 +588,7 @@ header.site-header{padding-top:40px}
   gap: 8px 16px;
   margin-top: 8px;
   padding: 10px 12px;
-  background: #F5F5F5;
+  background: var(--proof-paper);
   border-inline-start: 2px solid var(--ink);
 }
 .system-artifact p {
@@ -828,7 +828,7 @@ header.site-header{padding-top:17px}
 .prompt-manuscript > div:first-child,.prompt-manuscript > div:last-child{padding-block:9px}
 .prompt-manuscript > div:first-child{border-bottom:1px solid var(--rule)}
 .prompt-manuscript:has(> [data-edition]:not([hidden])) > div:last-child{border-top:1px solid var(--rule)}
-.prompt-manuscript > div[data-edition]{background:#F4F4F4}
+.prompt-manuscript > div[data-edition]{background:var(--proof-paper)}
 .prompt-manuscript > div:nth-child(2){padding-top:7px}
 .prompt-manuscript > [data-edition]:not(:has(~ [data-edition]:not([hidden]))){padding-bottom:7px}
 .prompt-manuscript u{justify-self:start;text-underline-offset:3px}
@@ -2013,7 +2013,7 @@ table.decision-index{
   vertical-align:middle;
 }
 .decision-index-match{
-  background:#F1F1F1;
+  background:var(--lifted-proof);
 }
 .decision-index meter{
   appearance:none;
@@ -2239,7 +2239,7 @@ table.decision-index{
   margin:0;
   padding:clamp(11px,2vw,24px) clamp(14px,2.6vw,38px);
   border-inline-start:2px solid var(--ink);
-  background:#FFFFFF;
+  background:var(--proof-paper);
   border-radius:0 10px 10px 0;
 }
 .time-specimen figcaption{
@@ -2346,7 +2346,7 @@ table.decision-index{
   font:inherit;text-align:left;cursor:pointer;
 }
 .mycin-console button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.mycin-console button:hover{background:#eee}
+.mycin-console button:hover{background:var(--lifted-proof)}
 .mycin-console .mycin-start{display:inline-flex;align-items:center;gap:14px;font-weight:700}
 .mycin-start span{font-size:17px}
 .mycin-console [hidden]{display:none}
@@ -2449,7 +2449,7 @@ table.decision-index{
 .prompt-workspace .prompt-manuscript > div::before{content:none}
 .prompt-workspace .prompt-manuscript .prompt-input-target{
   padding-block:6px;
-  background:#F4F4F4;
+  background:var(--proof-paper);
 }
 .prompt-workspace .prompt-part{
   color:var(--secondary);
@@ -2488,15 +2488,15 @@ table.decision-index{
 .skill-operation-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:9px}
 .skill-operation-head b{font-size:15px;line-height:20px}
 .skill-operation-head span{font-size:13px;line-height:18px;color:var(--secondary)}
-.skill-envelope{padding:9px 12px 0;background:#f3f3f3;border-radius:2px 2px 9px 9px;border:1px solid #ccc;border-bottom:3px solid #c2c2c2}
+.skill-envelope{padding:9px 12px 0;background:var(--proof-paper);border-radius:2px 2px 9px 9px;border:1px solid #ccc;border-bottom:3px solid #c2c2c2}
 .skill-envelope dl{margin:0}
 .skill-envelope dl>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #c9c9c9}
-.skill-envelope dl>div:last-child{border-bottom:0;background:white;margin:4px -5px 0;padding:7px 5px}
+.skill-envelope dl>div:last-child{border-bottom:0;background:var(--lifted-proof);margin:4px -5px 0;padding:7px 5px}
 .skill-envelope dt,.skill-request dt{font-size:12px;line-height:18px;color:var(--secondary)}
 .skill-envelope dd,.skill-request dd{margin:0;overflow-wrap:anywhere;font-size:15px;line-height:20px}
 .skill-request{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 8px;margin:0;padding:8px 0;border-block:1px solid var(--rule)}
 .skill-copy-path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:0;margin:10px 0;list-style:none}
-.skill-copy-path li{padding:6px 9px;border-top:1px solid var(--rule);font-size:13px;line-height:18px;text-align:center;background:#f6f6f6;overflow-wrap:anywhere}
+.skill-copy-path li{padding:6px 9px;border-top:1px solid var(--rule);font-size:13px;line-height:18px;text-align:center;background:var(--proof-paper);overflow-wrap:anywhere}
 .skill-copy-path li:last-child{grid-column:1/-1;border-top:1px solid var(--ink)}
 .skill-copy-path li span{font-size:12px;display:block;color:var(--secondary)}
 .skill-return{border-block:1px solid var(--rule);padding:6px 0}
@@ -2633,8 +2633,8 @@ table.decision-index{
 
 @media (min-width:900px){
   .globe-story[data-globe-ready]{
-    grid-template-columns:minmax(0, .98fr) minmax(0, 1.02fr);
-    grid-template-areas:"intro stage" "steps stage";
+    grid-template-columns:minmax(0,.48fr) minmax(0,.52fr);
+    grid-template-areas:"stage intro" "stage steps";
   }
   .globe-story[data-globe-ready] .time-panel{
     grid-template-columns:minmax(0,1fr);
@@ -2872,7 +2872,7 @@ table.decision-index{
 }
 #evidence-room .room-tree-tier{
   display:inline-block;padding:0 3px 1px;margin-inline-end:1px;
-  background:#fff;border-radius:2px 7px 3px 4px;
+  background:var(--lifted-proof);border-radius:2px 7px 3px 4px;
   box-shadow:0 3px 0 -1px #b2b2b2,0 7px 8px -4px #40404099;
   color:var(--ink);vertical-align:baseline;
   transform:translateY(-2px);text-underline-offset:.15em;
@@ -3009,7 +3009,7 @@ table.decision-index{
   display:inline-block;
   padding:0 .09em 1px;
   border-start-end-radius:5px;
-  background:#fff;
+  background:var(--lifted-proof);
   box-shadow:0 3px 0 -1px #b4b4b4,0 8px 9px -6px #20202095;
   transform:translateY(-3px);
 }
@@ -3129,7 +3129,7 @@ table.decision-index{
   min-width:0;padding:7px 9px 7px;
   border-block-start:1px solid #bebebe;
   border-inline-start:1px solid #c1c1c1;
-  background:#f3f3f3;
+  background:var(--proof-paper);
   border-radius:0 16px 31% 5px / 0 11px 16% 5px;
 }
 .boundary-case-record b{margin:2px 0 0}
@@ -3153,7 +3153,7 @@ table.decision-index{
   min-width:0;border-inline-start:2px solid #7c7c7c;
   padding:7px 0 4px 10px;
   border-start-start-radius:12px;border-end-start-radius:12px;
-  background:#f5f5f5;
+  background:var(--proof-paper);
 }
 .boundary-window>small{margin-bottom:5px}
 .boundary-prompt-line{
@@ -3176,7 +3176,7 @@ table.decision-index{
 }
 .boundary-operation h4 span{font-weight:400;color:var(--secondary)}
 .boundary-operation .boundary-sample{
-  padding:7px 9px 9px;background:#f3f3f3;
+  padding:7px 9px 9px;background:var(--proof-paper);
   border-block-start:1px solid #999;border-radius:0 14px 20% 3px / 0 10px 11% 3px;
 }
 .boundary-operation .boundary-sample b{margin:2px 0 4px}
@@ -3209,12 +3209,12 @@ table.decision-index{
 }
 .boundary-summary-in{
   width:90%;margin-inline-end:9%;padding:5px 8px 11px;
-  background:#f2f2f2;
+  background:var(--proof-paper);
   border-block-start:1px solid #a0a0a0;border-start-end-radius:15px;
 }
 .boundary-summary-face{
   margin:-10px 2px 0 13px;padding:9px 7px 10px 10px;
-  background:#fff;
+  background:var(--lifted-proof);
   border:1px solid #aaa;border-radius:3px 9px 14px 3px;
   box-shadow:0 8px 11px -10px #21212195;
 }
@@ -3628,11 +3628,6 @@ table.decision-index{
 
 /* The first view of the artifact occupies the page beside the two fixed instructions. */
 @media (min-width:1100px){
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread{
-    width:calc((100% - clamp(32px,4vw,60px)) * .49);
-    grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"head" "proof";
-  }
   .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-head{
     padding-block:23px 19px;
   }
@@ -3658,13 +3653,9 @@ table.decision-index{
     margin-block-start:6px;
   }
   .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion nav a{min-height:34px}
-  #memory-globe[data-globe-ready] .globe-stage{
-    margin-block-start:calc(25px - var(--cover-block-size, 0px));
-  }
   #memory-globe[data-globe-ready] .globe-stage[data-top-record]{
     padding-top:12px;
   }
-  .globe-stage[data-top-record] canvas{width:min(100%,64svh,555px)}
   .globe-stage[data-top-record] .globe-stage-top{padding-top:0}
   .globe-stage[data-top-record] .globe-focus a{font-size:15px}
 }
@@ -3702,7 +3693,7 @@ table.decision-index{
 .summary-source h4{font-size:18px;line-height:23px;margin:0 0 14px}
 .summary-source-receipt{display:grid;justify-items:start;align-content:center;min-block-size:79px;gap:6px}
 .summary-source-receipt img{
-  display:block;max-width:100%;height:auto;background:#f2f2f2;
+  display:block;max-width:100%;height:auto;background:var(--proof-paper);
   border-start-end-radius:7px;border-end-end-radius:9px;
 }
 .summary-source-menu img:first-child{width:min(100%,145px)}
@@ -3810,12 +3801,8 @@ table.decision-index{
 .opening-delta dt{font-size:12px;line-height:16px;font-weight:700;color:var(--secondary)}
 .opening-delta dd{margin-top:3px;font-size:14px;line-height:19px;max-width:32ch}
 .opening-delta a{text-underline-offset:3px}
-.stage-change{display:none}
 @media(min-width:1100px){
-  #memory-globe[data-globe-ready] .time-reading .opening-delta{display:none}
-  .globe-stage[data-top-record] .stage-change{display:block}
   .globe-stage[data-top-record] .globe-focus{display:none}
-  .stage-change .opening-delta{margin:0;padding:0;border:0;gap:19px}
 }
 
 #memory-globe .records-lead{
@@ -3998,6 +3985,119 @@ table.decision-index{
   .cover-spread .cover-proof > h2{margin-block-start:0}
 }
 
+
+:root{
+  color-scheme:dark;
+  --paper:#262626;
+  --ink:#F3F3F3;
+  --secondary:#CCCCCC;
+  --rule:#737373;
+  --accent:#F2A990;
+  --proof-paper:#2E2E2E;
+  --lifted-proof:#383838;
+  --proof-edge:#A0A0A0;
+}
+body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
+::selection{background:#DEDEDE;color:#000}
+
+.boundary-diagram .boundary-current{
+  box-shadow:0 0 0 1px var(--proof-edge) inset;
+}
+.boundary-diagram :is(b,span,small).boundary-current{
+  box-shadow:none;text-decoration:underline;
+  text-decoration-color:var(--proof-edge);text-underline-offset:3px;
+}
+.boundary-case-record{
+  border-block-start-color:var(--proof-edge);
+  border-inline-start-color:var(--rule);
+}
+.boundary-operation .boundary-sample{border-block-start-color:var(--proof-edge)}
+.boundary-search{border-color:var(--rule)}
+.boundary-summary-face{
+  background:var(--lifted-proof);border-color:var(--rule);
+  box-shadow:0 3px 0 -1px #000;
+}
+
+#evidence-room .room-tree-root{color:var(--secondary)}
+#evidence-room .room-object-tree .room-tree-leg::before{
+  border-inline-start-color:var(--proof-edge);
+  border-block-end-color:var(--proof-edge);
+}
+#evidence-room .room-object-tree .room-full{border-color:var(--rule)}
+#evidence-room .room-object-observation::before,
+#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::before,
+#evidence-room .room-object-plan::before,
+#evidence-room .room-object-clock::before{
+  border-inline-start-color:var(--proof-edge);
+  border-block-end-color:var(--proof-edge);
+}
+#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::before,
+#evidence-room .room-witness + .room-witness .room-object-clock::before{
+  border-inline-start-color:var(--ink);
+  border-block-end-color:var(--ink);
+}
+
+.skill-envelope{
+  border-color:var(--rule);
+  border-block-end-color:var(--proof-edge);
+}
+.skill-envelope dl > div{border-block-end-color:var(--rule)}
+.skill-envelope dl > div:last-child{background:var(--lifted-proof)}
+#timeline .memory-circuit a:focus-visible{outline-color:var(--ink)}
+/* Set the globe beside the explanatory text in the wide reading layout. */
+@media(min-width:900px){
+  .opening:has(#memory-globe[data-globe-ready]){
+    --opening-width:calc(100vw - clamp(48px,6vw,112px));
+    width:var(--opening-width);
+    margin-inline:calc((100% - var(--opening-width)) / 2);
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread{
+    width:calc((100% - clamp(32px,4vw,60px)) * .52);
+    margin-inline-start:auto;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "proof";
+  }
+  #memory-globe[data-globe-ready] .globe-stage{
+    margin-block-start:calc(25px - var(--cover-block-size, 0px));
+  }
+  #memory-globe[data-globe-ready] .globe-stage > .time-choices{
+    width:min(100%,540px);
+    margin-inline:auto;
+  }
+  #memory-globe .globe-stage:not([data-top-record]) > .time-choices{display:none}
+  #memory-globe .globe-stage[data-top-record] .globe-scope{display:none}
+  #memory-globe .globe-stage > .globe-stage-top,
+  #memory-globe .globe-stage > figcaption{width:min(100%,540px)}
+  .globe-stage .globe-scope{display:none}
+  .globe-stage figcaption .globe-focus{padding-block:6px 9px}
+}
+@media(min-width:1100px){
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-title h1{
+    font-size:clamp(50px,5.5vw,84px);
+  }
+  .globe-stage[data-top-record] canvas{width:min(100%,68svh,640px)}
+}
+.globe-piece-count{
+  margin:0 0 4px;padding-block:7px 4px;
+  border-block-start:1px solid var(--rule);color:var(--secondary);
+  font-size:13px;line-height:18px;
+}
+.globe-index a[data-piece-assembled]{color:var(--ink)}
+.globe-index a[data-piece-assembled]:not([aria-current]){font-weight:700}
+.opening-explanation,.globe-era-explanation{
+  border-block-start:1px solid var(--rule);margin:9px 0 12px;
+}
+:is(.opening-explanation,.globe-era-explanation) > summary{
+  padding-block:12px;min-height:44px;cursor:pointer;color:var(--ink);
+  font-size:15px;line-height:20px;
+}
+:is(.opening-explanation,.globe-era-explanation) > summary:focus-visible{
+  outline:2px solid var(--ink);outline-offset:2px;
+}
+.opening-explanation > .opening-delta{margin:0 0 8px}
+.globe-era-explanation > p{margin:0 0 10px;max-width:56ch;font-size:16px;line-height:24px}
+#memory-globe .globe-era-explanation > .globe-scope{display:grid;margin-block:10px 14px}
+
 </style>
 </head>
 <body>
@@ -4059,9 +4159,9 @@ table.decision-index{
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
           <div class="time-axis">
-            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN"><time datetime="1984">1984</time><b>MYCIN</b><span>Cases</span></label>
+            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN" checked><time datetime="1984">1984</time><b>MYCIN</b><span>Cases</span></label>
             <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span>Examples</span></label>
-            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager" checked><time datetime="2023">2023</time><b>GPT-4</b><span>Voyager</span></label>
+            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager"><time datetime="2023">2023</time><b>GPT-4</b><span>Voyager</span></label>
             <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><time datetime="2024">2024</time><b>ChatGPT</b><span>Saved details</span></label>
             <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span>Summaries</span></label>
           </div>
@@ -4075,7 +4175,8 @@ table.decision-index{
               <figcaption>The data table supports reevaluation and the trace supports explanation. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <div class="time-reading">
+            <details class="time-reading opening-explanation">
+              <summary>Compare the two MYCIN records</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd>Initial case conditions.</dd></div>
                 <div><dt>Where it sits</dt><dd>In a table of previous cases.</dd></div>
@@ -4086,7 +4187,7 @@ table.decision-index{
                 <div><dt>Consultation trace</dt><dd><a href="?view=explain#globe-rules-trace" data-where="A history tree logs which rules were tried." data-read="The trace answers questions about the consultation.">The rules tried, their outcomes and reasons.</a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-rules-trace">See how cases were reevaluated</a></p>
-            </div>
+            </details>
           </article>
           <article class="time-panel" data-time-panel="gpt3" aria-labelledby="workbench-gpt3">
             <header><p>Model paper · 28 May 2020</p><h3 id="workbench-gpt3">GPT-3</h3></header>
@@ -4098,7 +4199,8 @@ table.decision-index{
               <figcaption>Excerpt from the printed one-shot prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <div class="time-reading">
+            <details class="time-reading opening-explanation">
+              <summary>Compare case records and prompt examples</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A worked translation.</dd></div>
                 <div><dt>Where it sits</dt><dd>In the current text input.</dd></div>
@@ -4109,7 +4211,7 @@ table.decision-index{
                 <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern" data-where="The example stays in the current prompt." data-read="One model call reads the example and query.">One worked translation.</a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-prompts-pattern">Put examples in the prompt</a></p>
-            </div>
+            </details>
           </article>
           <article class="time-panel" data-time-panel="voyager" aria-labelledby="workbench-voyager">
             <header><p>Preprint · 25 May 2023</p><h3 id="workbench-voyager">GPT-4 in Voyager</h3></header>
@@ -4121,7 +4223,8 @@ table.decision-index{
               <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <div class="time-reading">
+            <details class="time-reading opening-explanation">
+              <summary>Compare prompt examples and saved programs</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A program saved when GPT-4 reports success.</dd></div>
                 <div><dt>Where it sits</dt><dd>In a skill library indexed by description.</dd></div>
@@ -4132,7 +4235,7 @@ table.decision-index{
                 <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=save#globe-skills-store" data-where="The library indexes programs by description." data-read="Voyager can retrieve related programs for a new task." data-read-href="?view=retrieve#globe-skills-store">A saved JavaScript function.</a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-skills-store">Trace a write and a retrieval</a></p>
-            </div>
+            </details>
           </article>
           <article class="time-panel" data-time-panel="chatgpt" aria-labelledby="workbench-chatgpt">
             <header><p>Product test · 13 February 2024</p><h3 id="workbench-chatgpt">ChatGPT memory</h3></header>
@@ -4144,7 +4247,8 @@ table.decision-index{
               <figcaption>Records available to a later reply.</figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <div class="time-reading">
+            <details class="time-reading opening-explanation">
+              <summary>Compare the dated memory releases</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A detail from a conversation.</dd></div>
                 <div><dt>Where it sits</dt><dd>In saved memories, or in past chats from April 2025.</dd></div>
@@ -4157,7 +4261,7 @@ table.decision-index{
                 <div data-later-delta hidden><dt>April 2025 · ChatGPT</dt><dd><a href="?view=update#globe-chats-saved-entry" data-where="Past chats become another source." data-read="A later reply can use saved details or past chats."></a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-chats-saved-entry">Compare the releases and their controls</a></p>
-            </div>
+            </details>
           </article>
           <article class="time-panel" data-time-panel="dreaming" aria-labelledby="workbench-dreaming">
             <header><p>Product rollout · June 2026</p><h3 id="workbench-dreaming">Dreaming V3</h3></header>
@@ -4166,7 +4270,8 @@ table.decision-index{
               <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Published camera replies</a>.</figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <div class="time-reading">
+            <details class="time-reading opening-explanation">
+              <summary>Compare saved details and synthesized summaries</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd>Information from many earlier chats.</dd></div>
                 <div><dt>Where it sits</dt><dd>In memory synthesized in the background.</dd></div>
@@ -4177,7 +4282,7 @@ table.decision-index{
                 <div><dt>2026 · Dreaming V3</dt><dd><a href="?view=summary#globe-summaries-controls" data-where="A background process synthesizes memory." data-read="A later conversation can use synthesized memory." data-read-href="?view=setup#globe-summaries-reply">Information synthesized from earlier chats.</a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-summaries-controls">Inspect the published summary</a></p>
-            </div>
+            </details>
           </article>
         </div>
         <p class="time-status" role="status"></p>
@@ -4259,8 +4364,8 @@ table.decision-index{
     <p>This survey follows what AI systems carry forward, from MYCIN’s written rules to reviewable summaries in ChatGPT. Five eras trace what each system keeps, where it keeps it and when it can use it. Three exhibits examine a cabinet observation, an archived spreadsheet instruction and a stored plan. The replay checks the archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> against a revised file tree <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
   </aside>
       <p class="globe-method">
-        <span class="globe-method-desktop">Each era adds a piece. Its engraving follows the proof in view. Select a piece to revisit that era.</span>
-        <span class="globe-method-mobile">The globe follows the current record.</span>
+        <span class="globe-method-desktop">Earlier pieces stay assembled as you scroll. The engraving on the current piece follows the source record in view.</span>
+        <span class="globe-method-mobile">Earlier pieces stay assembled. The current engraving follows the record in view.</span>
       </p>
     </div>
     <figure class="globe-stage" aria-label="Memory globe" hidden>
@@ -4273,14 +4378,14 @@ table.decision-index{
       </div>
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
+        <p class="globe-piece-count">1 of 5 pieces assembled</p>
         <dl class="globe-scope"></dl>
-        <div class="stage-change"></div>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence Room</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
-          <a href="#globe-rules" aria-current="step">Rules</a>
-          <a href="#globe-prompts">Prompts</a>
-          <a href="#globe-skills">Skills</a>
-          <a href="#globe-chats">Chats</a>
+          <a href="#globe-rules" aria-current="step">Case records</a>
+          <a href="#globe-prompts">Examples</a>
+          <a href="#globe-skills">Programs</a>
+          <a href="#globe-chats">Saved details</a>
           <a href="#globe-summaries">Summaries</a>
         </nav>
       </figcaption>
@@ -4290,11 +4395,15 @@ table.decision-index{
         <p class="globe-era-range">Through 2019</p>
         <h2>MYCIN</h2>
         <p>MYCIN read written rules during a consultation. The team also kept initial case conditions for reevaluation when new information arrived or the rule base changed. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
-        <dl class="globe-scope">
-          <div><dt>Record</dt><dd>Production rule</dd></div>
-          <div><dt>Where it sits</dt><dd>Rule base</dd></div>
-          <div><dt>When used</dt><dd>A consultation</dd></div>
-        </dl>
+        <details class="globe-era-explanation">
+          <summary>How the case is used again</summary>
+          <p>The case table preserves starting conditions for reevaluation. A separate consultation trace records which rules were tried and why. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Production rule</dd></div>
+            <div><dt>Where it sits</dt><dd>Rule base</dd></div>
+            <div><dt>When used</dt><dd>A consultation</dd></div>
+          </dl>
+        </details>
         <div class="globe-step-links">
           <a href="#system-era1">Rule-base diagram</a>
           <a data-stage-source="MYCIN, p. 56" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
@@ -4473,11 +4582,15 @@ table.decision-index{
         <p class="globe-era-range">2020 to 2022</p>
         <h2>GPT-3</h2>
         <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, examples and the item to answer went into the same prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
-        <dl class="globe-scope">
-          <div><dt>Record</dt><dd>Worked translation</dd></div>
-          <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
-          <div><dt>When used</dt><dd>This call’s completion</dd></div>
-        </dl>
+        <details class="globe-era-explanation">
+          <summary>What stays in one model call</summary>
+          <p>A worked translation and the unfinished translation appear in the same input. The prompt itself supplies that example. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Worked translation</dd></div>
+            <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
+            <div><dt>When used</dt><dd>This call’s completion</dd></div>
+          </dl>
+        </details>
         <div class="globe-step-links">
           <a href="#system-era2">Prompt and retrieval diagram</a>
           <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
@@ -4587,11 +4700,15 @@ table.decision-index{
         <p class="globe-era-range">2023</p>
         <h2>GPT-4 in Voyager</h2>
         <p><a href="#globe-prompts-budget">GPT-3’s demonstrations and the question shared the current input.</a> Voyager could store a successful Minecraft program and retrieve it for another task.</p>
-        <dl class="globe-scope">
-          <div><dt>Record</dt><dd>Action program</dd></div>
-          <div><dt>Where it sits</dt><dd>Skill library</dd></div>
-          <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
-        </dl>
+        <details class="globe-era-explanation">
+          <summary>What can be reused on another task</summary>
+          <p>Voyager saves a program when its completion check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>. A separate library search can retrieve related programs for another task. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Action program</dd></div>
+            <div><dt>Where it sits</dt><dd>Skill library</dd></div>
+            <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
+          </dl>
+        </details>
         <div class="globe-step-links">
           <a href="#system-era3">Voyager’s skill-library diagram</a>
           <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
@@ -4833,11 +4950,15 @@ table.decision-index{
         <p class="globe-era-range">2023 to 2025</p>
         <h2>ChatGPT memory</h2>
         <p><a href="#globe-skills-store">Voyager saved reusable code.</a> In the February 2024 ChatGPT test, a saved detail could inform a later chat. Users could view or delete the saved entry.</p>
-        <dl class="globe-scope">
-          <div><dt>Record</dt><dd>Saved detail</dd></div>
-          <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
-          <div><dt>When used</dt><dd>A later chat</dd></div>
-        </dl>
+        <details class="globe-era-explanation">
+          <summary>What can reach another conversation</summary>
+          <p>A saved detail can remain after its source chat is deleted. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>. The April 2025 rollout also lets a later reply draw on past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April 2025 update</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Saved detail</dd></div>
+            <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
+            <div><dt>When used</dt><dd>A later chat</dd></div>
+          </dl>
+        </details>
         <div class="globe-step-links">
           <a href="#system-era4">ChatGPT memory-flow diagram</a>
           <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
@@ -4979,11 +5100,15 @@ table.decision-index{
         <p class="globe-era-range">2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
         <p><a href="#globe-chats-saved-entry">The 2024 ChatGPT test carried individual saved details into a later chat.</a> Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
-        <dl class="globe-scope">
-          <div><dt>Record</dt><dd>Synthesized memory</dd></div>
-          <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
-          <div><dt>When used</dt><dd>Later chats</dd></div>
-        </dl>
+        <details class="globe-era-explanation">
+          <summary>What the summary carries forward</summary>
+          <p>The June 2026 rollout describes synthesizing information from earlier conversations in the background. A user can review or correct the summary. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">OpenAI’s June 2026 rollout</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Synthesized memory</dd></div>
+            <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
+            <div><dt>When used</dt><dd>Later chats</dd></div>
+          </dl>
+        </details>
         <div class="globe-step-links">
           <a href="#system-era5">Memory maintenance diagram</a>
           <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
@@ -7190,11 +7315,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     vec3 material(float piece) {
-      if (piece < .5) return vec3(.36);
-      if (piece < 1.5) return vec3(.43);
-      if (piece < 2.5) return vec3(.315);
-      if (piece < 3.5) return vec3(.47);
-      return vec3(.39);
+      if (piece < .5) return vec3(.40);
+      if (piece < 1.5) return vec3(.47);
+      if (piece < 2.5) return vec3(.34);
+      if (piece < 3.5) return vec3(.50);
+      return vec3(.425);
     }
 
     float labelMask(vec4 info) {
@@ -7215,16 +7340,19 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float highlight = pow(max(dot(n,vec3(-.33,.67,.66)),0.0),15.0);
       float edge = 1.0 - smoothstep(.010,.028,info.y);
       float seam = 1.0 - smoothstep(.004,.008 + aa,info.y);
-      vec3 shaded = material(info.x) * (.33 + .67 * diffuse) + .20 * rimLight + .052 * grazing + .068 * highlight;
-      shaded = mix(shaded,vec3(.955),labelMask(info) * .89);
-      shaded += edge * (.07 + .15 * diffuse);
-      return mix(shaded,vec3(.055),seam * .93);
+      float focus = clamp(1.0 - abs(info.x - progress), 0.0, 1.0);
+      vec3 alloy = mix(vec3(.42), material(info.x), .32);
+      vec3 shaded = alloy * (.45 + .76 * diffuse) * mix(.84, 1.14, focus)
+        + .28 * rimLight + .13 * grazing + .089 * highlight;
+      shaded = mix(shaded,vec3(.96),labelMask(info) * mix(.70, .93, focus));
+      shaded += edge * (.12 + .16 * diffuse + .09 * focus);
+      return mix(shaded,vec3(.111),seam * .84);
     }
 
     vec4 ghost(vec3 n, vec4 info, float aa) {
       float seamLine = 1.0 - smoothstep(.002, .006 + aa, info.y);
-      float rim = .19 * pow(1.0 - n.z, 6.0);
-      return color(vec3(.18), .015 + .33 * seamLine + rim);
+      float rim = .31 * pow(1.0 - n.z, 4.0);
+      return color(vec3(.73), .035 + .23 * seamLine + rim);
     }
 
     void main() {
@@ -7238,8 +7366,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float arrival = smoothstep(.12, .98, phase);
       vec3 offset = vec3(.46, .235, .36) * (1.0 - arrival);
       vec2 shade = (q - vec2(.08, -1.105)) / vec2(.68, .147);
-      float shadow = exp(-dot(shade, shade) * 2.6) * .17;
-      vec4 pixel = color(vec3(.161), shadow);
+      float reflection = exp(-dot(shade, shade) * 2.6) * .074;
+      vec4 pixel = color(vec3(.54), reflection);
 
       float baseZ = -2.0;
       float disk = dot(q, q);
@@ -7387,24 +7515,28 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const raster = document.createElement("canvas");
     const pixels = raster.getContext("2d");
     if (!context || !pixels) return null;
-    const materials = [92, 110, 80, 120, 99];
+    const materials = [107, 126, 93, 135, 113];
     let mask;
     let maskVersion = -1;
     let image;
 
-    function engravedTone(piece, light, strength) {
-      const bevel = (1 - Math.min(edgeDistance / .012, 1)) * 75;
-      const base = materials[piece] * light + bevel * .18;
+    function engravedTone(piece, light, strength, position, radius) {
+      const focus = Math.max(0, 1 - Math.abs(piece - position));
+      const bevel = Math.max(0, 1 - edgeDistance / .028);
+      const alloy = 107 + .32 * (materials[piece] - 107);
+      const base = alloy * light * (.84 + .30 * focus) + bevel * (28 + 19 * focus);
+      const seam = .84 * (1 - ease(.004, .008 + 1.1 / radius, edgeDistance));
+      const surface = base + (28 - base) * seam;
       const offset = surfaceLon + Math.PI - (piece + .5) * sector;
       const angle = Math.abs(offset) <= Math.PI ? offset : offset - Math.sign(offset) * Math.PI * 2;
       const u = angle / .925 + .5;
       const inset = piece === 4 ? .155 : (piece === 3 ? .29 : 0);
       const v = .5 - (surfaceLat - inset) / .44;
-      if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return base;
+      if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return surface;
       const x = Math.floor(u * plateWidth);
       const y = piece * plateHeight + Math.floor(v * plateHeight);
-      const depth = mask[(y * plateWidth + x) * 4 + 3] / 255 * strength * .76;
-      return base + (245 - base) * depth;
+      const depth = mask[(y * plateWidth + x) * 4 + 3] / 255 * strength * (.70 + .23 * focus);
+      return surface + (245 - surface) * depth;
     }
 
     function ease(min, max, value) {
@@ -7456,27 +7588,27 @@ function createMemoryGlobe(canvas, onUnavailable) {
           if (d2 >= 1) {
             const shadowX = (sx - .08) / .68;
             const shadowY = (sy + 1.105) / .147;
-            data[pixel] = 41;
-            data[pixel + 1] = 41;
-            data[pixel + 2] = 41;
-            data[pixel + 3] = Math.floor(Math.exp(-2.4 * (shadowX * shadowX + shadowY * shadowY)) * 49);
+            data[pixel] = 138;
+            data[pixel + 1] = 138;
+            data[pixel + 2] = 138;
+            data[pixel + 3] = Math.floor(Math.exp(-2.4 * (shadowX * shadowX + shadowY * shadowY)) * 19);
           } else {
             const nz = Math.sqrt(1 - d2);
             const piece = surfacePiece(sx, sy, nz, ax, az, c, s);
             if (piece <= stage) {
               z = nz;
-              const tone = .65 + .43 * Math.max(0, sx * -.485 + sy * .62 + nz * .615);
-              const shade = engravedTone(piece, tone, labelStrength);
+              const tone = .60 + .47 * Math.max(0, sx * -.485 + sy * .62 + nz * .615) + .19 * Math.pow(1 - nz, 3);
+              const shade = engravedTone(piece, tone, labelStrength, position, radius);
               data[pixel] = shade;
               data[pixel + 1] = shade;
               data[pixel + 2] = shade;
               data[pixel + 3] = Math.min(255, Math.round((1 - d2) * radius * 150));
             } else {
               const line = 1 - Math.min(edgeDistance / .012, 1);
-              data[pixel] = 100;
-              data[pixel + 1] = 100;
-              data[pixel + 2] = 100;
-              data[pixel + 3] = Math.round(11 + 54 * line + 49 * Math.pow(1 - nz, 6));
+              data[pixel] = 194;
+              data[pixel + 1] = 194;
+              data[pixel + 2] = 194;
+              data[pixel + 3] = Math.round(9 + 59 * line + 79 * Math.pow(1 - nz, 4));
             }
           }
 
@@ -7488,8 +7620,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
           const fz = Math.sqrt(1 - flightDisk);
           if (fz + flyZ <= z || surfacePiece(fx, fy, fz, bx, bz, cc, ss) !== stage + 1) continue;
 
-          const tone = .65 + .43 * Math.max(0, fx * -.485 + fy * .62 + fz * .615);
-          const shade = engravedTone(stage + 1, tone, labelStrength);
+          const tone = .60 + .47 * Math.max(0, fx * -.485 + fy * .62 + fz * .615) + .19 * Math.pow(1 - fz, 3);
+          const shade = engravedTone(stage + 1, tone, labelStrength, position, radius);
           const top = Math.min(1, (1 - flightDisk) * radius * .59) * arrivalOpacity;
           const bottom = data[pixel + 3] / 255 * (1 - top);
           const opacity = top + bottom;
@@ -7767,7 +7899,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const bench = story.querySelector("[data-time-workbench]");
   const choices = bench.querySelector(".time-choices");
   const systemInputs = [...choices.querySelectorAll("input")];
-  const stageChooser = matchMedia("(min-width: 1100px)");
   const steps = [...story.querySelectorAll(".globe-step")];
   const details = steps.map(step => [...step.querySelectorAll(".globe-beat")]);
   const links = [...stage.querySelectorAll(".globe-index a")];
@@ -7775,12 +7906,22 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const stageSource = stage.querySelector(".globe-source");
   const focusLink = stage.querySelector(".globe-focus a");
   const stageRoute = stage.querySelector(".globe-scope");
-  const stageChange = stage.querySelector(".stage-change");
+  const pieceCount = stage.querySelector(".globe-piece-count");
+  let shownPieces = 0;
+
+  function showPieces(index) {
+    if (shownPieces === index + 1) return;
+    shownPieces = index + 1;
+    pieceCount.textContent = shownPieces + " of " + steps.length + " pieces assembled";
+    for (const [piece, link] of links.entries()) {
+      link.toggleAttribute("data-piece-assembled", piece <= index);
+    }
+  }
   const stepRoutes = steps.map(step => step.querySelector(".globe-scope"));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
   function placeChoices() {
-    const wide = stageChooser.matches && !stage.hidden;
+    const wide = !stacked.matches && !stage.hidden;
     const host = wide ? stage : bench;
     const stageBefore = wide ? bench.closest(".globe-intro") : narrative;
     const focus = document.activeElement;
@@ -7812,11 +7953,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let inscriptionKey = "";
   let openingPose = null;
   let openingTurn = null;
+  const openingInscriptions = Array(steps.length).fill(null);
   const readingInscriptions = Array(steps.length).fill(null);
   const chosenInscriptions = new Map();
 
   function retainedInscription(index) {
-    return chosenInscriptions.get(index) ?? readingInscriptions[index];
+    return chosenInscriptions.get(index) ?? readingInscriptions[index] ?? openingInscriptions[index];
   }
   const inspectionAngles = [0, -.16, .14, -.09, .08, -.05, .11];
   const proofRoutes = {
@@ -8119,7 +8261,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     if (reducedMotion.matches) {
       openingTurn = null;
       openingPose = null;
-      draw(index, 0);
+      draw(index, yaw);
       return;
     }
     const now = performance.now();
@@ -8184,6 +8326,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const topAxis = bench.dataset.boundaryAxis || "carry";
     const guideChanged = stageSource.href !== source.href || stageSource.textContent !== source.textContent
       || focusLink.href !== target.href || focusLink.textContent !== target.textContent;
+    showPieces(index);
     if (stage.dataset.topRecord !== inputs[index].value || stage.dataset.topAxis !== topAxis || guideChanged) {
       const previous = inputs.findIndex(input => input.value === stage.dataset.topRecord);
       if (previous >= 0 && previous !== index) inscribe(previous, retainedInscription(previous));
@@ -8197,9 +8340,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       stageRoute.replaceChildren(...Array.from(panel.querySelector(".time-route").children, part => part.cloneNode(true)));
       focusLink.href = target.href;
       focusLink.textContent = target.textContent;
-      stageChange.replaceChildren(panel.querySelector(".opening-delta").cloneNode(true));
       const faces = {
-        "mycin:where": [["Initial case conditions", "Consultation decisions"], ["Case", "Trace"]],
+        "mycin:carry": [["Starting conditions", "Consultation trace"], ["Case", "Trace"]],
+        "mycin:where": [["Patient Data Table", "HERSTORY List"], ["Table", "History"]],
         "mycin:read": [["Case reevaluation", "Consultation explanation"], ["Rerun", "Explain"]],
         "gpt3:where": [["Current prompt", "Worked example"], ["Prompt", "Example"]],
         "gpt3:read": [["GPT-3", "One completion"], ["GPT-3", "This call"]],
@@ -8214,6 +8357,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const face = faces[faceKey];
       const engraving = face ? {key:"opening:" + faceKey, rows:face[0], small:face[1]} : null;
       if (faceKey === "voyager:read") Object.assign(engraving,{form:"skill", retrieving:true});
+      openingInscriptions[index] = engraving;
       inscribe(index, engraving);
     }
 
@@ -8222,8 +8366,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (bounds.bottom < 0 || bounds.top > innerHeight) return true;
     }
     const progress = Math.min(1, Math.max(0, (line - bench.getBoundingClientRect().top) / 480));
-    const focusYaw = {carry:-.25, where:-.08, read:.14}[topAxis];
-    drawOpening(index, focusYaw + progress * .16);
+    const priorPieceTurn = index === 3 ? -.20 : 0;
+    const focusYaw = index === 0 ? -.08 : {carry:-.38, where:-.33, read:-.28}[topAxis] + priorPieceTurn;
+    drawOpening(index, focusYaw + (reducedMotion.matches ? 0 : progress * .07));
     return true;
   }
 
@@ -8252,6 +8397,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       active = index;
     }
 
+    showPieces(index);
     const detailTops = details[index].map(beat => beat.getBoundingClientRect().top);
     let phase = 0;
     while (phase < detailTops.length && detailTops[phase] <= line + anchorTolerance) phase++;
@@ -8355,11 +8501,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
     schedule();
   });
   bench.addEventListener("change", schedule);
+  story.addEventListener("toggle", schedule, true);
   bench.addEventListener("memory-boundaries-ready", () => {
     placeChoices();
     schedule();
   });
-  stageChooser.addEventListener("change", () => {
+  stacked.addEventListener("change", () => {
     placeChoices();
     schedule();
   });
