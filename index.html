@@ -3067,6 +3067,56 @@ table.decision-index{
   .cover-spread .cover-conclusion nav a{font-size:12px;line-height:17px;min-height:24px}
   .time-workbench{margin-block-start:16px}
 }
+@media (max-width:899px){
+  .globe-stage:not([data-mobile-open]):not([hidden]){
+    grid-template-columns:42px minmax(0,1fr);
+    grid-template-areas:"canvas heading";
+    column-gap:7px;
+    align-items:center;
+  }
+  .globe-stage:not([data-mobile-open]) > canvas{
+    display:block;
+    width:42px;pointer-events:none;
+    margin:0;
+  }
+  .globe-stage:not([data-mobile-open]) .globe-stage-top{
+    gap:6px;
+    padding-block:4px;
+  }
+  .globe-stage:not([data-mobile-open]) .globe-position strong{
+    font-size:16px;
+    line-height:18px;
+  }
+  .globe-stage:not([data-mobile-open]) .globe-mobile-actions{
+    gap:7px;
+  }
+  .globe-stage:not([data-mobile-open]) :is(.globe-mobile-toggle,.globe-rail-return){
+    font-size:12px;
+  }
+}
+@media (max-width:359px){
+  .globe-stage:not([data-mobile-open]):not([hidden]){
+    grid-template-columns:33px minmax(0,1fr);
+    column-gap:5px;
+  }
+  .globe-stage:not([data-mobile-open]) > canvas{
+    width:33px;
+  }
+  .globe-stage:not([data-mobile-open]) .globe-position strong{
+    font-size:15px;
+    line-height:17px;
+  }
+}
+@media (max-width:279px){
+  .globe-stage:not([data-mobile-open]):not([hidden]){
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"heading";
+  }
+  .globe-stage:not([data-mobile-open]) > canvas{
+    display:none;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -6487,6 +6537,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
   if (!globe) return;
   const {draw, pick, inscribe} = globe;
 
+  // Fragment scrolling rounds to whole CSS pixels.
+  const anchorTolerance = 1;
   let line = 0;
   let active = 0;
   let inspected = steps[0];
@@ -6682,7 +6734,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function showOpeningRecord() {
     const sculpture = story.querySelector("#memory-globe-canvas");
-    if (narrative.getBoundingClientRect().top <= line + .5 || stage.hasAttribute("data-mobile-open")) {
+    if (narrative.getBoundingClientRect().top <= line + anchorTolerance || stage.hasAttribute("data-mobile-open")) {
       if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       if (stage.hasAttribute("data-top-record")) {
         stage.removeAttribute("data-top-record");
@@ -6734,7 +6786,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
     const tops = steps.map(step => step.getBoundingClientRect().top);
     let index = 0;
-    while (index < steps.length - 1 && tops[index + 1] <= line + 0.5) index++;
+    while (index < steps.length - 1 && tops[index + 1] <= line + anchorTolerance) index++;
     if (index !== active) {
       inscribe(active);
       links[active].removeAttribute("aria-current");
@@ -6745,7 +6797,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
     const detailTops = details[index].map(beat => beat.getBoundingClientRect().top);
     let phase = 0;
-    while (phase < detailTops.length && detailTops[phase] <= line + 0.5) phase++;
+    while (phase < detailTops.length && detailTops[phase] <= line + anchorTolerance) phase++;
     const target = phase ? details[index][phase - 1] : steps[index];
     const edition = phase ? target.querySelector("[data-active-edition-label]") : null;
     const temporaryChat = target.querySelector(".chat-mode [value='temporary']:checked");
