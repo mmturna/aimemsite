@@ -1223,60 +1223,27 @@ header.site-header{padding-top:17px}
   font-size:15px;line-height:20px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;
 }
 .cover-trees summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.path-artifact{margin:0}
-.path-stage{
-  --path-angle:34;
-  display:grid;place-items:center;min-width:0;
-  padding:10px clamp(13px,2.2vw,31px) 24px;perspective:920px;
-}
-.path-model{
-  display:grid;gap:16px;width:100%;max-width:460px;transform-style:preserve-3d;
-  transform:rotateX(calc(var(--path-angle) * 1deg)) rotateZ(calc(var(--path-angle) * -.18deg));
-}
+.path-artifact{margin:0 0 14px}
+.path-stage{min-width:0;padding:4px 0 0}
+.path-model{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .path-leaf{
-  display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:6px .65em;
-  padding:12px clamp(12px,1.45vw,21px) 14px;min-width:0;
-  border-radius:5px 8px 14px 8px;background:#E8E8E8;transform-style:preserve-3d;
-  font-size:clamp(16px,1.62vw,25px);line-height:1.2;letter-spacing:-.025em;
-  box-shadow:inset 0 -1px #ABABAB,0 7px 0 -3px #D3D3D3,0 16px 25px -15px #565656;
+  display:grid;align-content:start;min-width:0;padding:8px 0 9px;border-block-start:1px solid var(--rule);
+  font-size:clamp(16px,1.72vw,22px);line-height:1.26;letter-spacing:-.022em;
 }
-.path-leaf + .path-leaf{background:#F1F1F1}
 .path-revision{
-  grid-column:1 / -1;color:var(--secondary);font-size:clamp(12px,1.1vw,15px);
-  line-height:1.4;letter-spacing:.015em;font-variant-numeric:tabular-nums;
+  grid-row:1;color:var(--secondary);font-size:13px;line-height:18px;
+  letter-spacing:0;margin:0 0 5px;font-variant-numeric:tabular-nums;
 }
 .path-dir{color:var(--secondary)}
-.path-file{justify-self:start;white-space:nowrap}
-.path-tier{
-  position:relative;margin:-5px 0 -5px -.23em;padding:5px .37em 6px .23em;
-  border-radius:4px 6px 10px 5px;background:#FCFCFC;
-  transform:translateZ(calc(var(--path-angle) * .46px));
-  box-shadow:inset 0 -1px #ABABAB,0 5px 0 -2px #C9C9C9,0 9px 16px -7px #666666;
+.path-file{position:relative;margin-inline-start:15px;overflow-wrap:anywhere}
+.path-file::before{
+  content:"";position:absolute;left:-13px;top:-.22em;width:10px;height:.86em;
+  border-inline-start:1px solid var(--rule);border-block-end:1px solid var(--rule);
+  border-end-start-radius:5px;
 }
-.path-artifact figcaption{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(116px,.83fr);
-  align-items:center;gap:8px 14px;margin:2px 0 0;max-width:none;font-size:13px;line-height:18px;
-}
-.path-artifact figcaption p{margin:0;max-width:24ch}
-.path-view{max-width:230px}
-.path-view label{display:block;color:var(--ink);font-size:13px}
-.path-view input{
-  display:block;width:100%;height:44px;margin:0;
-  appearance:none;background:transparent;cursor:pointer;
-}
-.path-view input::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
-.path-view input::-moz-range-track{height:2px;background:var(--rule)}
-.path-view input::-webkit-slider-thumb{
-  appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--ink);
-}
-.path-view input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
-.path-view input:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.path-view-scale{display:flex;justify-content:space-between;font-size:12px}
-@media (forced-colors:active){
-  .path-view input{appearance:auto}
-  .path-view input::-webkit-slider-thumb{appearance:auto}
-  .path-view input::-moz-range-thumb{background:ButtonText}
-}
+.path-artifact figcaption{margin:7px 0 0;font-size:13px;line-height:18px}
+.path-artifact figcaption p{margin:0}
+@media(max-width:379px){.path-model{grid-template-columns:minmax(0,1fr);gap:0}}
 .room-follow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;margin:44px 0 0;border-top:1px solid var(--rule)}
 .room-follow .abstract,.room-follow .contents{margin:0;border:0;padding:18px 0 0}
 .room-follow .abstract > p:not(.label){font-size:17px;line-height:26px}
@@ -1357,9 +1324,6 @@ header.site-header{padding-top:17px}
   .room-notes nav{gap:2px 13px;justify-content:flex-start}
   .room-notes nav a{font-size:13px;line-height:18px;min-height:44px}
   .room-notes p{font-size:14px;line-height:20px}
-  .path-stage{padding:5px 16px 24px}
-  .path-model{gap:17px}
-  .path-leaf{padding:12px 14px;letter-spacing:-.025em}
   .room-follow{display:block;margin-top:30px}
   .room-follow .contents{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule)}
   .opening .chronology{margin-top:36px}
@@ -3970,7 +3934,7 @@ table.decision-index{
           <article class="time-panel" data-time-panel="dreaming" aria-labelledby="workbench-dreaming">
             <header><p>Product rollout · June 2026</p><h3 id="workbench-dreaming">Dreaming V3</h3></header>
             <figure class="time-specimen time-recall">
-              <div class="summary-slip"><span>ChatGPT</span><b>Memory summary</b><small>Make a correction</small></div>
+              <div class="summary-slip"><span>ChatGPT</span><b>Reviewable summary</b><small>Correction option</small></div>
               <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>.</figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
@@ -3988,7 +3952,7 @@ table.decision-index{
         <p class="time-status" role="status"></p>
       </section>
     <details class="cover-trees">
-      <summary>Inspect the two paths</summary>
+      <summary>Compare the two file trees</summary>
       <figure class="path-artifact" id="path-artifact">
         <div class="path-stage" role="img" aria-label="At 69c0b1a, skills/xlsx/recalc.py. At 4e6907a, skills/xlsx/scripts/recalc.py.">
           <div class="path-model">
@@ -3997,18 +3961,13 @@ table.decision-index{
               <span class="path-revision">69c0b1a · Earlier tree</span>
             </div>
             <div class="path-leaf">
-              <span class="path-dir">skills/xlsx/</span><span class="path-file path-tier"><u class="evm">scripts/</u>recalc.py</span>
+              <span class="path-dir">skills/xlsx/</span><span class="path-file"><u class="evm">scripts/</u>recalc.py</span>
               <span class="path-revision">4e6907a · Revised tree</span>
             </div>
           </div>
         </div>
         <figcaption>
-          <p>Selected paths from the pinned trees <sup class="cit" id="cit-1-31"><a href="#src-1">[1]</a></sup> <sup class="cit" id="cit-2-31"><a href="#src-2">[2]</a></sup>. The raised layer marks <b>scripts/</b>.</p>
-          <div class="path-view" hidden>
-            <label for="path-angle">View angle</label>
-            <input id="path-angle" type="range" min="0" max="50" value="34">
-            <div class="path-view-scale" aria-hidden="true"><span>Flat</span><span>Tilted</span></div>
-          </div>
+          <p>Selected paths from the pinned trees <sup class="cit" id="cit-1-31"><a href="#src-1">[1]</a></sup> <sup class="cit" id="cit-2-31"><a href="#src-2">[2]</a></sup>. The branch marks the added directory.</p>
         </figcaption>
       </figure>
     </details>
@@ -5061,7 +5020,7 @@ table.decision-index{
             <p><strong>× Contradicted</strong> · The commit removes the file at the old script location.</p>
           </div>
           <nav aria-label="Instruction evidence">
-            <a href="#b-s2">Inspect the file change</a><a href="#path-artifact">Turn the path model</a><a href="#demo">Run the replay</a>
+            <a href="#b-s2">Inspect the file change</a><a href="#path-artifact">Compare the file trees</a><a href="#demo">Run the replay</a>
           </nav>
         </div>
         </div>
@@ -6464,25 +6423,14 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   "use strict";
 
   const tree = document.querySelector(".cover-trees");
-  const pathStage = tree.querySelector(".path-stage");
-  const pathAngle = tree.querySelector("#path-angle");
-  const narrow = matchMedia("(max-width: 899px)");
-
-  function showAngle() {
-    pathStage.style.setProperty("--path-angle", pathAngle.value);
-    pathAngle.setAttribute("aria-valuetext", pathAngle.value === "0" ? "Flat" : pathAngle.value + " degrees");
-  }
 
   function pathTarget(hash) {
     const target = document.getElementById(hash.slice(1));
     return tree.contains(target) ? target : null;
   }
 
-  pathAngle.addEventListener("input", showAngle);
-  pathAngle.closest(".path-view").hidden = false;
-  showAngle();
   const initialTarget = pathTarget(location.hash);
-  tree.open = !narrow.matches || Boolean(initialTarget);
+  if (initialTarget) tree.open = true;
   if (initialTarget) requestAnimationFrame(() => initialTarget.scrollIntoView());
 
   document.addEventListener("click", event => {
@@ -6496,10 +6444,6 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       tree.open = true;
       target.scrollIntoView();
     }
-  });
-  narrow.addEventListener("change", () => {
-    if (!narrow.matches) tree.open = true;
-    else if (!pathTarget(location.hash) && !tree.contains(document.activeElement)) tree.open = false;
   });
 })();
 (() => {
@@ -6694,7 +6638,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   function summaryPlate() {
-    longerSheet(["Memory summary", "Review and update"]);
+    longerSheet(["Reviewable summary", "Inspect or update"]);
   }
 
   // OpenAI's June 2026 release: the printed Factual recall results.
@@ -7913,8 +7857,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
         "voyager:read": [["Library search", "Relevant programs"], ["Search", "Programs"]],
         "chatgpt:where": [["Saved memories", "Chat history"], ["Saved", "History"]],
         "chatgpt:read": [["Two sources", "A later reply"], ["Later", "Reply"]],
-        "dreaming:where": [["Background synthesis", "Memory summary"], ["Synthesize", "Summary"]],
-        "dreaming:read": [["Memory summary", "Make a correction"], ["Summary", "Correct"]]
+        "dreaming:where": [["Background synthesis", "Reviewable text"], ["Synthesize", "Summary"]],
+        "dreaming:read": [["Reviewable summary", "Correction option"], ["Summary", "Correct"]]
       };
       const faceKey = inputs[index].value + ":" + topAxis;
       const face = faces[faceKey];
@@ -8305,8 +8249,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
     ]), "carry");
     const face = group("div", "boundary-summary-face", [
       cue(make("small", "", "Background synthesis"), "where"),
-      make("b", "", "Memory summary"),
-      openAt(cue(make("span", "boundary-correct-mark", "Make a correction"), "read"), "read")
+      make("b", "", "Reviewable summary"),
+      openAt(cue(make("span", "boundary-correct-mark", "Correction option"), "read"), "read")
     ]);
     const stack = group("div", "boundary-summary-stack", [history, face]);
     const outcome = openAt(cue(group("div", "boundary-summary-read", [
