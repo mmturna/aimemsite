@@ -2348,6 +2348,156 @@ table.decision-index{
   .cover-spread .cover-conclusion p{font-size:13px;line-height:18px}
   .time-axis label{min-height:54px}
 }
+.mycin-execution .edition-choices,
+.mycin-retention .edition-choices{margin-bottom:9px}
+.mycin-execution .edition-options label,
+.mycin-retention .edition-options label{min-height:44px}
+.mycin-run{padding-top:10px;border-top:1px solid var(--ink);font-size:14px;line-height:20px}
+.mycin-run + .mycin-run:not([hidden]){margin-top:19px}
+.mycin-run h4,.mycin-run h5{margin:0;font-weight:700;font-size:15px;line-height:21px}
+.mycin-run > p{margin:3px 0 8px;max-width:45ch}
+.mycin-console{position:relative}
+.mycin-console button{
+  min-height:44px;padding:6px 9px;
+  background:var(--paper);color:var(--ink);border:1px solid var(--ink);
+  font:inherit;text-align:left;cursor:pointer;
+}
+.mycin-console button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mycin-console button:hover{background:#eee}
+.mycin-console .mycin-start{display:inline-flex;align-items:center;gap:14px;font-weight:700}
+.mycin-start span{font-size:17px}
+.mycin-console [hidden]{display:none}
+.mycin-evidence,.mycin-result{
+  position:relative;padding:7px 0 8px 12px;margin:8px 0 0 3px;
+  border-inline-start:1px solid var(--ink);border-block-start:1px solid var(--rule);
+}
+.mycin-evidence::before,.mycin-result::before{
+  content:"";position:absolute;top:-3px;inset-inline-start:-3px;width:5px;height:5px;
+  background:var(--ink);
+}
+.mycin-result{border-block-start-color:var(--ink)}
+.mycin-evidence h5:focus,.mycin-result h5:focus{outline:0}
+.mycin-evidence h5:focus-visible,.mycin-result h5:focus-visible{
+  outline:1px dotted var(--ink);outline-offset:2px;
+}
+.mycin-premise{margin:4px 0 0}
+.mycin-premise > div{
+  display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
+  gap:9px;padding:3px 0;border-bottom:1px solid var(--rule);
+}
+.mycin-premise dt{color:var(--secondary)}
+.mycin-premise dd{margin:0}
+.mycin-action{min-width:0;margin:9px 0 0;padding:0;border:0}
+.mycin-action legend{font-weight:700;margin:0 0 5px;padding:0}
+.mycin-action > div{display:flex;flex-wrap:wrap;gap:6px}
+.mycin-feedback{margin:4px 0 0;color:var(--secondary)}
+.mycin-feedback:empty{margin:0}
+.mycin-result p{margin:2px 0 0}
+.mycin-console .mycin-restart{margin-top:6px;min-height:34px;border:0;padding:3px 0;text-decoration:underline}
+.mycin-next{margin:9px 0;font-size:14px;line-height:20px}
+.mycin-execution:not(:has(.mycin-run:not([hidden]) .mycin-result:not([hidden]))) .mycin-next{display:none}
+.mycin-ledger thead th:first-child{width:33%}
+.mycin-ledger tbody :is(th,td){padding-block:9px}
+.mycin-ledger tbody th{padding-inline-start:8px;border-inline-start:2px solid transparent}
+.mycin-ledger tbody [aria-current="true"] th{border-inline-start-color:var(--ink);font-weight:700}
+.mycin-ledger tbody [aria-current="true"] th::before{content:"Current route";display:block;font-size:12px;font-weight:400}
+.mycin-ledger td strong,.mycin-ledger td span{display:block}
+@media(max-width:380px){
+  .mycin-premise > div{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6px}
+}
+
+.prompt-workspace{
+  border-block:1px solid var(--ink);
+  margin-top:11px;
+}
+.prompt-workspace[data-prompt-ready]{
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+}
+.prompt-shelf[hidden]{display:none}
+.prompt-workspace h4{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:1px 7px;
+  margin:0;
+  padding:8px 0 7px;
+  font-size:15px;
+  line-height:20px;
+}
+.prompt-workspace h4 span{
+  color:var(--secondary);
+  font-size:12px;
+  line-height:16px;
+  font-weight:400;
+}
+.prompt-shelf{padding-inline-end:10px}
+.prompt-shelf-items{
+  border-block-start:1px dashed var(--rule);
+}
+.prompt-shelf-items > div{
+  padding:5px 0;
+  border-block-end:1px dashed var(--rule);
+  font-size:14px;
+  line-height:20px;
+}
+.prompt-shelf-items .prompt-part{display:none}
+.prompt-context{min-width:0}
+.prompt-workspace[data-prompt-ready] .prompt-context{
+  border-inline-start:2px solid var(--ink);
+  padding-inline-start:10px;
+}
+.globe-proof .prompt-workspace .prompt-manuscript{
+  margin:0;
+  padding:0;
+  border:0;
+}
+.prompt-workspace .prompt-manuscript > div:not([hidden]){
+  display:grid;
+  grid-template-columns:minmax(0,4.6em) minmax(0,1fr);
+  gap:2px 9px;
+  padding:5px 0;
+  font-size:14px;
+  line-height:20px;
+  background:none;
+  border:0;
+  border-block-start:1px solid var(--rule);
+}
+.prompt-workspace .prompt-manuscript > div::before{content:none}
+.prompt-workspace .prompt-manuscript .prompt-input-target{
+  padding-block:6px;
+  background:#F4F4F4;
+}
+.prompt-workspace .prompt-part{
+  color:var(--secondary);
+  font-size:12px;
+  line-height:18px;
+}
+.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{
+  text-decoration:underline;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+}
+.prompt-workspace [data-prompt-literal]{overflow-wrap:anywhere;min-width:0}
+.prompt-weights{
+  border-top:1px solid var(--rule);
+  margin:0;
+  padding:5px 0 7px;
+  font-size:12px;
+  line-height:17px;
+  color:var(--secondary);
+}
+@media(max-width:500px){
+  .prompt-workspace h4{font-size:14px;gap:0 5px}
+  .prompt-workspace .prompt-manuscript > div:not([hidden]){
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+  }
+  .prompt-workspace[data-prompt-ready] .prompt-context{padding-inline-start:8px}
+  .prompt-shelf{padding-inline-end:8px}
+}
+
 </style>
 </head>
 <body>
@@ -2642,59 +2792,130 @@ table.decision-index{
           <p>The team discussed difficult cases with its clinical collaborators and asked them to justify a specific question or decision. Developers made each resulting inference a separate production rule. The experts could inspect a rule they had contributed and see how using it in a chain affected the conclusion. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=2">MYCIN chapter, pp. 55 to 56</a></p>
         </section>
         <section class="globe-beat" id="globe-rules-execution" data-globe-focus="Rule execution">
-          <h3>Known facts change which rules run</h3>
-          <figure class="globe-proof edition-reader" data-edition-reader>
+          <h3>Which rules does the interpreter run?</h3>
+          <figure class="globe-proof edition-reader mycin-execution" data-edition-reader>
             <fieldset class="edition-choices" hidden>
-              <legend>What the interpreter knows</legend>
+              <legend>Choose a procedure described in the chapter</legend>
               <div class="edition-options">
-                <label><input type="radio" name="mycin-evidence" value="preview" checked>Later condition is false</label>
-                <label><input type="radio" name="mycin-evidence" value="unity">Conclusion has CF = 1</label>
-                <label><input type="radio" name="mycin-evidence" value="default">Value is still unknown</label>
+                <label><input type="radio" name="mycin-evidence" value="preview" checked>Premise preview</label>
+                <label><input type="radio" name="mycin-evidence" value="unity">Unity path</label>
+                <label><input type="radio" name="mycin-evidence" value="default">Explicit default</label>
               </div>
             </fieldset>
-            <div class="edition-readings" aria-live="polite">
-              <div class="rule-reading" data-edition="preview">
+            <div class="edition-readings">
+              <section class="mycin-run" data-mycin-run data-edition="preview">
                 <h4>Premise preview</h4>
-                <ol class="rule-run">
-                  <li><b>Known false</b><span>Later condition</span></li>
-                  <li><b>Bypass</b><span>Earlier conditions</span></li>
-                  <li><b>Reject</b><span>This rule</span></li>
-                </ol>
-              </div>
-              <div class="rule-reading" data-edition="unity">
-                <h4>Unity path</h4>
-                <ol class="rule-run">
-                  <li><b>CF = 1</b><span>Each rule on the path</span></li>
-                  <li><b>Conclusion reached</b><span>With certainty</span></li>
-                  <li><b>Skip</b><span>Alternate rules</span></li>
-                </ol>
-              </div>
-              <div class="rule-reading" data-edition="default">
-                <h4>Explicit default</h4>
-                <div class="rule-default">
-                  <p><b>Other relevant rules tried</b><span>Value still unknown</span></p>
-                  <dl>
-                    <div><dt>Written default applies</dt><dd>Use its value</dd></div>
-                    <div><dt>No written default applies</dt><dd>Value remains unknown</dd></div>
-                  </dl>
+                <p>Later parts of a rule’s premise can already be known when the interpreter reaches it.</p>
+                <div class="mycin-console">
+                  <button class="mycin-start" type="button" hidden>Preview the whole premise <span aria-hidden="true">↓</span></button>
+                  <div class="mycin-evidence" data-mycin-evidence>
+                    <h5 tabindex="-1">What the preview finds</h5>
+                    <dl class="mycin-premise">
+                      <div><dt>Earlier conditions</dt><dd>Evaluation has yet to begin</dd></div>
+                      <div><dt>Later condition</dt><dd>Already known to be false</dd></div>
+                    </dl>
+                    <fieldset class="mycin-action" hidden>
+                      <legend>What does MYCIN do next?</legend>
+                      <div>
+                        <button type="button" data-mycin-answer="source">Reject the rule</button>
+                        <button type="button" data-mycin-answer="other">Evaluate earlier conditions</button>
+                      </div>
+                      <p class="mycin-feedback" role="status" data-mycin-feedback="A false condition already rules out the premise. The interpreter can skip the earlier checks."></p>
+                    </fieldset>
+                  </div>
+                  <div class="mycin-result" data-mycin-result>
+                    <h5 tabindex="-1">Rule rejected</h5>
+                    <p>The known false condition was enough. MYCIN bypassed the earlier conditions.</p>
+                    <button class="mycin-restart" type="button" hidden>Follow this path again</button>
+                  </div>
                 </div>
-              </div>
+              </section>
+              <section class="mycin-run" data-mycin-run data-edition="unity">
+                <h4>Unity path</h4>
+                <p>Several rules may bear on the same conclusion. MYCIN gives priority to routes that can reach certainty.</p>
+                <div class="mycin-console">
+                  <button class="mycin-start" type="button" hidden>Try the unity path <span aria-hidden="true">↓</span></button>
+                  <div class="mycin-evidence" data-mycin-evidence>
+                    <h5 tabindex="-1">The route succeeds</h5>
+                    <dl class="mycin-premise">
+                      <div><dt>Rule or rule chain</dt><dd>Certainty factor (CF) = 1 for each rule</dd></div>
+                      <div><dt>Conclusion</dt><dd>Reached with certainty</dd></div>
+                    </dl>
+                    <fieldset class="mycin-action" hidden>
+                      <legend>What does MYCIN do next?</legend>
+                      <div>
+                        <button type="button" data-mycin-answer="other">Try alternate rules</button>
+                        <button type="button" data-mycin-answer="source">Use the conclusion</button>
+                      </div>
+                      <p class="mycin-feedback" role="status" data-mycin-feedback="MYCIN usually looks for all relevant evidence. The successful unity path already supplies a certain conclusion."></p>
+                    </fieldset>
+                  </div>
+                  <div class="mycin-result" data-mycin-result>
+                    <h5 tabindex="-1">Conclusion used</h5>
+                    <p>Once the certain route succeeds, MYCIN skips the alternate rules.</p>
+                    <button class="mycin-restart" type="button" hidden>Follow this path again</button>
+                  </div>
+                </div>
+              </section>
+              <section class="mycin-run" data-mycin-run data-edition="default">
+                <h4>Explicit default</h4>
+                <p>The chapter uses X for a value to be established and Z for the fallback named in its example rule.</p>
+                <div class="mycin-console">
+                  <button class="mycin-start" type="button" hidden>Try the other relevant rules <span aria-hidden="true">↓</span></button>
+                  <div class="mycin-evidence" data-mycin-evidence>
+                    <h5 tabindex="-1">The value is still unknown</h5>
+                    <dl class="mycin-premise">
+                      <div><dt>Ordinary rules</dt><dd>All relevant rules tried</dd></div>
+                      <div><dt>Value of X</dt><dd>Unknown</dd></div>
+                    </dl>
+                    <fieldset class="mycin-action" hidden>
+                      <legend>What does MYCIN do next?</legend>
+                      <div>
+                        <button type="button" data-mycin-answer="source">Check for a written default</button>
+                        <button type="button" data-mycin-answer="other">Assume a fallback value</button>
+                      </div>
+                      <p class="mycin-feedback" role="status" data-mycin-feedback="A fallback value has to come from an explicit rule. Check whether one applies."></p>
+                    </fieldset>
+                  </div>
+                  <div class="mycin-result" data-mycin-result>
+                    <h5 tabindex="-1">The rule base decides</h5>
+                    <dl class="mycin-premise">
+                      <div><dt>Default rule applies</dt><dd>Use its stated value, Z in the example</dd></div>
+                      <div><dt>No default rule applies</dt><dd>X stays unknown</dd></div>
+                    </dl>
+                    <button class="mycin-restart" type="button" hidden>Follow this path again</button>
+                  </div>
+                </div>
+              </section>
             </div>
-            <figcaption>Three cases described in the chapter. <a data-stage-source="MYCIN, p. 63" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a data-stage-source="MYCIN, p. 61" data-stage-for="default" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
+            <p class="mycin-next"><a href="#globe-rules-trace">Inspect the records MYCIN kept</a></p>
+            <figcaption>Schematic of the published procedures. <a data-stage-source="MYCIN, p. 63" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a data-stage-source="MYCIN, p. 61" data-stage-for="default" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
           </figure>
-          <p>Preview checks the entire premise for values already known. The rule monitor gives priority to rules that can reach certainty, including a chain whose rules each have a certainty factor of 1. If the path succeeds it can skip the alternatives. Explicit default rules run after the other relevant rules have been tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></p>
         </section>
         <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Case reevaluation">
-          <h3>What MYCIN kept for the next consultation</h3>
-          <figure class="globe-proof decision-proof">
-            <ol class="decision-bridge" aria-label="From the first case evaluation to reevaluation">
-              <li><span class="decision-time">Earlier consultation</span><strong>Initial case conditions</strong><span>Saved in the Patient Data Table</span></li>
-              <li><span class="decision-time">Case reevaluation</span><strong>Same starting case</strong><span>Read after new information or a change to the rule base</span></li>
-            </ol>
-            <dl class="decision-side-record">
-              <div><dt>HERSTORY List</dt><dd>Rules tried, outcomes and reasons available to explain the consultation</dd></div>
-            </dl>
-            <figcaption>The case table provided the starting conditions for a further evaluation. The history tree recorded what had happened in the consultation. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
+          <h3>Which record does MYCIN read again?</h3>
+          <figure class="globe-proof edition-reader mycin-retention" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>What do you need from the earlier consultation?</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="mycin-record" value="explain" checked>Explain the reasoning</label>
+                <label><input type="radio" name="mycin-record" value="reevaluate">Reevaluate the case</label>
+              </div>
+            </fieldset>
+            <table class="globe-table mycin-ledger">
+              <thead><tr><th scope="col">Stored record</th><th scope="col">What it keeps and when it is read</th></tr></thead>
+              <tbody>
+                <tr data-index="explain">
+                  <th scope="row">HERSTORY List</th>
+                  <td><strong>Rules the monitor invoked</strong><span>Which succeeded or failed, and why. MYCIN drew on this history tree to explain its reasoning when asked.</span></td>
+                </tr>
+                <tr data-index="reevaluate">
+                  <th scope="row">Patient Data Table</th>
+                  <td><strong>Starting conditions for the case</strong><span>Read again when more information arrived, or to check how changes to the rule base affected earlier cases.</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <figcaption>The authors describe keeping a history tree for explanations and a separate case table for reevaluation. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
           </figure>
         </section>
         <section class="globe-beat decision-witness" id="globe-rules-story" data-globe-focus="Memory Networks’ story" data-globe-title="Memory Networks">
@@ -2737,27 +2958,37 @@ table.decision-index{
           <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
         <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">How examples enter the prompt</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
-        <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt layout">
-          <h3>What the model sees before it answers</h3>
+        <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
+          <h3>Put the examples into GPT-3’s input</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
-              <legend>Examples printed in the translation prompt</legend>
+              <legend>Choose the published prompt setting</legend>
               <div class="edition-options">
                 <label><input type="radio" name="gpt3-prompt-edition" value="zero">0 · Zero-shot</label>
                 <label><input type="radio" name="gpt3-prompt-edition" value="one" checked>1 · One-shot</label>
                 <label><input type="radio" name="gpt3-prompt-edition" value="few">3 · Few-shot</label>
               </div>
             </fieldset>
-            <blockquote class="edition-readings prompt-manuscript" aria-live="polite">
-              <div>Translate English to French:</div>
-              <div data-edition="one few"><u class="evm">sea otter =&gt; loutre de mer</u></div>
-              <div data-edition="few"><u class="evm">peppermint =&gt; menthe poivrée</u></div>
-              <div data-edition="few"><u class="evm">plush girafe =&gt; girafe peluche</u></div>
-              <div>cheese =&gt;</div>
-            </blockquote>
-            <figcaption>The instruction and last line stay fixed. Underlines mark the examples reproduced from <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>. <a href="#globe-prompts-measurement">Read the separate WebQuestions evaluation</a>.</figcaption>
+            <div class="prompt-workspace" data-prompt-workspace>
+              <section class="prompt-shelf" aria-labelledby="prompt-shelf-title" hidden>
+                <h4 id="prompt-shelf-title">Outside this prompt <span data-prompt-outside></span></h4>
+                <div class="prompt-shelf-items" data-prompt-shelf></div>
+              </section>
+              <section class="prompt-context" aria-labelledby="prompt-context-title">
+                <h4 id="prompt-context-title">Input to GPT-3 <span data-prompt-inside></span></h4>
+                <blockquote class="edition-readings prompt-manuscript" aria-live="polite">
+                  <div class="prompt-input-task"><span class="prompt-part">Task</span><span data-prompt-literal>Translate English to French:</span></div>
+                  <div data-edition="one few"><span class="prompt-part">Example</span><span data-prompt-literal>sea otter =&gt; loutre de mer</span></div>
+                  <div data-edition="few"><span class="prompt-part">Example</span><span data-prompt-literal>peppermint =&gt; menthe poivrée</span></div>
+                  <div data-edition="few"><span class="prompt-part">Example</span><span data-prompt-literal>plush girafe =&gt; girafe peluche</span></div>
+                  <div class="prompt-input-target"><span class="prompt-part">To complete</span><span data-prompt-literal>cheese =&gt;</span></div>
+                </blockquote>
+                <p class="prompt-weights">Trained weights stay fixed</p>
+              </section>
+            </div>
+            <noscript><p>This is the three-example prompt. The one-example panel supplies the first example. The zero-shot panel supplies the task and unfinished translation.</p></noscript>
+            <figcaption>Examples move into or out of the input. The task and the unfinished translation stay fixed in <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>. <a href="#globe-prompts-measurement">Read the separate WebQuestions evaluation</a>.</figcaption>
           </figure>
-          <p>Brown and colleagues illustrate three settings with the same English-to-French task. Each prompt gives the task description and leaves the translation of the last word open. The one-shot prompt puts one completed translation before that last line, and the few-shot prompt puts several there. The completed lines show the model both the task and the answer format. All three settings run with the same trained weights. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></p>
         </section>
         <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Examples in the current input">
           <h3>How do worked examples reach the input?</h3>
@@ -5440,6 +5671,90 @@ function createMemoryGlobe(canvas, onUnavailable) {
 })();
 
 (() => {
+  const workspace = document.querySelector("[data-prompt-workspace]");
+  const reader = workspace.closest("[data-edition-reader]");
+  const shelf = workspace.querySelector(".prompt-shelf");
+  const shelfItems = workspace.querySelector("[data-prompt-shelf]");
+  const input = workspace.querySelector(".prompt-manuscript");
+  const target = input.querySelector(".prompt-input-target");
+  const examples = [...input.querySelectorAll("[data-edition]")].map(node => ({
+    node, settings: node.dataset.edition.split(/\s+/)
+  }));
+  const inside = workspace.querySelector("[data-prompt-inside]");
+  const outside = workspace.querySelector("[data-prompt-outside]");
+  const exampleCount = count => count + (count === 1 ? " example" : " examples");
+
+  function arrangeInput() {
+    let count = 0;
+    for (const {node, settings} of examples) {
+      if (settings.includes(reader.dataset.activeEdition)) {
+        input.insertBefore(node, target);
+        count++;
+      } else {
+        shelfItems.append(node);
+      }
+      node.hidden = false;
+    }
+    inside.textContent = exampleCount(count);
+    outside.textContent = exampleCount(examples.length - count);
+    shelf.hidden = false;
+    workspace.dataset.promptReady = "";
+  }
+
+  arrangeInput();
+  new MutationObserver(arrangeInput).observe(reader, {attributes:true, attributeFilter:["data-active-edition"]});
+})();
+
+(() => {
+  for (const run of document.querySelectorAll("[data-mycin-run]")) {
+    const start = run.querySelector(".mycin-start");
+    const evidence = run.querySelector("[data-mycin-evidence]");
+    const actions = run.querySelector(".mycin-action");
+    const result = run.querySelector("[data-mycin-result]");
+    const feedback = run.querySelector("[data-mycin-feedback]");
+    const restart = run.querySelector(".mycin-restart");
+
+    function reset() {
+      evidence.hidden = true;
+      actions.hidden = true;
+      result.hidden = true;
+      feedback.textContent = "";
+      start.hidden = false;
+    }
+    reset();
+    restart.hidden = false;
+    restart.addEventListener("click", () => {
+      reset();
+      start.focus();
+    });
+
+    start.addEventListener("click", () => {
+      evidence.hidden = false;
+      actions.hidden = false;
+      evidence.querySelector("h5").focus({ preventScroll: true });
+      start.hidden = true;
+    });
+
+    actions.addEventListener("click", event => {
+      const button = event.target.closest("[data-mycin-answer]");
+      if (!button) return;
+      if (button.dataset.mycinAnswer === "other") {
+        feedback.textContent = feedback.dataset.mycinFeedback;
+        return;
+      }
+
+      result.hidden = false;
+      const heading = result.querySelector("h5");
+      heading.focus({ preventScroll: true });
+      actions.hidden = true;
+      if (heading.getBoundingClientRect().bottom >= window.innerHeight) {
+        heading.scrollIntoView({ block: "center" });
+      }
+    });
+  }
+})();
+
+(() => {
   "use strict";
 
   const story = document.querySelector("#memory-globe");
@@ -5474,6 +5789,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const inspectionAngles = [0, -.16, .14, -.09, .08];
   const proofRoutes = {
     "globe-rules-trace": [["Record","Initial case conditions"],["Where it sits","Patient Data Table"],["When used","Case reevaluation"]],
+    "globe-rules-trace:explain": [["Record","Rules and outcomes"],["Where it sits","HERSTORY List"],["When used","Consultation explanation"]],
     "globe-rules-story": [["Record","Story sentence"],["Where it sits","External memory slot"],["When used","Later question"]],
     "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Supplied in the current input"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
@@ -5573,20 +5889,24 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const choice = edition?.dataset.activeEdition;
     switch (target.id) {
       case "globe-rules-execution": {
-        const heading = edition.querySelector("[data-edition]:not([hidden]) h4").textContent;
-        const intervention = {preview:"Reject this rule", unity:"CF = 1", default:"Only after other rules"}[choice];
-        const small = {preview:["Known false", "Reject"], unity:["CF = 1","Skip"], default:["Default","Last"]}[choice];
-        return {key, rows:[heading, intervention], small};
+        const paths = {
+          preview: {rows:["Premise preview", "Check known conditions"], small:["Premise", "Preview"]},
+          unity: {rows:["Unity path", "CF = 1"], small:["Unity path", "CF = 1"]},
+          default: {rows:["Explicit default", "After relevant rules"], small:["Default", "Rules"]}
+        };
+        return {key, ...paths[choice]};
       }
       case "globe-rules-trace":
-        return {key, rows:["Initial case conditions", "Patient Data Table"], small:["Case", "Rerun"]};
+        return choice === "explain"
+          ? {key, rows:["Rules and outcomes", "HERSTORY List"], small:["History", "Explain"]}
+          : {key, rows:["Initial case conditions", "Patient Data Table"], small:["Case", "Rerun"]};
       case "globe-rules-story": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .decision-expected").textContent;
         return {key, rows:["Expected answer", answer], small:[answer]};
       }
       case "globe-prompts-pattern": {
         const lines = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden]), .prompt-manuscript > :last-child");
-        const rows = Array.from(lines, node => node.textContent.trim());
+        const rows = Array.from(lines, node => node.querySelector("[data-prompt-literal]").textContent.trim());
         return {key, rows, small:[String(rows.length - 1), rows.length === 2 ? "example" : "examples"]};
       }
       case "globe-prompts-budget":
