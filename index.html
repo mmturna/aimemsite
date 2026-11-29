@@ -2498,6 +2498,156 @@ table.decision-index{
   .prompt-shelf{padding-inline-end:8px}
 }
 
+.skill-library-reader .edition-options{gap:0 20px}
+.skill-library-records>section{border-top:1px solid var(--ink);padding-top:10px}
+.skill-library-records>section:not([hidden])~section:not([hidden]){margin-top:18px}
+.skill-library-records>section>p{margin:9px 0 0;font-size:14px;line-height:20px;color:var(--secondary)}
+.skill-operation-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:9px}
+.skill-operation-head b{font-size:15px;line-height:20px}
+.skill-operation-head span{font-size:13px;line-height:18px;color:var(--secondary)}
+.skill-envelope{padding:9px 12px 0;background:#f3f3f3;border-radius:2px 2px 9px 9px;border:1px solid #ccc;border-bottom:3px solid #c2c2c2}
+.skill-envelope dl{margin:0}
+.skill-envelope dl>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #c9c9c9}
+.skill-envelope dl>div:last-child{border-bottom:0;background:white;margin:4px -5px 0;padding:7px 5px}
+.skill-envelope dt,.skill-request dt{font-size:12px;line-height:18px;color:var(--secondary)}
+.skill-envelope dd,.skill-request dd{margin:0;overflow-wrap:anywhere;font-size:15px;line-height:20px}
+.skill-request{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 8px;margin:0;padding:8px 0;border-block:1px solid var(--rule)}
+.skill-copy-path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;padding:0;margin:10px 0;list-style:none}
+.skill-copy-path li{padding:6px 9px;border-top:1px solid var(--rule);font-size:13px;line-height:18px;text-align:center;background:#f6f6f6;overflow-wrap:anywhere}
+.skill-copy-path li:last-child{grid-column:1/-1;border-top:1px solid var(--ink)}
+.skill-copy-path li span{font-size:12px;display:block;color:var(--secondary)}
+.skill-return{border-block:1px solid var(--rule);padding:6px 0}
+.skill-return strong{font-size:13px;line-height:18px}
+.skill-return ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin:3px 0 0;padding:0;list-style:none}
+.skill-return li{padding:3px 0;border-top:1px solid var(--rule);font-size:14px;line-height:18px}
+@media(max-width:370px){.skill-envelope dl>div,.skill-request{grid-template-columns:5em minmax(0,1fr)}}
+
+.chat-editions .edition-options { margin-bottom: 10px }
+.chat-mode {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.chat-mode legend { padding: 0; font-weight: 700 }
+.chat-mode label { display: flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink); cursor: pointer }
+.chat-mode input { margin: 0; width: 15px; height: 15px; accent-color: var(--ink) }
+.chat-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) clamp(26px, 4vw, 72px) minmax(0, .85fr);
+  max-width: 660px;
+  align-items: stretch;
+  margin: 8px 0 16px;
+}
+.chat-flow-inputs { display: grid; margin: 0 }
+.chat-flow-inputs > div {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 10px 12px 0;
+  min-height: 68px;
+  border-block-start: 1px solid var(--rule);
+}
+.chat-flow-inputs > div:last-child { border-block-end: 1px solid var(--rule) }
+.chat-flow-inputs dt { font-weight: 700; font-size: 18px; line-height: 1.15 }
+.chat-flow-inputs dd { margin: 4px 0 0; font-size: 13px; line-height: 1.3; color: var(--secondary) }
+.chat-flow-wire { display: block; align-self: stretch; position: relative }
+.chat-flow-wire::before,
+.chat-flow-wire::after { position: absolute; display: block; content: "" }
+.chat-flow-wire::before { inset: 50% 50% auto 0; border-block-start: 1px solid var(--ink) }
+.chat-flow-pair .chat-flow-wire::before { inset: 25% 50% 25% 0; border: 1px solid var(--ink); border-inline-start: 0 }
+.chat-flow-wire::after { inset: 50% 3px auto 50%; border-block-start: 1px solid var(--ink) }
+.chat-flow .chat-flow-reply {
+  position: relative;
+  margin: 0;
+  padding-inline: 9px 0;
+  align-self: center;
+  font-size: 19px;
+  line-height: 1.18;
+}
+.chat-flow-reply::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 3px) auto auto -4px;
+  border: 4px solid transparent;
+  border-inline-start-color: var(--ink);
+}
+.chat-flow-reply small { display: block; color: var(--secondary); margin: 4px 0 0; font-size: 13px; line-height: 1.3 }
+.chat-flow-reply .chat-temporary-reading { display: none }
+.chat-flow-pair .chat-flow-inputs { grid-template-rows: 1fr 1fr }
+.chat-editions:has(.chat-mode [value="temporary"]:checked) .chat-flow-wire::before {
+  display: none;
+}
+.chat-editions:has(.chat-mode [value="temporary"]:checked) .chat-flow-wire::after {
+  content: "⊣";
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  font-size: 23px;
+  line-height: 1;
+  border: 0;
+}
+.chat-editions:has(.chat-mode [value="temporary"]:checked) .chat-flow-reply::before,
+.chat-editions:has(.chat-mode [value="temporary"]:checked) .chat-normal-reading { display: none }
+.chat-editions:has(.chat-mode [value="temporary"]:checked) .chat-temporary-reading { display: block }
+.chat-flow-control { margin: 0 0 8px; max-width: 54ch; font-size: 14px }
+.chat-flow-control summary { display: list-item; padding: 10px 0; cursor: pointer }
+.chat-flow-control > p { margin: 0 0 14px; padding-inline-start: 13px }
+
+.correction-reading{margin:0 0 15px}
+.correction-claim{
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
+  gap:8px 16px;
+}
+.correction-claim > div{padding-block:9px 6px;border-block-start:1px solid var(--rule)}
+.correction-claim dt{font-size:13px;line-height:18px;color:var(--secondary)}
+.correction-claim dd{margin:3px 0 0;font-size:16px;line-height:22px}
+.correction-claim q{font-size:18px;line-height:22px}
+.correction-route{
+  list-style:none;
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:14px 0;
+  padding:0;
+}
+.correction-route::before{
+  content:"";
+  position:absolute;
+  inset:8px 8px auto 6px;
+  border-block-start:1px solid var(--rule);
+}
+.correction-route li{
+  padding:20px 0 0;
+  position:relative;
+  font-size:14px;
+  line-height:18px;
+}
+.correction-route li::before{
+  content:"";
+  position:absolute;
+  inset:5px auto auto 0;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--paper);
+  border:1px solid var(--ink);
+}
+.correction-route li:last-child::before{background:var(--ink)}
+.correction-route li:last-child{font-weight:700}
+@media(max-width:390px){
+  .correction-claim{gap:0;grid-template-columns:1fr}
+  .correction-claim q{font-size:17px;line-height:21px}
+}
+
 </style>
 </head>
 <body>
@@ -2568,7 +2718,7 @@ table.decision-index{
         </fieldset>
         <div class="time-panels">
           <article class="time-panel" data-time-panel="mycin" aria-labelledby="workbench-mycin">
-            <header><p>Case record · Documented in 1984</p><h3 id="workbench-mycin">MYCIN</h3></header>
+            <header><p>Book chapter · 1984</p><h3 id="workbench-mycin">MYCIN</h3></header>
             <figure class="time-specimen time-case">
               <div><b>Patient Data Table</b><span>Starting conditions</span></div>
               <div><b>HERSTORY List</b><span>Rules tried, outcomes and reasons</span></div>
@@ -2603,11 +2753,11 @@ table.decision-index{
             </div>
           </article>
           <article class="time-panel" data-time-panel="voyager" aria-labelledby="workbench-voyager">
-            <header><p>Research agent · 25 May 2023</p><h3 id="workbench-voyager">GPT-4 in Voyager</h3></header>
+            <header><p>Preprint · 25 May 2023</p><h3 id="workbench-voyager">GPT-4 in Voyager</h3></header>
             <figure class="time-specimen time-skill">
               <dl>
-                <div><dt>Searchable description</dt><dd>Combat Zombie</dd></div>
-                <div><dt>Payload</dt><dd>The executable program</dd></div>
+                <div><dt>Library entry</dt><dd>Combat Zombie</dd></div>
+                <div><dt>Stored function</dt><dd>combatZombie(bot)</dd></div>
               </dl>
               <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
             </figure>
@@ -3071,28 +3221,46 @@ table.decision-index{
           </figure>
           <p>Voyager gives GPT-4 a Minecraft task and asks it to write a program for the game’s control APIs. Running the code produces feedback from the game and may expose errors from the interpreter. Both can inform the next code prompt. A separate GPT-4 call checks the objective against the current game state. In the spyglass example, that check detects a missing ingredient and proposes how to get it. After four stalled rounds of code generation, Voyager requests a new task. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
         </section>
-        <section class="globe-beat" id="globe-skills-store" data-globe-focus="Descriptions index code">
-          <h3>How does a new task find code to reuse?</h3>
-          <figure class="globe-proof">
-            <div class="voyager-examples">
-              <div>
-                <h4>A saved skill</h4>
-                <dl class="skill-wiring">
-                  <div><dt>Description</dt><dd>Combat Zombie<small>Its embedding is the search key.</small></dd></div>
-                  <div><dt>Stored program excerpt</dt><dd>async function combatZombie(bot) {</dd></div>
-                </dl>
+        <section class="globe-beat" id="globe-skills-store" data-globe-focus="How Voyager indexes programs">
+          <h3>What the library stores and what it returns</h3>
+          <figure class="globe-proof edition-reader skill-library-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Two examples in Voyager’s paper</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="voyager-library-view" value="save" checked>Save a skill</label>
+                <label><input type="radio" name="voyager-library-view" value="retrieve">Retrieve for a new task</label>
               </div>
-              <div>
-                <h4>A separate retrieval example</h4>
-                <dl class="skill-wiring">
-                  <div><dt>New task</dt><dd>Craft Iron Pickaxe</dd></div>
-                  <div><dt>First two of five matches</dt><dd>Smelt Iron Ingot · Craft Stick<small>The library returns the matching programs.</small></dd></div>
-                </dl>
-              </div>
+            </fieldset>
+            <div class="skill-library-records">
+              <section data-edition="save" class="skill-saving">
+                <header class="skill-operation-head"><b>A program enters the library</b><span>A GPT-4 program</span></header>
+                <div class="skill-envelope">
+                  <dl>
+                    <div><dt>Library entry</dt><dd>Combat Zombie</dd></div>
+                    <div><dt>Search key</dt><dd>Embedding of the description</dd></div>
+                    <div><dt>Stored value</dt><dd><span class="skill-function">async function combatZombie(bot) {</span></dd></div>
+                  </dl>
+                </div>
+                <p>GPT-3.5 writes the description. The entry pairs its embedding with the program.</p>
+              </section>
+              <section data-edition="retrieve" class="skill-retrieving">
+                <header class="skill-operation-head"><b>A new task searches the library</b><span>Separate example in Figure 4</span></header>
+                <dl class="skill-request"><dt>New task</dt><dd>Craft Iron Pickaxe</dd></dl>
+                <ol class="skill-copy-path" aria-label="How Voyager constructs the search">
+                  <li><b>Suggestion from GPT-3.5</b></li>
+                  <li><b>Environment feedback</b></li>
+                  <li><b>Library query</b><span>Embedding of both inputs</span></li>
+                </ol>
+                <div class="skill-return">
+                  <strong>Programs returned in the figure</strong>
+                  <ul><li>Smelt Iron Ingot</li><li>Craft Stick</li><li>Make Crafting Table</li><li>Make Furnace</li><li>Craft Wooden Pickaxe</li></ul>
+                </div>
+                <p>Relevant programs can enter GPT-4’s next prompt for the new task.</p>
+              </section>
             </div>
-            <figcaption>Figure 4 prints different examples for saving and retrieving code. <a data-stage-source="Voyager, Fig. 4" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
+            <figcaption>Figure 4 uses a zombie skill to illustrate saving and an iron pickaxe task to illustrate retrieval. <a data-stage-source="Voyager, Fig. 4" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4 and §2.2</a></figcaption>
           </figure>
-          <p>When the completion check passes, Voyager adds the executable program to its skill library. GPT-3.5 writes a description of the program. Its embedding is the search key, and the code is the stored value. For a new task, GPT-3.5 suggests an approach and Voyager combines it with game feedback to search for five relevant skills. Those programs can enter GPT-4’s next prompt. The system accumulates reusable procedures while leaving GPT-4’s weights fixed. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2 and Figure 4</a></p>
+          <p>The stored program enters the library once its task passes the completion check. In a later task the library supplies relevant programs for reuse. The task prompts and available library can change while GPT-4’s trained weights stay fixed. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a></p>
         </section>
         <section class="globe-beat" id="globe-skills-transfer" data-globe-focus="Test in a fresh world">
           <h3>Does the library help on unseen Minecraft tasks?</h3>
@@ -3214,7 +3382,7 @@ table.decision-index{
         <nav class="globe-proof-nav" aria-label="ChatGPT evidence"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a></nav>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
           <h3>What changed from the 2024 test to the 2025 rollout?</h3>
-          <figure class="globe-proof edition-reader" data-edition-reader>
+          <figure class="globe-proof edition-reader chat-editions" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>ChatGPT memory announcement</legend>
               <div class="edition-options">
@@ -3222,29 +3390,47 @@ table.decision-index{
                 <label><input type="radio" name="chat-memory-edition" value="update">April 2025 update</label>
               </div>
             </fieldset>
+            <fieldset class="chat-mode">
+              <legend>Conversation type</legend>
+              <label><input type="radio" name="chat-memory-mode" value="regular" checked>Regular chat</label>
+              <label><input type="radio" name="chat-memory-mode" value="temporary">Temporary Chat</label>
+            </fieldset>
             <div class="edition-readings">
               <section class="edition-reading" data-edition="test">
                 <h4>13 February 2024 · Limited product test</h4>
-                <dl class="globe-literal">
-                  <div><dt>A later chat could use</dt><dd>A detail saved during a previous conversation.</dd></div>
-                  <div><dt>Review or remove it</dt><dd>Open Manage Memory under Personalization to view or delete a saved item.</dd></div>
-                  <div><dt>Delete the original chat</dt><dd>The saved memory remains until it is separately deleted.</dd></div>
-                </dl>
-                <p>OpenAI announced a test for a small portion of Free and Plus users. <a data-stage-source="OpenAI, Feb 2024" data-stage-for="test" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s February 2024 test and controls</a>.</p>
+                <div class="chat-flow">
+                  <dl class="chat-flow-inputs">
+                    <div><dt>Saved memories</dt><dd>Details collected in earlier conversations</dd></div>
+                  </dl>
+                  <span class="chat-flow-wire" aria-hidden="true"></span>
+                  <p class="chat-flow-reply"><b>A later reply</b><small class="chat-normal-reading">Can draw on the saved detail</small><small class="chat-temporary-reading">Memory is unavailable</small></p>
+                </div>
+                <details class="chat-flow-control">
+                  <summary>Delete the conversation that supplied a detail</summary>
+                  <p>The saved entry remains. It can be removed separately in Settings, under Personalization and Manage Memory.</p>
+                </details>
+                <p>OpenAI announced a test with a small portion of Free and Plus users. <a data-stage-source="OpenAI, Feb 2024" data-stage-for="test" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s February 2024 test and controls</a>. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#use-temporary-chat-for-conversations-without-memory">Temporary Chat in the original announcement</a>.</p>
               </section>
               <section class="edition-reading" data-edition="update">
-                <h4>10 April 2025 · Rollout</h4>
-                <dl class="globe-literal">
-                  <div><dt>A later chat could use</dt><dd>Saved memories and details gathered through <u class="evm">chat history</u>.</dd></div>
-                  <div><dt>Manage what is referenced</dt><dd>Settings name saved memories and chat history as sources users can turn off.</dd></div>
-                  <div><dt>Use Temporary Chat</dt><dd>The conversation bypasses memory use and updates.</dd></div>
-                </dl>
-                <p>OpenAI began the rollout with Plus and Pro users. <a data-stage-source="OpenAI, Apr 2025" data-stage-for="update" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</p>
+                <h4>10 April 2025 · Plus and Pro rollout</h4>
+                <div class="chat-flow chat-flow-pair">
+                  <dl class="chat-flow-inputs">
+                    <div><dt>Saved memories</dt><dd>Entries the system already saved</dd></div>
+                    <div><dt><u class="evm">chat history</u></dt><dd>Details gathered from earlier chats</dd></div>
+                  </dl>
+                  <span class="chat-flow-wire" aria-hidden="true"></span>
+                  <p class="chat-flow-reply"><b>A later reply</b><small class="chat-normal-reading">Can draw on either source</small><small class="chat-temporary-reading">Neither source is used or updated</small></p>
+                </div>
+                <details class="chat-flow-control">
+                  <summary>Turn off a source in Settings</summary>
+                  <p>The April update identifies saved memories and chat history as references you can turn off. It also says past conversations are disabled by default if you had already opted out of memory.</p>
+                </details>
+                <p><a data-stage-source="OpenAI, Apr 2025" data-stage-for="update" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</p>
               </section>
             </div>
-            <figcaption>Compare the sources a later reply could draw on and the controls named at each date. The records are OpenAI’s original announcement and its dated update.</figcaption>
+            <figcaption>The lines trace what the dated announcements say can inform a reply. Select Temporary Chat to see what changes for that conversation.</figcaption>
           </figure>
-          <p>OpenAI’s limited test started with a small portion of Free and Plus users. A user could ask ChatGPT to remember a detail, and ChatGPT could also pick up information during a chat. A saved preference could then inform a new conversation. The management screen made an individual memory reviewable and deletable, even after the conversation that supplied it was gone.</p>
+          <p>The February test made an individual memory reviewable and deletable after the conversation that supplied it was gone. The April update added reference to details from prior chats alongside saved memories.</p>
         </section>
         <section class="globe-beat" id="globe-chats-history" data-globe-focus="Past-chat reference">
           <h3>What can a reply use beyond the saved list?</h3>
@@ -3341,40 +3527,50 @@ table.decision-index{
                 <b>MEMORY.md</b>
                 <span>First 200 lines or 25 KB</span>
               </div>
-              <p>This header enters each session as an index to notes Claude can consult when needed.</p>
+              <p>Claude Code loads this header at startup when auto memory is on. The index points to notes that can be read when needed.</p>
             </section>
             <figcaption>The index is the first part of the memory file that enters the session. It points to notes that can be read as needed. <a data-stage-source="Anthropic, index" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Claude Code startup index</a>.</figcaption>
           </figure>
         </section>
         <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
           <h3>What changed after the note was checked?</h3>
-          <figure class="globe-proof memory-maintenance">
-            <section class="maintenance-test" aria-labelledby="maintenance-test-title">
-              <h4 id="maintenance-test-title">Managed Agents correction test</h4>
-              <ol class="maintenance-trace">
-                <li>
-                  <b>Stored note</b>
-                  <blockquote>Mt Moon DONE.</blockquote>
-                </li>
-                <li>
-                  <b>Transcript check in the report</b>
-                  <p>Anthropic reports that a dreaming pass checked the PokéCenter’s location against the original session transcript and rewrote the note.</p>
-                </li>
-              </ol>
-              <div class="maintenance-runs" role="group" aria-label="Two reported runs">
-                <section aria-labelledby="maintenance-raw-title">
-                  <h5 id="maintenance-raw-title">Run with the uncorrected note</h5>
-                  <blockquote>Mt Moon is <u class="evm">behind me</u></blockquote>
-                  <p>Fell back to the earlier route. The run ended before Cerulean City.</p>
-                </section>
-                <section aria-labelledby="maintenance-corrected-title">
-                  <h5 id="maintenance-corrected-title">Run with the corrected note</h5>
-                  <blockquote>Now I need to find the Mt Moon <u class="evm">cave entrance</u> to re-enter</blockquote>
-                  <p>Went back into the cave and reached Cerulean City.</p>
-                </section>
+          <p>The PokéCenter stands at Mt. Moon’s western entrance. Anthropic reports that a stored note placed it on the east side. A dreaming pass checked the note against the original session transcript and rewrote it.</p>
+          <figure class="globe-proof correction-proof edition-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Run reported by Anthropic</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="note-correction" value="original" checked>Original note</label>
+                <label><input type="radio" name="note-correction" value="transcript">Transcript-checked note</label>
               </div>
-            </section>
-            <figcaption>Anthropic reports the results of two runs, one with the original note and one with the corrected note. <a data-stage-source="Figs. 7 and 8" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Managed Agents correction test, Figures 7 and 8</a>.</figcaption>
+            </fieldset>
+            <div class="edition-readings" aria-live="polite">
+              <section class="edition-reading correction-reading" data-edition="original">
+                <h4>Run with the original note</h4>
+                <dl class="correction-claim">
+                  <div><dt>Stored note</dt><dd>Placed the PokéCenter east of the cave.</dd></div>
+                  <div><dt>Agent’s statement</dt><dd><q>Mt Moon is <u class="evm">behind me</u></q></dd></div>
+                </dl>
+                <ol class="correction-route">
+                  <li>PokéCenter</li>
+                  <li>One-way ledge</li>
+                  <li>Back on the earlier route</li>
+                </ol>
+                <p>Claude dropped off the ledge. Its navigation tool did not show the drop. The run ended before Cerulean City.</p>
+              </section>
+              <section class="edition-reading correction-reading" data-edition="transcript">
+                <h4>Run with the transcript-checked note</h4>
+                <dl class="correction-claim">
+                  <div><dt>Transcript check</dt><dd>The report says Claude checked the location against its earlier transcript and rewrote the note.</dd></div>
+                  <div><dt>Agent’s statement</dt><dd><q>Now I need to find the Mt Moon <u class="evm">cave entrance</u> to re-enter</q></dd></div>
+                </dl>
+                <ol class="correction-route">
+                  <li>PokéCenter</li>
+                  <li>Back into Mt. Moon</li>
+                  <li>Reached Cerulean City</li>
+                </ol>
+              </section>
+            </div>
+            <figcaption>The routes follow the two reported runs that used different notes. The statements are excerpts from Figure 7. <a data-stage-source="Figs. 7 and 8" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Managed Agents correction test, Figures 7 and 8</a>.</figcaption>
           </figure>
         </section>
         <div class="instruction-handoff">
@@ -3653,7 +3849,7 @@ table.decision-index{
             <p class="chronology-reading" data-lens="check" hidden>The authors <a href="https://arxiv.org/pdf/2305.16291v1#page=8">test transfer</a> by giving the agent its learned skill library in a new Minecraft world.</p>
             <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>Added skill in the authors’ diagram · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
-              <blockquote>async function combatZombie(bot) {<br>Combat Zombie</blockquote>
+              <p class="witness-note">The library pairs the program with its searchable description.</p>
             </figure>
             <figure class="chronology-witness" data-witness-lens="check" hidden>
               <figcaption>Transfer test · <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3</a></figcaption>
@@ -4303,7 +4499,7 @@ table.decision-index{
     <div class="entry">
       <p class="edate">6 November 2026<span class="etype">Vendor research report</span></p>
       <div><h4>The components of agent memory</h4>
-      <p>Anthropic’s Figure 3 reports Claude Opus 5.5 mean reward of 0.655 for a stateless baseline and 0.838 with memory on the CL-Bench database task. The report also documents an offline maintenance pass that corrected a stored location by checking earlier transcripts <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
+      <p>Anthropic’s Figure 3 reports Claude Opus 5.5 mean reward of 0.655 for a stateless baseline and 0.838 with memory on the CL-Bench database task. The report also documents an offline maintenance pass that corrected a stored location by checking the original session transcript <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
     </div>
     <section class="era-demo" id="demo" aria-labelledby="replay-title">
       <h4 class="sec off" id="replay-title">The demonstration: one instruction, two revisions</h4>
@@ -4550,7 +4746,7 @@ table.decision-index{
     <li id="src-8"><span class="num">8.</span>Apple, "Apple Launches iPhone 4S, iOS 5 and iCloud," press release, 4 October 2011: Siri announced. <a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/">Apple Newsroom</a>. <span class="ret">Used in: <a href="#cit-8-1">Era 1</a></span></li>
     <li id="src-9"><span class="num">9.</span>Amit Singhal, Google, "Introducing the Knowledge Graph: things, not strings," 16 May 2012: launch figures of more than 500 million objects and 3.5 billion facts and relationships. <a href="https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/">Google blog</a>. <span class="ret">Used in: <a href="#cit-9-1">Era 1</a></span></li>
     <li id="src-10"><span class="num">10.</span>Denny Vrandečić and Markus Krötzsch, “Wikidata: A Free Collaborative Knowledgebase,” <i>Communications of the ACM</i> 57(10), 2014. <a href="https://iccl.inf.tu-dresden.de/w/images/8/89/Wikidata-CACM-2014.pdf">Authors’ copy</a>, “Keys, Values, and Qualifiers” and “References.” <span class="ret">Used in: <a href="#cit-10-1">Era 1</a></span></li>
-    <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, “REALM: Retrieval-Augmented Language Model Pre-Training,” <a href="https://arxiv.org/abs/2002.08909v1">preprint, version 1</a>, 10 February 2020. Section 2.1, training and open-domain question answering. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a> · <a href="#cit-11-2">Era 2 introduction</a></span></li>
+    <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, “REALM: Retrieval-Augmented Language Model Pre-Training,” <a href="https://arxiv.org/abs/2002.08909v1">preprint, version 1</a>, 10 February 2020. <a href="https://arxiv.org/pdf/2002.08909v1#page=3">Sections 3.1 and 3.2</a>, training and open-domain question answering. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a> · <a href="#cit-11-2">Era 2 introduction</a></span></li>
     <li id="src-12"><span class="num">12.</span>Patrick Lewis and colleagues, “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” <a href="https://arxiv.org/abs/2005.11401v1">preprint, version 1</a>, 22 May 2020. Figure 1 and section 4.7, “Hot-swapping indices.” <span class="ret">Used in: <a href="#cit-12-1">Era 2</a> · <a href="#cit-12-2">Era 2 introduction</a> · <a href="#cit-12-3">Era 2 introduction, replaceable index</a> · <a href="#cit-12-4">Era 2, retrieval diagram</a></span></li>
     <li id="src-13"><span class="num">13.</span>Tom B. Brown and colleagues, “Language Models are Few-Shot Learners,” <a href="https://arxiv.org/abs/2005.14165v1">preprint, version 1</a>, 28 May 2020. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>, the same translation task under four learning settings. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a> · <a href="#cit-13-2">Era 2 introduction</a> · <a href="#cit-13-3">Era 2, prompt diagram</a></span></li>
     <li id="src-14"><span class="num">14.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906v1">arXiv:2004.04906</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
@@ -5606,6 +5802,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
 <script>
 (() => {
   const readersByHash = new Map();
+  const chatMode = document.querySelector(".chat-mode");
+
+  chatMode.addEventListener("change", event => {
+    history.replaceState({ ...history.state, chatMemoryMode: event.target.value }, "");
+  });
 
   for (const reader of document.querySelectorAll("[data-edition-reader]")) {
     const choices = reader.querySelector(".edition-choices");
@@ -5656,6 +5857,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   function restoreAddressedView() {
+    const mode = history.state?.chatMemoryMode;
+    const savedMode = [...chatMode.querySelectorAll("input")].find(input => input.value === mode);
+    if (savedMode) savedMode.checked = true;
     const saved = history.state?.editionViews ?? {};
     for (const [hash, value] of Object.entries(saved)) readersByHash.get(hash)?.(value);
     const views = new URLSearchParams(location.search).getAll("view");
@@ -5794,12 +5998,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
     "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Supplied in the current input"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
     "globe-prompts-index-swap": [["Model","RAG"],["Input","Fixed question"],["What changes","Wikipedia index"]],
+    "globe-skills-store:save": [["Record","Program that passed the check"],["Where it sits","Skill library"],["Indexed by","The skill description"]],
+    "globe-skills-store:retrieve": [["Task","Craft Iron Pickaxe"],["Query","Suggestion and environment feedback"],["Next input","Relevant programs"]],
     "globe-chats-history": [["Record","Prior conversation"],["Where it sits","Chat history"],["When used","A later reply"]],
+    "globe-chats-saved-entry:test:temporary": [["Mode","Temporary Chat"],["Saved memory","Unused"],["When","This conversation"]],
+    "globe-chats-saved-entry:update:temporary": [["Mode","Temporary Chat"],["Sources","Saved memories and chat history"],["Effect","Neither used or updated"]],
     "globe-chats-saved-entry:update": [["Records","Saved detail and past chat"],["Where they sit","Saved memories and chat history"],["When used","A later reply"]],
     "globe-chats-paging": [["Record","Earlier conversation"],["Where it sits","MemGPT recall storage"],["When used","A page enters main context"]],
     "globe-summaries-updated-record": [["Benchmark","LongMemEval"],["Evidence","Two dated values"],["Answers","The selected question"]],
     "globe-summaries-index": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup index to notes"]],
-    "globe-summaries-correction": [["Record","Stored note"],["Checked against","Session transcript"],["Effect","Rewritten note for a later run"]]
+    "globe-summaries-correction:original": [["Record","Stored note"],["Claim","PokéCenter east of the cave"],["Run ends","Back on earlier route"]],
+    "globe-summaries-correction:transcript": [["Record","Rewritten note"],["Checked against","Session transcript"],["Run reaches","Cerulean City"]]
   };
 
   function showRoute(index, target, edition) {
@@ -5920,6 +6129,13 @@ function createMemoryGlobe(canvas, onUnavailable) {
       }
       case "globe-skills-run":
         return {key, rows:["Craft a spyglass", "Success: False"], small:["Spyglass", "False"]};
+      case "globe-skills-store": {
+        if (choice !== "retrieve") return null;
+        const view = edition.querySelector('[data-edition="retrieve"]');
+        const task = view.querySelector('.skill-request dd').textContent;
+        const result = view.querySelector('.skill-return li').textContent;
+        return {key, rows:[task, result], small:["Task", "Search"]};
+      }
       case "globe-skills-transfer": {
         const reading = edition.querySelector("[data-edition]:not([hidden])");
         const counts = Array.from(reading.querySelectorAll(".voyager-transfer-count"), field => field.firstChild.textContent.trim());
@@ -5928,6 +6144,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows:[task, counts.join(" → ")], small:[central, "iterations"]};
       }
       case "globe-chats-saved-entry":
+        if (key.endsWith(":temporary")) return {key, rows:["Temporary Chat", "Memory not used"], small:["Temporary", "Chat"]};
         if (choice !== "update") return null;
         return {key, rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
       case "globe-chats-history":
@@ -5944,8 +6161,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key:"recall-chart", small:["Factual", "recall"]};
       case "globe-summaries-index":
         return {key, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
-      case "globe-summaries-correction":
-        return {key, rows:["Stored note", "Transcript check"], small:["Note", "Check"]};
+      case "globe-summaries-correction": {
+        const reached = edition.querySelector(".correction-reading:not([hidden]) .correction-route li:last-child");
+        const parts = ["Stored note", reached.textContent];
+        return {key, rows:parts, small:[choice === "transcript" ? "City reached" : "Earlier route"]};
+      }
       default:
         return null;
     }
@@ -5974,10 +6194,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const target = phase ? details[index][phase - 1] : steps[index];
     const edition = phase ? target.querySelector("[data-active-edition-label]") : null;
     const caption = edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
-    const nextInscription = target.id + ":" + (edition?.dataset.activeEdition ?? "");
+    const temporaryChat = target.querySelector(".chat-mode [value='temporary']:checked");
+    const view = (edition?.dataset.activeEdition ?? "") + (temporaryChat ? ":temporary" : "");
+    const nextInscription = target.id + ":" + view;
     if (nextInscription !== inscriptionKey) {
       inscribe(index, inscriptionFor(target, edition, nextInscription));
-      showRoute(index, target.id, edition?.dataset.activeEdition);
+      showRoute(index, target.id, view);
       showSource(target, edition?.dataset.activeEdition);
       inscriptionKey = nextInscription;
     }
