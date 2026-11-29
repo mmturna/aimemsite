@@ -2,9 +2,12 @@
 
 Branch: design/v8, off main (main holds the v7 page, commit a521152).
 Brief: variants/DESIGN-BRIEF-chatgpt.md. Where the brief and the page disagree, the brief wins.
-Harness: tools/capture.py (Playwright Chromium, full-page captures at 1440 x 900 and
-390 x 844, both demo states, grayscale copies, viewport tiles for reading at native
-size, metrics.json with scripted checks). Run: `~/.venvs/pw/bin/python tools/capture.py OUTDIR`.
+Harness: a Playwright Chromium script kept outside the repository, since AGENTS.md
+limits design branches to index.html (and this log, which the task asks for). It takes
+full-page captures at 1440 x 900 and 390 x 844, both demo states, grayscale copies,
+viewport tiles for reading at native size, and scripted checks: line measure, broken
+anchors, citation bidirectionality, return labels, accent count, overflow, clipping,
+fonts, and the layout shift on a state switch.
 
 ## Iteration 0: baseline read of v7
 
@@ -111,3 +114,48 @@ now documented practice" (Anthropic). Where a closing sentence stays, it restate
 source (RAG index hot-swap, Wikidata open editing, MINJA records retrieved as
 demonstrations). The history introduction now explains dating and event labels instead
 of two orphan sentences. No new factual claims were added.
+
+## Iteration 5: alignment and residual measure
+
+- Exhibit subtitles ("An observation recorded early in a simulated trajectory ...") sat
+  on the outer rule edge, 204 px left of their heading: `.exhibit .exsub` reset the
+  column offset with a margin shorthand. Fixed; all 49 column elements now share one
+  left edge (324 px desktop, 20 px phone), checked in script.
+- Replay note capped at 600 px on desktop (it ran the full 1,200 px frame).
+- Phone era-change paragraphs and boundaries were at 49 characters; now 46.
+
+## Final scorecard (captures of the last commit, read at native size)
+
+| # | Test | Verdict | Evidence |
+|---|------|---------|----------|
+| 1 | Opening | Pass | Title, definition, coverage date, abstract start on the first screen at both widths |
+| 2 | Alignment | Pass | One content edge, 324 px desktop and 20 px phone, for all 49 column elements |
+| 3 | Measure | Pass | Desktop full lines 54 to 75 characters in every class; phone 30 to 48 |
+| 4 | Typeface | Pass | Arial throughout; computed font families: one |
+| 5 | Cover furniture | Pass | No images, badges, gradients, folios or buttons in the opening |
+| 6 | Contents | Pass | All destinations including five eras printed; contents check finds 0 mismatches |
+| 7 | Era boundaries | Pass | Each era prints a range and a change paragraph before its first record; 2023 and 2025 overlaps stated in the era ranges and the history introduction |
+| 8 | Scholarly entries | Pass | Sampled paper (Reflexion) and product (ChatGPT memory) show date, event type, credit, citation |
+| 9 | Rhythm | Pass | Era break 64 px over a rule, entry break 24 px, caption 12 px under its figure in both demo states |
+| 10 | Controlled comparison | Pass | One selected revision, fixed question, same three strategies in the same order |
+| 11 | Retained bytes | Pass | Saved line identical in both stills; "scripts/" is the only underlined change |
+| 12 | Output provenance | Pass | Three responses printed in full; caption names the deterministic editorial replay |
+| 13 | Taxonomy | Pass | Every occupied cell names a proposition and linked locator; empty cells print "No cited example."; phone stacks with labels |
+| 14 | Layer stack | Pass | Every level holds literal content; stored instruction and current record are separate rows |
+| 15 | Exhibit provenance | Pass | Each exhibit prints owner, artifact, revision or time, locator for both witnesses |
+| 16 | Annotation precision | Pass | Accent count 5 (before) and 6 (after), each on the compared words only |
+| 17 | Grayscale | Pass | Judgments carry words and symbols (=, ×, ?); the time-bounded judgment keeps its cutoff |
+| 18 | Open questions | Pass | Each names an existing record and the missing observation |
+| 19 | Citation tracing | Pass | 0 broken anchors, 0 one-way citations, 0 duplicate return labels, 8 of 8 state returns land visible |
+| 20 | Edges | Pass | Horizontal overflow 0 and clipped elements 0 at both widths, both states |
+
+Static scan of the page: em dashes 0, en dashes 0, author name 0, "Paper 2" 0, "CORVUS" 0,
+"post-training" 0. Demo state switch moves nothing below it (0 px at both widths).
+
+## Left for a research branch
+
+Two corrections on the page are not yet in RESEARCH.md, which design branches may not
+edit: the MINJA version-1 title, and the Jev-Mem description (RESEARCH.md 6.6 still says
+"typed classifier ... in charge of memory control decisions"; the paper's wording is a
+System-One controller realized with Jev). ERA-DETAIL.md item 5 carries the version-3
+MINJA title against the version-1 date.
