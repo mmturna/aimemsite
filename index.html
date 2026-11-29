@@ -8862,13 +8862,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   };
 
-  function makeCaption(id) {
-    const lines = {voyager:"Figure 4 uses separate examples for saving and searching."};
-    return make("figcaption", "", lines[id]);
-  }
-
   function showLinks(record, axis) {
-    const {panel, source, references:links, action, address, caption, extra} = record;
+    const {panel, source, references:links, action, address, captionNote, extra} = record;
     const id = panel.dataset.timePanel;
     const labels = references[id];
     let ordered = links;
@@ -8909,8 +8904,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
     if (id === "dreaming") {
       extra.textContent = axis === "read" ? "Related summary screenshot" : "Published summary screenshot";
-      if (axis === "read") caption.replaceChildren(extra);
-      else caption.replaceChildren("The product image shows the summary and correction controls. ", extra);
+      captionNote.data = axis === "read" ? "" : "The product image shows the summary and correction controls. ";
     }
 
     const [label, view] = id === "chatgpt" && axis !== "carry" ? labels.changed
@@ -8982,19 +8976,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const address = action.href;
     const pins = group("nav", "boundary-pins", [source, action.closest(".time-action")]);
     pins.setAttribute("aria-label", "Primary source and proof");
-    const caption = makeCaption(id);
+    const caption = make("figcaption");
+    const captionNote = document.createTextNode(id === "voyager" ? "Figure 4 uses separate examples for saving and searching. " : "");
     const extra = make("a", "boundary-alternate");
-    if (links.length > 1) {
-      if (caption.textContent) caption.append(" ");
-      caption.append(extra);
-    }
+    if (links.length > 1) caption.append(captionNote, extra);
     const controls = makeSelectors(panel, diagram.id);
     panel.querySelector("header").after(controls, pins);
     figure.classList.remove("time-case", "time-manuscript", "time-skill", "time-setting", "time-recall");
     figure.dataset.boundaryMounted = "";
     figure.replaceChildren(diagram, response, caption);
     mounted.push({
-      panel, controls, diagram, response, source, action, address, caption, extra, references:links,
+      panel, controls, diagram, response, source, action, address, captionNote, extra, references:links,
       descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.dataset.note ?? field.textContent.trim()),
       comparison:[...panel.querySelectorAll(".opening-delta a")].map(link => ({
         link, text:link.textContent, address:link.href
