@@ -4322,20 +4322,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <p class="globe-era-range">Through 2019</p>
         <h2>MYCIN</h2>
         <p>MYCIN kept starting conditions so it could reevaluate a case. A separate trace recorded which rules it used, their outcomes and the reasons for those outcomes. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
-        <details class="globe-era-explanation" id="globe-rules-explanation">
-          <summary>When the saved case is read again</summary>
-          <p>The authors describe two triggers for reevaluation. New information can arrive about the case, or a change to the rule base can call for checking earlier cases. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Starting conditions</dd></div>
-            <div><dt>Where it sits</dt><dd>Case table</dd></div>
-            <div><dt>When used</dt><dd>Case reevaluation</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era1">Rule-base diagram</a>
-            <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-story">Memory Networks</a></nav>
-        </details>
         <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Case reevaluation">
           <h3>Which record does MYCIN read again?</h3>
           <figure class="globe-proof edition-reader mycin-retention" data-edition-reader>
@@ -4362,6 +4348,20 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>The authors describe keeping a history tree for explanations and a separate case table for reevaluation. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
           </figure>
         </section>
+        <details class="globe-era-explanation" id="globe-rules-explanation">
+          <summary>When the saved case is read again</summary>
+          <p>The authors describe two triggers for reevaluation. New information can arrive about the case, or a change to the rule base can call for checking earlier cases. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Starting conditions</dd></div>
+            <div><dt>Where it sits</dt><dd>Case table</dd></div>
+            <div><dt>When used</dt><dd>Case reevaluation</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era1">Rule-base diagram</a>
+            <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-story">Memory Networks</a></nav>
+        </details>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -4512,20 +4512,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <p class="globe-era-range">2020 to 2022</p>
         <h2>GPT-3</h2>
         <p><a href="#globe-rules-trace">MYCIN could revisit a saved case.</a> In GPT-3’s one-shot example, a worked translation and the line to complete share one prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></p>
-        <details class="globe-era-explanation" id="globe-prompts-explanation">
-          <summary>What stays in one model call</summary>
-          <p>The paper keeps the translation task fixed across prompts with zero, one or several worked examples. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Worked translation</dd></div>
-            <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
-            <div><dt>When used</dt><dd>This call’s completion</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era2">Prompt and retrieval diagram</a>
-            <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
-        </details>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
           <h3>Put the examples into GPT-3’s input</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -4558,6 +4544,20 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>Examples move into or out of the input. The task and the unfinished translation stay fixed in <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>. <a href="#globe-prompts-measurement">Read the separate WebQuestions evaluation</a>.</figcaption>
           </figure>
         </section>
+        <details class="globe-era-explanation" id="globe-prompts-explanation">
+          <summary>What stays in one model call</summary>
+          <p>The paper keeps the translation task fixed across prompts with zero, one or several worked examples. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Worked translation</dd></div>
+            <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
+            <div><dt>When used</dt><dd>This call’s completion</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era2">Prompt and retrieval diagram</a>
+            <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
+        </details>
         <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Examples in the current input">
           <h3>How do worked examples reach the input?</h3>
           <figure class="globe-proof decision-proof">
@@ -4633,20 +4633,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <p class="globe-era-range">2023</p>
         <h2>GPT-4 in Voyager</h2>
         <p><a href="#globe-prompts-pattern">GPT-3 received its example in the current prompt.</a> Voyager saved a program when GPT-4’s completion check reported success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. A later task could retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
-        <details class="globe-era-explanation" id="globe-skills-explanation">
-          <summary>What can be reused on another task</summary>
-          <p>The library indexes each program by its description. In the separate search example, a suggested plan and observations supply the query. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Action program</dd></div>
-            <div><dt>Where it sits</dt><dd>Skill library</dd></div>
-            <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era3">Voyager’s skill-library diagram</a>
-            <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
-        </details>
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="How Voyager indexes programs">
           <h3>What the library stores and what it returns</h3>
           <figure class="globe-proof edition-reader skill-library-reader" data-edition-reader>
@@ -4698,6 +4684,20 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <p>The appendix lists an amethyst shard and a spyglass among the items collected in trial 2. The released program, the trial item list and the <a href="?view=spyglass#globe-skills-run">published completion check</a> have separate locators. <a href="https://arxiv.org/pdf/2305.16291v1#page=39">Voyager v1, Appendix B.4.1</a>.</p>
           </details>
         </section>
+        <details class="globe-era-explanation" id="globe-skills-explanation">
+          <summary>What can be reused on another task</summary>
+          <p>The library indexes each program by its description. In the separate search example, a suggested plan and observations supply the query. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Action program</dd></div>
+            <div><dt>Where it sits</dt><dd>Skill library</dd></div>
+            <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era3">Voyager’s skill-library diagram</a>
+            <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
+        </details>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -4886,20 +4886,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <p class="globe-era-range">2023 to 2025</p>
         <h2>ChatGPT memory</h2>
         <p><a href="#globe-skills-store">Voyager kept programs for later tasks.</a> In the February 2024 ChatGPT test, a saved detail could inform another chat. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February controls</a>. The April 2025 rollout added past chats as another source. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April update</a>.</p>
-        <details class="globe-era-explanation" id="globe-chats-explanation">
-          <summary>What can reach another conversation</summary>
-          <p>Deleting the conversation that supplied a detail leaves the saved entry in place. The February 2024 announcement shows where to remove it. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Saved detail</dd></div>
-            <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
-            <div><dt>When used</dt><dd>A later chat</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era4">ChatGPT memory-flow diagram</a>
-            <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
-        </details>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
           <h3>ChatGPT’s 2024 test and 2025 rollout</h3>
           <figure class="globe-proof edition-reader chat-editions" data-edition-reader>
@@ -4952,6 +4938,20 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
           </figure>
           <p>The February test made an individual memory reviewable and deletable after the conversation that supplied it was gone. The April update added reference to details from prior chats alongside saved memories.</p>
         </section>
+        <details class="globe-era-explanation" id="globe-chats-explanation">
+          <summary>What can reach another conversation</summary>
+          <p>Deleting the conversation that supplied a detail leaves the saved entry in place. The February 2024 announcement shows where to remove it. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Saved detail</dd></div>
+            <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
+            <div><dt>When used</dt><dd>A later chat</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era4">ChatGPT memory-flow diagram</a>
+            <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
+        </details>
         <section class="globe-beat" id="globe-chats-history" data-globe-focus="Past-chat reference">
           <h3>What can a reply use beyond the saved list?</h3>
           <figure class="globe-proof">
@@ -5039,20 +5039,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <p class="globe-era-range">2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
         <p><a href="#globe-chats-history">The April 2025 update brought past chats into later replies.</a> By June 2026, Dreaming V3 let users review and correct a summary of memory synthesized in the background. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">June rollout</a>.</p>
-        <details class="globe-era-explanation" id="globe-summaries-explanation">
-          <summary>What the summary carries forward</summary>
-          <p>The published example shows a time since the last update, a correction menu and a field for supplying a detail. <a href="#globe-summaries-controls">Inspect the original screen</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Synthesized memory</dd></div>
-            <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
-            <div><dt>When used</dt><dd>Later chats</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era5">Memory maintenance diagram</a>
-            <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
-        </details>
         <section class="globe-beat" id="globe-summaries-controls" data-globe-focus="Published memory summary">
           <p class="decision-kicker">Product rollout · June 2026</p>
           <h3>How a user can review the summary</h3>
@@ -5093,6 +5079,20 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>Grayscale crops from <a data-stage-source="OpenAI screenshot" href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">OpenAI’s published screenshot</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Rollout description</a> · <a href="#dreaming-summary-controls">Follow the process that builds the summary</a>.</figcaption>
           </figure>
         </section>
+        <details class="globe-era-explanation" id="globe-summaries-explanation">
+          <summary>What the summary carries forward</summary>
+          <p>The published example shows a time since the last update, a correction menu and a field for supplying a detail. <a href="#globe-summaries-controls">Inspect the original screen</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Synthesized memory</dd></div>
+            <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
+            <div><dt>When used</dt><dd>Later chats</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era5">Memory maintenance diagram</a>
+            <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
+        </details>
         <section class="globe-beat" id="globe-summaries-reply" data-globe-focus="What reached a later reply">
           <p class="decision-kicker">Published illustration · June 2026</p>
           <h3>What changes in a later camera question?</h3>
