@@ -8640,11 +8640,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   choices.addEventListener("change", () => {
     showSystem(true);
-    const address = new URL(location.href);
-    if (directPanels.has(address.hash)) {
-      address.hash = panels.find(panel => !panel.hidden).querySelector("h3").id;
-    }
-    history.replaceState({ ...history.state, workbenchSystem: bench.dataset.selectedSystem }, "", address);
+    const selected = bench.dataset.selectedSystem;
+    const anchor = directPanels.has(location.hash)
+      ? "#" + panels.find(panel => !panel.hidden).querySelector("h3").id
+      : undefined;
+    history.replaceState({ ...history.state, workbenchSystem: selected }, "", anchor);
   });
   choices.hidden = false;
   restore();
