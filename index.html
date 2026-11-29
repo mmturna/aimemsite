@@ -2203,7 +2203,7 @@ table.decision-index{
         </ol>
       </div>
       <p class="globe-method">
-        <span class="globe-method-desktop">Scroll to assemble the globe. Select a fitted piece to revisit its era.</span>
+        <span class="globe-method-desktop">Scroll from one record to the next. At an era opening, the globe shows the two forms at their join. Select a fitted piece to revisit its era.</span>
         <span class="globe-method-mobile">Choose an era on the rail, or open the globe as you read.</span>
       </p>
     </div>
@@ -2330,7 +2330,7 @@ table.decision-index{
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
         <p class="globe-era-range">2020 to 2022 · GPT-3</p>
         <h2>Prompt examples</h2>
-        <p>GPT-3 used examples supplied with the task. The authors assembled a fresh prompt for each evaluation item. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
+        <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, the authors drew demonstrations and assembled a fresh prompt for each item. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Worked translation</dd></div>
           <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
@@ -2414,7 +2414,7 @@ table.decision-index{
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
         <p class="globe-era-range">2023 · GPT-4 in Voyager</p>
         <h2>Reusable skills</h2>
-        <p>Voyager saved successful Minecraft programs as skills and retrieved them for new tasks.</p>
+        <p><a href="#globe-prompts-budget">GPT-3’s demonstrations were assembled with each evaluation item.</a> Voyager could store a successful Minecraft program and retrieve it for another task.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Action program</dd></div>
           <div><dt>Where it sits</dt><dd>Skill library</dd></div>
@@ -2567,7 +2567,7 @@ table.decision-index{
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
         <p class="globe-era-range">2023 to 2025 · ChatGPT</p>
         <h2>Saved memories</h2>
-        <p>In the February 2024 ChatGPT test, saved details could carry into later chats. Users could view and delete them.</p>
+        <p><a href="#globe-skills-store">Voyager saved reusable code.</a> In the February 2024 ChatGPT test, a saved detail could inform a later chat. Users could view or delete the saved entry.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Saved detail</dd></div>
           <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
@@ -2641,7 +2641,7 @@ table.decision-index{
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
         <p class="globe-era-range">2025 to November 2026 · ChatGPT</p>
         <h2>Reviewable summaries</h2>
-        <p>Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
+        <p><a href="#globe-chats-saved-entry">The 2024 ChatGPT test carried individual saved details into a later chat.</a> Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Synthesized memory</dd></div>
           <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
@@ -5243,8 +5243,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
       inspected = target;
     }
 
+    // At an era lead the join stays in view. At its first proof, turn to the current face.
+    const seamPose = index === 0 ? 0 : -.59;
     if (reducedMotion.matches) {
-      draw(index, 0);
+      draw(index, phase === 0 ? seamPose : 0);
       return;
     }
 
@@ -5252,10 +5254,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const next = tops[index + 1];
     const assembly = next === undefined ? 0 : Math.max(0, 1 - (next - line) / 220);
     const travel = phase ? Math.max(0, Math.min(1, (line - detailTops[phase - 1]) / 104)) : 0;
-    const turn = phase
-      ? inspectionAngles[phase - 1] + (inspectionAngles[phase] - inspectionAngles[phase - 1]) * travel
-      : 0;
-    draw(index + assembly, turn * (1 - assembly));
+    const start = phase === 1 ? seamPose : inspectionAngles[phase - 1];
+    const turn = phase ? start + (inspectionAngles[phase] - start) * travel : seamPose;
+    const arrivalYaw = turn * (1 - assembly) - .59 * assembly;
+    draw(index + assembly, arrivalYaw);
   }
 
   function schedule() {
