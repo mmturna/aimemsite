@@ -74,7 +74,7 @@ h3.era-t{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;
 .edate{font-size:14px;line-height:20px;color:var(--secondary);font-variant-numeric:tabular-nums;margin:0}
 .edate .etype{display:block;margin-top:2px}
 .entry h4{font-size:18px;line-height:24px;font-weight:700;margin:0 0 4px}
-.entry > div > p{font-size:16px;line-height:25px;margin:0;max-width:500px}
+.entry > div > p{font-size:16px;line-height:25px;margin:0;max-width:492px}
 /* Taxonomy */
 table.tax{table-layout:fixed}
 table.tax td.cell-empty{color:var(--secondary)}
@@ -128,8 +128,8 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   h3.sub{font-size:21px;line-height:26px}
   p.body,.abstract p,.erachange,.entry > div > p,.judge p,.demo-judge{font-size:17px;line-height:26px}
   .boundary,.exhibit .exsub{font-size:16px;line-height:23px}
-  p.body,.entry > div > p,.judge p,.demo-judge{max-width:332px}
-  .boundary{max-width:306px}
+  p.body,.erachange,.entry > div > p,.judge p,.demo-judge{max-width:332px}
+  .boundary{max-width:298px}
   .caption,figcaption,.replay-note{font-size:15px;line-height:21px;max-width:308px}
   .contents ul{columns:1}
   section.major,.era,.exhibit{margin-top:40px}
@@ -253,7 +253,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
 
 <section class="major" id="history">
   <h2 class="sec off">History: five eras</h2>
-  <p class="body prose off">ReAct circulated as a preprint in 2022 and appeared at ICLR in 2023. User-written instructions and agent-written notes coexisted in 2023.</p>
+  <p class="body prose off">Each entry is dated by its earliest public record, and the label under the date says what that record is: a preprint, a rollout, a repository change. The eras overlap. ReAct, a 2022 preprint published at ICLR in 2023, opens Era 3 as its precursor, and in 2023 user-written instructions and agent-written notes coexisted.</p>
 
   <article class="era" id="era1">
     <div class="erahead"><p class="range"><b>Era 1</b>Through 2019</p>
@@ -264,7 +264,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">1984<span class="etype">Book chapter</span></p>
       <div><h4>Rule-Based Expert Systems, chapter 3: the MYCIN rule form</h4>
-      <p>Bruce G. Buchanan and Edward H. Shortliffe present MYCIN's knowledge as individual production rules, each one a statement a person could read, examine and rewrite <sup class="cit" id="cit-3-1"><a href="#src-3">[3]</a></sup>. On page 56 the authors report the consequence of encoding facts that way: the experts were able to examine and critique the rules without difficulty. The rule is the era's unit of memory: when medicine changed, a person rewrote the rule, and nothing in the system flagged the rules nobody revisited.</p></div>
+      <p>Bruce G. Buchanan and Edward H. Shortliffe present MYCIN's knowledge as individual production rules, each one a statement a person could read, examine and rewrite <sup class="cit" id="cit-3-1"><a href="#src-3">[3]</a></sup>. On page 56 the authors report the consequence of encoding facts that way: the experts were able to examine and critique the rules without difficulty. In this form the unit of memory is a rule that a person wrote and a person revised.</p></div>
     </div>
     <div class="entry">
       <p class="edate">1995<span class="etype">Journal article</span></p>
@@ -274,12 +274,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">1995<span class="etype">Journal article</span></p>
       <div><h4>WordNet: A Lexical Database for English</h4>
-      <p>George A. Miller and the Princeton Cognitive Science Laboratory stored English as synonym sets linked by semantic relations, curated by lexicographers and built for use under program control <sup class="cit" id="cit-5-1"><a href="#src-5">[5]</a></sup>. WordNet made the knowledge base a durable public artifact: its errors were editorial, visible, and correctable in the open.</p></div>
+      <p>George A. Miller and the Princeton Cognitive Science Laboratory stored English as synonym sets linked by semantic relations, curated by lexicographers and built for use under program control <sup class="cit" id="cit-5-1"><a href="#src-5">[5]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">4 October 2011<span class="etype">Announcement</span></p>
       <div><h4>Siri</h4>
-      <p>Apple's iPhone 4S press release of this date announced an assistant that resolved personal facts through the user's own records, taking "Mom" from the address book and keeping reminders and notes <sup class="cit" id="cit-6-1"><a href="#src-6">[6]</a></sup>. The stored facts persist until the user edits them; the assistant does not re-verify them against the world.</p></div>
+      <p>Apple's iPhone 4S press release of this date announced an assistant that resolved personal facts through the user's own records, taking "Mom" from the address book and keeping reminders and notes <sup class="cit" id="cit-6-1"><a href="#src-6">[6]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">16 May 2012<span class="etype">Rollout</span></p>
@@ -289,12 +289,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">2014<span class="etype">Journal article</span></p>
       <div><h4>Wikidata: A Free Collaborative Knowledgebase</h4>
-      <p>Denny Vrandečić and Markus Krötzsch describe a collaboratively edited structured store, launched 29 October 2012, whose statements carry references and qualifiers and can be edited by anyone <sup class="cit" id="cit-8-1"><a href="#src-8">[8]</a></sup>. Wikidata is the era's one structural answer to staleness: maintenance made continuous and public instead of periodic and private.</p></div>
+      <p>Denny Vrandečić and Markus Krötzsch describe a collaboratively edited structured store, launched 29 October 2012, whose statements carry references and qualifiers and can be edited by anyone <sup class="cit" id="cit-8-1"><a href="#src-8">[8]</a></sup>. Maintenance here is continuous and public: any reader can revise a statement and the reference attached to it.</p></div>
     </div>
     <div class="entry">
       <p class="edate">October 2014<span class="etype">Preprint</span></p>
       <div><h4>Memory Networks</h4>
-      <p>Jason Weston, Sumit Chopra and Antoine Bordes give a learning model an explicit external memory it learns to read and write, instead of keeping everything in its weights <sup class="cit" id="cit-9-1"><a href="#src-9">[9]</a></sup>. The store stays outside the model, but the writing becomes learnable, and with that the era's assumption that a person authors memory starts to lapse.</p></div>
+      <p>Jason Weston, Sumit Chopra and Antoine Bordes give a learning model an explicit external memory it learns to read and write, instead of keeping everything in its weights <sup class="cit" id="cit-9-1"><a href="#src-9">[9]</a></sup>. The store stays outside the model, but what is written to it is now learned rather than authored by a person.</p></div>
     </div>
     <div class="entry">
       <p class="edate">October 2014<span class="etype">Preprint</span></p>
@@ -307,7 +307,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="erahead"><p class="range"><b>Era 2</b>2020 to 2022</p>
     <div>
       <h3 class="era-t">Memory is the context window</h3>
-      <p class="erachange">In-context learning made the prompt the working memory of a single call, and nothing crossed a session boundary except what a person copied back in. Retrieval from an external corpus, described by REALM in February 2020 and by Lewis and colleagues in May, let the prompt pull from an index that persisted outside the call. When ChatGPT shipped in November 2022 the pattern became a mass product, and its limit became everyone's.</p>
+      <p class="erachange">In-context learning made the prompt the working memory of a single call, and nothing crossed a session boundary except what a person copied back in. Retrieval from an external corpus, described by REALM in February 2020 and by Lewis and colleagues in May, let the prompt pull from an index that persisted outside the call. When ChatGPT shipped in November 2022 the pattern became a mass product.</p>
     </div></div>
     <div class="entry">
       <p class="edate">10 February 2020<span class="etype">Preprint</span></p>
@@ -322,7 +322,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">22 May 2020<span class="etype">Preprint</span></p>
       <div><h4>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</h4>
-      <p>Patrick Lewis and colleagues combine parametric memory in weights with a non-parametric external index that generation can consult and that can be updated without retraining <sup class="cit" id="cit-13-1"><a href="#src-13">[13]</a></sup>. The index is replaceable independently of the model; what it returns is what is similar, not what is currently true.</p></div>
+      <p>Patrick Lewis and colleagues combine parametric memory in weights with a non-parametric external index that generation can consult and that can be updated without retraining <sup class="cit" id="cit-13-1"><a href="#src-13">[13]</a></sup>. The paper demonstrates the index being swapped without retraining the model.</p></div>
     </div>
     <div class="entry">
       <p class="edate">28 May 2020<span class="etype">Preprint</span></p>
@@ -337,7 +337,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">30 November 2022<span class="etype">Rollout</span></p>
       <div><h4>ChatGPT</h4>
-      <p>OpenAI's launch post presents a conversational interface on an instruction tuned model, where the running conversation is the memory and nothing carries across sessions <sup class="cit" id="cit-16-1"><a href="#src-16">[16]</a></sup>. Context memory became a mass product in one release, including its failure mode: confident retention of whatever was said earlier in the conversation.</p></div>
+      <p>OpenAI's launch post presents a conversational interface on an instruction tuned model, whose dialogue format lets it answer follow-up questions <sup class="cit" id="cit-16-1"><a href="#src-16">[16]</a></sup>. The memory is the running conversation itself.</p></div>
     </div>
   </article>
 
@@ -355,7 +355,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">20 March 2023<span class="etype">Preprint, version 1</span></p>
       <div><h4>Reflexion, version 1: an autonomous agent with dynamic memory and self-reflection</h4>
-      <p>Noah Shinn and colleagues have the agent write a verbal reflection on its failure and keep that text in an episodic memory buffer. The March abstract reports evaluation in AlfWorld and HotPotQA environments, with success rates of 97 and 51 percent <sup class="cit" id="cit-18-1"><a href="#src-18">[18]</a></sup>. The note changes later behavior with no weight update, and nothing in the design checks whether the note is right.</p></div>
+      <p>Noah Shinn and colleagues have the agent write a verbal reflection on its failure and keep that text in an episodic memory buffer. The March abstract reports evaluation in AlfWorld and HotPotQA environments, with success rates of 97 and 51 percent <sup class="cit" id="cit-18-1"><a href="#src-18">[18]</a></sup>. The note is text the agent wrote about itself, and it shapes the next attempt.</p></div>
     </div>
     <div class="entry">
       <p class="edate">7 April 2023<span class="etype">Preprint</span></p>
@@ -370,17 +370,17 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">May 2023<span class="etype">Preprint</span></p>
       <div><h4>Voyager: An Open-Ended Embodied Agent with Large Language Models</h4>
-      <p>Guanzhi Wang and colleagues give a Minecraft agent an ever growing library of executable code skills, written by the agent itself and reused as procedural memory in new worlds <sup class="cit" id="cit-20-1"><a href="#src-20">[20]</a></sup>. Experience becomes an accumulating asset, which also means a notebook that can quietly contain stale or wrong entries.</p></div>
+      <p>Guanzhi Wang and colleagues give a Minecraft agent an ever growing library of executable code skills, written by the agent itself and reused as procedural memory in new worlds <sup class="cit" id="cit-20-1"><a href="#src-20">[20]</a></sup>. The library persists across tasks and is carried into a new world.</p></div>
     </div>
     <div class="entry">
       <p class="edate">20 July 2023<span class="etype">Rollout</span></p>
       <div><h4>Custom instructions for ChatGPT</h4>
-      <p>OpenAI announced custom instructions as an opt-in beta for Plus users, initially not available in the UK or EU: two hand written text fields that a user could switch on, and that then applied to every new conversation <sup class="cit" id="cit-21-1"><a href="#src-21">[21]</a></sup>. The direction of authorship is the era in miniature: the user wrote it, not the agent.</p></div>
+      <p>OpenAI announced custom instructions as an opt-in beta for Plus users, initially not available in the UK or EU: two hand written text fields that a user could switch on, and that then applied to every new conversation <sup class="cit" id="cit-21-1"><a href="#src-21">[21]</a></sup>. In this entry the user, not the agent, wrote the retained text.</p></div>
     </div>
     <div class="entry">
       <p class="edate">12 October 2023<span class="etype">Preprint</span></p>
       <div><h4>MemGPT: Towards LLMs as Operating Systems</h4>
-      <p>Charles Packer and colleagues propose "virtual context management": the model pages text between a small working context and larger external tiers, managing its own memory with function calls <sup class="cit" id="cit-22-1"><a href="#src-22">[22]</a></sup>. Storage stops being a bigger window and becomes a managed system, which is the premise the next era industrialises.</p></div>
+      <p>Charles Packer and colleagues propose "virtual context management": the model pages text between a small working context and larger external tiers, managing its own memory with function calls <sup class="cit" id="cit-22-1"><a href="#src-22">[22]</a></sup>. Storage stops being a bigger window and becomes a managed system.</p></div>
     </div>
   </article>
 
@@ -393,12 +393,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">13 February 2024<span class="etype">Product test</span></p>
       <div><h4>Memory for ChatGPT, first test</h4>
-      <p>OpenAI announced it was testing memory in ChatGPT: the system could remember things discussed across chats, and users could tell it to remember or forget and manage memories in settings <sup class="cit" id="cit-23-1"><a href="#src-23">[23]</a></sup>. Retention crossed from framework to consumer feature, with a control surface shipped beside it from the first announcement.</p></div>
+      <p>OpenAI announced it was testing memory in ChatGPT: the system could remember things discussed across chats, and users could tell it to remember or forget and manage memories in settings <sup class="cit" id="cit-23-1"><a href="#src-23">[23]</a></sup>. The controls to review and delete memories were announced with the feature.</p></div>
     </div>
     <div class="entry">
       <p class="edate">27 February 2024<span class="etype">Preprint</span></p>
       <div><h4>Evaluating Very Long-Term Conversational Memory of LLM Agents (LoCoMo)</h4>
-      <p>Adyasha Maharana and colleagues build a benchmark of very long conversations, up to 35 sessions each, and find long context and retrieval systems still lag human performance on long range temporal and causal questions <sup class="cit" id="cit-24-1"><a href="#src-24">[24]</a></sup>. The era gets its first instrument for the difference between holding text and holding it correctly.</p></div>
+      <p>Adyasha Maharana and colleagues build a benchmark of very long conversations, up to 35 sessions each, and find long context and retrieval systems still lag human performance on long range temporal and causal questions <sup class="cit" id="cit-24-1"><a href="#src-24">[24]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">14 October 2024<span class="etype">Preprint</span></p>
@@ -413,17 +413,17 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">10 April 2025<span class="etype">Rollout</span></p>
       <div><h4>ChatGPT memory expansion: reference to all past chats</h4>
-      <p>OpenAI's update, recorded on the same announcement page as the 2024 test, added reference to all past conversations alongside saved memories, first for Plus and Pro users <sup class="cit" id="cit-23-2"><a href="#src-23">[23]</a></sup>. The retained corpus quietly grew from a curated list the user could inspect to the whole history, which changed what an update had to be checked against.</p></div>
+      <p>OpenAI's update, recorded on the same announcement page as the 2024 test, added reference to all past conversations alongside saved memories, first for Plus and Pro users <sup class="cit" id="cit-23-2"><a href="#src-23">[23]</a></sup>. The retained material now included past conversations, not only the saved memories a user could list and delete.</p></div>
     </div>
     <div class="entry">
       <p class="edate">28 April 2025<span class="etype">Preprint</span></p>
       <div><h4>Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory</h4>
-      <p>Prateek Chhikara and colleagues at Mem0 describe a pipeline that extracts salient facts from conversation and decides, at write time, to add, update or delete, reporting gains over full context and retrieval baselines on LoCoMo in vendor run results <sup class="cit" id="cit-27-1"><a href="#src-27">[27]</a></sup>. The write decision becomes the product, and with it the failure surface moves to the moment of writing.</p></div>
+      <p>Prateek Chhikara and colleagues at Mem0 describe a pipeline that extracts salient facts from conversation and decides, at write time, to add, update or delete, reporting gains over full context and retrieval baselines on LoCoMo in vendor run results <sup class="cit" id="cit-27-1"><a href="#src-27">[27]</a></sup>. Whether a fact is current is decided once, when it is written.</p></div>
     </div>
     <div class="entry">
       <p class="edate">11 September 2025<span class="etype">Rollout</span></p>
       <div><h4>Claude memory</h4>
-      <p>Anthropic began the rollout of memory for Team and Enterprise on this date and announced its expansion to Pro and Max on 23 October 2025: project scoped memory summaries that users can view and edit, and incognito chats that do not appear in conversation history and do not save to memory, with standard retention settings applying on Team and Enterprise plans <sup class="cit" id="cit-28-1"><a href="#src-28">[28]</a></sup>. Scoping and user editing are the shipped validity controls.</p></div>
+      <p>Anthropic began the rollout of memory for Team and Enterprise on this date and announced its expansion to Pro and Max on 23 October 2025: project scoped memory summaries that users can view and edit, and incognito chats that do not appear in conversation history and do not save to memory, with standard retention settings applying on Team and Enterprise plans <sup class="cit" id="cit-28-1"><a href="#src-28">[28]</a></sup>. Scoping and user editing are the controls that shipped with it.</p></div>
     </div>
   </article>
 
@@ -431,17 +431,17 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="erahead"><p class="range"><b>Era 5</b>2025 to 26 November 2026</p>
     <div>
       <h3 class="era-t">Maintenance and validity</h3>
-      <p class="erachange">The defining question stops being how an agent stores and retrieves memory and becomes how it checks memory: validity windows, offline correction passes, benchmarks audited for what they measure, gates in front of action, and updaters treated as trainable, fallible components. The era's own dates make the point about records: LongMemEval's preprint of October 2024 <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup> and its ICLR 2025 publication are different events, and a survey that merges them has already made a small validity error. Coverage of this era runs to 26 November 2026, including a February 2026 repository change <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup> that this page uses as its working example.</p>
+      <p class="erachange">The defining question stops being how an agent stores and retrieves memory and becomes how it checks memory: validity windows, offline correction passes, benchmarks audited for what they measure, gates in front of action, and updaters treated as trainable, fallible components. The era's own dates make the point about records: LongMemEval's preprint of October 2024 <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup> and its ICLR 2025 publication are different events, and this page dates each one separately. Coverage of this era runs to 26 November 2026, including a February 2026 repository change <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup> that this page uses as its working example.</p>
     </div></div>
     <div class="entry">
       <p class="edate">5 March 2025<span class="etype">Preprint</span></p>
-      <div><h4>Memory Injection Attacks on LLM Agents via Query-Only Interaction (MINJA)</h4>
-      <p>Shen Dong and colleagues show an attacker with no access to the memory bank can inject records through ordinary queries alone, reporting an average injection success rate of 98.2 percent across the agents evaluated <sup class="cit" id="cit-29-1"><a href="#src-29">[29]</a></sup>. Anything written to memory without a validity check becomes a stored instruction the agent will later trust.</p></div>
+      <div><h4>A Practical Memory Injection Attack against LLM Agents (MINJA)</h4>
+      <p>Shen Dong and colleagues show an attacker with no access to the memory bank can inject records through ordinary queries alone, reporting an average injection success rate of 98.2 percent across the agents evaluated <sup class="cit" id="cit-29-1"><a href="#src-29">[29]</a></sup>. The injected records are ordinary memory entries, retrieved later as demonstrations for another user's query.</p></div>
     </div>
     <div class="entry">
       <p class="edate">27 August 2025<span class="etype">Preprint</span></p>
       <div><h4>Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</h4>
-      <p>Sikuan Yan and colleagues train the memory manager itself, with a reinforcement learned agent choosing add, update, delete and no operation over the store <sup class="cit" id="cit-30-1"><a href="#src-30">[30]</a></sup>. Once the updater is a learned component, it can be trained badly, evaluated, and gated, like any other part of the system.</p></div>
+      <p>Sikuan Yan and colleagues train the memory manager itself, with a reinforcement learned agent choosing add, update, delete and no operation over the store <sup class="cit" id="cit-30-1"><a href="#src-30">[30]</a></sup>. The updater becomes a trained component with its own training signal.</p></div>
     </div>
     <div class="entry">
       <p class="edate">June 2026<span class="etype">Rollout</span></p>
@@ -451,12 +451,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">1 August 2026<span class="etype">Repository change</span></p>
       <div><h4>Mnemos: agent-written session handoffs</h4>
-      <p>Version 0.3.0 of Riley Coyote's local first memory server, recorded in the project changelog on this date, adds agent-written session handoffs: the agent leaves one exact, private note for its next session, delivered first at startup, and handoffs are never summarised or rewritten by the system <sup class="cit" id="cit-32-1"><a href="#src-32">[32]</a></sup>. The project's premise is custody: memory that survives the tool that wrote it, kept on the user's machine.</p></div>
+      <p>Version 0.3.0 of Riley Coyote's local first memory server, recorded in the project changelog on this date, adds agent-written session handoffs: the agent leaves one exact, private note for its next session, delivered first at startup, and handoffs are never summarised or rewritten by the system <sup class="cit" id="cit-32-1"><a href="#src-32">[32]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">21 September 2026<span class="etype">Preprint</span></p>
       <div><h4>Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents</h4>
-      <p>Dongming Jiang, Yi Li and Bingzhe Li place a typed classifier, Jev, in control of memory decisions, with the language model doing the writing under its direction <sup class="cit" id="cit-33-1"><a href="#src-33">[33]</a></sup>. The design is a gate in front of memory operations: decisions about what lands, what is superseded and what is revoked are made by a component built to be checked.</p></div>
+      <p>Dongming Jiang, Yi Li and Bingzhe Li give memory decisions to a lightweight System-One controller, which types and organizes memories as they are written and routes, budgets and stops retrieval, and call the language model only for complex reasoning and answer synthesis <sup class="cit" id="cit-33-1"><a href="#src-33">[33]</a></sup>. The controller is realized with Jev, a model that produces typed probabilistic decisions without autoregressive generation.</p></div>
     </div>
     <div class="entry">
       <p class="edate">14 October 2026<span class="etype">Preprint</span></p>
@@ -466,7 +466,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">6 November 2026<span class="etype">Vendor research report</span></p>
       <div><h4>The components of agent memory</h4>
-      <p>Anthropic's report defines the field's current working vocabulary. Its Figure 3 reports mean reward on the CL-Bench database task for Claude Opus 5.5 rising from 0.655 for a stateless baseline to 0.838 with a memory store; the report also states that Claude Code loads only the first 200 lines or 25 KB of MEMORY.md, and that offline dreaming passes correct and prune the memory folder <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>. Maintenance is now documented practice inside a major lab's own agent stack.</p></div>
+      <p>Anthropic's report sets out how the company builds memory for its own agents. Its Figure 3 reports mean reward on the CL-Bench database task for Claude Opus 5.5 rising from 0.655 for a stateless baseline to 0.838 with a memory store; the report also states that Claude Code loads only the first 200 lines or 25 KB of MEMORY.md, and that offline dreaming passes correct and prune the memory folder <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
     </div>
   </article>
 </section>
@@ -618,32 +618,32 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <li id="src-6"><span class="num">6.</span>Apple, "Apple Launches iPhone 4S, iOS 5 and iCloud," press release, 4 October 2011: Siri announced. <a href="https://www.apple.com/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/">Apple Newsroom</a>. <span class="ret">Used in: <a href="#cit-6-1">Era 1</a></span></li>
     <li id="src-7"><span class="num">7.</span>Amit Singhal, Google, "Introducing the Knowledge Graph: things, not strings," 16 May 2012: launch figures of more than 500 million objects and 3.5 billion facts and relationships. <a href="https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/">Google blog</a>. <span class="ret">Used in: <a href="#cit-7-1">Era 1</a></span></li>
     <li id="src-8"><span class="num">8.</span>Denny Vrandečić and Markus Krötzsch, "Wikidata: A Free Collaborative Knowledgebase," <i>Communications of the ACM</i> 57(10), 2014, pages 78 to 85. <a href="https://doi.org/10.1145/2629489">doi:10.1145/2629489</a>. <span class="ret">Used in: <a href="#cit-8-1">Era 1</a></span></li>
-    <li id="src-9"><span class="num">9.</span>Jason Weston, Sumit Chopra and Antoine Bordes, "Memory Networks," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.3916">arXiv:1410.3916</a>. <span class="ret">Used in: <a href="#cit-9-1">Era 1</a></span></li>
-    <li id="src-10"><span class="num">10.</span>Alex Graves, Greg Wayne and Ivo Danihelka, "Neural Turing Machines," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.5401">arXiv:1410.5401</a>. <span class="ret">Used in: <a href="#cit-10-1">Era 1</a></span></li>
-    <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, "REALM: Retrieval-Augmented Language Model Pre-Training," arXiv preprint, 10 February 2020. <a href="https://arxiv.org/abs/2002.08909">arXiv:2002.08909</a>. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a></span></li>
-    <li id="src-12"><span class="num">12.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906">arXiv:2004.04906</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-12-1">Era 2</a></span></li>
-    <li id="src-13"><span class="num">13.</span>Patrick Lewis and colleagues, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," arXiv preprint, 22 May 2020; NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401">arXiv:2005.11401</a>. Pinpoint: Figure 1 and §4.2. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a></span></li>
-    <li id="src-14"><span class="num">14.</span>Tom B. Brown and colleagues, "Language Models are Few-Shot Learners," arXiv preprint, 28 May 2020; NeurIPS 2020. <a href="https://arxiv.org/abs/2005.14165">arXiv:2005.14165</a>. Pinpoint: <a href="https://arxiv.org/pdf/2005.14165#page=7">Figure 2.1, PDF page 7</a>, the task repeated across model sizes with the supplied examples labeled. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
+    <li id="src-9"><span class="num">9.</span>Jason Weston, Sumit Chopra and Antoine Bordes, "Memory Networks," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.3916v1">arXiv:1410.3916v1</a>. <span class="ret">Used in: <a href="#cit-9-1">Era 1</a></span></li>
+    <li id="src-10"><span class="num">10.</span>Alex Graves, Greg Wayne and Ivo Danihelka, "Neural Turing Machines," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.5401v1">arXiv:1410.5401v1</a>. <span class="ret">Used in: <a href="#cit-10-1">Era 1</a></span></li>
+    <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, "REALM: Retrieval-Augmented Language Model Pre-Training," arXiv preprint, 10 February 2020. <a href="https://arxiv.org/abs/2002.08909v1">arXiv:2002.08909v1</a>. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a></span></li>
+    <li id="src-12"><span class="num">12.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906v1">arXiv:2004.04906v1</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-12-1">Era 2</a></span></li>
+    <li id="src-13"><span class="num">13.</span>Patrick Lewis and colleagues, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," arXiv preprint, 22 May 2020; NeurIPS 2020. <a href="https://arxiv.org/abs/2005.11401v1">arXiv:2005.11401v1</a>. Pinpoint: Figure 1 and §4.2. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a></span></li>
+    <li id="src-14"><span class="num">14.</span>Tom B. Brown and colleagues, "Language Models are Few-Shot Learners," arXiv preprint, 28 May 2020; NeurIPS 2020. <a href="https://arxiv.org/abs/2005.14165v1">arXiv:2005.14165v1</a>. Pinpoint: <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1, PDF page 7</a>, the task repeated across model sizes with the supplied examples labeled. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
     <li id="src-15"><span class="num">15.</span>Harrison Chase and contributors, LangChain repository, created 17 October 2022 (repository creation date, GitHub repository record). <a href="https://github.com/langchain-ai/langchain">github.com/langchain-ai/langchain</a>. <span class="ret">Used in: <a href="#cit-15-1">Era 2</a></span></li>
     <li id="src-16"><span class="num">16.</span>OpenAI, "Introducing ChatGPT," 30 November 2022: rollout of the conversational interface. <a href="https://openai.com/index/chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-16-1">Era 2</a></span></li>
-    <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, "ReAct: Synergizing Reasoning and Acting in Language Models," arXiv preprint, October 2022; ICLR 2023. <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a></span></li>
+    <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, "ReAct: Synergizing Reasoning and Acting in Language Models," arXiv preprint, October 2022; ICLR 2023. <a href="https://arxiv.org/abs/2210.03629v1">arXiv:2210.03629v1</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a></span></li>
     <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, "Reflexion," arXiv:2303.11366; NeurIPS 2023. <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, titled "Reflexion: an autonomous agent with dynamic memory and self-reflection," reporting AlfWorld and HotPotQA. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, retitled "Reflexion: Language Agents with Verbal Reinforcement Learning," adding the HumanEval result. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a></span></li>
-    <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, "Generative Agents: Interactive Simulacra of Human Behavior," arXiv preprint, 7 April 2023; UIST 2023. <a href="https://arxiv.org/abs/2304.03442">arXiv:2304.03442</a>. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a></span></li>
-    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, "Voyager: An Open-Ended Embodied Agent with Large Language Models," arXiv preprint, May 2023. <a href="https://arxiv.org/abs/2305.16291">arXiv:2305.16291</a>. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a></span></li>
+    <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, "Generative Agents: Interactive Simulacra of Human Behavior," arXiv preprint, 7 April 2023; UIST 2023. <a href="https://arxiv.org/abs/2304.03442v1">arXiv:2304.03442v1</a>. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a></span></li>
+    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, "Voyager: An Open-Ended Embodied Agent with Large Language Models," arXiv preprint, May 2023. <a href="https://arxiv.org/abs/2305.16291v1">arXiv:2305.16291v1</a>. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a></span></li>
     <li id="src-21"><span class="num">21.</span>OpenAI, "Custom instructions for ChatGPT," 20 July 2023: opt-in beta for Plus users, initially not available in the UK or EU. <a href="https://openai.com/index/custom-instructions-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-21-1">Era 3</a></span></li>
-    <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, "MemGPT: Towards LLMs as Operating Systems," arXiv preprint, 12 October 2023. <a href="https://arxiv.org/abs/2310.08560">arXiv:2310.08560</a>. <span class="ret">Used in: <a href="#cit-22-1">Era 3</a> · <a href="#cit-22-2">Era 4</a></span></li>
+    <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, "MemGPT: Towards LLMs as Operating Systems," arXiv preprint, 12 October 2023. <a href="https://arxiv.org/abs/2310.08560v1">arXiv:2310.08560v1</a>. <span class="ret">Used in: <a href="#cit-22-1">Era 3</a> · <a href="#cit-22-2">Era 4</a></span></li>
     <li id="src-23"><span class="num">23.</span>OpenAI, "Memory and new controls for ChatGPT": product test announced 13 February 2024; availability expanded 5 September 2024; update of 10 April 2025 adding reference to all past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a></span></li>
-    <li id="src-24"><span class="num">24.</span>Adyasha Maharana and colleagues, "Evaluating Very Long-Term Conversational Memory of LLM Agents" (LoCoMo), arXiv preprint, 27 February 2024. <a href="https://arxiv.org/abs/2402.17753">arXiv:2402.17753</a>. <span class="ret">Used in: <a href="#cit-24-1">Era 4</a></span></li>
-    <li id="src-25"><span class="num">25.</span>Di Wu and colleagues, "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory," arXiv preprint, 14 October 2024. <a href="https://arxiv.org/abs/2410.10813">arXiv:2410.10813</a>. Conference publication: <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf">ICLR 2025 proceedings paper</a>. Dataset: <a href="https://github.com/xiaowu0162/LongMemEval">github.com/xiaowu0162/LongMemEval</a>; the knowledge update count is by question_type in the released data: 78 items, of which 6 are abstention variants (question_id suffix _abs), leaving 72 answerable. <span class="ret">Used in: <a href="#cit-25-1">Era 4</a> · <a href="#cit-25-2">Era 5</a></span></li>
-    <li id="src-26"><span class="num">26.</span>Preston Rasmussen and colleagues, Zep, "A Temporal Knowledge Graph Architecture for Agent Memory," arXiv preprint, 20 January 2025. Vendor paper. <a href="https://arxiv.org/abs/2501.13956">arXiv:2501.13956</a>. <span class="ret">Used in: <a href="#cit-26-1">Era 4</a></span></li>
-    <li id="src-27"><span class="num">27.</span>Prateek Chhikara and colleagues, Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory," arXiv preprint, 28 April 2025. Vendor paper. <a href="https://arxiv.org/abs/2504.19413">arXiv:2504.19413</a>. <span class="ret">Used in: <a href="#cit-27-1">Era 4</a></span></li>
+    <li id="src-24"><span class="num">24.</span>Adyasha Maharana and colleagues, "Evaluating Very Long-Term Conversational Memory of LLM Agents" (LoCoMo), arXiv preprint, 27 February 2024. <a href="https://arxiv.org/abs/2402.17753v1">arXiv:2402.17753v1</a>. <span class="ret">Used in: <a href="#cit-24-1">Era 4</a></span></li>
+    <li id="src-25"><span class="num">25.</span>Di Wu and colleagues, "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory," arXiv preprint, 14 October 2024. <a href="https://arxiv.org/abs/2410.10813v1">arXiv:2410.10813v1</a>. Conference publication: <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf">ICLR 2025 proceedings paper</a>. Dataset: <a href="https://github.com/xiaowu0162/LongMemEval">github.com/xiaowu0162/LongMemEval</a>; the knowledge update count is by question_type in the released data: 78 items, of which 6 are abstention variants (question_id suffix _abs), leaving 72 answerable. <span class="ret">Used in: <a href="#cit-25-1">Era 4</a> · <a href="#cit-25-2">Era 5</a></span></li>
+    <li id="src-26"><span class="num">26.</span>Preston Rasmussen and colleagues, Zep, "A Temporal Knowledge Graph Architecture for Agent Memory," arXiv preprint, 20 January 2025. Vendor paper. <a href="https://arxiv.org/abs/2501.13956v1">arXiv:2501.13956v1</a>. <span class="ret">Used in: <a href="#cit-26-1">Era 4</a></span></li>
+    <li id="src-27"><span class="num">27.</span>Prateek Chhikara and colleagues, Mem0, "Building Production-Ready AI Agents with Scalable Long-Term Memory," arXiv preprint, 28 April 2025. Vendor paper. <a href="https://arxiv.org/abs/2504.19413v1">arXiv:2504.19413v1</a>. <span class="ret">Used in: <a href="#cit-27-1">Era 4</a></span></li>
     <li id="src-28"><span class="num">28.</span>Anthropic, "Claude memory," product article: launched 11 September 2025 for Team and Enterprise; expanded to Pro and Max 23 October 2025. <a href="https://claude.com/resources/articles/memory">claude.com</a>. <span class="ret">Used in: <a href="#cit-28-1">Era 4</a></span></li>
-    <li id="src-29"><span class="num">29.</span>Shen Dong and colleagues, "Memory Injection Attacks on LLM Agents via Query-Only Interaction" (MINJA), arXiv preprint, 5 March 2025. <a href="https://arxiv.org/abs/2503.03704">arXiv:2503.03704</a>. <span class="ret">Used in: <a href="#cit-29-1">Era 5</a></span></li>
-    <li id="src-30"><span class="num">30.</span>Sikuan Yan and colleagues, "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning," arXiv preprint, 27 August 2025. <a href="https://arxiv.org/abs/2508.19828">arXiv:2508.19828</a>. <span class="ret">Used in: <a href="#cit-30-1">Era 5</a></span></li>
+    <li id="src-29"><span class="num">29.</span>Shen Dong and colleagues, "A Practical Memory Injection Attack against LLM Agents" (MINJA), arXiv preprint, version 1, 5 March 2025. <a href="https://arxiv.org/abs/2503.03704v1">arXiv:2503.03704v1</a>. Pinpoint: the 98.2 percent average injection success rate is stated in the introduction of version 1. Retitled "Memory Injection Attacks on LLM Agents via Query-Only Interaction" in <a href="https://arxiv.org/abs/2503.03704v3">version 3</a>, 24 October 2025. <span class="ret">Used in: <a href="#cit-29-1">Era 5</a></span></li>
+    <li id="src-30"><span class="num">30.</span>Sikuan Yan and colleagues, "Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning," arXiv preprint, 27 August 2025. <a href="https://arxiv.org/abs/2508.19828v1">arXiv:2508.19828v1</a>. <span class="ret">Used in: <a href="#cit-30-1">Era 5</a></span></li>
     <li id="src-31"><span class="num">31.</span>OpenAI, "Dreaming: Better memory for a more helpful ChatGPT": Dreaming V3 rollout, June 2026. <a href="https://openai.com/index/chatgpt-memory-dreaming/">openai.com</a>. Pinpoint: the Factual recall evaluation, reporting task success for the 2024, 2025 and 2026 memory systems, and the reviewable memory summary. <span class="ret">Used in: <a href="#cit-31-1">Era 5</a></span></li>
-    <li id="src-32"><span class="num">32.</span>Riley Coyote, Mnemos repository, <a href="https://github.com/Riley-Coyote/mnemos-mcp/blob/main/CHANGELOG.md">CHANGELOG</a>: version 0.3.0, 1 August 2026, agent-written session handoffs (mnemos_handoff). <a href="https://github.com/Riley-Coyote/mnemos-mcp">github.com/Riley-Coyote/mnemos-mcp</a>. <span class="ret">Used in: <a href="#cit-32-1">Era 5</a></span></li>
-    <li id="src-33"><span class="num">33.</span>Dongming Jiang, Yi Li and Bingzhe Li, "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents," arXiv preprint, 21 September 2026. <a href="https://arxiv.org/abs/2609.23986">arXiv:2609.23986</a>. <span class="ret">Used in: <a href="#cit-33-1">Era 5</a></span></li>
-    <li id="src-34"><span class="num">34.</span>Shangyin Tan and colleagues, "Scaling Discovery Requires Forgetting," arXiv preprint, 14 October 2026. <a href="https://arxiv.org/abs/2610.20563">arXiv:2610.20563</a>. <span class="ret">Used in: <a href="#cit-34-1">Era 5</a></span></li>
+    <li id="src-32"><span class="num">32.</span>Riley Coyote, Mnemos repository, <a href="https://github.com/Riley-Coyote/mnemos-mcp/blob/89ab3f62e1c02d7eb568dad54388b2facb445e84/CHANGELOG.md">CHANGELOG</a> at commit 89ab3f6: version 0.3.0, 1 August 2026, agent-written session handoffs (mnemos_handoff). <a href="https://github.com/Riley-Coyote/mnemos-mcp">github.com/Riley-Coyote/mnemos-mcp</a>. <span class="ret">Used in: <a href="#cit-32-1">Era 5</a></span></li>
+    <li id="src-33"><span class="num">33.</span>Dongming Jiang, Yi Li and Bingzhe Li, "Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents," arXiv preprint, 21 September 2026. <a href="https://arxiv.org/abs/2609.23986v1">arXiv:2609.23986v1</a>. <span class="ret">Used in: <a href="#cit-33-1">Era 5</a></span></li>
+    <li id="src-34"><span class="num">34.</span>Shangyin Tan and colleagues, "Scaling Discovery Requires Forgetting," arXiv preprint, 14 October 2026. <a href="https://arxiv.org/abs/2610.20563v1">arXiv:2610.20563v1</a>. <span class="ret">Used in: <a href="#cit-34-1">Era 5</a></span></li>
     <li id="src-35"><span class="num">35.</span>Anthropic, "The components of agent memory," research report, 6 November 2026. <a href="https://www.anthropic.com/research/components-of-agent-memory">anthropic.com</a>. Pinpoint: Figure 3, mean reward on the CL-Bench database task, stateless baseline against memory store. <span class="ret">Used in: <a href="#cit-35-1">Era 5</a></span></li>
     <li id="src-36"><span class="num">36.</span>Yao and colleagues, ReAct repository. File: prompts/alfworld_3prompts.json at commit <a href="https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json">6bdb3a1</a>, key react_put_0: the cabinet 2 observations. <span class="ret">Used in: <a href="#cit-36-1">Exhibit A</a></span></li>
     <li id="src-37"><span class="num">37.</span>Park and colleagues, generative_agents repository. File: saved simulation storage, July1 run, personas/Isabella Rodriguez/bootstrap_memory/associative_memory/nodes.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json">fe05a71</a>, key node_912, field description. <span class="ret">Used in: <a href="#cit-37-1">Exhibit C</a></span></li>

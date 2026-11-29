@@ -46,3 +46,68 @@ Five weakest points against the brief:
 Plan: iteration 1 citations; iteration 2 measure, rhythm and phone demo; iteration 3
 source verification and version pinning; iteration 4 editorial conclusions; iteration 5
 brief conformance sweep (title width, captions, contents, exhibits); re-score after each.
+
+## Iteration 1: citation integrity and demo rhythm
+
+- Bibliography returns to state-specific demo claims now carry the state they belong
+  to ("Demonstration before the move, policy evidence") and switch the demo to that
+  state before jumping. Harness clicks all 8 such returns from the opposite state: all 8
+  land on a visible marker, at both widths. Dead returns: 8 to 0.
+- Source [2]: "Exhibit B, date of the change" and "Exhibit B, revised instruction at line
+  139" replace the duplicated "Exhibit B, boundary".
+- Demo height is now locked per row (judgment line and each strategy row take the
+  taller of the two states, recomputed on resize) instead of one block min-height, so the
+  caption sits directly under the table in both states. Switch shift stays 0 px.
+- Phone taxonomy was a squeezed four-column table whose headers overprinted
+  ("= CONFIRMED×CONTRADICTED"). It now stacks: each retention form is a heading with its
+  three judgment lines labeled "= Confirmed", "× Contradicted", "? Unresolved".
+- Passage codes in the taxonomy (A.M1, B.S2, ...) now link to the exhibit passage.
+- Witness tags lose letterspacing on mixed-case text; the title runs on one line.
+Verdict: test 19 now passes outright; test 9 passes in both states.
+
+## Iteration 2: measure
+
+Desktop caps tightened for captions (440 px), judgments (500), boundaries (460), question
+notes (500), entries (492). Phone: entries, judgments and body set at 17/26 with a
+332 px cap; boundaries 16/23 at 298 px; captions 15/21 at 308 px.
+Result, characters per full line, desktop: every class within 54 to 75. Phone: every
+class within 30 to 48. Verdict: test 3 passes.
+
+## Iteration 3: sources checked against the pinned versions
+
+Read the arXiv version histories and the version-1 abstracts or PDFs for every arXiv
+citation, and the publisher pages for the product claims.
+- Defect found, same class as the v6 Reflexion error: MINJA was dated 5 March 2025
+  (version 1) but printed under its version-3 title (24 October 2025). Version 1 is "A
+  Practical Memory Injection Attack against LLM Agents". The entry now carries the v1
+  title; the source notes the retitle. The 98.2 percent figure is in the v1 introduction
+  (it is not in any abstract), so the source now pinpoints it there.
+- Defect found: the Jev-Mem entry called Jev "a typed classifier" deciding "what is
+  superseded and what is revoked". The paper says a System-One controller handles typing,
+  organization, routing, budgets and stopping, realized with Jev, which produces typed
+  probabilistic decisions; nothing about supersession or revocation. Rewritten to the paper.
+- Pinned: all 17 other arXiv links now point at v1, each checked to contain its claim
+  (DPR 9 to 19 points, GPT-3 175 billion and no gradient updates plus Figure 2.1 on v1
+  page 7, Generative Agents twenty five agents, MemGPT virtual context management,
+  LongMemEval 30 percent, Memory-R1 ADD, UPDATE, DELETE, NOOP, LoCoMo up to 35 sessions,
+  RAG index hot-swap without retraining, Zep validity periods and edge invalidation,
+  Reflexion v1 97 and 51 percent). Mnemos CHANGELOG pinned to commit 89ab3f6 (was main);
+  its 0.3.0 entry states handoffs are never summarized or rewritten.
+- Confirmed unchanged: Dreaming chart "Factual recall" 41.5, 67.9, 82.8 (the page's data
+  key is named adherence, the chart title is Factual recall); Anthropic Figure 3 Opus 5.5
+  0.655 and 0.838, and the 200 lines or 25 KB MEMORY.md limit; Claude memory dates,
+  incognito wording and Team and Enterprise retention; ChatGPT memory test of 13 February
+  2024 and the 10 April 2025 update; Siri "Mom" from the address book.
+
+## Iteration 4: entries end where the evidence ends
+
+Removed or rewrote 23 closing sentences the cited record does not contain, for example
+"nothing in the system flagged the rules nobody revisited" (MYCIN), "its errors were
+editorial, visible, and correctable in the open" (WordNet), "the assistant does not
+re-verify them" (Siri), "including its failure mode" (ChatGPT), "a notebook that can
+quietly contain stale or wrong entries" (Voyager), "a survey that merges them has already
+made a small validity error" (Era 5), "built to be checked" (Jev-Mem), "Maintenance is
+now documented practice" (Anthropic). Where a closing sentence stays, it restates the
+source (RAG index hot-swap, Wikidata open editing, MINJA records retrieved as
+demonstrations). The history introduction now explains dating and event labels instead
+of two orphan sentences. No new factual claims were added.
