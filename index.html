@@ -6968,13 +6968,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   // Each face carries a small source-derived form. The joins remain editorial.
   function mark(text, x, y, fontSize, maxWidth, weight = 700) {
-    engravingInk.font = weight + " " + fontSize + "px Arial, sans-serif";
+    const size = compact ? fontSize * 1.27 : fontSize;
+    engravingInk.font = weight + " " + size + "px Arial, sans-serif";
     engravingInk.fillText(text, x, y, maxWidth);
   }
 
   function line(x0, y0, x1, y1, width, opacity = 1) {
     engravingInk.globalAlpha = opacity;
-    engravingInk.lineWidth = width;
+    engravingInk.lineWidth = compact ? width * 1.6 : width;
     engravingInk.beginPath();
     engravingInk.moveTo(x0, y0);
     engravingInk.lineTo(x1, y1);
@@ -6991,35 +6992,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
     engravingInk.restore();
   }
 
-  function rulePlate() {
-    mark("IF", 42, 64, 55, 80);
-    mark("THEN", 42, 151, 47, 133);
-    line(40, 100, 40, 122, 4, .55);
-    line(147, 64, 350, 64, 7, .64);
-    line(185, 151, 350, 151, 7, .64);
-  }
-
-  function promptPlate() {
-    printedPrompt(["Worked example","Unfinished translation"],1);
-  }
-
-  function skillPlate() {
-    printedSkill(["Program", "Skill library"], false);
-  }
-
-  function settingsPlate() {
-    engravingInk.textAlign = "center";
-    mark("Manage Memory", 211, 70, 53, 338);
-    line(52, 110, 370, 110, 4, .55);
-    mark("View", 129, 151, 43, 126, 400);
-    mark("Delete", 296, 151, 43, 126, 400);
-    line(210, 130, 210, 172, 4, .55);
-  }
-
-  function summaryPlate() {
-    longerSheet(["Reviewable summary", "Inspect or update"]);
-  }
-
   // OpenAI's June 2026 release: the printed Factual recall results.
   function recallPlate() {
     mark("Recall results", 14, 31, 42, 367);
@@ -7033,11 +7005,16 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   }
 
-  const defaultPlates = [rulePlate, promptPlate, skillPlate, settingsPlate, summaryPlate];
-  const smallPlates = [["IF", "THEN"], ["Example", "=>"], ["Code", "Skill"], ["View", "Delete"], ["Memory", "summary"]];
+  const defaultPlates = [
+    {form:"ledger", rows:["Starting conditions","Consultation trace"], small:["Case","Trace"]},
+    {form:"prompt", count:1, rows:["Worked example","Unfinished translation"], small:["Example","=>"]},
+    {form:"skill", rows:["combatZombie(bot)","Skill library"], small:["Program","Library"]},
+    {form:"chat", state:"saved", rows:["Saved memory","A later reply"], small:["Saved","Reply"]},
+    {form:"sheet", rows:["Reviewable summary","Inspect or update"], small:["Memory","Summary"]}
+  ];
   function textPlate(rows) {
     const spacing = rows.length > 2 ? 45 : 76;
-    const fontSize = compact ? 68 : rows.length > 2 ? 38 : 52;
+    const fontSize = rows.length > 2 ? 38 : 52;
     engravingInk.textAlign = "center";
     for (const [i, text] of rows.entries()) {
       const y = plateHeight / 2 + (i - (rows.length - 1) / 2) * spacing;
@@ -7048,7 +7025,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function outline(x, y, width, height, radius = 5, opacity = .52) {
     engravingInk.globalAlpha = opacity;
-    engravingInk.lineWidth = 4;
+    engravingInk.lineWidth = compact ? 7 : 4;
     engravingInk.beginPath();
     if (typeof engravingInk.roundRect === "function") engravingInk.roundRect(x, y, width, height, radius);
     else engravingInk.rect(x, y, width, height);
@@ -7072,14 +7049,16 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function printedPrompt(rows, count) {
     engravingInk.textAlign = "center";
-    outline(28,24,344,169,12,.53);
-    mark(rows[0], 200, 61, 47, 302);
+    line(39,25,39,187,6,.76);
+    line(39,25,64,25,5,.64);
+    line(39,187,64,187,5,.64);
+    mark(rows[0],208,61,47,298);
     for (let row = 0; row < count; row++) {
       const y = 92 + row * 11;
       line(105,y,295,y,4,.6);
     }
-    line(43,134,355,134,3,.56);
-    mark(rows[1],200,163,36,310,400);
+    line(70,134,355,134,3,.56);
+    mark(rows[1],208,163,39,287,400);
   }
 
   function printedChat(rows, state) {
@@ -7093,19 +7072,20 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     if (state === "history") {
-      outline(29,33,167,72,8,.48);
-      outline(202,33,168,72,8,.48);
+      outline(29,33,167,72,24,.64);
+      outline(202,33,168,72,24,.64);
       mark(rows[0],112,68,35,148);
       mark(rows[1],286,68,35,149);
       line(112,105,112,127,4,.7);
       line(286,105,286,127,4,.7);
       line(112,128,286,128,4,.7);
       arrow(200,129,200,153);
-      mark("Can inform a reply",200,179,36,300,400);
+      mark(compact ? "Later reply" : "Can inform a reply",200,179,36,300,400);
       return;
     }
 
-    outline(55,24,290,78,7,.52);
+    outline(55,24,290,78,29,.64);
+    line(102,102,85,119,4,.64);
     mark(rows[0],200,63,43,263);
     arrow(200,105,200,135);
     mark(rows[1],200,166,42,300,400);
@@ -7125,11 +7105,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function longerSheet(rows) {
     engravingInk.textAlign = "center";
-    outline(49,24,306,134,9,.36);
-    outline(39,42,306,137,9,.59);
-    mark(rows[0],193,76,47,272);
-    line(64,110,322,110,4,.42);
-    mark(rows[1],193,148,44,274,400);
+    outline(62,22,294,147,13,.32);
+    outline(42,41,294,147,13,.68);
+    line(310,41,336,68,4,.75);
+    line(310,41,310,68,4,.75);
+    line(310,68,336,68,4,.75);
+    mark(rows[0],188,83,45,254);
+    line(65,113,310,113,4,.52);
+    mark(rows[1],188,149,43,250,400);
   }
 
   function printedSkill(rows, retrieving) {
@@ -7142,11 +7125,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
       mark(rows[1],200,155,37,288,400);
       return;
     }
-    outline(41,25,318,62,7,.48);
-    mark(rows[0],200,56,43,286);
-    arrow(200,88,200,119);
-    outline(41,126,318,57,7,.62);
-    mark(rows[1],200,155,41,290,400);
+    mark("{",47,108,129,51,400);
+    mark("}",353,108,129,51,400);
+    mark(rows[0],200,75,44,242);
+    line(86,110,314,110,4,.55);
+    mark(rows[1],200,147,41,235,400);
   }
 
   function printedIndex(rows, onDemand) {
@@ -7175,8 +7158,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   }
 
-  function drawnRecord(index, current, rows) {
-    switch (current?.form) {
+  function drawnRecord(current, rows) {
+    switch (current.form) {
       case "prompt":
         printedPrompt(rows,current.count);
         return;
@@ -7192,33 +7175,23 @@ function createMemoryGlobe(canvas, onUnavailable) {
       case "index":
         printedIndex(rows, current.onDemand);
         return;
+      case "ledger":
       case "comparison":
         printedComparison(rows);
         return;
-    }
-    if (index === 0) {
-      indexMarks(36,62);
-      indexMarks(120,62);
-    } else if (index === 2) {
-      outline(27,31,347,154,10,.38);
-      line(32,54,75,54,4,.66);
-      line(325,166,368,166,4,.66);
-    } else if (index === 4 && rows.length === 2) {
-      longerSheet(rows);
-      return;
+      case "sheet":
+        longerSheet(rows);
+        return;
     }
     textPlate(rows);
   }
 
   function paintPlate(index) {
-    const current = activeEngravings[index];
-    const rows = compact ? current?.small ?? smallPlates[index] : current?.rows;
+    const current = activeEngravings[index] ?? defaultPlates[index];
+    const rows = compact ? current.small ?? current.rows : current.rows;
     plate(index, () => {
-      if (rows) {
-        if (compact) textPlate(rows);
-        else drawnRecord(index, current, rows);
-      } else if (current?.key === "recall-chart") recallPlate();
-      else defaultPlates[index]();
+      if (current.key === "recall-chart" && !compact) recallPlate();
+      else drawnRecord(current, rows);
     });
   }
 
@@ -7924,6 +7897,19 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const openingInscriptions = Array(steps.length).fill(null);
   const readingInscriptions = Array(steps.length).fill(null);
   const chosenInscriptions = new Map();
+  const openingFaces = {
+    "mycin:carry": {form:"ledger", rows:["Starting conditions","Consultation trace"], small:["Case","Trace"]},
+    "mycin:where": {form:"ledger", rows:["Patient Data Table","HERSTORY List"], small:["Table","History"]},
+    "mycin:read": {form:"ledger", rows:["Case reevaluation","Consultation explanation"], small:["Rerun","Explain"]},
+    "gpt3:where": {form:"prompt", count:1, rows:["Current prompt","Worked example"], small:["Prompt","Example"]},
+    "gpt3:read": {form:"prompt", count:1, rows:["GPT-3","One completion"], small:["GPT-3","This call"]},
+    "voyager:where": {form:"index", rows:["Skill library","Description key"], small:["Library","Index"]},
+    "voyager:read": {form:"skill", retrieving:true, rows:["Library search","Relevant programs"], small:["Search","Programs"]},
+    "chatgpt:where": {form:"chat", state:"history", rows:["Saved memories","Chat history"], small:["Saved","History"]},
+    "chatgpt:read": {form:"chat", state:"history", rows:["Saved memories","Chat history"], small:["Saved","History"]},
+    "dreaming:where": {form:"sheet", rows:["Background synthesis","Reviewable text"], small:["Synthesize","Summary"]},
+    "dreaming:read": {form:"sheet", rows:["Earlier camera setup","A later reply"], small:["Setup","Reply"]}
+  };
 
   function retainedInscription(index) {
     return chosenInscriptions.get(index) ?? readingInscriptions[index] ?? openingInscriptions[index];
@@ -8134,8 +8120,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
       }
       case "globe-rules-trace":
         return choice === "explain"
-          ? {key, rows:["Rules and outcomes", "HERSTORY List"], small:["History", "Explain"]}
-          : {key, rows:["Initial case conditions", "Patient Data Table"], small:["Case", "Rerun"]};
+          ? {key, form:"ledger", rows:["Rules and outcomes", "HERSTORY List"], small:["History", "Explain"]}
+          : {key, form:"ledger", rows:["Initial case conditions", "Patient Data Table"], small:["Case", "Rerun"]};
       case "globe-rules-story": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .decision-expected").textContent;
         return {key, rows:["Expected answer", answer], small:[answer]};
@@ -8171,7 +8157,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, ...shapes[choice]};
       }
       case "globe-skills-store": {
-        if (choice !== "retrieve") return {key, form:"skill", rows:["Program", "Skill library"], small:["Code", "Skill"]};
+        if (choice !== "retrieve") return {key, form:"skill", rows:["combatZombie(bot)", "Skill library"], small:["Program", "Library"]};
         const view = edition.querySelector('[data-edition="retrieve"]');
         const count = view.querySelectorAll('.skill-return li').length;
         return {key, form:"skill", retrieving:true, rows:["Library search", count + " programs"], small:["Search", String(count)]};
@@ -8197,12 +8183,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
           selection: {rows:["Selected text", "Correction menu"], small:["Detail", "Menu"]},
           field: {rows:["Update field", "Enter information"], small:["Update", "Field"]}
         };
-        return {key, ...readout[choice]};
+        return {key, form:"sheet", ...readout[choice]};
       }
       case "globe-summaries-reply":
         return choice === "setup"
-          ? {key, rows:["Known camera", "Named trigger"], small:["Camera", "Trigger"]}
-          : {key, rows:["Camera types", "Equipment checklist"], small:["Types", "Checklist"]};
+          ? {key, form:"sheet", rows:["Known camera", "Named trigger"], small:["Camera", "Trigger"]}
+          : {key, form:"sheet", rows:["Camera types", "Equipment checklist"], small:["Types", "Checklist"]};
       case "globe-summaries-updated-record": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .benchmark-pair u").textContent;
         const minutes = /^(\d+) minutes and (\d+) seconds$/.exec(answer);
@@ -8308,23 +8294,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       stageRoute.replaceChildren(...Array.from(panel.querySelector(".time-route").children, part => part.cloneNode(true)));
       focusLink.href = target.href;
       focusLink.textContent = target.textContent;
-      const faces = {
-        "mycin:carry": [["Starting conditions", "Consultation trace"], ["Case", "Trace"]],
-        "mycin:where": [["Patient Data Table", "HERSTORY List"], ["Table", "History"]],
-        "mycin:read": [["Case reevaluation", "Consultation explanation"], ["Rerun", "Explain"]],
-        "gpt3:where": [["Current prompt", "Worked example"], ["Prompt", "Example"]],
-        "gpt3:read": [["GPT-3", "One completion"], ["GPT-3", "This call"]],
-        "voyager:where": [["Skill library", "Description key"], ["Library", "Index"]],
-        "voyager:read": [["Library search", "Relevant programs"], ["Search", "Programs"]],
-        "chatgpt:where": [["Saved memories", "Chat history"], ["Saved", "History"]],
-        "chatgpt:read": [["Two sources", "A later reply"], ["Later", "Reply"]],
-        "dreaming:where": [["Background synthesis", "Reviewable text"], ["Synthesize", "Summary"]],
-        "dreaming:read": [["Earlier camera setup", "A later reply"], ["Setup", "Reply"]]
-      };
       const faceKey = inputs[index].value + ":" + topAxis;
-      const face = faces[faceKey];
-      const engraving = face ? {key:"opening:" + faceKey, rows:face[0], small:face[1]} : null;
-      if (faceKey === "voyager:read") Object.assign(engraving,{form:"skill", retrieving:true});
+      const face = openingFaces[faceKey];
+      const engraving = face ? {key:"opening:" + faceKey, ...face} : null;
       openingInscriptions[index] = engraving;
       inscribe(index, engraving);
     }
