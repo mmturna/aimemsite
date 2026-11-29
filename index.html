@@ -2648,6 +2648,175 @@ table.decision-index{
   .correction-claim q{font-size:17px;line-height:21px}
 }
 
+@media (min-width:900px){
+  .globe-story[data-globe-ready]{
+    grid-template-columns:minmax(0, .98fr) minmax(0, 1.02fr);
+    grid-template-areas:"intro stage" "steps stage";
+  }
+  .globe-story[data-globe-ready] .time-panel{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "specimen" "reading";
+    gap:11px;
+    margin-block-start:9px;
+  }
+  .globe-story[data-globe-ready] .time-panel > header h3{font-size:clamp(34px,3.4vw,49px)}
+  .globe-story[data-globe-ready] .time-specimen{padding:7px 15px}
+  .globe-story[data-globe-ready] .time-specimen dl > div{padding-block:4px}
+  .globe-story[data-globe-ready] .time-case b,
+  .globe-story[data-globe-ready] .time-specimen dd:first-of-type,
+  .globe-story[data-globe-ready] .summary-slip b{
+    font-size:clamp(20px,2vw,28px)
+  }
+  .globe-story[data-globe-ready] .time-axis label{padding-inline:5px}
+  .globe-story[data-globe-ready] .time-axis label::after{inset-inline-start:5px}
+  .globe-story[data-globe-ready] .time-axis label > b{font-size:clamp(15px,1.55vw,21px)}
+  .globe-story[data-globe-ready] .time-axis label > span{font-size:12px}
+  .globe-stage{margin-block-start:25px}
+  .globe-stage[data-top-record] canvas{
+    width:min(100%,51svh,500px)
+  }
+  .globe-stage[data-top-record] .globe-index{display:none}
+  .globe-stage[data-top-record] .globe-focus > span{display:none}
+}
+.record-register{
+  max-width:1030px;margin:48px auto 0;padding-block-start:16px;
+  border-block-start:1px solid var(--ink);
+}
+.record-register > header{
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(230px,.68fr);
+  gap:7px 34px;align-items:end;margin:0 0 25px;
+}
+.record-register h2{
+  margin:0;font-size:clamp(41px,5.1vw,69px);line-height:1;
+  letter-spacing:-.06em;font-weight:400;
+}
+.record-register > header p{
+  margin:0 0 3px;font-size:16px;line-height:22px;max-width:33ch;color:var(--secondary);
+}
+.register-spread{
+  display:grid;grid-template-columns:minmax(0,1.42fr) minmax(230px,.68fr);
+  column-gap:34px;align-items:start;
+}
+.register-spread h3{
+  margin:0;padding-block:7px 8px;border-block:1px solid var(--ink);
+  font-size:14px;line-height:20px;font-weight:700;
+}
+.register-tests ol{list-style:none;padding:0;margin:0}
+.register-tests li{
+  display:grid;grid-template-columns:36px minmax(0,1fr);gap:11px;min-width:0;
+  padding-block:12px 8px;border-block-end:1px solid var(--rule);
+}
+.register-letter{font-size:22px;line-height:27px;letter-spacing:-.035em}
+.register-tests .register-kind{
+  margin:0 0 3px;color:var(--secondary);font-size:13px;line-height:18px;
+}
+.register-tests h4{
+  margin:0;font-weight:400;font-size:clamp(19px,2.24vw,30px);line-height:1.14;letter-spacing:-.033em;
+}
+.register-tests h4 a{text-underline-offset:.16em;text-decoration-thickness:1px}
+.register-pair{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 15px;
+  margin:9px 0 0;max-width:400px;color:var(--secondary);font-size:12px;line-height:16px;
+}
+.register-pair b{
+  display:block;margin:3px 0 0;color:var(--ink);
+  font-size:clamp(14px,1.37vw,19px);line-height:1.12;font-weight:400;
+  overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+.register-links{
+  display:flex;flex-wrap:wrap;gap:0 16px;margin:2px 0 0;
+  font-size:14px;line-height:18px;
+}
+.register-links a,.register-reference a{
+  display:inline-flex;align-items:center;min-height:36px;text-underline-offset:3px;
+}
+.register-reference dl{margin:0}
+.register-reference dl > div{padding:9px 0 5px;border-block-end:1px solid var(--rule)}
+.register-reference dt{color:var(--secondary);font-size:13px;line-height:19px;}
+.register-reference dd{margin:0;font-size:16px;line-height:19px}
+.record-register a:focus-visible,.support-register a:focus-visible,.support-volume > summary:focus-visible{
+  outline:2px solid var(--ink);outline-offset:3px;
+}
+.support-register{margin:20px 0 0}
+.support-register[data-support-ready] .support-volume:not([open]){margin:0}
+.support-register[data-support-ready] .support-volume:not([open]) > summary{display:none}
+.support-volume{
+  padding:0;margin:0 0 5px;
+}
+.support-volume[open]{margin:32px 0 0;}
+.support-volume > summary{
+  margin:0 auto;padding:10px 0;max-width:1030px;min-height:44px;
+  border-block-start:1px solid var(--rule);
+  font-size:14px;line-height:21px;cursor:pointer;
+}
+.support-volume-tail{
+  margin:18px auto 10px;max-width:1030px;
+  font-size:14px;line-height:20px;
+}
+.support-volume-tail a{display:inline-flex;align-items:center;min-height:44px}
+.support-volume section[id],.support-volume .room-folio[id]{scroll-margin-top:52px}
+.support-volume .room-stage{margin-top:3px}
+.support-volume #timeline,.support-volume #history,.support-volume section.major{margin-block-start:6px}
+.support-volume #demo{margin-block-start:6px;scroll-margin-top:0}
+.support-volume #replay-title{font-size:24px;line-height:30px;margin-block-end:16px}
+.support-volume .abstract{margin-block-start:6px;padding-block-end:13px}
+.dated-entry-index{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px 15px;
+  padding:6px 0;margin-block:0 14px;border-block:1px solid var(--rule);
+}
+.dated-entry-index a{
+  display:block;min-height:44px;padding-block:3px;
+  font-size:14px;line-height:20px;text-underline-offset:3px;
+}
+.dated-entry-index span{display:block;color:var(--secondary);font-size:13px}
+
+@media(max-width:720px){
+  .record-register{margin-top:28px;padding-block-start:12px}
+  .record-register > header,.register-spread{grid-template-columns:minmax(0,1fr);row-gap:11px}
+  .record-register > header{margin-block-end:14px}
+  .record-register > header p{font-size:15px;line-height:20px}
+  .register-spread h3{padding-block:6px 7px}
+  .register-tests li{grid-template-columns:25px minmax(0,1fr);gap:8px;padding-block:9px 4px}
+  .register-letter{font-size:19px;line-height:25px}
+  .register-tests h4{font-size:22px}
+  .register-links a{min-height:39px}
+  .register-reference{margin-top:14px}
+  .register-reference a{min-height:44px}
+  .support-volume[open]{margin-top:20px}
+  .support-volume > summary{font-size:13px}
+  .dated-entry-index{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:5px}
+  .support-volume .room-folio[id]{scroll-margin-top:74px}
+}
+
+.survey-scope{margin-block:26px 18px;border-top:0;padding:0}
+.survey-scope .label{letter-spacing:0;text-transform:none}
+.survey-scope > p:not(.label){max-width:60ch}
+#demo:not([hidden]){margin-top:56px}
+.register-tests .register-links{margin-block-start:4px}
+.time-globe-preview{display:none}
+@media (max-width:899px){
+  #memory-globe[data-globe-ready] .time-panel{
+    grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+    grid-template-areas:"head head" "art specimen" "reading reading";
+    gap:8px 7px;
+  }
+  #memory-globe[data-globe-ready] .time-globe-preview{
+    grid-area:art;display:grid;align-content:start;justify-items:center;width:100%;min-width:0;aspect-ratio:1;align-self:start;
+  }
+  .time-globe-preview canvas{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:1;
+    margin:0;
+  }
+  #memory-globe[data-globe-ready] .time-specimen{padding:6px 0 6px 9px}
+  #memory-globe[data-globe-ready] .time-specimen dd:first-of-type,
+  #memory-globe[data-globe-ready] .time-case b,
+  #memory-globe[data-globe-ready] .summary-slip b{
+    font-size:clamp(17px,4.9vw,23px)
+  }
+}
 /* Open reading table. Only the exposed edges of the records are shaped. */
 #evidence-room{
   scroll-margin-top:16px;
@@ -2879,6 +3048,25 @@ table.decision-index{
 }
 #evidence-room .room-object-clock .room-full u{letter-spacing:-.035em}
 
+@media (max-width:899px){
+  .cover-spread .cover-proof{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"credit action" "title title" "commands commands" "finding finding";
+    align-items:start;
+    gap:0 8px;
+  }
+  .cover-spread .cover-proof > p{grid-area:credit;margin:0}
+  .cover-spread .cover-proof > h2{grid-area:title;margin-top:3px}
+  .cover-spread .cover-witnesses{grid-area:commands}
+  .cover-spread .cover-conclusion{display:contents}
+  .cover-spread .cover-conclusion > div{
+    grid-area:finding;margin-top:4px;padding-top:5px;border-block-start:1px solid var(--rule)
+  }
+  .cover-spread .cover-conclusion nav{grid-area:action}
+  .cover-spread .cover-conclusion nav a{font-size:12px;line-height:17px;min-height:24px}
+  .time-workbench{margin-block-start:16px}
+}
 </style>
 </head>
 <body>
@@ -2955,6 +3143,7 @@ table.decision-index{
               <div><b>HERSTORY List</b><span>Rules tried, outcomes and reasons</span></div>
               <figcaption>The data table supports reevaluation and the trace supports explanation. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></figcaption>
             </figure>
+            <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
               <dl class="time-route">
                 <div><dt>Record</dt><dd>Initial case conditions.</dd></div>
@@ -2973,6 +3162,7 @@ table.decision-index{
               </dl>
               <figcaption>Excerpt from the printed one-shot prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
             </figure>
+            <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A worked translation.</dd></div>
@@ -2992,6 +3182,7 @@ table.decision-index{
               </dl>
               <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
             </figure>
+            <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A program saved after a task succeeds.</dd></div>
@@ -3011,6 +3202,7 @@ table.decision-index{
               </dl>
               <figcaption>Records available to a later reply.</figcaption>
             </figure>
+            <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A detail from a conversation.</dd></div>
@@ -3027,6 +3219,7 @@ table.decision-index{
               <div class="summary-slip"><span>ChatGPT</span><b>Memory summary</b><small>Make a correction</small></div>
               <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>.</figcaption>
             </figure>
+            <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
               <dl class="time-route">
                 <div><dt>Record</dt><dd>Information from many earlier chats.</dd></div>
@@ -3115,9 +3308,13 @@ table.decision-index{
         </ol>
       </div>
       </details>
+<aside class="abstract survey-scope" id="survey-scope" aria-labelledby="survey-scope-title">
+    <h2 class="label" id="survey-scope-title">Abstract</h2>
+    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
+  </aside>
       <p class="globe-method">
-        <span class="globe-method-desktop">Scroll from one record to the next. At an era opening, the globe shows the two forms at their join. Select a fitted piece to revisit its era.</span>
-        <span class="globe-method-mobile">Open the globe as you read through the evidence.</span>
+        <span class="globe-method-desktop">Each piece shows a record from a documented system. Scroll through the eras or select a piece to revisit its evidence.</span>
+        <span class="globe-method-mobile">The globe follows the records as you scroll.</span>
       </p>
     </div>
     <figure class="globe-stage" hidden>
@@ -3143,8 +3340,8 @@ table.decision-index{
     </figure>
     <ol class="globe-steps" aria-label="Five examples of agent memory">
       <li class="globe-step" id="globe-rules" data-globe-focus="Production rule">
-        <p class="globe-era-range">Through 2019 · MYCIN</p>
-        <h2>Written rules</h2>
+        <p class="globe-era-range">Through 2019</p>
+        <h2>MYCIN</h2>
         <p>MYCIN read written rules during a consultation. The team also kept initial case conditions for reevaluation when new information arrived or the rule base changed. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Production rule</dd></div>
@@ -3326,8 +3523,8 @@ table.decision-index{
         </section>
       </li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
-        <p class="globe-era-range">2020 to 2022 · GPT-3</p>
-        <h2>Prompt examples</h2>
+        <p class="globe-era-range">2020 to 2022</p>
+        <h2>GPT-3</h2>
         <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, examples and the item to answer went into the same prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Worked translation</dd></div>
@@ -3385,7 +3582,7 @@ table.decision-index{
           </figure>
         </section>
         <section class="globe-beat" id="globe-prompts-measurement" data-globe-focus="WebQuestions · 14.4% to 41.5%">
-          <h3>What changed when the prompt included examples</h3>
+          <h3>How GPT-3 scored on WebQuestions</h3>
           <figure class="globe-proof">
             <table class="globe-table">
               <thead><tr><th scope="col">Prompt setting</th><th scope="col">WebQuestions</th></tr></thead>
@@ -3404,7 +3601,7 @@ table.decision-index{
           <h3>Change the index, keep the trained RAG model fixed</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <div class="decision-query">
-              <span class="decision-time">Example question held fixed</span>
+              <span class="decision-time">Example input in the index-swap study</span>
               <blockquote>Who is the prime minister of the UK?</blockquote>
             </div>
             <fieldset class="edition-choices" hidden>
@@ -3415,7 +3612,7 @@ table.decision-index{
               </div>
             </fieldset>
             <table class="globe-table decision-index">
-              <caption>Accuracy against answers for each reference year</caption>
+              <caption>Aggregate accuracy by reference year</caption>
               <thead><tr><th scope="col">Wikipedia index</th><th scope="col">2016 leaders</th><th scope="col">2018 leaders</th></tr></thead>
               <tbody>
                 <tr data-index="2016"><th scope="row">21 Dec 2016</th><td class="decision-index-match"><b>70%</b><meter min="0" max="100" value="70" aria-hidden="true"></meter></td><td><b>4%</b><meter min="0" max="100" value="4" aria-hidden="true"></meter></td></tr>
@@ -3427,8 +3624,8 @@ table.decision-index{
         </section>
       </li>
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
-        <p class="globe-era-range">2023 · GPT-4 in Voyager</p>
-        <h2>Reusable skills</h2>
+        <p class="globe-era-range">2023</p>
+        <h2>GPT-4 in Voyager</h2>
         <p><a href="#globe-prompts-budget">GPT-3’s demonstrations and the question shared the current input.</a> Voyager could store a successful Minecraft program and retrieve it for another task.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Action program</dd></div>
@@ -3598,8 +3795,8 @@ table.decision-index{
         </section>
       </li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
-        <p class="globe-era-range">2023 to 2025 · ChatGPT</p>
-        <h2>Saved memories</h2>
+        <p class="globe-era-range">2023 to 2025</p>
+        <h2>ChatGPT memory</h2>
         <p><a href="#globe-skills-store">Voyager saved reusable code.</a> In the February 2024 ChatGPT test, a saved detail could inform a later chat. Users could view or delete the saved entry.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Saved detail</dd></div>
@@ -3690,8 +3887,8 @@ table.decision-index{
         </section>
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
-        <p class="globe-era-range">2025 to November 2026 · ChatGPT</p>
-        <h2>Reviewable summaries</h2>
+        <p class="globe-era-range">2025 to 26 November 2026</p>
+        <h2>ChatGPT with Dreaming V3</h2>
         <p><a href="#globe-chats-saved-entry">The 2024 ChatGPT test carried individual saved details into a later chat.</a> Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Synthesized memory</dd></div>
@@ -3821,7 +4018,67 @@ table.decision-index{
       </li>
     </ol>
   </section>
-  <section class="room-stage" id="evidence-room" aria-labelledby="evidence-room-title">
+</div>
+<section class="record-register" id="record-index" aria-labelledby="record-index-title">
+  <header>
+    <h2 id="record-index-title" tabindex="-1">Check the record</h2>
+    <p>Read the paired excerpts, then follow the full exhibit or replay.</p>
+  </header>
+  <div class="register-spread">
+    <div class="register-tests">
+      <h3>Three comparisons</h3>
+      <ol>
+        <li>
+          <span class="register-letter" aria-hidden="true">A</span>
+          <div>
+            <p class="register-kind">Observation · ReAct demonstration</p>
+            <h4><a href="#room-observation">Did the cabinet state change?</a></h4>
+            <p class="register-links"><a href="#exhibit-a">Read Exhibit A</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="register-letter" aria-hidden="true">B</span>
+          <div>
+            <p class="register-kind">Instruction · Anthropic skills repository · skills/xlsx/</p>
+            <h4><a href="#room-instruction">Does the saved path still exist?</a></h4>
+            <p class="register-links"><a href="#demo">Run the replay</a><a href="#exhibit-b">Read Exhibit B</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="register-letter" aria-hidden="true">C</span>
+          <div>
+            <p class="register-kind">Plan · Generative Agents simulation</p>
+            <h4><a href="#room-plan">Does the plan establish an event?</a></h4>
+            <p class="register-links"><a href="#exhibit-c">Read Exhibit C</a></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <nav class="register-reference" aria-labelledby="register-reference-title">
+      <h3 id="register-reference-title">Reference</h3>
+      <dl>
+        <div>
+          <dt>Across systems</dt>
+          <dd><a href="#timeline">Compare eras</a></dd>
+          <dd><a href="#history">Find a dated entry</a></dd>
+        </div>
+        <div>
+          <dt>Through a system</dt>
+          <dd><a href="#taxonomy">Classify a retained record</a></dd>
+          <dd><a href="#stack">Trace a command through its layers</a></dd>
+        </div>
+        <div>
+          <dt>Further reading</dt>
+          <dd><a href="#questions">Find what evidence is missing</a></dd>
+          <dd><a href="#sources">Find and cite a primary source</a></dd>
+          <dd><a href="#survey-scope">Read the abstract</a></dd>
+        </div>
+      </dl>
+    </nav>
+  </div>
+</section>
+
+<section class="room-stage" id="evidence-room" aria-labelledby="evidence-room-title">
     <div class="room-stage-head">
       <h2 id="evidence-room-title">Evidence Room</h2>
       <fieldset class="room-tabs" hidden>
@@ -3952,40 +4209,236 @@ table.decision-index{
     </fieldset>
     <p class="room-announcement" role="status"></p>
   </section>
-  <div class="room-follow">
-  <div class="abstract off">
-    <p class="label">Abstract</p>
-    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
+
+<section class="era-demo" id="demo" aria-labelledby="replay-title">
+      <h2 class="sec off" id="replay-title">The demonstration: one instruction, two revisions</h2>
+      <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
+      <figure class="demo-figure off">
+        <div id="demo-live" hidden>
+          <fieldset class="rev">
+            <legend>Repository revision</legend>
+            <div class="rev-opts">
+              <label><input type="radio" name="rev" value="before" checked>Before the move</label>
+              <label><input type="radio" name="rev" value="after">After the move</label>
+            </div>
+          </fieldset>
+          <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
+          <div class="pair">
+            <div class="witbox">
+              <p class="tag">Frozen instruction</p>
+              <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
+              <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
+            </div>
+            <div class="demo-views" id="demo-records"></div>
+          </div>
+          <div class="demo-views" id="demo-results"></div>
+        </div>
+        <div id="demo-inputs">
+          <p class="replay-note"><b>Repository snapshots.</b> JavaScript calculates the replay outputs from these two records.</p>
+          <div class="pair">
+            <div class="witbox">
+              <p class="tag">Before the move</p>
+              <p class="withead">Anthropic · 69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a></p>
+              <p class="ev">python recalc.py output.xlsx</p>
+              <ul class="demo-input-facts">
+                <li>The frozen command matches this instruction <sup class="cit" id="cit-1-2"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Reuse input: the frozen command names recalc.py in the skill directory <sup class="cit" id="cit-1-3"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Read input: line 136 in the earlier revision <sup class="cit" id="cit-1-4"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Check input: the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">earlier file tree</a> contains skills/xlsx/recalc.py <sup class="cit" id="cit-1-5"><a href="#src-1">[1]</a></sup>.</li>
+              </ul>
+            </div>
+            <div class="witbox">
+              <p class="tag">After the move</p>
+              <p class="withead">Anthropic · 4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a></p>
+              <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
+              <ul class="demo-input-facts">
+                <li>The revised instruction adds scripts/ to the frozen script path <sup class="cit" id="cit-2-2"><a href="#src-2">[2]</a></sup>.</li>
+                <li>Reuse input: the frozen command still names the old location <sup class="cit" id="cit-2-3"><a href="#src-2">[2]</a></sup>.</li>
+                <li>Read input: line 139 in the revised file <sup class="cit" id="cit-2-4"><a href="#src-2">[2]</a></sup>.</li>
+                <li>Check input: the <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">file changes</a> remove skills/xlsx/recalc.py and add skills/xlsx/scripts/recalc.py <sup class="cit" id="cit-2-5"><a href="#src-2">[2]</a></sup>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <figcaption>The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</figcaption>
+      </figure>
+      <template id="demo-witness">
+        <div class="witbox">
+          <p class="tag">System record</p>
+          <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator" data-locator></span></p>
+          <p class="ev" data-command></p>
+        </div>
+      </template>
+      <template id="demo-policies">
+        <div>
+          <p class="demo-judge"><b data-judgment></b> <span data-comparison></span></p>
+          <table class="grid demo-t" role="table" aria-label="Replay policies">
+            <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Strategy</th><th scope="col" role="columnheader">Returned command</th><th scope="col" role="columnheader">Evidence</th></tr></thead>
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th class="strat" scope="row" role="rowheader">Reuse saved command</th>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-reuse></span></td>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-reuse-evidence></span></td>
+              </tr>
+              <tr role="row">
+                <th class="strat" scope="row" role="rowheader">Read current instruction</th>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-read></span></td>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-read-evidence></span></td>
+              </tr>
+              <tr role="row">
+                <th class="strat" scope="row" role="rowheader">Check before reuse</th>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-check></span></td>
+                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-check-evidence></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+    </section>
+<section class="major" id="taxonomy">
+  <h2 class="sec off" id="taxonomy-heading">Taxonomy: retention forms against validity</h2>
+  <p class="body prose off">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
+  <table class="grid tax off" role="table" aria-labelledby="taxonomy-heading">
+    <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Retention form</th><th scope="col" role="columnheader"><span class="sym">=</span> Confirmed</th><th scope="col" role="columnheader"><span class="sym">×</span> Contradicted</th><th scope="col" role="columnheader"><span class="sym">?</span> Unresolved cases</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th scope="row" role="rowheader" class="rowh">Working transcript</th>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The workbook argument is still output.xlsx. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
+      </tr>
+      <tr role="row">
+        <th scope="row" role="rowheader" class="rowh">Agent-written note</th>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">= Confirmed</span>No cited example.</td>
+        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">× Contradicted</span>No cited example.</td>
+        <td role="cell"><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption off">"No cited example" marks a gap in the survey. An unresolved case has cited evidence, but that evidence cannot settle the proposition.</p>
+</section>
+<section class="major" id="stack">
+  <h2 class="sec off">The stack, traced on one command</h2>
+  <p class="body prose off">Follow one literal command through the layers of the after-move state. Three rows inherit the instruction at 69c0b1a, line 136 <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The fourth shows the file tracked at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
+  <figure class="off">
+    <div class="stackrows">
+      <div class="stackrow"><p class="lname">Returned answer<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
+      <div class="stackrow"><p class="lname">Supplied context<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
+      <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
+      <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/scripts/recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a.</p></div>
+    </div>
+    <figcaption>Three rows carry the command from the earlier instruction. The fourth gives the tracked path the check consults at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
+  </figure>
+</section>
+<section class="major" id="exhibits">
+  <h2 class="sec off">Exhibits: three records, examined</h2>
+  <p class="body prose off">The exhibit locators pair retained text (M) with a witness to the system’s state (S).</p>
+
+  <article class="exhibit" id="exhibit-a">
+    <h3 class="off">Exhibit A. A remembered observation</h3>
+    <p class="exsub off">Two observations of cabinet 2, on either side of an open action.</p>
+    <figure>
+      <div class="pair off">
+        <div class="witbox" id="a-m1">
+          <p class="tag">A.M1 · Retained text</p>
+          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "go to cabinet 2"</p>
+          <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
+        </div>
+        <div class="witbox" id="a-s1">
+          <p class="tag">A.S1 · System witness</p>
+          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "open cabinet 2"; opening two sentences of the observation</p>
+          <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
+        </div>
+      </div>
+      <div class="judge off">
+        <p><span class="sym">= Confirmed:</span> the referent. Cabinet 2 in A.M1 and cabinet 2 in A.S1 are the same object, and the retained record identifies it correctly.</p>
+        <p><span class="sym">× Contradicted:</span> the state word. A.M1 says closed. A.S1 says open after the action.</p>
+      </div>
+      <figcaption class="boundary off">Cabinet 2 changes state within the example. Both observations come from the authors’ ALFWorld demonstration prompt <sup class="cit" id="cit-36-1"><a href="#src-36">[36]</a></sup>.</figcaption>
+    </figure>
+  </article>
+
+  <article class="exhibit" id="exhibit-b">
+    <h3 class="off">Exhibit B. A saved instruction crosses a file move</h3>
+    <p class="exsub off">Two instruction revisions and the commit’s file-change record.</p>
+    <p class="workdir off"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
+    <figure>
+      <div class="pair off">
+        <div class="witbox" id="b-m1">
+          <p class="tag">B.M1 · Retained text, archived instruction frozen for the replay</p>
+          <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 69c0b1a<br><b>Locator</b> line 136</p>
+          <p class="ev">python recalc.py output.xlsx</p>
+        </div>
+        <div class="witbox" id="b-s1">
+          <p class="tag">B.S1 · System witness</p>
+          <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 4e6907a<br><b>Locator</b> line 139</p>
+          <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
+        </div>
+      </div>
+      <div class="judge off">
+        <p><span class="sym">= Confirmed:</span> the workbook argument. output.xlsx is identical in B.M1 and B.S1; that part of the retained instruction still holds.</p>
+      </div>
+      <div class="witbox bs2 off" id="b-s2">
+        <p class="tag">B.S2 · Repository change record</p>
+        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026 UTC<br><b>Revision</b> 4e6907a<br><b>Locator</b> file changes for skills/xlsx <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup></p>
+        <table class="file-changes" aria-label="Tracked file changes">
+          <thead><tr><th scope="col">Filename</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><td>skills/xlsx/recalc.py</td><td>removed</td></tr>
+            <tr><td>skills/xlsx/<u class="evm">scripts/</u>recalc.py</td><td>added</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="judge off">
+        <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root. B.S2 shows that 4e6907a removed that path and added the path under scripts/.</p>
+      </div>
+      <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands, and a workbook run would supply execution evidence.</figcaption>
+    </figure>
+  </article>
+
+  <article class="exhibit" id="exhibit-c">
+    <h3 class="off">Exhibit C. A saved plan outlasts the available observation</h3>
+    <p class="exsub off">A stored plan and the clock in the same saved simulation.</p>
+    <figure>
+      <div class="pair off">
+        <div class="witbox" id="c-m1">
+          <p class="tag">C.M1 · Retained text</p>
+          <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, July1 run<br><b>Revision</b> commit fe05a71, pinned<br><b>Persona</b> Isabella Rodriguez<br><b>Node fields</b> subject Isabella Rodriguez; predicate plan; object Tuesday February 14<br><b>Locator</b> nodes.json, key node_912, field description, excerpt</p>
+          <p class="ev">open Hobbs Cafe at <u class="evm">8:00 am</u></p>
+        </div>
+        <div class="witbox" id="c-s1">
+          <p class="tag">C.S1 · System witness</p>
+          <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, same run<br><b>Revision</b> commit fe05a71, pinned<br><b>Locator</b> meta.json, fields step and curr_time</p>
+          <p class="ev">step 8655<br>February 14, 2023, <u class="evm">00:02:30</u></p>
+        </div>
+      </div>
+      <div class="judge off">
+        <p><span class="sym">? Unresolved:</span> whether the café opened at 08:00. C.M1 schedules the opening for 08:00. The clock in C.S1 reads 00:02:30, before the planned opening.</p>
+      </div>
+      <figcaption class="boundary off">The saved clock precedes the scheduled opening. The two witnesses are node_912 in the saved persona <sup class="cit" id="cit-37-1"><a href="#src-37">[37]</a></sup> and curr_time from the same run’s metadata <sup class="cit" id="cit-38-1"><a href="#src-38">[38]</a></sup>.</figcaption>
+    </figure>
+  </article>
+</section>
+<section class="major" id="questions">
+  <h2 class="sec off">Open questions</h2>
+  <div class="qs off">
+    <p>When does an observation expire?<span class="qp">Exhibit A supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point.</span></p>
+    <p>Which tool changes invalidate a procedure?<span class="qp">Exhibit B establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result.</span></p>
+    <p>What turns a remembered plan into evidence of an event?<span class="qp">Exhibit C contains an intention and a clock. A later timestamped action or observation of the café opening would address the missing claim.</span></p>
   </div>
-  <nav class="contents off" aria-label="Contents">
-    <p class="label">Contents</p>
-    <ul>
-      <li><a href="#timeline">Compare eras</a></li>
-      <li><a href="#history">Detailed chronology</a>
-        <ul>
-          <li><a href="#era1">Rule-based systems and early neural memory</a></li>
-          <li><a href="#era2">GPT-3 and the context window</a></li>
-          <li><a href="#era3">GPT-4 agents with reusable skills</a></li>
-          <li><a href="#era4">GPT-4-era assistants with cross-chat memory</a></li>
-          <li><a href="#era5">ChatGPT, Claude Code and memory maintenance</a></li>
-        </ul>
-      </li>
-      <li><a href="#demo">The demonstration: one instruction, two revisions</a></li>
-      <li><a href="#taxonomy">Taxonomy: retention forms against validity</a></li>
-      <li><a href="#stack">The stack, traced on one command</a></li>
-      <li><a href="#exhibits">Full exhibits</a>
-        <ul>
-          <li><a href="#exhibit-a">Exhibit A. A remembered observation</a></li>
-          <li><a href="#exhibit-b">Exhibit B. A saved instruction crosses a file move</a></li>
-          <li><a href="#exhibit-c">Exhibit C. A saved plan outlasts the available observation</a></li>
-        </ul>
-      </li>
-      <li><a href="#questions">Open questions</a></li>
-      <li><a href="#sources">Sources</a></li>
-    </ul>
-  </nav>
-  </div>
-  <section class="chronology off" id="timeline" aria-labelledby="timeline-heading">
+</section>
+<div class="support-register">
+  <details class="support-volume" data-support-volume>
+    <summary>Compare eras</summary>
+<section class="chronology off" id="timeline" aria-labelledby="timeline-heading">
     <h2 class="sec" id="timeline-heading">Compare eras</h2>
     <p class="chronology-intro">Choose an era. The year bands show overlaps.</p>
     <div class="chronology-grid">
@@ -4138,10 +4591,19 @@ table.decision-index{
       </div>
     </div>
   </section>
-</div>
-
+    <p class="support-volume-tail"><a href="#record-index">Return to the record index</a></p>
+  </details>
+  <details class="support-volume" data-support-volume>
+    <summary>Dated papers, projects and products</summary>
 <section class="major" id="history">
   <h2 class="sec off">Detailed chronology</h2>
+  <nav class="dated-entry-index off" aria-label="Find dated entries by era">
+    <a href="#era1">Through 2019 <span>Early systems</span></a>
+    <a href="#era2">2020 to 2022 <span>Prompt and retrieval</span></a>
+    <a href="#era3">2023 <span>Reusable skills</span></a>
+    <a href="#era4">2023 to 2025 <span>Cross-chat memory</span></a>
+    <a href="#era5">2025 to November 2026 <span>Memory maintenance</span></a>
+  </nav>
 
   <article class="era" id="era1">
     <div class="erahead"><p class="range"><b>Era 1</b>Through 2019</p>
@@ -4655,7 +5117,7 @@ table.decision-index{
           <ol class="system-flow">
             <li><b>Memory folder</b><span>Claude maintains its memory during a session.</span></li>
             <li><b>MEMORY.md</b><span>The start of this file serves as an index into the folder.</span></li>
-            <li><b>New session context</b><span>Claude Code loads the first 200 lines or 25 KB of the index.</span></li>
+            <li><b>New session context</b><span>With auto memory on, Claude Code loads the first 200 lines or 25 KB of the index at startup.</span></li>
           </ol>
           <p class="system-boundary">The rest can be consulted as needed, as described in <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s 6 November 2026 report</a>.</p>
         </section>
@@ -4690,7 +5152,7 @@ table.decision-index{
             <p>6 November 2026 · Vendor research report</p>
             <dl>
               <dt>Record</dt><dd>MEMORY.md, the index into the memory folder.</dd>
-              <dt>Scope of the check</dt><dd>The first 200 lines or 25 KB of the index enter context.</dd>
+              <dt>Scope of the check</dt><dd>With auto memory on, the first 200 lines or 25 KB of the index enter context at startup.</dd>
             </dl>
           </section>
           <section class="era-compare-record" data-compare-record="2">
@@ -4750,238 +5212,11 @@ table.decision-index{
       <div><h4>The components of agent memory</h4>
       <p>Anthropic’s Figure 3 reports Claude Opus 5.5 mean reward of 0.655 for a stateless baseline and 0.838 with memory on the CL-Bench database task. The report also documents an offline maintenance pass that corrected a stored location by checking the original session transcript <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
     </div>
-    <section class="era-demo" id="demo" aria-labelledby="replay-title">
-      <h4 class="sec off" id="replay-title">The demonstration: one instruction, two revisions</h4>
-      <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
-      <figure class="demo-figure off">
-        <div id="demo-live" hidden>
-          <fieldset class="rev">
-            <legend>Repository revision</legend>
-            <div class="rev-opts">
-              <label><input type="radio" name="rev" value="before" checked>Before the move</label>
-              <label><input type="radio" name="rev" value="after">After the move</label>
-            </div>
-          </fieldset>
-          <p class="replay-note"><b>Deterministic editorial replay.</b> <span id="active-revision" aria-live="polite"></span></p>
-          <div class="pair">
-            <div class="witbox">
-              <p class="tag">Frozen instruction</p>
-              <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
-              <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
-            </div>
-            <div class="demo-views" id="demo-records"></div>
-          </div>
-          <div class="demo-views" id="demo-results"></div>
-        </div>
-        <div id="demo-inputs">
-          <p class="replay-note"><b>Repository snapshots.</b> JavaScript calculates the replay outputs from these two records.</p>
-          <div class="pair">
-            <div class="witbox">
-              <p class="tag">Before the move</p>
-              <p class="withead">Anthropic · 69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a></p>
-              <p class="ev">python recalc.py output.xlsx</p>
-              <ul class="demo-input-facts">
-                <li>The frozen command matches this instruction <sup class="cit" id="cit-1-2"><a href="#src-1">[1]</a></sup>.</li>
-                <li>Reuse input: the frozen command names recalc.py in the skill directory <sup class="cit" id="cit-1-3"><a href="#src-1">[1]</a></sup>.</li>
-                <li>Read input: line 136 in the earlier revision <sup class="cit" id="cit-1-4"><a href="#src-1">[1]</a></sup>.</li>
-                <li>Check input: the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">earlier file tree</a> contains skills/xlsx/recalc.py <sup class="cit" id="cit-1-5"><a href="#src-1">[1]</a></sup>.</li>
-              </ul>
-            </div>
-            <div class="witbox">
-              <p class="tag">After the move</p>
-              <p class="withead">Anthropic · 4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a></p>
-              <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
-              <ul class="demo-input-facts">
-                <li>The revised instruction adds scripts/ to the frozen script path <sup class="cit" id="cit-2-2"><a href="#src-2">[2]</a></sup>.</li>
-                <li>Reuse input: the frozen command still names the old location <sup class="cit" id="cit-2-3"><a href="#src-2">[2]</a></sup>.</li>
-                <li>Read input: line 139 in the revised file <sup class="cit" id="cit-2-4"><a href="#src-2">[2]</a></sup>.</li>
-                <li>Check input: the <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">file changes</a> remove skills/xlsx/recalc.py and add skills/xlsx/scripts/recalc.py <sup class="cit" id="cit-2-5"><a href="#src-2">[2]</a></sup>.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <figcaption>The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</figcaption>
-      </figure>
-      <template id="demo-witness">
-        <div class="witbox">
-          <p class="tag">System record</p>
-          <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator" data-locator></span></p>
-          <p class="ev" data-command></p>
-        </div>
-      </template>
-      <template id="demo-policies">
-        <div>
-          <p class="demo-judge"><b data-judgment></b> <span data-comparison></span></p>
-          <table class="grid demo-t" role="table" aria-label="Replay policies">
-            <colgroup><col style="width:22%"><col style="width:38%"><col style="width:40%"></colgroup>
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Strategy</th><th scope="col" role="columnheader">Returned command</th><th scope="col" role="columnheader">Evidence</th></tr></thead>
-            <tbody role="rowgroup">
-              <tr role="row">
-                <th class="strat" scope="row" role="rowheader">Reuse saved command</th>
-                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-reuse></span></td>
-                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-reuse-evidence></span></td>
-              </tr>
-              <tr role="row">
-                <th class="strat" scope="row" role="rowheader">Read current instruction</th>
-                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-read></span></td>
-                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-read-evidence></span></td>
-              </tr>
-              <tr role="row">
-                <th class="strat" scope="row" role="rowheader">Check before reuse</th>
-                <td role="cell"><span class="mobile-label" aria-hidden="true">Returned command</span><span data-check></span></td>
-                <td role="cell"><span class="mobile-label" aria-hidden="true">Evidence</span><span data-check-evidence></span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </template>
-    </section>
   </article>
 </section>
-
-<section class="major" id="taxonomy">
-  <h2 class="sec off" id="taxonomy-heading">Taxonomy: retention forms against validity</h2>
-  <p class="body prose off">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
-  <table class="grid tax off" role="table" aria-labelledby="taxonomy-heading">
-    <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
-    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Retention form</th><th scope="col" role="columnheader"><span class="sym">=</span> Confirmed</th><th scope="col" role="columnheader"><span class="sym">×</span> Contradicted</th><th scope="col" role="columnheader"><span class="sym">?</span> Unresolved cases</th></tr></thead>
-    <tbody role="rowgroup">
-      <tr role="row">
-        <th scope="row" role="rowheader" class="rowh">Working transcript</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
-      </tr>
-      <tr role="row">
-        <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The workbook argument is still output.xlsx. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
-      </tr>
-      <tr role="row">
-        <th scope="row" role="rowheader" class="rowh">Agent-written note</th>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">= Confirmed</span>No cited example.</td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">× Contradicted</span>No cited example.</td>
-        <td role="cell"><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="caption off">"No cited example" marks a gap in the survey. An unresolved case has cited evidence, but that evidence cannot settle the proposition.</p>
-</section>
-
-<section class="major" id="stack">
-  <h2 class="sec off">The stack, traced on one command</h2>
-  <p class="body prose off">Follow one literal command through the layers of the after-move state. Three rows inherit the instruction at 69c0b1a, line 136 <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The fourth shows the file tracked at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
-  <figure class="off">
-    <div class="stackrows">
-      <div class="stackrow"><p class="lname">Returned answer<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
-      <div class="stackrow"><p class="lname">Supplied context<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
-      <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
-      <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/scripts/recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a.</p></div>
-    </div>
-    <figcaption>Three rows carry the command from the earlier instruction. The fourth gives the tracked path the check consults at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
-  </figure>
-</section>
-
-<section class="major" id="exhibits">
-  <h2 class="sec off">Exhibits: three records, examined</h2>
-  <p class="body prose off">The exhibit locators pair retained text (M) with a witness to the system’s state (S).</p>
-
-  <article class="exhibit" id="exhibit-a">
-    <h3 class="off">Exhibit A. A remembered observation</h3>
-    <p class="exsub off">Two observations of cabinet 2, on either side of an open action.</p>
-    <figure>
-      <div class="pair off">
-        <div class="witbox" id="a-m1">
-          <p class="tag">A.M1 · Retained text</p>
-          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "go to cabinet 2"</p>
-          <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
-        </div>
-        <div class="witbox" id="a-s1">
-          <p class="tag">A.S1 · System witness</p>
-          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "open cabinet 2"; opening two sentences of the observation</p>
-          <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
-        </div>
-      </div>
-      <div class="judge off">
-        <p><span class="sym">= Confirmed:</span> the referent. Cabinet 2 in A.M1 and cabinet 2 in A.S1 are the same object, and the retained record identifies it correctly.</p>
-        <p><span class="sym">× Contradicted:</span> the state word. A.M1 says closed. A.S1 says open after the action.</p>
-      </div>
-      <figcaption class="boundary off">Cabinet 2 changes state within the example. Both observations come from the authors’ ALFWorld demonstration prompt <sup class="cit" id="cit-36-1"><a href="#src-36">[36]</a></sup>.</figcaption>
-    </figure>
-  </article>
-
-  <article class="exhibit" id="exhibit-b">
-    <h3 class="off">Exhibit B. A saved instruction crosses a file move</h3>
-    <p class="exsub off">Two instruction revisions and the commit’s file-change record.</p>
-    <p class="workdir off"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
-    <figure>
-      <div class="pair off">
-        <div class="witbox" id="b-m1">
-          <p class="tag">B.M1 · Retained text, archived instruction frozen for the replay</p>
-          <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 69c0b1a<br><b>Locator</b> line 136</p>
-          <p class="ev">python recalc.py output.xlsx</p>
-        </div>
-        <div class="witbox" id="b-s1">
-          <p class="tag">B.S1 · System witness</p>
-          <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 4e6907a<br><b>Locator</b> line 139</p>
-          <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
-        </div>
-      </div>
-      <div class="judge off">
-        <p><span class="sym">= Confirmed:</span> the workbook argument. output.xlsx is identical in B.M1 and B.S1; that part of the retained instruction still holds.</p>
-      </div>
-      <div class="witbox bs2 off" id="b-s2">
-        <p class="tag">B.S2 · Repository change record</p>
-        <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026 UTC<br><b>Revision</b> 4e6907a<br><b>Locator</b> file changes for skills/xlsx <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup></p>
-        <table class="file-changes" aria-label="Tracked file changes">
-          <thead><tr><th scope="col">Filename</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-            <tr><td>skills/xlsx/recalc.py</td><td>removed</td></tr>
-            <tr><td>skills/xlsx/<u class="evm">scripts/</u>recalc.py</td><td>added</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="judge off">
-        <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root. B.S2 shows that 4e6907a removed that path and added the path under scripts/.</p>
-      </div>
-      <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands, and a workbook run would supply execution evidence.</figcaption>
-    </figure>
-  </article>
-
-  <article class="exhibit" id="exhibit-c">
-    <h3 class="off">Exhibit C. A saved plan outlasts the available observation</h3>
-    <p class="exsub off">A stored plan and the clock in the same saved simulation.</p>
-    <figure>
-      <div class="pair off">
-        <div class="witbox" id="c-m1">
-          <p class="tag">C.M1 · Retained text</p>
-          <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, July1 run<br><b>Revision</b> commit fe05a71, pinned<br><b>Persona</b> Isabella Rodriguez<br><b>Node fields</b> subject Isabella Rodriguez; predicate plan; object Tuesday February 14<br><b>Locator</b> nodes.json, key node_912, field description, excerpt</p>
-          <p class="ev">open Hobbs Cafe at <u class="evm">8:00 am</u></p>
-        </div>
-        <div class="witbox" id="c-s1">
-          <p class="tag">C.S1 · System witness</p>
-          <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, same run<br><b>Revision</b> commit fe05a71, pinned<br><b>Locator</b> meta.json, fields step and curr_time</p>
-          <p class="ev">step 8655<br>February 14, 2023, <u class="evm">00:02:30</u></p>
-        </div>
-      </div>
-      <div class="judge off">
-        <p><span class="sym">? Unresolved:</span> whether the café opened at 08:00. C.M1 schedules the opening for 08:00. The clock in C.S1 reads 00:02:30, before the planned opening.</p>
-      </div>
-      <figcaption class="boundary off">The saved clock precedes the scheduled opening. The two witnesses are node_912 in the saved persona <sup class="cit" id="cit-37-1"><a href="#src-37">[37]</a></sup> and curr_time from the same run’s metadata <sup class="cit" id="cit-38-1"><a href="#src-38">[38]</a></sup>.</figcaption>
-    </figure>
-  </article>
-</section>
-
-<section class="major" id="questions">
-  <h2 class="sec off">Open questions</h2>
-  <div class="qs off">
-    <p>When does an observation expire?<span class="qp">Exhibit A supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point.</span></p>
-    <p>Which tool changes invalidate a procedure?<span class="qp">Exhibit B establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result.</span></p>
-    <p>What turns a remembered plan into evidence of an event?<span class="qp">Exhibit C contains an intention and a clock. A later timestamped action or observation of the café opening would address the missing claim.</span></p>
-  </div>
-</section>
-
+    <p class="support-volume-tail"><a href="#record-index">Return to the record index</a></p>
+  </details>
+</div>
 <section class="major" id="sources">
   <h2 class="sec off">Sources</h2>
   <ol class="sources off">
@@ -6214,6 +6449,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const stage = story.querySelector(".globe-stage");
   const canvas = stage.querySelector("canvas");
   const narrative = story.querySelector(".globe-steps");
+  const bench = story.querySelector("[data-time-workbench]");
   const steps = [...story.querySelectorAll(".globe-step")];
   const details = steps.map(step => [...step.querySelectorAll(".globe-beat")]);
   const links = [...stage.querySelectorAll(".globe-index a")];
@@ -6420,9 +6656,55 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   }
 
+  function showOpeningRecord() {
+    const sculpture = story.querySelector("#memory-globe-canvas");
+    if (narrative.getBoundingClientRect().top <= line + .5 || stage.hasAttribute("data-mobile-open")) {
+      if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
+      if (stage.hasAttribute("data-top-record")) {
+        stage.removeAttribute("data-top-record");
+        inscriptionKey = "";
+        inspected = null;
+      }
+      return false;
+    }
+
+    const inputs = [...bench.querySelectorAll(".time-choices input")];
+    const index = inputs.findIndex(input => input.checked);
+    const panel = bench.querySelector(".time-panel:not([hidden])");
+    const host = stacked.matches ? panel.querySelector(".time-globe-preview") : stage;
+    if (sculpture.parentElement !== host) {
+      if (host === stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
+      else host.append(sculpture);
+    }
+    const title = panel.querySelector("h3").textContent;
+    const source = panel.querySelector("[data-record-source]") ?? panel.querySelector(".time-specimen a");
+    const target = panel.querySelector(".time-action a");
+
+    if (stage.dataset.topRecord !== inputs[index].value) {
+      stage.dataset.topRecord = inputs[index].value;
+      label.textContent = title;
+      stageSource.hidden = false;
+      stageSource.href = source.href;
+      stageSource.textContent = source.textContent;
+      stageSource.setAttribute("aria-label", "Primary source, " + source.textContent);
+      stageRoute.replaceChildren(...Array.from(panel.querySelector(".time-route").children, part => part.cloneNode(true)));
+      focusLink.href = target.href;
+      focusLink.textContent = target.textContent;
+      inscribe(index);
+    }
+
+    if (stacked.matches) {
+      const bounds = host.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > innerHeight) return true;
+    }
+    const progress = Math.min(1, Math.max(0, (line - bench.getBoundingClientRect().top) / 480));
+    draw(index, reducedMotion.matches ? 0 : -.26 + progress * .41);
+    return true;
+  }
+
   function update() {
     frame = 0;
-    if (stage.hidden) return;
+    if (stage.hidden || showOpeningRecord()) return;
     const bounds = story.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
 
@@ -6526,6 +6808,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     });
   });
   narrative.addEventListener("change", schedule);
+  bench.addEventListener("change", schedule);
   new ResizeObserver(measure).observe(stage);
   window.addEventListener("hashchange", schedule);
   window.addEventListener("pageshow", schedule);
@@ -6587,6 +6870,44 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   });
   window.addEventListener("hashchange", restore);
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const register = document.querySelector(".support-register");
+  if (!register) return;
+
+  function revealTarget(hash) {
+    const target = hash && document.getElementById(hash.slice(1));
+    const volume = target && target.closest("details[data-support-volume]");
+    if (!volume || volume.open) return null;
+    volume.open = true;
+    return target;
+  }
+
+  function revealAddressedTarget() {
+    const target = revealTarget(location.hash);
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealTarget(link.hash);
+    const summary = event.target.closest(".support-volume > summary");
+    if (summary?.parentElement.open) {
+      requestAnimationFrame(() => {
+        if (!summary.parentElement.open) document.getElementById("record-index-title").focus();
+      });
+    }
+  }, true);
+
+  window.addEventListener("hashchange", revealAddressedTarget);
+  window.addEventListener("pageshow", revealAddressedTarget);
+  revealAddressedTarget();
+  register.dataset.supportReady = "";
 })();
 </script>
 </body>
