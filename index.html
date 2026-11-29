@@ -8651,15 +8651,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
   window.addEventListener("pageshow", event => {
     restore();
     const visit = history.state?.sourceVisit ?? history.state?.workbenchSourceY;
-    if (event.persisted || visit?.width !== innerWidth || !Number.isFinite(visit.top)
-      || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    if (event.persisted || !visit || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
     const disclosure = document.getElementById(visit.disclosure);
     if (disclosure) disclosure.open = true;
+    const restoreOffset = visit.width === innerWidth && Number.isFinite(visit.top);
     requestAnimationFrame(() => {
-      scrollTo(0, visit.top);
+      if (restoreOffset) scrollTo(0, visit.top);
       requestAnimationFrame(() => {
         const pin = primaryLinks()[visit.focus];
-        if (pin?.href === visit.href && pin.getClientRects().length) pin.focus({preventScroll:true});
+        if (!pin || pin.href !== visit.href || !pin.getClientRects().length) return;
+        if (!restoreOffset) pin.scrollIntoView({block:"center"});
+        pin.focus({preventScroll:true});
       });
     });
   });
