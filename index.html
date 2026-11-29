@@ -8635,6 +8635,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
   choices.hidden = false;
   restore();
   const story = bench.closest(".globe-story");
+  const guide = story.querySelector(".globe-stage");
+  const guideSource = guide.querySelector(".globe-source");
+  const guideProof = guide.querySelector(".globe-focus a");
   const primaryLinks = () => [...story.querySelectorAll('a[href^="https:"]')]
     .filter(link => link.origin !== location.origin);
 
@@ -8642,11 +8645,19 @@ function createMemoryGlobe(canvas, onUnavailable) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="https:"]');
     if (!link || link.origin === location.origin || link.target === "_blank") return;
+    let target;
+    if (link === guideSource) {
+      target = guide.hasAttribute("data-top-record") ? bench.querySelector(".time-panel:not([hidden]) h3")
+        : document.getElementById(guideProof.hash.slice(1));
+    }
+    const linkIndex = primaryLinks().indexOf(link);
     const sourceVisit = {
       top: scrollY, width: innerWidth, href: link.href,
-      focus: event.detail === 0 ? primaryLinks().indexOf(link) : -1,
-      disclosure: link.closest(".globe-era-explanation, [data-related-records]")?.id,
-      open: story.querySelector(".globe-stage").hasAttribute("data-mobile-open")
+      focus: event.detail === 0 ? linkIndex : -1,
+      linkIndex,
+      target: target?.id,
+      disclosure: (target ?? link).closest(".globe-era-explanation, [data-related-records]")?.id,
+      open: guide.hasAttribute("data-mobile-open")
     };
     history.replaceState({ ...history.state, sourceVisit }, "");
   });
@@ -8658,13 +8669,21 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const disclosure = document.getElementById(visit.disclosure);
     if (disclosure) disclosure.open = true;
     const restoreOffset = visit.width === innerWidth && Number.isFinite(visit.top);
+    const target = restoreOffset ? null : document.getElementById(visit.target);
+    const isSource = pin => pin && pin.href === visit.href && pin.getClientRects().length;
     requestAnimationFrame(() => {
       if (restoreOffset) scrollTo(0, visit.top);
+      else target?.scrollIntoView();
       requestAnimationFrame(() => {
-        const pin = primaryLinks()[visit.focus];
-        if (!pin || pin.href !== visit.href || !pin.getClientRects().length) return;
-        if (!restoreOffset) pin.scrollIntoView({block:"center"});
-        pin.focus({preventScroll:true});
+        const index = restoreOffset ? visit.focus : visit.linkIndex ?? visit.focus;
+        let pin = primaryLinks()[index];
+        if (!isSource(pin) && target) {
+          const record = target.closest(".time-panel") ?? target;
+          pin = [...record.querySelectorAll("a[href]")].find(isSource);
+        }
+        if (!isSource(pin)) return;
+        if (!restoreOffset && pin !== guideSource) pin.scrollIntoView({block:"center"});
+        if (visit.focus >= 0) pin.focus({preventScroll:true});
       });
     });
   });
