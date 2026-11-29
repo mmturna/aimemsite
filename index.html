@@ -4160,6 +4160,10 @@ table.decision-index{
   }
 }
 
+/* Pass 62. On desktop the scenes span the same reading column as the opening. */
+@media(min-width:900px){
+  #memory-globe[data-globe-ready] .globe-step{max-width:none}
+}
 /* Pass 62. Revision choices start at the column edge; the ring marks keyboard focus only. */
 .rev-opts label{min-width:0;justify-content:flex-start}
 .rev-opts label:focus-within{outline:0}
@@ -8610,7 +8614,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
     const tops = steps.map(step => step.getBoundingClientRect().top);
     // On a stacked phone the era changes when its range reaches the reading center, not the header.
-    const switchLine = stacked.matches ? Math.max(line, Math.round(innerHeight * .4)) : line;
+    const switchLine = stacked.matches ? Math.max(line, Math.round(Math.min(innerHeight * .4, innerHeight - 280))) : line;
     let index = 0;
     while (index < steps.length - 1 && tops[index + 1] <= switchLine + anchorTolerance) index++;
     if (index !== active) {
