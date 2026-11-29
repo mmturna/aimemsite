@@ -3785,6 +3785,22 @@ table.decision-index{
   }
 }
 
+.opening-delta{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;
+  margin:11px 0 4px;padding:8px 0 0;border-block-start:1px solid var(--rule);min-width:0;
+}
+.opening-delta :is(dt,dd){margin:0}
+.opening-delta dt{font-size:12px;line-height:16px;font-weight:700;color:var(--secondary)}
+.opening-delta dd{margin-top:3px;font-size:14px;line-height:19px;max-width:32ch}
+.opening-delta a{text-underline-offset:3px}
+.stage-change{display:none}
+@media(min-width:1100px){
+  #memory-globe[data-globe-ready] .time-reading .opening-delta{display:none}
+  .globe-stage[data-top-record] .stage-change{display:block}
+  .globe-stage[data-top-record] .globe-focus{display:none}
+  .stage-change .opening-delta{margin:0;padding:0;border:0;gap:19px}
+}
+
 </style>
 </head>
 <body>
@@ -3868,6 +3884,10 @@ table.decision-index{
                 <div><dt>Where it sits</dt><dd>In a table of previous cases.</dd></div>
                 <div><dt>What reads it</dt><dd>A reevaluation of the case can start with the same conditions.</dd></div>
               </dl>
+              <dl class="opening-delta" aria-label="Compare the records">
+  <div><dt>Patient conditions</dt><dd><a href="?view=reevaluate#globe-rules-trace">Reuse the saved starting conditions to reevaluate a case.</a></dd></div>
+  <div><dt>Consultation trace</dt><dd><a href="?view=explain#globe-rules-trace">Revisit the rules and their outcomes to explain the consultation.</a></dd></div>
+</dl>
               <p class="time-action"><a href="#globe-rules-trace">See how cases were reevaluated</a></p>
             </div>
           </article>
@@ -3887,7 +3907,10 @@ table.decision-index{
                 <div><dt>Where it sits</dt><dd>In the current text input.</dd></div>
                 <div><dt>What reads it</dt><dd>The model reads the example and query in a single call.</dd></div>
               </dl>
-              <p class="time-shift">MYCIN can save case conditions for reevaluation. This example reaches GPT-3 inside a request.</p>
+              <dl class="opening-delta" aria-label="Compare the records">
+  <div><dt>1984 · MYCIN</dt><dd><a href="?view=reevaluate#globe-rules-trace">An earlier consultation can supply the conditions for reevaluation.</a></dd></div>
+  <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern">A worked example enters the current prompt.</a></dd></div>
+</dl>
               <p class="time-action"><a href="#globe-prompts-pattern">Put examples in the prompt</a></p>
             </div>
           </article>
@@ -3907,7 +3930,10 @@ table.decision-index{
                 <div><dt>Where it sits</dt><dd>In a skill library indexed by description.</dd></div>
                 <div><dt>What reads it</dt><dd>A new task can retrieve related programs.</dd></div>
               </dl>
-              <p class="time-shift">The GPT-3 example sits in one input. A Voyager program can return on a new task.</p>
+              <dl class="opening-delta" aria-label="Compare the records">
+  <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern">A worked example stays inside one input.</a></dd></div>
+  <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=retrieve#globe-skills-store">A saved program can return for a new task.</a></dd></div>
+</dl>
               <p class="time-action"><a href="#globe-skills-store">Trace a write and a retrieval</a></p>
             </div>
           </article>
@@ -3927,7 +3953,12 @@ table.decision-index{
                 <div><dt>Where it sits</dt><dd>In saved memories, or in past chats from April 2025.</dd></div>
                 <div><dt>What reads it</dt><dd>A response in a later chat.</dd></div>
               </dl>
-              <p class="time-shift">Voyager stores programs for new tasks. ChatGPT carries details between conversations.</p>
+              <dl class="opening-delta" aria-label="Compare the records">
+  <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=retrieve#globe-skills-store">The library can supply programs for another task.</a></dd></div>
+  <div><dt>February 2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry">A saved detail can inform a later chat.</a></dd></div>
+  <div data-later-delta hidden><dt>February 2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry">A saved detail can inform a later chat.</a></dd></div>
+  <div data-later-delta hidden><dt>April 2025 · ChatGPT</dt><dd><a href="?view=update#globe-chats-saved-entry">The rollout can also draw on past chats.</a></dd></div>
+</dl>
               <p class="time-action"><a href="#globe-chats-saved-entry">Compare the releases and their controls</a></p>
             </div>
           </article>
@@ -3944,7 +3975,10 @@ table.decision-index{
                 <div><dt>Where it sits</dt><dd>In memory synthesized in the background.</dd></div>
                 <div><dt>What reads it</dt><dd>A later conversation. The user can inspect the summary.</dd></div>
               </dl>
-              <p class="time-shift">The 2024 test offered individual saved details. The 2026 rollout adds a way to inspect and update information in a synthesized summary.</p>
+              <dl class="opening-delta" aria-label="Compare the records">
+  <div><dt>2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry">The test carries individual saved details across chats.</a></dd></div>
+  <div><dt>2026 · Dreaming V3</dt><dd><a href="?view=summary#globe-summaries-controls">Users can review and update a summary made across chats.</a></dd></div>
+</dl>
               <p class="time-action"><a href="#globe-summaries-controls">Inspect the published summary</a></p>
             </div>
           </article>
@@ -4041,6 +4075,7 @@ table.decision-index{
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
         <dl class="globe-scope"></dl>
+        <div class="stage-change"></div>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence Room</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
           <a href="#globe-rules" aria-current="step">Rules</a>
@@ -7503,6 +7538,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const stageSource = stage.querySelector(".globe-source");
   const focusLink = stage.querySelector(".globe-focus a");
   const stageRoute = stage.querySelector(".globe-scope");
+  const stageChange = stage.querySelector(".stage-change");
   const stepRoutes = steps.map(step => step.querySelector(".globe-scope"));
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
@@ -7848,6 +7884,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       stageRoute.replaceChildren(...Array.from(panel.querySelector(".time-route").children, part => part.cloneNode(true)));
       focusLink.href = target.href;
       focusLink.textContent = target.textContent;
+      stageChange.replaceChildren(panel.querySelector(".opening-delta").cloneNode(true));
       const faces = {
         "mycin:where": [["Initial case conditions", "Consultation decisions"], ["Case", "Trace"]],
         "mycin:read": [["Case reevaluation", "Consultation explanation"], ["Rerun", "Explain"]],
@@ -8319,6 +8356,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
     const index = id === "chatgpt" ? Number(axis !== "carry") : id === "dreaming" ? Number(axis !== "read") : 0;
     if (id === "chatgpt") {
+      const later = Boolean(index);
+      for (const row of panel.querySelectorAll(".opening-delta > div")) {
+        row.hidden = row.hasAttribute("data-later-delta") !== later;
+      }
       panel.querySelector("header p").textContent = index
         ? "Product rollout · 10 April 2025"
         : "Product test · 13 February 2024";
