@@ -2,7 +2,7 @@
 
 27 November 2026. Branch `design/v8`. The available repository, `mmturna/aimemsite`, exposes the v7 import at `a52115212651c627486c27ce3c477f2092f6c6bb` on its remote `main`. The import commit, page and v7 log identify the same v7 snapshot. I set a local `design/v7` ref to that exact object and branched from it.
 
-The current draft uses the charcoal chronology and the left-hand globe. The earlier screenshot scores below belong to their own drafts. [Current checks and 20-test status](#selected-charcoal-draft-checks) · [Compare the three working openings](/workspace/scratch/v8-clarity/delivery/index.html)
+The current draft uses the charcoal globe and the proof-led opening. The earlier screenshot scores belong to their own drafts. [Current checks and 20-test status](#pass-61-one-record-at-a-time) · [Earlier opening comparisons](/workspace/scratch/v8-clarity/delivery/index.html)
 
 ## Iterations
 
@@ -727,3 +727,35 @@ The selected HTML is `61e419d`, SHA-256 `c08a57eadba94937dbe709768ad17d47bc98298
 | 18. Open questions | All three identify the record and its missing observation. | Pending |
 | 19. Citation tracing | 38 source entries, 91 exact reciprocal markers and distinct source [2] return labels. | Pending |
 | 20. Edges | Font checks cover eleven widths and all the opening source/action pairs. All 288 reading-size artwork samples and 384 compact shader samples keep the arriving piece inside the canvas. | Pending |
+
+
+## Pass 61. One record at a time
+
+The proof leads again, with the archived and revised commands on separate rows. The abstract begins above the dated chooser and opens in place. Each era has a larger title, a short lead, one open record with its original controls, and two ways to expand. Eighteen secondary records now sit inside the five existing era disclosures. In the unexpanded reading path, the DOM count across the five eras falls from 2,762 to 703 words, including controls and source labels.
+
+The desktop globe holds the same canvas size across the cover and the reading path. The first proof in each era lifts into view on scroll in browsers that support view timelines. Direct proof targets and focused controls present at rest. Reduced-motion settings use the existing settled globe poses. Direct links open enclosing disclosures before a jump. An exact-source Back check reopened the released Voyager code disclosure and returned keyboard focus to line 18.
+
+Selected HTML commit `c813255`, SHA-256 `4b0d9c0b67a7613e9dfdfe3fee6bf6d4de159bc827e732a62f4853236cff4a54`. The proof controller passed 240 exact edition routes and 42 folded-record checks at 1440, 390 and 320 px in ordinary and reduced motion. The two final stylesheet refinements preserve the tested markup and controller bytes. All 91 reciprocal citation routes passed in eight profiles. The native motion film renders 106 traced poses across the five scenes. The managed preview relay again timed out before supplying a browser URL. [Proof checks](/workspace/scratch/v8-cinematic/proofs/README.md) · [Reading density and source Back](/workspace/scratch/v8-cinematic/disclosures.json) · [Citation checks](/workspace/scratch/v8-cinematic/citations.json) · [Native globe motion](/workspace/scratch/v8-cinematic/globe-in-motion.mp4)
+
+| Screenshot criterion | Current source or interaction check | Capture status |
+| --- | --- | --- |
+| 1. Opening | Definition and cutoff precede the proof. The abstract begins above the date chooser. | Pending |
+| 2. Alignment | The title, abstract and scene headings share the wide reading column. | Pending |
+| 3. Measure | Lead paragraphs use the existing bounded prose width. | Pending |
+| 4. Typeface | Arial and plain sans-serif declarations throughout. | Pending |
+| 5. Cover furniture | The cover uses the source-linked globe and the exact revisions. | Pending |
+| 6. Contents | The open era bands and record index name their destinations. | Pending |
+| 7. Era boundaries | Each scene prints its range and change. The era bands include both overlaps. | Pending |
+| 8. Scholarly entries | The Voyager preprint and the February product test retain event labels and exact source links. | Pending |
+| 9. Rhythm | Wide scenes have more space at their boundaries. The first records and their captions stay grouped. | Pending |
+| 10. Controlled comparison | Both replay states use the fixed question and policy order. | Pending |
+| 11. Retained bytes | The same frozen instruction appears for both revisions. The active path adds only `scripts/`. | Pending |
+| 12. Output provenance | The replay derives its output from the two snapshots and identifies the evidence boundary. | Pending |
+| 13. Taxonomy | Populated cells include propositions and exhibit locators. The remaining cells use the empty-cell convention. | Pending |
+| 14. Layer stack | All rows carry literal content with distinct stored and current locators. | Pending |
+| 15. Exhibit provenance | Each pair identifies its witnesses, source and location. | Pending |
+| 16. Annotation precision | The compared spans and both witness locators are preserved. | Pending |
+| 17. Grayscale | Judgments print their words and symbols. The time-limited record prints its cutoff. | Pending |
+| 18. Open questions | All three name the existing record and the additional observation. | Pending |
+| 19. Citation tracing | The 38 sources and 91 reciprocal citation routes remain accessible, including the folded abstract. | Pending |
+| 20. Edges | The commands sit on separate rows. The native shader movie retains the incoming pieces inside its frame. | Pending |
