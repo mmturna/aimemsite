@@ -824,11 +824,6 @@ header.site-header{padding-top:17px}
 .prompt-manuscript > div:nth-child(2){padding-top:7px}
 .prompt-manuscript > [data-edition]:not(:has(~ [data-edition]:not([hidden]))){padding-bottom:7px}
 .prompt-manuscript u{justify-self:start;text-underline-offset:3px}
-.prompt-assembly{margin:0;padding:0;list-style:none}
-.prompt-assembly li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px 12px;align-items:baseline;padding:7px 10px;border-top:1px solid var(--rule)}
-.prompt-assembly li:last-child{border-bottom:1px solid var(--rule)}
-.prompt-assembly li > b{font-size:13px;line-height:18px;color:var(--secondary)}
-.prompt-assembly li > span{font-size:15px;line-height:20px}
 .skill-wiring{
   display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:19px;margin:0;
 }
@@ -836,8 +831,6 @@ header.site-header{padding-top:17px}
 .skill-wiring dt,.join-sources dt{font-size:13px;line-height:18px;color:var(--secondary);margin-bottom:4px}
 .skill-wiring dd,.join-sources dd{margin:0;font-size:16px;line-height:22px;overflow-wrap:anywhere}
 .skill-wiring small,.join-sources small{display:block;font-size:13px;line-height:18px;color:var(--secondary);margin-top:4px}
-.skill-query{margin:14px 0 0;padding:6px 0;border-block:1px solid var(--rule);font-size:15px;line-height:21px}
-.skill-query > span{display:block;color:var(--secondary);font-size:13px;line-height:18px}
 .join-sources{display:grid;grid-template-columns:minmax(0,1fr) minmax(98px,.68fr);gap:6px 25px;margin:0;align-items:stretch}
 .join-sources > div{position:relative;border-top:1px solid var(--rule);padding:7px 0 2px}
 .join-sources > div:nth-child(1){grid-column:1;grid-row:1}
@@ -910,7 +903,7 @@ header.site-header{padding-top:17px}
   color:var(--secondary);
 }
 .rule-witness dd{margin:0}
-.rule-reading h4,.rule-reconstruction h4{
+.rule-reading h4{
   margin:0 0 8px;
   font-size:16px;
   line-height:22px;
@@ -944,33 +937,8 @@ header.site-header{padding-top:17px}
 .rule-default dl > div + div{
   border-top:1px solid var(--rule);
 }
-.rule-default dt,.rule-reconstruction > section > p{font-weight:700}
+.rule-default dt{font-weight:700}
 .rule-default dd{margin:0}
-.rule-reconstruction{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  font-size:14px;
-  line-height:20px;
-}
-.rule-reconstruction > section{
-  display:flex;
-  flex-direction:column;
-  border-top:1px solid var(--ink);
-  padding-top:7px;
-}
-.rule-reconstruction ol{
-  list-style:none;
-  margin:0 0 8px;
-  padding:0 0 0 10px;
-  border-inline-start:1px solid var(--rule);
-}
-.rule-reconstruction li + li{margin-top:3px}
-.rule-reconstruction > section > p{
-  border-top:1px solid var(--rule);
-  margin:auto 0 0;
-  padding-top:5px;
-}
 @media(max-width:380px){
   .rule-authoring,.rule-run{gap:9px}
   .rule-authoring li:not(:last-child)::after,.rule-run li:not(:last-child)::after{inset-inline-end:-6px}
@@ -1680,6 +1648,28 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
 .era-comparer{border-bottom:0}
 @media(max-width:359px){.timeline-lenses .lens-options{column-gap:12px}}
 
+/* Keep a phone's revision choice, records and policy results in one reading flow. */
+@media(max-width:767px){
+  #demo-live .rev-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #demo-live .rev-opts label{min-width:0;justify-content:flex-start}
+  #demo-live .pair{gap:12px}
+  #demo-live .witbox .tag{margin-bottom:2px}
+  #demo-live .withead{margin-bottom:3px}
+  #demo-live .withead br{display:none}
+  #demo-live .demo-locator::before{content:" · "}
+  #demo-live .demo-locator a{white-space:nowrap}
+  #demo-results .mobile-label{display:none}
+  #demo-results .demo-t tr{padding-block:8px}
+  #demo-results .demo-t tbody tr:last-child{padding-block-end:0}
+  #demo-results .demo-t th[scope="row"]{margin-bottom:2px}
+  #demo-results .demo-t td + td{margin-top:2px;font-size:14px;line-height:20px;color:var(--secondary)}
+}
+@media(max-width:359px){
+  #demo h4{font-size:22px;line-height:26px}
+  #demo .demo-q{font-size:18px;line-height:24px}
+  #demo-live .withead{font-size:12px;line-height:18px}
+}
+
 /* A single field holds both paths. Junctions carry the connections. */
 #history .system-map {
   margin-top: 32px;
@@ -2030,12 +2020,6 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
   font-size:15px;
   line-height:21px;
 }
-.decision-bridge > li > .decision-expected{
-  font-size:18px;
-  font-weight:700;
-  line-height:23px;
-  margin-top:5px;
-}
 .decision-query{
   border-inline-start:2px solid var(--ink);
   padding:4px 0 5px 10px;
@@ -2074,6 +2058,21 @@ table.decision-index{
 .decision-index meter::-webkit-meter-bar{background:none;border:0}
 .decision-index meter::-webkit-meter-optimum-value{background:var(--ink)}
 .decision-index meter::-moz-meter-bar{background:var(--ink)}
+.memory-story .memory-clue{text-decoration:none}
+.memory-story[data-active-edition="milk"] [data-clue="milk"],
+.memory-story[data-active-edition="joe"] [data-clue="joe"]{
+  text-decoration:underline;text-decoration-color:var(--accent);
+  text-decoration-thickness:2px;text-underline-offset:3px;
+}
+.memory-story .decision-expected{font-weight:700;font-size:18px;line-height:24px}
+.memory-story .edition-options{gap:0 17px}
+.memory-story [data-edition]:not([hidden]) ~ [data-edition]:not([hidden]){
+  margin-top:12px;padding-top:7px;border-top:1px solid var(--rule);
+}
+.decision-index tr[aria-current="true"] th{
+  box-shadow:inset 2px 0 var(--ink);padding-inline-start:7px;
+  font-weight:700;
+}
 
 </style>
 </head>
@@ -2318,12 +2317,26 @@ table.decision-index{
         <section class="globe-beat decision-witness" id="globe-rules-story" data-globe-focus="Memory Networks’ story" data-globe-title="Memory Networks">
           <p class="decision-kicker">Related witness · Memory Networks, 2014</p>
           <h3>Earlier sentences stay in the story’s memory</h3>
-          <figure class="globe-proof">
+          <figure class="globe-proof edition-reader memory-story" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Question from the published story</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="memory-story-question" value="milk" checked>Milk’s location</label>
+                <label><input type="radio" name="memory-story-question" value="joe">Joe’s location</label>
+              </div>
+            </fieldset>
             <ol class="decision-bridge" aria-label="From earlier story sentences to a later question">
-              <li><span class="decision-time">Before the question</span><strong>Three story sentences</strong><blockquote>Joe travelled to the office.<br>Joe left the milk there.<br>Joe went to the bathroom.</blockquote></li>
-              <li><span class="decision-time">Later in the same episode</span><strong>Where is the milk now?</strong><span>Expected answer in the figure</span><span class="decision-expected">office</span></li>
+              <li>
+                <span class="decision-time">Before the questions</span><strong>Story excerpt</strong>
+                <blockquote>Joe picked up the milk.<br>Joe travelled to the <u class="memory-clue" data-clue="milk">office</u>.<br>Joe left the milk <u class="memory-clue" data-clue="milk">there</u>.<br>Joe went to the <u class="memory-clue" data-clue="joe">bathroom</u>.</blockquote>
+              </li>
+              <li>
+                <span class="decision-time">Later in the same episode</span>
+                <div data-edition="milk"><strong>Where is the milk now?</strong><span class="decision-time">Expected answer in the figure</span><span class="decision-expected">office</span></div>
+                <div data-edition="joe"><strong>Where is Joe?</strong><span class="decision-time">Expected answer in the figure</span><span class="decision-expected">bathroom</span></div>
+              </li>
             </ol>
-            <figcaption>The authors print a simulated story and its expected answer. Their text implementation appends each incoming sentence to a new memory slot and scores stored sentences for the question. <a data-stage-source="Fig. 1" href="https://arxiv.org/pdf/1410.3916v1#page=6">Memory Networks v1, Figure 1</a> and <a href="https://arxiv.org/pdf/1410.3916v1#page=3">§3</a>.</figcaption>
+            <figcaption>The authors print both questions and expected answers for the same simulated story. Their text implementation appends sentences to new memory slots and scores stored sentences for the question. <a data-stage-source="Fig. 1" href="https://arxiv.org/pdf/1410.3916v1#page=6">Memory Networks v1, Figure 1</a> and <a href="https://arxiv.org/pdf/1410.3916v1#page=3">§3</a>.</figcaption>
           </figure>
         </section>
       </li>
@@ -2394,17 +2407,24 @@ table.decision-index{
         <section class="globe-beat decision-witness" id="globe-prompts-index-swap" data-globe-focus="RAG’s dated index swap" data-globe-title="RAG index swap">
           <p class="decision-kicker">Related witness · Retrieval-augmented generation, 2020</p>
           <h3>Change the index, keep the trained RAG model fixed</h3>
-          <figure class="globe-proof">
+          <figure class="globe-proof edition-reader" data-edition-reader>
             <div class="decision-query">
               <span class="decision-time">Example question held fixed</span>
               <blockquote>Who is the prime minister of the UK?</blockquote>
             </div>
+            <fieldset class="edition-choices" hidden>
+              <legend>Published index result to inspect</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="rag-index-edition" value="2016" checked>2016 index</label>
+                <label><input type="radio" name="rag-index-edition" value="2018">2018 index</label>
+              </div>
+            </fieldset>
             <table class="globe-table decision-index">
               <caption>Accuracy against answers for each reference year</caption>
               <thead><tr><th scope="col">Wikipedia index</th><th scope="col">2016 leaders</th><th scope="col">2018 leaders</th></tr></thead>
               <tbody>
-                <tr><th scope="row">21 Dec 2016</th><td class="decision-index-match"><b>70%</b><meter min="0" max="100" value="70" aria-hidden="true"></meter></td><td><b>4%</b><meter min="0" max="100" value="4" aria-hidden="true"></meter></td></tr>
-                <tr><th scope="row">20 Dec 2018</th><td><b>12%</b><meter min="0" max="100" value="12" aria-hidden="true"></meter></td><td class="decision-index-match"><b>68%</b><meter min="0" max="100" value="68" aria-hidden="true"></meter></td></tr>
+                <tr data-index="2016"><th scope="row">21 Dec 2016</th><td class="decision-index-match"><b>70%</b><meter min="0" max="100" value="70" aria-hidden="true"></meter></td><td><b>4%</b><meter min="0" max="100" value="4" aria-hidden="true"></meter></td></tr>
+                <tr data-index="2018"><th scope="row">20 Dec 2018</th><td><b>12%</b><meter min="0" max="100" value="12" aria-hidden="true"></meter></td><td class="decision-index-match"><b>68%</b><meter min="0" max="100" value="68" aria-hidden="true"></meter></td></tr>
               </tbody>
             </table>
             <figcaption>The study queried the same model with each dated index. The shaded cells match the index year to the answer year. Scores are for the full experiment’s questions. <a data-stage-source="RAG, §4.7" href="https://arxiv.org/pdf/2005.11401v1#page=10">RAG v1, §4.7, Hot-swapping indices</a>.</figcaption>
@@ -2685,7 +2705,7 @@ table.decision-index{
           </figure>
           <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each selection shows one item from the benchmark.</p>
         </section>
-        <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Factual recall · 41.5% to 82.8%">
+        <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Factual recall">
           <h3>OpenAI measures factual recall across three memory versions</h3>
           <p>The bars show task success in OpenAI’s evaluation of ChatGPT Plus and Pro memory. OpenAI measures staying current separately.</p>
           <figure class="globe-proof">
@@ -2694,7 +2714,7 @@ table.decision-index{
               <div><dt>2025 · With Dreaming V0</dt><dd><span class="globe-measure"><span>67.9%</span><meter min="0" max="100" value="67.9" aria-hidden="true"></meter></span></dd></div>
               <div><dt>2026 · Dreaming V3</dt><dd><span class="globe-measure"><span>82.8%</span><meter min="0" max="100" value="82.8" aria-hidden="true"></meter></span></dd></div>
             </dl>
-            <figcaption><a data-stage-source="OpenAI recall chart" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">OpenAI’s 2026 rollout and factual recall chart</a>.</figcaption>
+            <figcaption><a data-stage-source="OpenAI, chart" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">OpenAI’s 2026 rollout and factual recall chart</a>.</figcaption>
           </figure>
           <p>OpenAI describes the April 2025 change retrospectively as the first version of dreaming, a background process that curates memory across conversations. The June 2026 Dreaming V3 rollout began with Plus and Pro users in the US. It made the synthesized memory reviewable through a summary where users could give corrections. OpenAI’s report tests three things separately: carrying facts forward, following preferences and staying current as situations change.</p>
         </section>
@@ -2806,7 +2826,7 @@ table.decision-index{
         </div>
       </article>
 
-      <article class="room-folio" data-room-record="a">
+      <article class="room-folio" id="room-observation" data-room-record="a">
         <div class="room-record-head">
           <div>
             <p>ReAct · Authored ALFWorld demonstration</p>
@@ -2836,7 +2856,7 @@ table.decision-index{
         </div>
       </article>
 
-      <article class="room-folio" data-room-record="c">
+      <article class="room-folio" id="room-plan" data-room-record="c">
         <div class="room-record-head">
           <div>
             <p>Generative Agents · Isabella Rodriguez · Saved simulation</p>
@@ -3687,7 +3707,7 @@ table.decision-index{
           <div class="pair">
             <div class="witbox">
               <p class="tag">Frozen instruction</p>
-              <p class="withead">Anthropic · skills/xlsx/SKILL.md<br>69c0b1a · line 136</p>
+              <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
               <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
             </div>
             <div class="demo-views" id="demo-records"></div>
@@ -3726,7 +3746,7 @@ table.decision-index{
       <template id="demo-witness">
         <div class="witbox">
           <p class="tag">System record</p>
-          <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span data-locator></span></p>
+          <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator" data-locator></span></p>
           <p class="ev" data-command></p>
         </div>
       </template>
@@ -4010,7 +4030,9 @@ table.decision-index{
     const checkedCommand = present ? frozen : null;
     const locator = "SKILL.md line " + snapshot.line;
 
-    record.querySelector("[data-locator]").textContent = snapshot.revision + " · line " + snapshot.line;
+    const recordLink = inputs.querySelector('a[href$="#L' + snapshot.line + '"]').cloneNode();
+    recordLink.textContent = "line " + snapshot.line;
+    record.querySelector("[data-locator]").append(snapshot.revision + " · ", recordLink);
     showInstruction(record.querySelector("[data-command]"), snapshot.instruction);
 
     field("judgment").textContent = current ? "= Confirmed:" : "× Contradicted:";
@@ -4294,7 +4316,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   }
 
   for (const radio of records) {
-    radio.addEventListener("change", () => selectRecord(radio.value, true));
+    radio.addEventListener("change", () => {
+      selectRecord(radio.value, true);
+      const folio = folios.find(profile => profile.dataset.roomRecord === radio.value);
+      history.replaceState(history.state, "", "#" + folio.id);
+    });
   }
   for (const input of mode.querySelectorAll("input")) {
     input.addEventListener("change", () => {
@@ -4984,6 +5010,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
     function selectEdition() {
       const selected = options.find(input => input.checked);
       for (const {node, values} of editions) node.hidden = !values.includes(selected.value);
+      for (const row of reader.querySelectorAll("tbody [data-index]")) {
+        row.setAttribute("aria-current", String(row.dataset.index === selected.value));
+      }
       reader.dataset.activeEdition = selected.value;
       reader.dataset.activeEditionLabel = selected.labels[0].textContent.trim();
 
@@ -5159,8 +5188,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
       }
       case "globe-rules-trace":
         return {key, rows:["Initial case conditions", "Patient Data Table"], small:["Case", "Rerun"]};
-      case "globe-rules-story":
-        return {key, rows:["Story memory", "Expected answer: office"], small:["Story", "Office"]};
+      case "globe-rules-story": {
+        const answer = edition.querySelector("[data-edition]:not([hidden]) .decision-expected").textContent;
+        return {key, rows:["Expected answer", answer], small:[answer]};
+      }
       case "globe-prompts-pattern": {
         const lines = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden]), .prompt-manuscript > :last-child");
         const rows = Array.from(lines, node => node.textContent.trim());
@@ -5170,8 +5201,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows:["Training examples", "A fresh prompt for each item"], small:["Draw", "Prompt"]};
       case "globe-prompts-measurement":
         return {key, rows:["WebQuestions", "GPT-3 175B"], small:["GPT-3", "175B"]};
-      case "globe-prompts-index-swap":
-        return {key, rows:["RAG index swap", "2016 and 2018"], small:["RAG", "Index"]};
+      case "globe-prompts-index-swap": {
+        const row = edition.querySelector('tr[aria-current="true"]');
+        const [older, newer] = Array.from(row.querySelectorAll("td b"), cell => cell.textContent);
+        return {key, rows:[row.querySelector("th").textContent, "2016 leaders · " + older, "2018 leaders · " + newer], small:[choice, "index"]};
+      }
       case "globe-skills-run":
         return {key, rows:["Craft a spyglass", "Success: False"], small:["Spyglass", "False"]};
       case "globe-skills-transfer": {

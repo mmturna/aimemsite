@@ -363,3 +363,38 @@ All 18 stops, 14 reader choices, 26 stage locators and 91 reciprocal citations p
 I compared a flattened two-face display with a change to the existing sphere. The flattened display made small engravings easier to read, but added a second view and expanded the open phone stage to 228 px. It could also place a benchmark result beside a record from the previous era. The chosen version turns the two neighboring record forms into view at each era opening, then faces the current proof as reading continues. The four era leads link to the earlier evidence that explains their comparison. [Flattened prototype](/workspace/scratch/long-v8/stage-v3/1440-1.png) · [Rotation sequence](/workspace/scratch/long-v8/stage-v3/seam-turn-stills.png)
 
 The selected build preserves the original stage controls and uses fixed poses with reduced motion. The four joins passed forward and reverse scrolling. The largest sampled change in yaw at a join was 0.0098 radians across the 6 px check. The four earlier-proof links worked by keyboard and touch. Both replay revisions were captured at 1440 × 34448 and 390 × 50075 in color and grayscale. The original brief stays at **18/20**. [Desktop and phone views](/workspace/scratch/long-v8/iteration-3/reading-contact.jpg) · [Browser checks](/workspace/scratch/long-v8/iteration-3/run.json)
+
+### Final refinement. Inspect the boundary without losing the record
+
+The Memory Networks reader keeps one story excerpt in view as the reader switches between its two published questions. The terms needed for the selected answer and the globe inscription change together. The RAG reader selects one Wikipedia index and updates the engraved date and two reported accuracies. The original question and all four table values stay in place. Both readers have shareable views and show their complete evidence with scripts blocked. [Memory Networks v1, Figure 1](https://arxiv.org/pdf/1410.3916v1#page=6) · [RAG v1, §4.7](https://arxiv.org/pdf/2005.11401v1#page=10)
+
+The phone replay now places all three results in the 390 × 844 view after the same revision change. In matched screenshots, the withheld result moves from y=1019 to y=733. The desktop position, frozen command, active command, strategy order, pinned inputs and 8 px caption gap all pass. The three exhibit selections now have their own addresses. A final narrow-screen fix shortened the primary link beside the factual-recall chart. The 320 px open stage stays 186 px as the reading crosses into the Claude Code exhibit.
+
+The final full pages are 1440 × 34653 and 390 × 49962 in both replay states. The grayscale images convert the full verified color captures. Chromium passed 18 evidence stops, 18 reader states, 26 scoped stage locators, 91 reciprocal citation returns, and the fallback renderers. The comparison includes 24 matched viewport frames across six subjects. [Interactive design comparison](/workspace/scratch/long-v8/review/design-comparison.html) · [Final capture archive](/workspace/scratch/long-v8/iteration-4-refined/captures.zip) · [Final browser checks](/workspace/scratch/long-v8/iteration-4-refined/run.json) · [320 px threshold trace](/workspace/scratch/long-v8/iteration-4-refined/320-threshold.json)
+
+### Final 20-test scorecard
+
+| Test | Result | Final evidence |
+| --- | --- | --- |
+| 1. First screen | Approved exception | The title, definition, cutoff and instruction pair lead. The abstract follows the proof. |
+| 2. Alignment | Approved exception | The desktop title takes the wider opening grid. The phone uses the common reading edge. |
+| 3. Prose measure | Pass | The sampled full abstract lines fit the desktop and phone targets. |
+| 4. Typography | Pass | Text, controls, commands, engravings and captions use Arial. |
+| 5. Cover | Pass | The opening uses pinned records and the file-tree model. |
+| 6. Contents | Pass | Examples, comparison and chronology have distinct labels and destinations. |
+| 7. Era order | Pass | The date bands preserve overlaps and the four leads connect to the prior evidence. |
+| 8. Entries | Pass | The sampled dated publications and product records retain event type, credit and a primary locator. |
+| 9. Rhythm | Pass | Era gaps exceed entry gaps and the replay caption sits 8 px below its table. |
+| 10. Fixed replay | Pass | Both rendered states show one active revision, the same question and the same three strategies. |
+| 11. Frozen input | Pass | The saved command stays identical and `scripts/` appears in the revised command. |
+| 12. Output provenance | Pass | The three results and their sources remain visible. The caption identifies the editorial replay. |
+| 13. Taxonomy | Pass | Occupied cells pair a proposition with a locator. Unillustrated cells have the printed convention. |
+| 14. Stack | Pass | Each level has literal content, with separate locators for the stored and current records. |
+| 15. Exhibits | Pass | Each witness shows a system or owner, version or time, and native locator. |
+| 16. Exact marks | Pass | Evidence marks cover the specific compared words, paths and times. |
+| 17. Grayscale | Pass | Confirmed, Contradicted and Unresolved retain their words and symbols. The saved clock stays readable. |
+| 18. Open questions | Pass | Each names a record and the observation needed to resolve its question. |
+| 19. Citations | Pass | All 38 numbered sources and 91 reciprocal markers resolve. Exact source and return links work. |
+| 20. Fit | Pass | Commands, captions, stages and tables fit at both capture widths. The reflow sweep found no horizontal overflow. |
+
+**18/20 against the original brief.** Both exceptions follow the approved proof-first opening.
