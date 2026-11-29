@@ -447,3 +447,21 @@ The source review distinguishes Voyager's displayed library entry from the descr
 | 20 | Pass | Commands, proof captions, the matrix and notes fit. The document audit covered ten widths. |
 
 The local draft at `776af2a` scored **18/20** against the brief with the two previously approved cover exceptions. The exact full captures are 1440 × 35010 and 390 × 50070 in both revision states. A legacy prompt test had assumed the task label was part of the quoted input. Its replacement checks the quoted input and the worked lines outside it separately. [Desktop opening](/workspace/scratch/rebuild-v8/pass-1-verified/replay/desktop-opening.png) · [Phone opening](/workspace/scratch/rebuild-v8/pass-1-verified/replay/mobile-opening.png) · [Grayscale coverage report](/workspace/scratch/rebuild-v8/pass-1-verified/verified-lower-render/capture-verification.json)
+
+### Pass 2. One artifact and a shorter route to the records
+
+The globe now sits beside the dated choices and follows the evidence below them. The phone puts the same canvas next to the selected source excerpt. Scrolling into the first era moves it into the existing reader. The era headings name the systems, and the supporting chronology and cross-era comparator remain accessible from the record index. Both can open at a direct link or citation return. The abstract now shares the leading edge of the title and era headings.
+
+The paired witnesses in the Evidence Room use different surfaces. The instruction follows the actual directory branch. The observations stay on two transcript leaves. The plan and clock keep their distinct records and locators. The comparison control isolates the same exact words and times, and the records retain their named findings. [Desktop and phone Evidence Room](/workspace/scratch/rebuild-v8/evidence-object-room/choices-1440.jpg) · [Phone opening comparison](/workspace/scratch/rebuild-v8/pass-2-review/mobile-opening-comparison.jpg)
+
+At 200% browser zoom, the empty phone canvas dock initially reduced the reading column height when the canvas moved. I reserved the dock's square footprint and matched the half-pixel reading threshold for direct proof links. The follow-up kept the MYCIN heading at the same document position across 15 forward and reverse seam points. Direct opening, touch travel, Back from a primary source, and loss of WebGL with raster recovery passed at the tested widths. [Handoff checks](/workspace/scratch/rebuild-v8/audit/pass2-ad39d83b/canvas-handoff.json) · [200% zoom trace](/workspace/scratch/rebuild-v8/audit/pass2-ad39d83b/canvas-handoff-zoom.json)
+
+| Test group | Pass 2 verdict | Evidence |
+| --- | --- | --- |
+| First screen | Approved exception | The title, definition and cutoff lead into the two source commands. The abstract follows the era selector. |
+| Left edge and measure | Pass | At 1440 px the title, abstract and all five main era headings start at x=104. At 390 px they start at x=20. Full abstract lines have 64 to 73 characters on desktop and 37 to 46 on the phone. |
+| Timeline, records and rhythm | Pass | The five dated choices and the scoped source fit the phone opening. The expanded era ranges show the two overlaps. Main era breaks remain visibly larger than captions and entries. |
+| Replay, stack and exhibits | Pass | Both revisions have the same saved command and three strategies. The supporting records show their literal evidence, named locators and precise compared words. |
+| Grayscale, questions and sources | Pass | The verified grayscale files retain every verdict. Both widths completed all 91 citation round trips, including entries inside the reference volumes. |
+
+The second pass scored **19/20**. The proof-first opening retains the approved exception for abstract placement. The 1440 × 22735 and 390 × 29090 full pages include both replay revisions and the visible reference routes. [Exact browser results](/workspace/scratch/rebuild-v8/pass-2-review/run.json) · [Prose and alignment measurement](/workspace/scratch/rebuild-v8/pass-2-review/line-measure.json) · [Citation round trips](/workspace/scratch/rebuild-v8/pass-2-review/citations-all.json)
