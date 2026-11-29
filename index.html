@@ -2343,7 +2343,7 @@ table.decision-index{
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
         <p class="globe-era-range">2020 to 2022 · GPT-3</p>
         <h2>Prompt examples</h2>
-        <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, the authors drew demonstrations and assembled a fresh prompt for each item. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
+        <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, examples and the item to answer went into the same prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Worked translation</dd></div>
           <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
@@ -2353,7 +2353,7 @@ table.decision-index{
           <a href="#system-era2">Examine the prompt</a>
           <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">Next evaluation item</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
+        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">How examples enter the prompt</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt layout">
           <h3>What the model sees before it answers</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -2376,17 +2376,17 @@ table.decision-index{
           </figure>
           <p>Brown and colleagues illustrate three settings with the same English-to-French task. Each prompt gives the task description and leaves the translation of the last word open. The one-shot prompt puts one completed translation before that last line, and the few-shot prompt puts several there. The completed lines show the model both the task and the answer format. All three settings run with the same trained weights. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></p>
         </section>
-        <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="A fresh prompt for each item">
-          <h3>Which examples reach the next evaluation item?</h3>
+        <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Examples in the current input">
+          <h3>How do worked examples reach the input?</h3>
           <figure class="globe-proof decision-proof">
             <ol class="decision-bridge" aria-label="From available examples to the prompt for an evaluation item">
               <li><span class="decision-time">Before the item</span><strong>Task training set</strong><span>Examples available to draw</span></li>
-              <li><span class="decision-time">For each new item</span><strong>New input assembled</strong><span>Draw examples, join with one or two newlines, append the item to answer</span></li>
+              <li><span class="decision-time">Current input</span><strong>Examples and item to answer</strong><span>Join worked examples and append the item to answer</span></li>
             </ol>
             <dl class="decision-side-record">
               <div><dt>GPT-3’s trained weights</dt><dd>Held fixed while the supplied text changes</dd></div>
             </dl>
-            <figcaption>The paper describes drawing examples at random for each item, typically from that task’s training set. The demonstrations and the item to answer share one input window. <a data-stage-source="GPT-3, §2.4" href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a> and <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>.</figcaption>
+            <figcaption>The general procedure drew examples at random for each evaluation item, usually from the task’s training set. The WSC and MultiRC evaluations reused the same sample within each task. <a data-stage-source="GPT-3, §2.4" href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a> and <a href="https://arxiv.org/pdf/2005.14165v1#page=19">§3.7</a>.</figcaption>
           </figure>
         </section>
         <section class="globe-beat" id="globe-prompts-measurement" data-globe-focus="WebQuestions · 14.4% to 41.5%">
@@ -2434,7 +2434,7 @@ table.decision-index{
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
         <p class="globe-era-range">2023 · GPT-4 in Voyager</p>
         <h2>Reusable skills</h2>
-        <p><a href="#globe-prompts-budget">GPT-3’s demonstrations were assembled with each evaluation item.</a> Voyager could store a successful Minecraft program and retrieve it for another task.</p>
+        <p><a href="#globe-prompts-budget">GPT-3’s demonstrations and the question shared the current input.</a> Voyager could store a successful Minecraft program and retrieve it for another task.</p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Action program</dd></div>
           <div><dt>Where it sits</dt><dd>Skill library</dd></div>
@@ -3019,7 +3019,7 @@ table.decision-index{
             <p class="chronology-period"><span data-role="selected">Selected era</span><span>2020 to 2022</span></p>
             <h3>GPT-3 with examples in its prompt</h3>
             <p class="chronology-reading" data-lens="record">GPT-3 can use examples supplied in the current prompt to infer the task.</p>
-            <p class="chronology-reading" data-lens="writer" hidden>The person preparing the prompt supplies examples for the task.</p>
+            <p class="chronology-reading" data-lens="writer" hidden>The input includes examples supplied for the task.</p>
             <p class="chronology-reading" data-lens="check" hidden>The authors compare how the model performs with different numbers of examples in the prompt.</p>
             <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>One-shot prompt · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
@@ -5092,7 +5092,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const proofRoutes = {
     "globe-rules-trace": [["Record","Initial case conditions"],["Where it sits","Patient Data Table"],["When used","Case reevaluation"]],
     "globe-rules-story": [["Record","Story sentence"],["Where it sits","External memory slot"],["When used","Later question"]],
-    "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Drawn for each item"]],
+    "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Supplied in the current input"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
     "globe-prompts-index-swap": [["Model","RAG"],["Input","Fixed question"],["What changes","Wikipedia index"]],
     "globe-chats-history": [["Record","Prior conversation"],["Where it sits","Chat history"],["When used","A later reply"]],
@@ -5207,7 +5207,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows, small:[String(rows.length - 1), rows.length === 2 ? "example" : "examples"]};
       }
       case "globe-prompts-budget":
-        return {key, rows:["Training examples", "A fresh prompt for each item"], small:["Draw", "Prompt"]};
+        return {key, rows:["Training examples", "Current input"], small:["Draw", "Prompt"]};
       case "globe-prompts-measurement":
         return {key, rows:["WebQuestions", "GPT-3 175B"], small:["GPT-3", "175B"]};
       case "globe-prompts-index-swap": {
