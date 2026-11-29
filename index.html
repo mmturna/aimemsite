@@ -4035,9 +4035,9 @@ table.decision-index{
                 <div><dt>What reads it</dt><dd>A reevaluation of the case can start with the same conditions.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
-  <div><dt>Patient conditions</dt><dd><a href="?view=reevaluate#globe-rules-trace">Reuse the saved starting conditions to reevaluate a case.</a></dd></div>
-  <div><dt>Consultation trace</dt><dd><a href="?view=explain#globe-rules-trace">Revisit the rules and their outcomes to explain the consultation.</a></dd></div>
-</dl>
+                <div><dt>Patient conditions</dt><dd><a href="?view=reevaluate#globe-rules-trace" data-where="A case table stores the starting conditions." data-read="A reevaluation can start with the same conditions.">The case’s starting conditions.</a></dd></div>
+                <div><dt>Consultation trace</dt><dd><a href="?view=explain#globe-rules-trace" data-where="A history tree logs which rules were tried." data-read="The trace answers questions about the consultation.">The rules tried, their outcomes and reasons.</a></dd></div>
+              </dl>
               <p class="time-action"><a href="#globe-rules-trace">See how cases were reevaluated</a></p>
             </div>
           </article>
@@ -4058,9 +4058,9 @@ table.decision-index{
                 <div><dt>What reads it</dt><dd>The model reads the example and query in a single call.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
-  <div><dt>1984 · MYCIN</dt><dd><a href="?view=reevaluate#globe-rules-trace">An earlier consultation can supply the conditions for reevaluation.</a></dd></div>
-  <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern">A worked example enters the current prompt.</a></dd></div>
-</dl>
+                <div><dt>1984 · MYCIN</dt><dd><a href="?view=reevaluate#globe-rules-trace" data-where="A table preserves the case inputs." data-read="The conditions can start a reevaluation.">Starting conditions from an earlier case.</a></dd></div>
+                <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern" data-where="The example stays in the current prompt." data-read="One model call reads the example and query.">One worked translation.</a></dd></div>
+              </dl>
               <p class="time-action"><a href="#globe-prompts-pattern">Put examples in the prompt</a></p>
             </div>
           </article>
@@ -4081,9 +4081,9 @@ table.decision-index{
                 <div><dt>What reads it</dt><dd>A new task can retrieve related programs.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
-  <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern">A worked example stays inside one input.</a></dd></div>
-  <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=retrieve#globe-skills-store">A saved program can return for a new task.</a></dd></div>
-</dl>
+                <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern" data-where="The example stays inside one input." data-read="GPT-3 reads the example in the current call.">One worked translation.</a></dd></div>
+                <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=save#globe-skills-store" data-where="The library indexes programs by description." data-read="A new task can retrieve related programs." data-read-href="?view=retrieve#globe-skills-store">A saved JavaScript function.</a></dd></div>
+              </dl>
               <p class="time-action"><a href="#globe-skills-store">Trace a write and a retrieval</a></p>
             </div>
           </article>
@@ -4104,11 +4104,11 @@ table.decision-index{
                 <div><dt>What reads it</dt><dd>A response in a later chat.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
-  <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=retrieve#globe-skills-store">The library can supply programs for another task.</a></dd></div>
-  <div><dt>February 2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry">A saved detail can inform a later chat.</a></dd></div>
-  <div data-later-delta hidden><dt>February 2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry">A saved detail can inform a later chat.</a></dd></div>
-  <div data-later-delta hidden><dt>April 2025 · ChatGPT</dt><dd><a href="?view=update#globe-chats-saved-entry">The rollout can also draw on past chats.</a></dd></div>
-</dl>
+                <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=save#globe-skills-store" data-where="" data-read="">A stored program in the skill library.</a></dd></div>
+                <div><dt>February 2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="" data-read="">A detail saved from a chat.</a></dd></div>
+                <div data-later-delta hidden><dt>February 2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="Saved memories are managed separately from chats." data-read="A saved detail can inform a later reply."></a></dd></div>
+                <div data-later-delta hidden><dt>April 2025 · ChatGPT</dt><dd><a href="?view=update#globe-chats-saved-entry" data-where="Past chats become another source." data-read="A later reply can use saved details or past chats."></a></dd></div>
+              </dl>
               <p class="time-action"><a href="#globe-chats-saved-entry">Compare the releases and their controls</a></p>
             </div>
           </article>
@@ -4126,9 +4126,9 @@ table.decision-index{
                 <div><dt>What reads it</dt><dd>A later conversation. The user can inspect the summary.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
-  <div><dt>2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry">The test carries individual saved details across chats.</a></dd></div>
-  <div><dt>2026 · Dreaming V3</dt><dd><a href="?view=summary#globe-summaries-controls">Users can review and update a summary made across chats.</a></dd></div>
-</dl>
+                <div><dt>2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="Selected details sit in saved memories." data-read="A later reply can use a saved detail.">An individual detail kept between chats.</a></dd></div>
+                <div><dt>2026 · Dreaming V3</dt><dd><a href="?view=summary#globe-summaries-controls" data-where="A background process synthesizes memory." data-read="A later conversation can use synthesized memory.">Information synthesized from earlier chats.</a></dd></div>
+              </dl>
               <p class="time-action"><a href="#globe-summaries-controls">Inspect the published summary</a></p>
             </div>
           </article>
@@ -8579,6 +8579,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
       diagram.dataset.boundaryAxis = axis;
       controls.querySelector(`input[value="${axis}"]`).checked = true;
       response.textContent = descriptions[index];
+      for (const {link, text, address} of record.comparison) {
+        link.textContent = link.dataset[axis] || text;
+        if (link.dataset.readHref) link.href = axis === "read" ? link.dataset.readHref : address;
+      }
       for (const node of diagram.querySelectorAll("[data-cue]")) {
         node.classList.toggle("boundary-current", node.dataset.cue === axis);
       }
@@ -8614,7 +8618,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
     figure.replaceChildren(diagram, response, caption);
     mounted.push({
       panel, controls, diagram, response, source, action, address, extra, references:links,
-      descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.textContent.trim())
+      descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.textContent.trim()),
+      comparison:[...panel.querySelectorAll(".opening-delta a")].map(link => ({
+        link, text:link.textContent, address:link.href
+      }))
     });
   }
 
