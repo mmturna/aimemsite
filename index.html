@@ -7425,8 +7425,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     x *= direction;
     const boxX = Math.abs(x - .048) - .078;
     const boxY = Math.abs(y) - .071;
-    const neck = Math.min(Math.max(boxX, boxY), 0) + Math.hypot(Math.max(boxX, 0), Math.max(boxY, 0));
-    const head = Math.hypot(x - .18, y) - .137;
+    const outsideX = Math.max(boxX, 0);
+    const outsideY = Math.max(boxY, 0);
+    const neck = Math.min(Math.max(boxX, boxY), 0) + Math.sqrt(outsideX * outsideX + outsideY * outsideY);
+    const headX = x - .18;
+    const head = Math.sqrt(headX * headX + y * y) - .137;
     return softMin(softMin(x, neck, .022), head, .047) * direction;
   }
 
