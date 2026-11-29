@@ -136,7 +136,7 @@ of two orphan sentences. No new factual claims were added.
 | 6 | Contents | Pass | All destinations including five eras printed; contents check finds 0 mismatches |
 | 7 | Era boundaries | Pass | Each era prints a range and a change paragraph before its first record; 2023 and 2025 overlaps stated in the era ranges and the history introduction |
 | 8 | Scholarly entries | Pass | Sampled paper (Reflexion) and product (ChatGPT memory) show date, event type, credit, citation |
-| 9 | Rhythm | Pass | Era break 64 px over a rule, entry break 24 px, caption 12 px under its figure in both demo states |
+| 9 | Rhythm | Pass | Measured: era break 64 px desktop and 40 px phone, entry break 32 and 24 px, caption 8 px under its table or figure, same in both demo states |
 | 10 | Controlled comparison | Pass | One selected revision, fixed question, same three strategies in the same order |
 | 11 | Retained bytes | Pass | Saved line identical in both stills; "scripts/" is the only underlined change |
 | 12 | Output provenance | Pass | Three responses printed in full; caption names the deterministic editorial replay |
