@@ -602,3 +602,27 @@ The opening starts with MYCIN. The first piece engraves starting conditions and 
 The release HTML is from `600914f` with SHA-256 `d2b88b6f0ef7b80fc44879e172ffe1860cda47155f0531420f9aa5344fbd87f9`. The DOM integration check passed 15 opening views and all five eras at three simulated viewport widths, including fractional entry into the four later eras, reverse scroll, both replay revisions and all 91 citation pairs. It checked that the proof, source list and Evidence Room markup matched the previous draft. The Canvas2D sample shows the visible solid area increasing at each of the five opening poses. [DOM integration results](/workspace/scratch/v8-charcoal/dom-checks.json) · [Canvas and contrast checks](/workspace/scratch/v8-charcoal/render-checks.json)
 
 The managed Sites preview relay timed out and the browser's URL policy rejected the direct local file. Live screenshots and a new visual scorecard are pending for this pass. The previous scorecard applies to the earlier white draft.
+
+## Simpler charcoal reading layout
+
+### Pass 25. Put the date choices beside the record
+
+The five dates and the three comparison controls now live above the evidence they change at every width. The left column holds the globe and its piece count. The opening keeps the two commands, then reaches the selected record before the abstract. The file-tree comparison sits next to the Evidence Room and replay. The date-range chart remains open and has a direct link from the opening. MYCIN begins with the case and consultation records, and Voyager begins with the saved program and separate retrieval. [Reading-order studies](/workspace/scratch/charcoal-chronology-critique/FINDINGS.md) · [Interaction checks](/workspace/scratch/v8-clarity/pass-25-dom.json)
+
+### Pass 26. Give each piece a recognizable record form
+
+The five default engravings use a ledger, a prompt strip, a program entry, a conversation detail and a layered summary. The desktop and compact versions share the same forms. The recent scope controls retain their actual evidence, including the distinction between the February saved entry and the April history route. I chose the shapes after comparing them with seam-only labels and a separate flat inset. [Three globe studies](/workspace/scratch/rebuild-v8/charcoal-treatment-study/charcoal-plate-studies.png) · [Actual Canvas2D artwork before and after](/workspace/scratch/v8-clarity/plate-study/pass-26-vs-24.png)
+
+### Pass 27. Keep the main evidence in the reading path
+
+The primary records stay open and scroll in order. Nine related records move into five independent disclosures. A direct fragment opens its related record and a source return can reopen the disclosure that contained the link. The era explanation also holds the optional proof links. The GPT-3 opening shows its actual two translation lines. ChatGPT's February record shows the saved entry, while the April views show the additional history source. [Disclosure, source return and citation checks](/workspace/scratch/v8-clarity/pass-27-dom.json)
+
+### Pass 28. Fit the phone evidence and keep the dates synchronized
+
+The phone gives more width to the literal record. The enlargement button sits under the art, and the primary source and proof link keep their own row. Case records use equal inner tracks at 390 px and stack at the narrowest sizes. ChatGPT's year changes with the source edition. Starting at an explicit panel anchor and choosing another date updates that address, so returning from a source restores the last selection. Each chapter lead now identifies what its record adds to the preceding example. [Compact interaction and date checks](/workspace/scratch/v8-clarity/pass-28-dom.json)
+
+### Pass 29. Give the engraved words more height
+
+I compared narrow and wide projection settings at 148 and 460 px. A taller engraving reads more clearly with the original width. The GPT-3 bracket and the two wide ChatGPT-related forms move inside their joins. A linear fallback sampler gave little extra help at the compact size, so the change keeps the existing sampler. [Native artwork trials and clipping measurements](/workspace/scratch/v8-clarity/plate-study/uv-study/NOTES.md) · [Committed interaction profiles](/workspace/scratch/v8-clarity/pass-29-dom.json) · [Fallback pixel and contrast checks](/workspace/scratch/v8-clarity/pass-29-pixels.json)
+
+The managed preview relay timed out again after the environment became ready. These passes have exact-source DOM tests and standalone artwork renders. Current browser screenshots and screenshot scoring still need the managed preview.
