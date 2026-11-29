@@ -1334,11 +1334,11 @@ header.site-header{padding-top:17px}
   .room-nav ul{gap:0 6px}
 }
 .overlap-rail{
-  --overlap-label:clamp(100px,19vw,188px);
-  --overlap-record:clamp(158px,19vw,216px);
-  --overlap-gap:clamp(9px,2vw,26px);
+  --overlap-label:clamp(138px,13vw,155px);
+  --overlap-record:clamp(108px,12vw,160px);
+  --overlap-gap:clamp(9px,1.6vw,20px);
   font-family:Arial,sans-serif;
-  margin-block:32px 28px;
+  margin-block:18px 12px;
   color:var(--ink);
 }
 .overlap-rail h2{
@@ -1348,7 +1348,6 @@ header.site-header{padding-top:17px}
   letter-spacing:-.025em;
   font-weight:400;
 }
-.overlap-help{margin:0 0 12px;color:var(--secondary);font-size:14px;line-height:20px}
 .overlap-row,.overlap-header{
   display:grid;grid-template-columns:minmax(0,1fr) var(--overlap-record);gap:var(--overlap-gap);
 }
@@ -1371,23 +1370,22 @@ header.site-header{padding-top:17px}
 }
 .overlap-years::before{content:""}
 .overlap-header > span{color:var(--secondary);font-size:13px;line-height:20px}
-.overlap-year-short,.overlap-record-short{display:none}
+.overlap-years > span{display:flex;justify-content:center}
+.overlap-years > .overlap-tick::after{
+  content:"";width:1px;height:5px;align-self:end;background:var(--rule)
+}
+.overlap-record-short{display:none}
 .overlap-rows{
   margin:0;
   padding:0;
   list-style:none;
 }
-.overlap-row{
-  min-height:48px;
-}
 .overlap-example{
   align-items:stretch;min-height:44px;text-decoration:none;
 }
 .overlap-range{
-  display:flex;min-width:0;flex-direction:column;justify-content:center;gap:5px;
-  padding-block:5px;
+  display:grid;min-width:0;align-items:center;
 }
-.overlap-use{font-size:13px;line-height:16px}
 .overlap-name{
   display:flex;
   flex-direction:column;
@@ -1464,13 +1462,12 @@ header.site-header{padding-top:17px}
     --overlap-label:clamp(85px,27vw,138px);
     --overlap-record:57px;
     --overlap-gap:9px;
-    margin-block:25px 22px;
+    margin-block:18px 12px;
   }
   .overlap-scale,.overlap-example{gap:8px}
-  .overlap-year-wide,.overlap-record-wide{display:none}
-  .overlap-year-short,.overlap-record-short{display:inline}
+  .overlap-record-wide{display:none}
+  .overlap-record-short{display:inline}
   .overlap-record,.overlap-header > span{font-size:12px}
-  .overlap-use{font-size:12px;line-height:15px}
   .overlap-record{justify-content:flex-end}
   .overlap-header > span{text-align:right}
 }
@@ -2266,7 +2263,21 @@ table.decision-index{
 .time-setting dd:last-child{font-size:13px;line-height:18px;margin-top:5px}
 .summary-slip span,.summary-slip small{display:block}
 .summary-slip small{margin-top:8px;font-size:14px;line-height:20px;border-block-start:1px solid var(--rule);padding-top:8px}
-.workbench-ranges{margin-bottom:7px}
+.workbench-ranges{margin-bottom:7px;container-type:inline-size}
+@container (max-width:425px){
+  .workbench-ranges > .overlap-rail{
+    --overlap-label:clamp(91px,29cqw,112px);
+    --overlap-record:57px;
+    --overlap-gap:9px;
+  }
+  .overlap-scale,.overlap-example{gap:8px}
+  .overlap-years{font-size:11px}
+  .overlap-record-wide{display:none}
+  .overlap-record-short{display:inline}
+  .overlap-record,.overlap-header > span{font-size:12px}
+  .overlap-record{justify-content:flex-end}
+  .overlap-header > span{text-align:right}
+}
 .workbench-ranges summary{cursor:pointer;padding:9px 0;font-size:14px;line-height:20px}
 .workbench-ranges > .overlap-rail{margin-block-start:0}
 @media (max-width:899px){
@@ -2752,8 +2763,12 @@ table.decision-index{
   .support-volume .room-folio[id]{scroll-margin-top:74px}
 }
 
-.survey-scope{margin-block:26px 18px;border-top:0;padding:0}
-.survey-scope .label{letter-spacing:0;text-transform:none}
+.survey-scope{margin-block:15px 13px;border-top:0;padding:0}
+.survey-scope > header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.survey-scope .label{margin:0;letter-spacing:0;text-transform:none}
+.survey-scope-start{
+  display:inline-flex;align-items:center;min-height:44px;font-size:14px;line-height:19px;text-underline-offset:3px
+}
 .survey-scope > p:not(.label){max-width:60ch}
 #demo:not([hidden]){margin-top:56px}
 .register-tests .register-links{margin-block-start:4px}
@@ -3106,7 +3121,7 @@ table.decision-index{
   min-width:0;padding:7px 9px 7px;
   border-block-start:1px solid #bebebe;
   border-inline-start:1px solid #c1c1c1;
-  background:linear-gradient(162deg,#fff,#efefef);
+  background:#f3f3f3;
   border-radius:0 16px 31% 5px / 0 11px 16% 5px;
 }
 .boundary-case-record b{margin:2px 0 0}
@@ -3115,8 +3130,7 @@ table.decision-index{
   min-width:0;display:flex;align-items:center;gap:4px;line-height:1.14;
 }
 .boundary-case-path::before{
-  content:"";flex:none;width:16px;height:7px;
-  background:linear-gradient(var(--ink),var(--ink)) left center / 14px 1px no-repeat;
+  content:"";flex:none;width:14px;border-block-start:1px solid var(--ink);
 }
 .boundary-case-path::after{
   content:"";position:absolute;width:4px;height:4px;
@@ -3131,7 +3145,7 @@ table.decision-index{
   min-width:0;border-inline-start:2px solid #7c7c7c;
   padding:7px 0 4px 10px;
   border-start-start-radius:12px;border-end-start-radius:12px;
-  background:linear-gradient(90deg,#f4f4f4,#fff 78%);
+  background:#f5f5f5;
 }
 .boundary-window>small{margin-bottom:5px}
 .boundary-prompt-line{
@@ -3154,7 +3168,7 @@ table.decision-index{
 }
 .boundary-operation h4 span{font-weight:400;color:var(--secondary)}
 .boundary-operation .boundary-sample{
-  padding:7px 9px 9px;background:linear-gradient(154deg,#fff,#f1f1f1);
+  padding:7px 9px 9px;background:#f3f3f3;
   border-block-start:1px solid #999;border-radius:0 14px 20% 3px / 0 10px 11% 3px;
 }
 .boundary-operation .boundary-sample b{margin:2px 0 4px}
@@ -3187,7 +3201,7 @@ table.decision-index{
 }
 .boundary-summary-in{
   width:90%;margin-inline-end:9%;padding:5px 8px 11px;
-  background:linear-gradient(160deg,#fff,#eaeaea);
+  background:#f2f2f2;
   border-block-start:1px solid #a0a0a0;border-start-end-radius:15px;
 }
 .boundary-summary-face{
@@ -4032,7 +4046,7 @@ table.decision-index{
             <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
               <dl class="time-route">
-                <div><dt>Record</dt><dd>A program saved after a task succeeds.</dd></div>
+                <div><dt>Record</dt><dd>A program saved when GPT-4 reports success.</dd></div>
                 <div><dt>Where it sits</dt><dd>In a skill library indexed by description.</dd></div>
                 <div><dt>What reads it</dt><dd>A new task can retrieve related programs.</dd></div>
               </dl>
@@ -4112,49 +4126,48 @@ table.decision-index{
       </figure>
     </details>
       <details class="workbench-ranges" open>
-        <summary>See overlapping years</summary>
+        <summary>Overlapping era ranges</summary>
       <div class="overlap-rail" id="era-overlaps" role="region" aria-label="Overlapping survey eras" tabindex="-1">
-        <p class="overlap-help">Bars show era ranges.</p>
         <div class="overlap-header" aria-hidden="true">
           <div class="overlap-scale">
             <span></span>
-            <div class="overlap-years"><span><span class="overlap-year-wide">2020</span><span class="overlap-year-short">20</span></span><span><span class="overlap-year-wide">2021</span><span class="overlap-year-short">21</span></span><span><span class="overlap-year-wide">2022</span><span class="overlap-year-short">22</span></span><span><span class="overlap-year-wide">2023</span><span class="overlap-year-short">23</span></span><span><span class="overlap-year-wide">2024</span><span class="overlap-year-short">24</span></span><span><span class="overlap-year-wide">2025</span><span class="overlap-year-short">25</span></span><span><span class="overlap-year-wide">2026</span><span class="overlap-year-short">26</span></span></div>
+            <div class="overlap-years"><span>2020</span><span class="overlap-tick"></span><span>2022</span><span class="overlap-tick"></span><span>2024</span><span class="overlap-tick"></span><span>2026</span></div>
           </div>
-          <span><span class="overlap-record-wide">Evidence to start with</span><span class="overlap-record-short">Evidence</span></span>
+          <span>Evidence</span>
         </div>
         <ol class="overlap-rows">
           <li class="overlap-row overlap-early">
             <a class="overlap-example" href="#globe-rules">
-              <span class="overlap-name"><b>Written rules</b><span>Through 2019 · MYCIN</span></span>
-              <span class="overlap-range"><span class="overlap-use">Rules guide a consultation</span><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
+              <span class="overlap-name"><b>MYCIN</b><span>Through 2019</span></span>
+              <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
             <a class="overlap-record" href="#globe-rules-execution"><span class="overlap-record-wide">MYCIN rule paths</span><span class="overlap-record-short">Rules</span></a>
           </li>
           <li class="overlap-row overlap-prompts">
             <a class="overlap-example" href="#globe-prompts">
-              <span class="overlap-name"><b>Prompt examples</b><span>2020 to 2022 · GPT-3</span></span>
-              <span class="overlap-range"><span class="overlap-use">Examples guide the answer</span><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
+              <span class="overlap-name"><b>GPT-3</b><span>2020 to 2022</span></span>
+              <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
             <a class="overlap-record" href="#globe-prompts-pattern" aria-label="GPT-3 translation prompt"><span class="overlap-record-wide">GPT-3 translation prompt</span><span class="overlap-record-short">Prompt</span></a>
           </li>
           <li class="overlap-row overlap-skills">
             <a class="overlap-example" href="#globe-skills">
-              <span class="overlap-name"><b>Reusable skills</b><span>2023 · Voyager</span></span>
-              <span class="overlap-range"><span class="overlap-use">Programs help with new tasks</span><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
+              <span class="overlap-name"><b>GPT-4 in Voyager</b><span>2023</span></span>
+              <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
             <a class="overlap-record" href="#globe-skills-transfer" aria-label="Voyager transfer test"><span class="overlap-record-wide">Voyager transfer test</span><span class="overlap-record-short">Transfer</span></a>
           </li>
           <li class="overlap-row overlap-chats">
             <a class="overlap-example" href="#globe-chats">
-              <span class="overlap-name"><b>Saved memories</b><span>2023 to 2025 · ChatGPT</span></span>
-              <span class="overlap-range"><span class="overlap-use">Details can reach later chats</span><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
+              <span class="overlap-name"><b>ChatGPT memory</b><span>2023 to 2025</span></span>
+              <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
             <a class="overlap-record" href="#globe-chats-saved-entry" aria-label="ChatGPT’s dated releases"><span class="overlap-record-wide">ChatGPT’s dated releases</span><span class="overlap-record-short">Releases</span></a>
           </li>
           <li class="overlap-row overlap-maintenance">
             <a class="overlap-example" href="#globe-summaries">
-              <span class="overlap-name"><b>Reviewable summaries</b><span>2025 to 26 Nov 2026</span></span>
-              <span class="overlap-range"><span class="overlap-use">Users review a summary</span><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
+              <span class="overlap-name"><b>ChatGPT with Dreaming V3</b><span>2025 to 26 Nov 2026</span></span>
+              <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
             <a class="overlap-record" href="#globe-summaries-updated-record" aria-label="LongMemEval’s 5K times in two questions"><span class="overlap-record-wide">LongMemEval’s 5K times</span><span class="overlap-record-short">5K times</span></a>
           </li>
@@ -4162,8 +4175,11 @@ table.decision-index{
       </div>
       </details>
 <aside class="abstract survey-scope" id="survey-scope" aria-labelledby="survey-scope-title">
-    <h2 class="label" id="survey-scope-title">Abstract</h2>
-    <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
+    <header>
+      <h2 class="label" id="survey-scope-title">Abstract</h2>
+      <a class="survey-scope-start" href="#globe-rules">Start with MYCIN</a>
+    </header>
+    <p>This survey follows what AI systems carry forward, from MYCIN’s written rules to reviewable summaries in ChatGPT. Five eras trace what each system keeps, where it keeps it and when it can use it. Three exhibits examine a cabinet observation, an archived spreadsheet instruction and a stored plan. The replay checks the archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> against a revised file tree <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
   </aside>
       <p class="globe-method">
         <span class="globe-method-desktop">Each era adds a piece. Its engraving follows the proof in view. Select a piece to revisit that era.</span>
@@ -5606,8 +5622,8 @@ table.decision-index{
             <p class="chronology-reading" data-lens="writer" hidden>ChatGPT builds the memory summary. Users can review and correct it.</p>
             <p class="chronology-reading" data-lens="check" hidden>The product exposes a memory summary for review. <a href="#demo">The file-move replay</a> shows a separate check against a repository revision.</p>
             <figure class="chronology-witness" data-witness-lens="record writer">
-              <figcaption>2024, 2025 and 2026 system labels · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory">OpenAI’s comparison</a></figcaption>
-              <blockquote>Saved memories<br>Saved memories + Dreaming V0<br>Dreaming V3</blockquote>
+              <figcaption>2024, 2025 and 2026 test conditions · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory">OpenAI’s comparison</a></figcaption>
+              <p class="witness-note">Saved memories alone, saved memories with an early version of Dreaming, and the June 2026 system.</p>
             </figure>
             <figure class="chronology-witness" data-witness-lens="check" hidden>
               <figcaption>Review control · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Dreaming V3 release</a></figcaption>
