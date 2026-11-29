@@ -4151,7 +4151,7 @@ table.decision-index{
               <figcaption>The data table supports reevaluation and the trace supports explanation. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <details class="time-reading opening-explanation">
+            <details class="time-reading opening-explanation" id="opening-mycin-comparison">
               <summary>Compare the case and trace</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd data-note="The saved inputs let MYCIN revisit a case.">Initial case conditions.</dd></div>
@@ -4175,7 +4175,7 @@ table.decision-index{
               <figcaption>Excerpt from the printed one-shot prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <details class="time-reading opening-explanation">
+            <details class="time-reading opening-explanation" id="opening-gpt3-comparison">
               <summary>Compare case records and prompt examples</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd data-note="The worked line supplies the answer format.">A worked translation.</dd></div>
@@ -4199,7 +4199,7 @@ table.decision-index{
               <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, section 2.3</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <details class="time-reading opening-explanation">
+            <details class="time-reading opening-explanation" id="opening-voyager-comparison">
               <summary>Compare prompt examples and saved programs</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd data-note="Voyager saves code when GPT-4’s check reports success.">A program saved when GPT-4 reports success.</dd></div>
@@ -4223,7 +4223,7 @@ table.decision-index{
               <figcaption>Records available to a later reply.</figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <details class="time-reading opening-explanation">
+            <details class="time-reading opening-explanation" id="opening-chatgpt-comparison">
               <summary>Compare programs and saved chat details</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd data-note="Users could choose a detail to save.">A detail from a conversation.</dd></div>
@@ -4246,7 +4246,7 @@ table.decision-index{
               <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Published camera replies</a>.</figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
-            <details class="time-reading opening-explanation">
+            <details class="time-reading opening-explanation" id="opening-dreaming-comparison">
               <summary>Compare saved details and synthesized summaries</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd data-note="Users can review and correct the summary.">Information from many earlier chats.</dd></div>
@@ -8517,9 +8517,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     schedule();
   }
 
-  const relatedRecords = [...story.querySelectorAll("[data-related-records]")];
+  const readingDisclosures = [...story.querySelectorAll(
+    ".opening-explanation, .globe-era-explanation, [data-related-records]"
+  )];
   const expandedRecords = new Set(history.state?.expandedRecords);
-  for (const disclosure of relatedRecords) disclosure.open = expandedRecords.has(disclosure.id);
+  for (const disclosure of readingDisclosures) disclosure.open = expandedRecords.has(disclosure.id);
 
   function revealRelated(hash) {
     const target = document.getElementById(hash.slice(1));
@@ -8583,8 +8585,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
   });
   bench.addEventListener("change", schedule);
   story.addEventListener("toggle", event => {
-    if (event.target.matches("[data-related-records]")) {
-      const expandedRecords = relatedRecords.filter(disclosure => disclosure.open).map(disclosure => disclosure.id);
+    if (readingDisclosures.includes(event.target)) {
+      const expandedRecords = readingDisclosures.filter(disclosure => disclosure.open).map(disclosure => disclosure.id);
       history.replaceState({...history.state, expandedRecords}, "");
     }
     schedule();
