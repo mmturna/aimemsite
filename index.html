@@ -3978,6 +3978,16 @@ table.decision-index{
   #memory-globe[data-globe-ready] .opening-globe-toggle{font-size:12px}
 }
 
+
+/* Keep the question fixed while the reader compares the published examples. */
+.reply-question{
+  border-block-start:1px solid var(--ink);padding-block:8px 10px;
+  color:var(--ink);font-size:15px;line-height:21px
+}
+.reply-question b{font-size:13px;line-height:18px;color:var(--secondary)}
+.reply-question p{margin:4px 0 0;max-width:43ch}
+.reply-reader .edition-reading{margin-block-start:10px}
+
 </style>
 </head>
 <body>
@@ -4109,7 +4119,7 @@ table.decision-index{
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern" data-where="The example stays inside one input." data-read="GPT-3 reads the example in the current call.">One worked translation.</a></dd></div>
-                <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=save#globe-skills-store" data-where="The library indexes programs by description." data-read="A new task can retrieve related programs." data-read-href="?view=retrieve#globe-skills-store">A saved JavaScript function.</a></dd></div>
+                <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=save#globe-skills-store" data-where="The library indexes programs by description." data-read="Voyager can retrieve related programs for a new task." data-read-href="?view=retrieve#globe-skills-store">A saved JavaScript function.</a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-skills-store">Trace a write and a retrieval</a></p>
             </div>
@@ -4143,7 +4153,7 @@ table.decision-index{
             <header><p>Product rollout · June 2026</p><h3 id="workbench-dreaming">Dreaming V3</h3></header>
             <figure class="time-specimen time-recall">
               <div class="summary-slip"><span>ChatGPT</span><b>Reviewable summary</b><small>Correction option</small></div>
-              <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>.</figcaption>
+              <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Published camera replies</a>.</figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
             <div class="time-reading">
@@ -4153,8 +4163,8 @@ table.decision-index{
                 <div><dt>What reads it</dt><dd>A later conversation. The user can inspect the summary.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
-                <div><dt>2024 · ChatGPT</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="Selected details sit in saved memories." data-read="A later reply can use a saved detail.">An individual detail kept between chats.</a></dd></div>
-                <div><dt>2026 · Dreaming V3</dt><dd><a href="?view=summary#globe-summaries-controls" data-where="A background process synthesizes memory." data-read="A later conversation can use synthesized memory.">Information synthesized from earlier chats.</a></dd></div>
+                <div><dt>February 2024 · ChatGPT test</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="Selected details sit in saved memories." data-read="A later reply can use a saved detail.">An individual detail kept between chats.</a></dd></div>
+                <div><dt>2026 · Dreaming V3</dt><dd><a href="?view=summary#globe-summaries-controls" data-where="A background process synthesizes memory." data-read="A later conversation can use synthesized memory." data-read-href="?view=setup#globe-summaries-reply">Information synthesized from earlier chats.</a></dd></div>
               </dl>
               <p class="time-action"><a href="#globe-summaries-controls">Inspect the published summary</a></p>
             </div>
@@ -4968,7 +4978,7 @@ table.decision-index{
           <a href="#system-era5">Memory maintenance diagram</a>
           <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-controls">Published summary</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
+        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-controls">Published summary</a><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
         <section class="globe-beat" id="globe-summaries-controls" data-globe-focus="Published memory summary">
           <p class="decision-kicker">Product rollout · June 2026</p>
           <h3>How a user can review the summary</h3>
@@ -5009,6 +5019,36 @@ table.decision-index{
             <figcaption>Grayscale crops from <a data-stage-source="OpenAI screenshot" href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">OpenAI’s published screenshot</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Rollout description</a> · <a href="#dreaming-summary-controls">Follow the process that builds the summary</a>.</figcaption>
           </figure>
         </section>
+        <section class="globe-beat" id="globe-summaries-reply" data-globe-focus="What reached a later reply">
+          <p class="decision-kicker">Published illustration · June 2026</p>
+          <h3>What changes in a later camera question?</h3>
+          <p>OpenAI pairs the same question with two illustrative replies. One gives a general equipment checklist. The other uses a camera setup from earlier chats. <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">OpenAI’s published example</a></p>
+          <figure class="globe-proof edition-reader reply-reader" data-edition-reader>
+            <div class="reply-question"><b>Question · paraphrased</b><p>What does the user need for automatic underwater flash exposure?</p></div>
+            <fieldset class="edition-choices" hidden>
+              <legend>Compare the two published replies</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="dreaming-reply" value="general" checked>General checklist</label>
+                <label><input type="radio" name="dreaming-reply" value="setup">Uses earlier setup</label>
+              </div>
+            </fieldset>
+            <section class="edition-reading" data-edition="general">
+              <h4>General equipment checklist</h4>
+              <dl class="globe-literal">
+                <div><dt>Setup in the reply</dt><dd>Camera and housing types in general</dd></div>
+                <div><dt>Advice in the reply</dt><dd>Match the flash equipment to the camera and housing.</dd></div>
+              </dl>
+            </section>
+            <section class="edition-reading" data-edition="setup">
+              <h4>Advice for the earlier setup</h4>
+              <dl class="globe-literal">
+                <div><dt>Camera in the reply</dt><dd><u class="evm">Sony A1 II</u></dd></div>
+                <div><dt>Trigger named in the reply</dt><dd>BS-TR-SN2</dd></div>
+              </dl>
+            </section>
+            <figcaption>The labels and question summarize OpenAI’s illustrative example. The camera model and trigger identifier appear in the reply that uses memory. <a data-stage-source="OpenAI, camera replies" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Read both replies in the June 2026 announcement</a> · <a href="#globe-summaries-dreaming">See the separate recall evaluation</a>.</figcaption>
+          </figure>
+        </section>
         <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?" data-globe-title="LongMemEval">
           <h3>LongMemEval’s two 5K questions</h3>
           <p>These two 2024 LongMemEval items use evidence sessions simulated with language models and screened by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19">Evidence session construction</a></p>
@@ -5042,7 +5082,7 @@ table.decision-index{
           </figure>
           <p>Each selection shows a distinct item. The later time answers the personal-best question. The earlier time answers the previous-best question.</p>
         </section>
-        <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Factual recall">
+        <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Fact recall results">
           <h3>OpenAI’s factual recall test</h3>
           <p>The bars show task success in OpenAI’s evaluation of ChatGPT Plus and Pro memory. OpenAI measures staying current separately.</p>
           <figure class="globe-proof">
@@ -5686,11 +5726,11 @@ table.decision-index{
             <p class="chronology-reading" data-lens="check" hidden>The product exposes a memory summary for review. <a href="#demo">The file-move replay</a> shows a separate check against a repository revision.</p>
             <figure class="chronology-witness" data-witness-lens="record writer">
               <figcaption>2024, 2025 and 2026 test conditions · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory">OpenAI’s comparison</a></figcaption>
-              <p class="witness-note">Saved memories alone, saved memories with an early version of Dreaming, and the June 2026 system.</p>
+              <p class="witness-note">Saved entries alone, saved entries with an early version of Dreaming, and the June 2026 system.</p>
             </figure>
             <figure class="chronology-witness" data-witness-lens="check" hidden>
               <figcaption>Review control · <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Dreaming V3 release</a></figcaption>
-              <blockquote>memory summary page</blockquote>
+              <p class="witness-note">A separate page shows the synthesized summary.</p>
             </figure>
             <a class="timeline-deeper" href="#compare-era-5-title">Compare different checks on stored memory</a>
           </article>
@@ -6863,7 +6903,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   // OpenAI's June 2026 release: the printed Factual recall results.
   function recallPlate() {
-    mark("Factual recall", 14, 31, 42, 367);
+    mark("Recall results", 14, 31, 42, 367);
     for (const [index, value] of [41.5, 67.9, 82.8].entries()) {
       const y = 85 + index * 41;
       const year = String(2024 + index);
@@ -7766,7 +7806,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   function retainedInscription(index) {
     return chosenInscriptions.get(index) ?? readingInscriptions[index];
   }
-  const inspectionAngles = [0, -.16, .14, -.09, .08, -.05];
+  const inspectionAngles = [0, -.16, .14, -.09, .08, -.05, .11];
   const proofRoutes = {
     "globe-rules-trace": [["Record","Initial case conditions"],["Where it sits","Patient Data Table"],["When used","Case reevaluation"]],
     "globe-rules-trace:explain": [["Record","Rules and outcomes"],["Where it sits","HERSTORY List"],["When used","Consultation explanation"]],
@@ -7790,6 +7830,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
     "globe-summaries-controls": [["Record","Synthesized summary"],["What is shown","Relative update time"],["User can","Review the summary"]],
     "globe-summaries-controls:selection": [["Record","Selected detail"],["What is shown","Text and its menu"],["User can","Request a correction"]],
     "globe-summaries-controls:field": [["Record","User information"],["What is shown","The update field"],["User can","Enter a change"]],
+    "globe-summaries-reply:general": [["Question","Automatic underwater flash"],["Camera in reply","General camera types"],["Reply","Equipment checklist"]],
+    "globe-summaries-reply:setup": [["Question","Automatic underwater flash"],["Earlier setup","Specific camera"],["Reply","A named trigger"]],
     "globe-summaries-updated-record": [["Benchmark","LongMemEval"],["Evidence","Two dated values"],["Answers","The selected question"]],
     "globe-summaries-index:startup": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup with auto memory on"]],
     "globe-summaries-index:note": [["Record","A linked topic note"],["Where it sits","Memory folder"],["When used","Read as needed during a session"]],
@@ -8035,6 +8077,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
         };
         return {key, ...readout[choice]};
       }
+      case "globe-summaries-reply":
+        return choice === "setup"
+          ? {key, rows:["Known camera", "Named trigger"], small:["Camera", "Trigger"]}
+          : {key, rows:["Camera types", "Equipment checklist"], small:["Types", "Checklist"]};
       case "globe-summaries-updated-record": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .benchmark-pair u").textContent;
         const minutes = /^(\d+) minutes and (\d+) seconds$/.exec(answer);
@@ -8042,7 +8088,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows:["Reference answer", time], small:[time]};
       }
       case "globe-summaries-dreaming":
-        return {key:"recall-chart", small:["Factual", "recall"]};
+        return {key:"recall-chart", small:["Recall", "results"]};
       case "globe-summaries-index":
         return choice === "note"
           ? {key, form:"index", onDemand:true, rows:["Topic note", "Read when needed"], small:["Topic", "Note"]}
@@ -8577,9 +8623,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
       changed:["Open the 2025 rollout", "update"]
     },
     dreaming: {
-      names:["OpenAI screenshot", "OpenAI, June 2026"],
+      names:["OpenAI screenshot", "OpenAI, June 2026", "OpenAI, replies"],
       proof:["Read the published summary", "summary"],
-      next:["Inspect the correction menu", "selection"]
+      next:["Compare the replies", "setup"],
+      reply:"#globe-summaries-reply"
     }
   };
 
@@ -8607,9 +8654,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
     if (id === "dreaming") {
       const screenshot = links.find(link => new URL(link.href).pathname.endsWith("/Memory_summary.png"));
       const announcement = links.find(link => link.hash === "#how-memory-has-evolved");
-      ordered = [screenshot, announcement];
+      const example = links.find(link => link.hash === "#carrying-forward-context");
+      ordered = [screenshot, announcement, example];
     }
-    const index = id === "chatgpt" ? Number(axis !== "carry") : id === "dreaming" ? Number(axis !== "read") : 0;
+    const index = id === "chatgpt" ? Number(axis !== "carry") : id === "dreaming" ? (axis === "read" ? 2 : 1) : 0;
     if (id === "chatgpt") {
       const later = Boolean(index);
       for (const row of panel.querySelectorAll(".opening-delta > div")) {
@@ -8624,16 +8672,18 @@ function createMemoryGlobe(canvas, onUnavailable) {
       source.href = chosen.href;
       source.textContent = labels.names[index];
     }
-    const alternate = ordered[Number(!index)];
+    const alternateIndex = index === 0 ? 1 : 0;
+    const alternate = ordered[alternateIndex];
     if (alternate) {
       extra.href = alternate.href;
-      extra.textContent = labels.names[Number(!index)];
+      extra.textContent = labels.names[alternateIndex];
     }
 
     const [label, view] = id === "chatgpt" && axis !== "carry" ? labels.changed
       : axis === "read" && labels.next ? labels.next
       : labels.proof;
     const target = new URL(address);
+    if (axis === "read" && labels.reply) target.hash = labels.reply;
     if (view) target.searchParams.set("view", view);
     action.href = target.href;
     action.textContent = label;
