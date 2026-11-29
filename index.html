@@ -3312,7 +3312,7 @@ table.decision-index{
   }
   .time-axis label{min-height:61px}
 }
-@media(max-width:371px){
+@media(max-width:400px){
   .time-axis label:last-child{padding-inline-end:0}
 }
 
@@ -3917,11 +3917,12 @@ table.decision-index{
 .opening-globe-toggle{display:none}
 @media(max-width:599px){
   #memory-globe[data-globe-ready] .opening-globe-toggle{
-    display:inline-flex;align-items:center;justify-content:center;
+    display:inline-grid;place-content:center;justify-items:center;gap:1px;
     min-height:44px;min-width:44px;padding:0 3px;border:0;background:none;
-    color:var(--ink);font:inherit;font-size:13px;line-height:17px;text-align:center;
-    text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+    color:var(--ink);font:inherit;font-size:13px;line-height:17px;text-align:center;cursor:pointer;
   }
+  .opening-globe-action{text-decoration:underline;text-underline-offset:4px}
+  .opening-globe-pieces{font-size:11px;line-height:14px;color:var(--secondary)}
   .opening-globe-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   #memory-globe[data-globe-ready] [data-opening-globe-expanded] .time-panel{
     grid-template-areas:"head head" "probe probe" "pin pin" "art art" "specimen specimen" "reading reading";
@@ -7910,12 +7911,15 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const focusLink = stage.querySelector(".globe-focus a");
   const stageRoute = stage.querySelector(".globe-scope");
   const pieceCount = stage.querySelector(".globe-piece-count");
+  const openingCount = document.createElement("small");
   let shownPieces = 0;
 
   function showPieces(index) {
     if (shownPieces === index + 1) return;
     shownPieces = index + 1;
-    pieceCount.textContent = shownPieces + " of " + steps.length + " pieces assembled";
+    const count = shownPieces + " of " + steps.length + " pieces";
+    pieceCount.textContent = count + " assembled";
+    openingCount.textContent = count;
     for (const [piece, link] of links.entries()) {
       link.toggleAttribute("data-piece-assembled", piece <= index);
     }
@@ -8045,6 +8049,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
   openingToggle.type = "button";
   openingToggle.className = "opening-globe-toggle";
   openingToggle.setAttribute("aria-controls", "opening-globe-preview");
+  const openingAction = document.createElement("span");
+  openingAction.className = "opening-globe-action";
+  openingAction.id = "opening-globe-action";
+  openingCount.className = "opening-globe-pieces";
+  openingCount.id = "opening-globe-pieces";
+  openingToggle.setAttribute("aria-labelledby", openingAction.id);
+  openingToggle.setAttribute("aria-describedby", openingCount.id);
+  openingToggle.append(openingAction, openingCount);
   let openingScroll = null;
 
   function setOpeningGlobe(open, keepSight = false) {
@@ -8053,7 +8065,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const before = scrollY;
     bench.toggleAttribute("data-opening-globe-expanded", open);
     openingToggle.setAttribute("aria-expanded", String(open));
-    openingToggle.textContent = open ? "Shrink globe" : "Enlarge globe";
+    openingAction.textContent = open ? "Shrink globe" : "Enlarge globe";
     schedule();
     if (!keepSight || !host) return;
     history.replaceState({ ...history.state, openingGlobeExpanded: open }, "");
