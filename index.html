@@ -2164,10 +2164,10 @@ table.decision-index{
 }
 .time-axis label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:-2px;border-radius:5px}
 .time-axis input{position:absolute;width:1px;height:1px;opacity:0}
-.time-axis time{font-size:14px;line-height:18px;color:var(--secondary);font-variant-numeric:tabular-nums}
+.time-axis :is(time,.time-axis-date){font-size:14px;line-height:18px;color:var(--secondary);font-variant-numeric:tabular-nums}
 .time-axis label > b{font-size:clamp(17px,1.7vw,25px);line-height:1.15;font-weight:400;letter-spacing:-.04em}
 .time-axis label:has(:checked) > b{font-weight:700}
-.time-axis label > span{font-size:13px;line-height:18px;color:var(--secondary)}
+.time-axis label > .time-axis-context{font-size:13px;line-height:18px;color:var(--secondary)}
 
 .time-panel{
   display:grid;
@@ -2281,8 +2281,8 @@ table.decision-index{
   .time-axis label{padding:5px 3px 15px}
   .time-axis label::after{inset-inline-start:3px}
   .time-axis label > b{font-size:clamp(12px,3.75vw,17px);letter-spacing:-.035em}
-  .time-axis time{font-size:12px;line-height:16px}
-  .time-axis label > span{display:none}
+  .time-axis :is(time,.time-axis-date){font-size:12px;line-height:16px}
+  .time-axis label > .time-axis-context{display:none}
   .time-panel{
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"head" "specimen" "reading";
@@ -2640,7 +2640,7 @@ table.decision-index{
   .globe-story[data-globe-ready] .time-axis label{padding-inline:5px}
   .globe-story[data-globe-ready] .time-axis label::after{inset-inline-start:5px}
   .globe-story[data-globe-ready] .time-axis label > b{font-size:clamp(15px,1.55vw,21px)}
-  .globe-story[data-globe-ready] .time-axis label > span{font-size:12px}
+  .globe-story[data-globe-ready] .time-axis label > .time-axis-context{font-size:12px}
   .globe-stage{margin-block-start:25px}
   .globe-stage[data-top-record] canvas{
     width:min(100%,51svh,500px)
@@ -3300,8 +3300,7 @@ table.decision-index{
   .room-nav .room-nav-extra{display:none}
 }
 @media (width < 900px){
-  .time-axis label:has([value=voyager]) > span,
-  .time-axis label:has([value=dreaming]) > span{
+  .time-axis label:has(:is([value=voyager],[value=chatgpt],[value=dreaming])) > .time-axis-context{
     display:block;
     font-size:11px;
     line-height:13px;
@@ -3654,7 +3653,7 @@ table.decision-index{
   .opening:has(#memory-globe[data-globe-ready]) .time-panel{padding-block-start:7px}
 }
 @media (min-width:372px) and (width < 900px){
-  .time-axis label > span{display:block;font-size:11px;line-height:13px}
+  .time-axis label > .time-axis-context{display:block;font-size:11px;line-height:13px}
   .time-axis label{min-height:58px;padding-block-start:4px;padding-block-end:7px}
 }
 @media(max-width:599px){
@@ -4169,11 +4168,11 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
           <div class="time-axis">
-            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN" checked><time datetime="1984">1984</time><b>MYCIN</b><span>Cases</span></label>
-            <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span>Examples</span></label>
-            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager"><time datetime="2023">2023</time><b>GPT-4</b><span>Voyager</span></label>
-            <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><time datetime="2024">2024</time><b>ChatGPT</b><span>Saved</span></label>
-            <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span>Summary</span></label>
+            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN" checked><time datetime="1984">1984</time><b>MYCIN</b><span class="time-axis-context">Cases</span></label>
+            <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span class="time-axis-context">Examples</span></label>
+            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager"><time datetime="2023">2023</time><b>GPT-4</b><span class="time-axis-context">Voyager</span></label>
+            <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><span class="time-axis-date"><time datetime="2024">2024</time>/<time datetime="2025">25</time></span><b>ChatGPT</b><span class="time-axis-context">Memory</span></label>
+            <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span class="time-axis-context">Summary</span></label>
           </div>
         </fieldset>
         <div class="time-panels">
@@ -4258,7 +4257,7 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
             <details class="time-reading opening-explanation">
-              <summary>Compare the dated memory releases</summary>
+              <summary>Compare programs and saved chat details</summary>
               <dl class="time-route">
                 <div><dt>Record</dt><dd>A detail from a conversation.</dd></div>
                 <div><dt>Where it sits</dt><dd>In saved memories, or in past chats from April 2025.</dd></div>
@@ -8837,11 +8836,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       panel.querySelector("header p").textContent = index
         ? "Product rollout · 10 April 2025"
         : "Product test · 13 February 2024";
-      const dateLabel = bench.querySelector('.time-axis input[value="chatgpt"]').labels[0];
-      const year = dateLabel.querySelector("time");
-      year.dateTime = later ? "2025" : "2024";
-      year.textContent = year.dateTime;
-      dateLabel.querySelector("span").textContent = later ? "History" : "Saved";
+      panel.querySelector(".opening-explanation > summary").textContent = later
+        ? "Compare the dated memory releases"
+        : "Compare programs and saved chat details";
     }
     const chosen = ordered[index];
     if (chosen) {
