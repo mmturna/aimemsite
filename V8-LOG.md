@@ -398,3 +398,52 @@ The final full pages are 1440 × 34653 and 390 × 49962 in both replay states. T
 | 20. Fit | Pass | Commands, captions, stages and tables fit at both capture widths. The reflow sweep found no horizontal overflow. |
 
 **18/20 against the original brief.** Both exceptions follow the approved proof-first opening.
+
+## Rebuild after the second design review
+
+The first pass checked where a reader could identify two systems and say what each carried into a later decision. Five faults stood out.
+
+1. The first phone screen ended before it named a historical example. The file-path angle control rotated the same evidence without changing what a reader could inspect.
+2. Related tasks used different controls and different terms for storage, inputs and later use. In the 390 px baseline capture, GPT-3 began at y=3784 and the cross-chat example began at y=9127.
+3. The era rail grouped overlapping periods, while the tab labels risked making their ranges read as dates for individual products.
+4. The opening, globe, era comparator and detailed chronology each tried to be the default route into the same history.
+5. Browser Back from the April 2025 primary source could restore the February 2024 test. A valid source visit could remove the comparison the reader had just made.
+
+[Baseline reading audit](/workspace/scratch/rebuild-v8/audit/STRUCTURAL-AUDIT.md) · [Scripted reader routes](/workspace/scratch/rebuild-v8/comparison/routes.md)
+
+### Pass 1. Dated records and actions inside the eras
+
+I compared the Workbench, Record Atlas and Artifact Cabinet at the same viewport sizes. In the scripted first-fold route, the Workbench was the only draft that named all five systems and opened Voyager in one desktop click or phone tap. The Atlas put both ChatGPT release records side by side in its preview. The Cabinet had a physical form, but led the phone reader through another illustration of the file move. I used the Workbench reading order and kept the physical designs for the next pass. [First-fold comparisons](/workspace/scratch/rebuild-v8/opening-comparison-phone.jpg) · [Prototype interaction captures](/workspace/scratch/rebuild-v8/comparison/outcome.jpg)
+
+The revised opening shows dates of individual records. The era bands remain open below the selected record, with their overlaps intact. The 390 px first frame places the first era control at y=561. It shows the title, definition, both commands and a selected Voyager record with its source.
+
+Within the eras, the reader can choose a documented MYCIN action and inspect what it keeps for explanation or reevaluation. The GPT-3 proof moves between zero, one and three published examples while the request and unfinished line stay fixed. Voyager separates the program written to the skill library from a different retrieval example. The two dated ChatGPT releases each expose what Temporary Chat changes. The Managed Agents proof lets the reader select either reported note condition and follow its route. All five mechanisms keep direct primary links. [GPT-3, Figure 2.1](/workspace/scratch/rebuild-v8/gpt3-operation/captures/mobile-few-proof.png) · [Voyager retrieval](/workspace/scratch/rebuild-v8/operations/390-retrieve.png) · [April 2025 Temporary Chat](/workspace/scratch/rebuild-v8/chat-operation/390-update-temporary.png)
+
+The first browser pass exposed two additional return paths. Visiting a dated source from a direct opening-panel link could reset the scroll. Using that same link, then choosing a different system before visiting its source, could reset the panel. Both now preserve the selected evidence and the reading position. The controls also preserve their dates when reader views are linked directly. [Exact route and focus checks](/workspace/scratch/rebuild-v8/audit/a11y-pass1/rail-history.json)
+
+The source review distinguishes Voyager's displayed library entry from the description that produces its search key. It also keeps GPT-3's general sampling procedure separate from the two tasks that reused the same example sample. The Claude Code startup description specifies that auto memory is on. [Claim review](/workspace/scratch/rebuild-v8/audit/claim-pins/CLAIM-PIN-AUDIT.md)
+
+| Test | Pass 1 result | What is visible at both widths |
+| --- | --- | --- |
+| 1 | Approved exception | Title, definition and cutoff lead into both pinned instruction states. The abstract follows the opening. |
+| 2 | Approved exception | The phone uses one left edge. The desktop cover title uses the wider opening grid. |
+| 3 | Pass | The abstract and ordinary text retain separate desktop and phone prose measures. |
+| 4 | Pass | Headings, controls, commands and source numbers use Arial. |
+| 5 | Pass | The opening uses the repository instructions, findings and actual dated evidence. |
+| 6 | Pass | Both stills show the five system names, open era bands and named record links. |
+| 7 | Pass | The bands show the 2023 and 2025 overlaps, and era leads identify their first mechanism. |
+| 8 | Pass | Voyager and the ChatGPT test retain separate event labels and exact primary sources. |
+| 9 | Pass | Era breaks exceed the smaller proof and entry breaks. The replay caption remains 8 px below its table. |
+| 10 | Pass | The fixed replay question, selected revision and three strategy rows remain in both stills. |
+| 11 | Pass | The saved command stays identical. The revised path adds `scripts/`. |
+| 12 | Pass | All replay results fit in the corresponding frame with their editorial label. |
+| 13 | Pass | Taxonomy claims retain their exhibit locators and empty-cell text. |
+| 14 | Pass | All four layers retain literal content and separate stored and current locators. |
+| 15 | Pass | The exhibits retain distinct witnesses, real locators and dates or revisions. |
+| 16 | Pass | Evidence marks cover just the compared terms. Notes identify both locators. |
+| 17 | Pass | The complete grayscale renders retain all verdict words and symbols and the saved clock. |
+| 18 | Pass | The three open questions name the evidence that exists and the observation they lack. |
+| 19 | Pass | The document audit counts 38 numbered sources and 91 matching citation returns. |
+| 20 | Pass | Commands, proof captions, the matrix and notes fit. The document audit covered ten widths. |
+
+The local draft at `776af2a` scored **18/20** against the brief with the two previously approved cover exceptions. The exact full captures are 1440 × 35010 and 390 × 50070 in both revision states. A legacy prompt test had assumed the task label was part of the quoted input. Its replacement checks the quoted input and the worked lines outside it separately. [Desktop opening](/workspace/scratch/rebuild-v8/pass-1-verified/replay/desktop-opening.png) · [Phone opening](/workspace/scratch/rebuild-v8/pass-1-verified/replay/mobile-opening.png) · [Grayscale coverage report](/workspace/scratch/rebuild-v8/pass-1-verified/verified-lower-render/capture-verification.json)
