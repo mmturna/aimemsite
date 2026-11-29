@@ -3067,6 +3067,222 @@ table.decision-index{
   .cover-spread .cover-conclusion nav a{font-size:12px;line-height:17px;min-height:24px}
   .time-workbench{margin-block-start:16px}
 }
+[data-boundary-workbench] .boundary-picks{
+  grid-area:probe;min-width:0;margin:0;padding:0;
+  border:0;border-block-end:1px solid var(--rule);
+}
+.boundary-picks legend{
+  position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);
+}
+.boundary-options{display:flex;gap:0 clamp(8px,2vw,25px)}
+.boundary-options label{
+  position:relative;display:flex;align-items:center;min-height:44px;
+  font-size:14px;line-height:18px;color:var(--secondary);cursor:pointer;
+}
+.boundary-options label:has(:checked){
+  color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;
+}
+.boundary-options label:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.boundary-options input{position:absolute;width:1px;height:1px;opacity:0}
+.boundary-pins{
+  grid-area:pin;display:flex;justify-content:space-between;align-items:center;
+  gap:2px 12px;min-width:0;margin:-3px 0 -4px;
+}
+.boundary-pins .time-action{margin:0}
+.boundary-pins a{
+  display:inline-flex;align-items:center;min-height:44px;color:var(--ink);
+  font-size:13px;line-height:17px;text-underline-offset:4px;
+}
+
+[data-boundary-workbench] .time-panel{
+  grid-template-areas:"head probe" "reading pin" "reading specimen";
+}
+#memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
+  grid-template-areas:"head" "probe" "pin" "specimen" "reading";
+  gap:8px;
+}
+#memory-globe [data-boundary-workbench] .time-specimen[data-boundary-mounted]{
+  border:0;padding:0;margin:0;background:none;min-width:0;
+}
+[data-boundary-workbench] .time-reading .time-route{display:none}
+[data-boundary-workbench] .time-shift{margin-top:2px}
+#memory-globe:has([data-boundary-workbench]) .globe-stage[data-top-record] .globe-scope{display:none}
+.boundary-diagram{
+  color:var(--ink);min-width:0;display:grid;gap:8px;
+  font-family:Arial,sans-serif;isolation:isolate;
+}
+.boundary-diagram b,.boundary-diagram span,.boundary-diagram small{display:block}
+.boundary-diagram b{
+  font-size:clamp(15px,1.5vw,21px);line-height:1.14;letter-spacing:-.028em;
+  overflow-wrap:anywhere;
+}
+.boundary-diagram small{font-size:12px;line-height:16px;color:var(--secondary)}
+.boundary-where,
+.boundary-detail{
+  color:var(--ink);font-size:14px;line-height:19px;
+}
+.boundary-diagram [hidden]{display:none}
+.boundary-readout{
+  margin:10px 0 0;padding:6px 0 0;
+  border-block-start:1px solid var(--rule);
+  font-size:14px;line-height:20px;color:var(--ink);max-width:52ch;
+}
+#memory-globe [data-boundary-mounted] figcaption{margin-top:4px}
+.boundary-diagram [data-cue]{
+  position:relative;
+}
+.boundary-diagram .boundary-current{
+  box-shadow:0 0 0 1px #4c4c4 inset,0 7px 10px -10px #000a;
+}
+.boundary-case{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:6px 13px;
+  align-items:center;padding:2px 0;
+}
+.boundary-case-record{
+  min-width:0;padding:7px 9px 7px;
+  border-block-start:1px solid #bebebe;
+  border-inline-start:1px solid #c1c1c1;
+  background:linear-gradient(162deg,#fff,#efefef);
+  border-radius:0 16px 31% 5px / 0 11px 16% 5px;
+}
+.boundary-case-record b{margin:2px 0 0}
+.boundary-case-record small{margin-top:2px}
+.boundary-case-path{
+  min-width:0;display:flex;align-items:center;gap:4px;line-height:1.14;
+}
+.boundary-case-path::before{
+  content:"";flex:none;width:16px;height:7px;
+  background:linear-gradient(var(--ink),var(--ink)) left center / 14px 1px no-repeat;
+}
+.boundary-case-path::after{
+  content:"";position:absolute;width:4px;height:4px;
+  transform:rotate(45deg);left:10px;border-top:1px solid;border-right:1px solid;
+}
+.boundary-case-path span{font-size:13px;line-height:16px}
+.boundary-prompt{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.61fr);
+  align-items:center;gap:8px 13px;padding:3px 0;
+}
+.boundary-window{
+  min-width:0;border-inline-start:2px solid #7c7c7c;
+  padding:7px 0 4px 10px;
+  border-start-start-radius:12px;border-end-start-radius:12px;
+  background:linear-gradient(90deg,#f4f4f4,#fff 78%);
+}
+.boundary-window>small{margin-bottom:5px}
+.boundary-prompt-line{
+  padding:5px 5px 5px 2px;border-block-end:1px solid #c3c3c3;
+}
+.boundary-prompt-line span{font-size:14px;line-height:18px}
+.boundary-prompt-line:last-child{margin-inline-end:5px}
+.boundary-prompt-call{
+  margin:0;padding:5px;
+  font-size:13px;line-height:18px;
+  border-block-start:1px solid #999;
+}
+.boundary-library{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 17px;
+  align-items:start;
+}
+.boundary-operation{min-width:0;margin:0}
+.boundary-operation h4{
+  margin:0 0 7px;font-size:13px;line-height:17px;font-weight:700;
+}
+.boundary-operation h4 span{font-weight:400;color:var(--secondary)}
+.boundary-operation .boundary-sample{
+  padding:7px 9px 9px;background:linear-gradient(154deg,#fff,#f1f1f1);
+  border-block-start:1px solid #999;border-radius:0 14px 20% 3px / 0 10px 11% 3px;
+}
+.boundary-operation .boundary-sample b{margin:2px 0 4px}
+.boundary-operation .boundary-sample small{margin-top:3px}
+.boundary-search{
+  border-inline-start:1px dashed #a0a0a0;padding-inline-start:15px;
+}
+.boundary-search-kernel{padding:2px 0 4px;border-block-end:1px solid var(--rule)}
+.boundary-search-output{margin-top:6px;padding:3px 2px;font-size:14px;line-height:19px}
+.boundary-chat{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.75fr);gap:8px 23px;
+  align-items:center;
+}
+.boundary-chat-paths{position:relative;display:grid;gap:8px;align-self:stretch}
+.boundary-chat-record{padding:6px 4px 7px;border-block-start:1px solid #a3a3a3;}
+.boundary-chat-record b{margin:2px 0}
+.boundary-chat-read{position:relative;padding:4px 6px;}
+.boundary-chat-read::before{
+  content:"";position:absolute;top:50%;right:100%;width:17px;
+  border-block-start:1px solid #888;
+}
+.boundary-chat[data-boundary-axis="read"] .boundary-chat-read{
+  border-inline-start:1px solid #787878;
+}
+.boundary-chat-read b{font-size:16px}
+.boundary-chat-read span{font-size:13px;line-height:17px}
+.boundary-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:4px 12px;align-items:center;}
+.boundary-summary-stack{
+  position:relative;min-width:0;display:grid;gap:5px;padding:0 4px 8px 0;
+}
+.boundary-summary-in{
+  width:90%;margin-inline-end:9%;padding:5px 8px 11px;
+  background:linear-gradient(160deg,#fff,#eaeaea);
+  border-block-start:1px solid #a0a0a0;border-start-end-radius:15px;
+}
+.boundary-summary-face{
+  margin:-10px 2px 0 13px;padding:9px 7px 10px 10px;
+  background:#fff;
+  border:1px solid #aaa;border-radius:3px 9px 14px 3px;
+  box-shadow:0 8px 11px -10px #21212195;
+}
+.boundary-summary-face b{font-size:clamp(16px,1.9vw,25px)}
+.boundary-correct-mark{
+  width:fit-content;margin:5px 0 0 auto;padding:4px 6px;border:1px solid #9b9b9b;
+  border-radius:2px 4px 8px 2px;font-size:13px;line-height:16px;background:#f0f0f0;
+}
+.boundary-summary-read{font-size:14px;line-height:18px}
+.boundary-summary-read span{margin-bottom:4px}
+@media(prefers-reduced-motion:no-preference){
+  .boundary-diagram [data-cue]{transition:box-shadow 120ms ease-out}
+}
+@media(max-width:899px){
+  #memory-globe [data-boundary-workbench] .time-panel{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "probe" "pin" "specimen" "reading";
+  }
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
+    grid-template-columns:minmax(0,.71fr) minmax(0,1.29fr);
+    grid-template-areas:"head head" "probe probe" "pin pin" "art specimen" "reading reading";
+    gap:7px 9px;
+  }
+  .boundary-options{justify-content:space-between;gap:0 5px}
+  .boundary-options label{font-size:13px;min-height:44px}
+  .boundary-library,.boundary-case,.boundary-chat,.boundary-prompt,.boundary-summary{gap:6px 8px}
+  .boundary-diagram b{font-size:16px}
+  .boundary-diagram small{font-size:11px;line-height:14px}
+  .boundary-library{grid-template-columns:minmax(0,1fr)}
+  .boundary-search{border:0;border-block-start:1px dashed #a0a0a0;padding:6px 0 0}
+  .boundary-operation h4{font-size:12px;line-height:16px;margin-bottom:3px}
+  .boundary-operation h4 span{display:inline;margin-left:5px}
+  .boundary-operation .boundary-sample{padding:4px 4px 5px}
+  .boundary-operation .boundary-sample b{margin:2px 0}
+  .boundary-search-output,.boundary-prompt-line span,.boundary-where{font-size:12px;line-height:16px}
+  .boundary-case{grid-template-columns:minmax(0,1fr) minmax(0,.72fr)}
+  .boundary-case-record{padding:4px 5px}
+  .boundary-case-path span,.boundary-prompt-call,.boundary-chat-read span,.boundary-summary-read{
+    font-size:12px;line-height:16px;
+  }
+  .boundary-chat-read::before{width:7px}
+  .boundary-summary-in{padding:4px 5px 12px}
+  .boundary-summary-face{margin-inline-start:5px;padding:7px 4px 6px}
+  .boundary-correct-mark{font-size:11px;line-height:14px;padding:3px 4px}
+  .boundary-readout{font-size:13px;line-height:17px}
+}
+@media(max-width:350px){
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
+    grid-template-columns:minmax(0,.56fr) minmax(0,1.44fr);
+  }
+  .boundary-options label{font-size:12px}
+  .boundary-diagram b{font-size:15px}
+}
+
 @media (max-width:899px){
   .globe-stage:not([data-mobile-open]):not([hidden]){
     grid-template-columns:42px minmax(0,1fr);
@@ -3117,6 +3333,28 @@ table.decision-index{
   }
 }
 
+
+@media (max-width:599px){
+  .room-nav{font-size:13px}
+  .room-nav ul{gap:0 clamp(11px,4.6vw,19px)}
+  .room-nav .room-nav-extra{display:none}
+}
+@media (max-width:899px){
+  .time-axis label:has([value=voyager]) > span,
+  .time-axis label:has([value=dreaming]) > span{
+    display:block;
+    font-size:11px;
+    line-height:13px;
+  }
+  .time-axis label{min-height:61px}
+}
+
+@media(max-width:599px){
+  [data-boundary-workbench] .records-lead p{display:none}
+  [data-boundary-workbench] .time-panel{row-gap:6px}
+  [data-boundary-workbench] .boundary-pins a{min-height:36px}
+}
+
 </style>
 </head>
 <body>
@@ -3126,7 +3364,7 @@ table.decision-index{
   <a class="skip-link" href="#main-content">Skip to the history</a>
   <nav class="room-nav" aria-label="Quick links">
     <a href="#memory-globe">Eras</a>
-    <ul><li><a href="#evidence-room" aria-label="Evidence Room"><span class="room-nav-room-long">Evidence Room</span><span class="room-nav-room-short">Evidence</span></a></li><li><a href="#history">Chronology</a></li><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
+    <ul><li><a href="#evidence-room" aria-label="Evidence Room"><span class="room-nav-room-long">Evidence Room</span><span class="room-nav-room-short">Evidence</span></a></li><li class="room-nav-extra"><a href="#history">Chronology</a></li><li><a href="#demo">Replay</a></li><li class="room-nav-extra"><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
   </nav>
 </header>
 
@@ -3180,7 +3418,7 @@ table.decision-index{
           <div class="time-axis">
             <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN"><time datetime="1984">1984</time><b>MYCIN</b><span>Consultation</span></label>
             <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span>Prompt</span></label>
-            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager" checked><time datetime="2023">2023</time><b>Voyager</b><span>GPT-4 agent</span></label>
+            <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager" checked><time datetime="2023">2023</time><b>GPT-4</b><span>Voyager</span></label>
             <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><time datetime="2024">2024</time><b>ChatGPT</b><span>Cross-chat</span></label>
             <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span>ChatGPT</span></label>
           </div>
@@ -6675,9 +6913,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows:["Expected answer", answer], small:[answer]};
       }
       case "globe-prompts-pattern": {
-        const lines = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden]), .prompt-manuscript > :last-child");
-        const rows = Array.from(lines, node => node.querySelector("[data-prompt-literal]").textContent.trim());
-        return {key, rows, small:[String(rows.length - 1), rows.length === 2 ? "example" : "examples"]};
+        const count = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden])").length;
+        const noun = count === 1 ? "example" : "examples";
+        return {key, rows:[count + " " + noun, "Unfinished translation"], small:[String(count), noun]};
       }
       case "globe-prompts-budget":
         return {key, rows:["Training examples", "Current input"], small:["Draw", "Prompt"]};
@@ -6737,6 +6975,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
     if (narrative.getBoundingClientRect().top <= line + anchorTolerance || stage.hasAttribute("data-mobile-open")) {
       if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       if (stage.hasAttribute("data-top-record")) {
+        const top = [...bench.querySelectorAll(".time-choices input")].findIndex(input => input.value === stage.dataset.topRecord);
+        if (top >= 0) inscribe(top);
         stage.removeAttribute("data-top-record");
         inscriptionKey = "";
         inspected = null;
@@ -6756,8 +6996,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const source = panel.querySelector("[data-record-source]") ?? panel.querySelector(".time-specimen a");
     const target = panel.querySelector(".time-action a");
 
-    if (stage.dataset.topRecord !== inputs[index].value) {
+    const topAxis = bench.dataset.boundaryAxis || "carry";
+    if (stage.dataset.topRecord !== inputs[index].value || stage.dataset.topAxis !== topAxis) {
+      const previous = inputs.findIndex(input => input.value === stage.dataset.topRecord);
+      if (previous >= 0 && previous !== index) inscribe(previous);
       stage.dataset.topRecord = inputs[index].value;
+      stage.dataset.topAxis = topAxis;
       label.textContent = title;
       stageSource.hidden = false;
       stageSource.href = source.href;
@@ -6766,7 +7010,21 @@ function createMemoryGlobe(canvas, onUnavailable) {
       stageRoute.replaceChildren(...Array.from(panel.querySelector(".time-route").children, part => part.cloneNode(true)));
       focusLink.href = target.href;
       focusLink.textContent = target.textContent;
-      inscribe(index);
+      const faces = {
+        "mycin:where": [["Patient Data Table", "HERSTORY List"], ["Table", "History"]],
+        "mycin:read": [["Case reevaluation", "Consultation explanation"], ["Rerun", "Explain"]],
+        "gpt3:where": [["Current prompt", "Worked example"], ["Prompt", "Example"]],
+        "gpt3:read": [["GPT-3", "One completion"], ["GPT-3", "This call"]],
+        "voyager:where": [["Skill library", "Description key"], ["Library", "Index"]],
+        "voyager:read": [["Library search", "Relevant programs"], ["Search", "Programs"]],
+        "chatgpt:where": [["Saved memories", "Chat history"], ["Saved", "History"]],
+        "chatgpt:read": [["Two sources", "A later reply"], ["Later", "Reply"]],
+        "dreaming:where": [["Background synthesis", "Memory summary"], ["Synthesize", "Summary"]],
+        "dreaming:read": [["Memory summary", "Make a correction"], ["Summary", "Correct"]]
+      };
+      const faceKey = inputs[index].value + ":" + topAxis;
+      const face = faces[faceKey];
+      inscribe(index, face ? {key:"opening:" + faceKey, rows:face[0], small:face[1]} : null);
     }
 
     if (stacked.matches) {
@@ -6774,7 +7032,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (bounds.bottom < 0 || bounds.top > innerHeight) return true;
     }
     const progress = Math.min(1, Math.max(0, (line - bench.getBoundingClientRect().top) / 480));
-    draw(index, reducedMotion.matches ? 0 : -.26 + progress * .41);
+    const focusYaw = {carry:-.25, where:-.08, read:.14}[topAxis];
+    draw(index, reducedMotion.matches ? 0 : focusYaw + progress * .16);
     return true;
   }
 
@@ -6997,6 +7256,289 @@ function createMemoryGlobe(canvas, onUnavailable) {
   window.addEventListener("pageshow", revealAddressedTarget);
   revealAddressedTarget();
   register.dataset.supportReady = "";
+})();
+</script>
+<script>
+(() => {
+  const bench = document.querySelector("[data-time-workbench]");
+  if (!bench) return;
+
+  const axes = [
+    ["carry", "Record"],
+    ["where", "Storage"],
+    ["read", "Next use"]
+  ];
+  const mounted = [];
+  let active = axes.some(([key]) => key === history.state?.workbenchAxis) ? history.state.workbenchAxis : "carry";
+
+  function make(tag, className = "", text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function group(tag, className, elements) {
+    const element = make(tag, className);
+    element.append(...elements);
+    return element;
+  }
+
+  function cue(element, axis) {
+    element.dataset.cue = axis;
+    return element;
+  }
+
+  function openAt(element, axis) {
+    element.dataset.openAt = axis;
+    return element;
+  }
+
+  function caseBook() {
+    const records = [
+      ["Patient Data Table", "Starting conditions", "Reevaluate the case"],
+      ["HERSTORY List", "Rules tried, outcomes and reasons", "Explain the consultation"]
+    ];
+    const cells = [];
+    for (const [book, entry, reader] of records) {
+      cells.push(group("div", "boundary-case-record", [
+        cue(make("b", "", book), "where"),
+        cue(make("small", "", entry), "carry")
+      ]));
+      cells.push(openAt(cue(group("div", "boundary-case-path", [make("span", "", reader)]), "read"), "read"));
+    }
+    return group("div", "boundary-diagram boundary-case", cells);
+  }
+
+  function promptWindow() {
+    const window = cue(group("div", "boundary-window", [
+      make("small", "", "Text in the current input"),
+      cue(group("div", "boundary-prompt-line", [make("b", "", "Worked example")]), "carry"),
+      cue(group("div", "boundary-prompt-line", [make("span", "", "Unfinished translation")]), "carry")
+    ]), "where");
+    const reader = openAt(cue(make("p", "boundary-prompt-call", "GPT-3 reads both in one call."), "read"), "read");
+    return group("div", "boundary-diagram boundary-prompt", [window, reader]);
+  }
+
+  function voyagerLibrary() {
+    const stored = cue(group("div", "boundary-sample", [
+      openAt(make("small", "", "Library entry"), "where"),
+      make("b", "", "Combat Zombie"),
+      cue(make("span", "boundary-where", "combatZombie(bot)"), "carry"),
+      openAt(cue(make("small", "", "Search key: embedding of the description"), "where"), "where")
+    ]), "where");
+    const write = group("section", "boundary-operation boundary-save", [
+      make("h4", "", "Save a program"),
+      stored
+    ]);
+
+    const head = group("h4", "", [document.createTextNode("Search the library"), make("span", "", "Separate example")]);
+    const request = group("div", "boundary-search-kernel", [
+      openAt(make("small", "", "New task"), "where"),
+      make("b", "", "Craft Iron Pickaxe")
+    ]);
+    const readout = openAt(cue(group("div", "boundary-search-output", [
+      make("small", "", "Programs returned in the figure"),
+      make("span", "", "Five programs can enter GPT-4’s next prompt.")
+    ]), "read"), "read");
+    const search = group("section", "boundary-operation boundary-search", [
+      head,
+      request,
+      openAt(cue(make("small", "", "Query: suggestion and environment feedback"), "where"), "where"),
+      readout
+    ]);
+    return group("div", "boundary-diagram boundary-library", [write, search]);
+  }
+
+  function crossChat() {
+    const saved = group("div", "boundary-chat-record", [
+      make("small", "", "February 2024 test"),
+      cue(make("b", "", "Saved memories"), "where"),
+      openAt(cue(make("small", "", "Saved detail"), "carry"), "carry")
+    ]);
+    const added = group("div", "boundary-chat-record", [
+      make("small", "", "Added in April 2025"),
+      cue(group("b", "", [make("u", "evm", "chat history")]), "where"),
+      openAt(cue(make("small", "", "Past conversation"), "carry"), "carry")
+    ]);
+    const routes = group("div", "boundary-chat-paths", [saved, added]);
+    const later = openAt(cue(group("div", "boundary-chat-read", [
+      make("b", "", "A later reply"),
+      make("span", "", "Either source can inform it.")
+    ]), "read"), "read");
+    return group("div", "boundary-diagram boundary-chat", [routes, later]);
+  }
+
+  function summarySheet() {
+    const history = cue(group("div", "boundary-summary-in", [
+      make("b", "", "Earlier chats"),
+      make("small", "", "Information gathered across conversations")
+    ]), "carry");
+    const face = group("div", "boundary-summary-face", [
+      cue(make("small", "", "Background synthesis"), "where"),
+      make("b", "", "Memory summary"),
+      openAt(cue(make("span", "boundary-correct-mark", "Make a correction"), "read"), "read")
+    ]);
+    const stack = group("div", "boundary-summary-stack", [history, face]);
+    const outcome = openAt(cue(group("div", "boundary-summary-read", [
+      make("span", "", "A later conversation"),
+      make("span", "", "User review")
+    ]), "read"), "read");
+    return group("div", "boundary-diagram boundary-summary", [stack, outcome]);
+  }
+
+  const painters = {
+    mycin:caseBook, gpt3:promptWindow, voyager:voyagerLibrary, chatgpt:crossChat, dreaming:summarySheet
+  };
+
+  const references = {
+    mycin: {
+      names:["MYCIN, p. 65"],
+      proof:["Open case reevaluation", "reevaluate"],
+      next:["Open the consultation trace", "explain"]
+    },
+    gpt3: {
+      names:["GPT-3, Fig. 2.1"],
+      proof:["Open the one-shot prompt", "one"]
+    },
+    voyager: {
+      names:["Voyager, Fig. 4"],
+      proof:["Open the saved program", "save"],
+      next:["Open the pickaxe search", "retrieve"]
+    },
+    chatgpt: {
+      names:["OpenAI, Feb 2024", "OpenAI, Apr 2025"],
+      proof:["Open the 2024 test", "test"],
+      changed:["Open the 2025 rollout", "update"]
+    },
+    dreaming: {
+      names:["OpenAI screenshot", "OpenAI, June 2026"],
+      proof:["Open summary controls"]
+    }
+  };
+
+  function makeCaption(id) {
+    const lines = {
+      mycin:"The data table supports reevaluation. The history tree supports explanation.",
+      gpt3:"The worked example and unfinished line share one input.",
+      voyager:"Figure 4 uses separate examples for saving and searching.",
+      chatgpt:"",
+      dreaming:"The published screenshot shows the summary and correction option."
+    };
+    return make("figcaption", "", lines[id]);
+  }
+
+  function showLinks(record, axis) {
+    const {panel, source, references:links, action, address, extra} = record;
+    const id = panel.dataset.timePanel;
+    const labels = references[id];
+    let ordered = links;
+    if (id === "chatgpt") {
+      const original = links.find(link => link.hash === "#youre-in-control");
+      const rollout = links.find(link => link.hash.includes("April%2010"));
+      ordered = [original, rollout];
+    }
+    if (id === "dreaming") {
+      const screenshot = links.find(link => new URL(link.href).pathname.endsWith("/Memory_summary.png"));
+      const announcement = links.find(link => link.hash === "#how-memory-has-evolved");
+      ordered = [screenshot, announcement];
+    }
+    const index = id === "chatgpt" ? Number(axis !== "carry") : id === "dreaming" ? Number(axis !== "read") : 0;
+    const chosen = ordered[index];
+    if (chosen) {
+      source.href = chosen.href;
+      source.textContent = labels.names[index];
+    }
+    const alternate = ordered[Number(!index)];
+    if (alternate) {
+      extra.href = alternate.href;
+      extra.textContent = labels.names[Number(!index)];
+    }
+
+    const [label, view] = id === "chatgpt" && axis !== "carry" ? labels.changed
+      : axis === "read" && labels.next ? labels.next
+      : labels.proof;
+    const target = new URL(address);
+    if (view) target.searchParams.set("view", view);
+    action.href = target.href;
+    action.textContent = label;
+  }
+
+  function makeSelectors(panel, diagramID) {
+    const control = make("fieldset", "boundary-picks");
+    control.append(make("legend", "", "Compare what is carried, where it lives, and what reads it"));
+    const options = make("div", "boundary-options");
+    for (const [key, label] of axes) {
+      const input = make("input");
+      input.type = "radio";
+      input.name = "boundary-" + panel.dataset.timePanel;
+      input.value = key;
+      input.checked = key === active;
+      input.setAttribute("aria-controls", diagramID);
+      options.append(group("label", "", [input, document.createTextNode(label)]));
+    }
+    control.append(options);
+    control.addEventListener("change", event => {
+      showAxis(event.target.value);
+      history.replaceState({ ...history.state, workbenchAxis: active }, "");
+    });
+    return control;
+  }
+
+  function showAxis(axis) {
+    const index = axes.findIndex(([key]) => key === axis);
+    if (index < 0) return;
+    active = axis;
+    bench.dataset.boundaryAxis = axis;
+    for (const record of mounted) {
+      const {controls, diagram, response, descriptions} = record;
+      diagram.dataset.boundaryAxis = axis;
+      controls.querySelector(`input[value="${axis}"]`).checked = true;
+      response.textContent = descriptions[index];
+      for (const node of diagram.querySelectorAll("[data-cue]")) {
+        node.classList.toggle("boundary-current", node.dataset.cue === axis);
+      }
+      for (const node of diagram.querySelectorAll("[data-open-at]")) node.hidden = node.dataset.openAt !== axis;
+      showLinks(record, axis);
+    }
+  }
+
+  for (const panel of bench.querySelectorAll("[data-time-panel]")) {
+    const id = panel.dataset.timePanel;
+    const figure = panel.querySelector(".time-specimen");
+    const diagram = painters[id]();
+    diagram.id = "boundary-diagram-" + id;
+    const response = make("p", "boundary-readout");
+    response.setAttribute("role", "status");
+    const links = [...figure.querySelectorAll("a")];
+    const source = make("a", "boundary-pin");
+    source.dataset.recordSource = "";
+    const action = panel.querySelector(".time-action a");
+    const address = action.href;
+    const pins = group("nav", "boundary-pins", [source, action.closest(".time-action")]);
+    pins.setAttribute("aria-label", "Primary source and proof");
+    const caption = makeCaption(id);
+    const extra = make("a", "boundary-alternate");
+    if (links.length > 1) {
+      if (caption.textContent) caption.append(" ");
+      caption.append(extra);
+    }
+    const controls = makeSelectors(panel, diagram.id);
+    panel.querySelector("header").after(controls, pins);
+    figure.classList.remove("time-case", "time-manuscript", "time-skill", "time-setting", "time-recall");
+    figure.dataset.boundaryMounted = "";
+    figure.replaceChildren(diagram, response, caption);
+    mounted.push({
+      panel, controls, diagram, response, source, action, address, extra, references:links,
+      descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.textContent.trim())
+    });
+  }
+
+  bench.dataset.boundaryWorkbench = "";
+  showAxis(active);
+  window.addEventListener("pageshow", () => {
+    if (history.state?.workbenchAxis) showAxis(history.state.workbenchAxis);
+  });
 })();
 </script>
 </body>
