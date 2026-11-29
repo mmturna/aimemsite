@@ -521,3 +521,19 @@ During ordinary scrolling in Pass 11, the globe could still show Voyager while M
 ### Pass 14. Distinguish a retained record from a later witness
 
 The taxonomy explains its empty-cell convention before the table. On the phone each empty cell names its column and convention on one line. The layer stack groups the answer, supplied context and archived instruction around the same retained bytes. A separate path check links to the exact two-file change at B.S2. Each open question links to the record it names. Both widths passed the evidence navigation and the citation return to the original marker. [Phone taxonomy](/workspace/scratch/rebuild-v8/pass-14-witness/captures/integrated-390-taxonomy.png) · [Desktop stack](/workspace/scratch/rebuild-v8/pass-14-witness/captures/integrated-1440-stack.png) · [Checked visits and geometry](/workspace/scratch/rebuild-v8/pass-14-witness/integrated-metrics.json)
+
+### Pass 15. Ask the same question of adjacent records
+
+Record, Storage and Next use now change the two dated comparisons beside the selected system. At GPT-4 in Voyager, Record opens the saved JavaScript function. Storage compares a prompt’s local example with the program index. Next use opens the paper’s separate retrieval example. The ChatGPT storage and reply views compare February 2024 with April 2025 and keep their matching release pins. An independent audit checked the five systems against their cited primary sections. [Dated comparisons](/workspace/scratch/rebuild-v8/current-views/pass18/trace.json) · [Primary comparison audit](/workspace/scratch/rebuild-v8/axis-pair-evidence-audit/AUDIT.md)
+
+### Pass 16. Widen long prose beside the desktop globe
+
+At 1440 px the median full line of main era prose moves from 49 to 65.5 characters. The median full line of within-era prose moves from 54.5 to 63. The phone medians remain 45 and 44. The proof width and annotation positions are independent of this adjustment. [Previous line lengths](/workspace/scratch/rebuild-v8/pass-16-prose/before.json) · [Revised line lengths](/workspace/scratch/rebuild-v8/pass-16-prose/after.json)
+
+### Pass 17. Inspect the opening globe on a phone
+
+At 390 px, Enlarge globe opens the same canvas at 350 px from its compact 148 px width. The dates, comparison controls, source and proof link stay visible. The compact treatment retains its previous height. The experimental combined build failed in a blank browser context when it parsed an unbased relative comparison link. The committed edition uses native relative addresses and passes the blank-context audit. Touch, Escape, Back and Forward, resizing, WebGL recovery and the script-free evidence route were checked. [Expanded globe](/workspace/scratch/rebuild-v8/pass-17-mobile/expanded-390.png) · [Interaction report](/workspace/scratch/rebuild-v8/pass-17-mobile/verification.json) · [Corrected full captures and checks](/workspace/scratch/rebuild-v8/pass-17-corrected-verified/run.json)
+
+### Pass 18. Follow an earlier record into a later reply
+
+The last era compares two illustrative replies from OpenAI's June 2026 announcement. The paraphrased question stays fixed. The reply that uses earlier context names the camera and exact trigger identifier. Its separate recall evaluation keeps its own heading and source. Dreaming's Next use view now opens the context section and the case. The revised excerpt audit gives 48 words for the source family when it also counts repeated references to the metric name. The seven pinned repository inputs for the replay and exhibits were retrieved again and checked against the displayed words, paths and clock. [OpenAI source audit and reading routes](/workspace/scratch/rebuild-v8/axis-pair-evidence-audit/AUDIT.md) · [Pinned repository byte checks](/workspace/scratch/rebuild-v8/final-primary/checks.json) · [Full captures](/workspace/scratch/rebuild-v8/pass-18-verified/replay)
