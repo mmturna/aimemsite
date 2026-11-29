@@ -180,3 +180,11 @@ reader had no way to tell where they were or to get back to the contents.
   (brief: 45 to 75). Nothing was added. The cuts remove restatements and two
   qualifications (Claude retention settings, the Dreaming summary control).
 Harness: 0 broken, 0 one-way citations, 0 overflow, 0 clipped, 0 px shift.
+
+## Iteration 7: history navigation
+
+Browser test finding: Back from a Before return to an earlier After return restored the
+URL #cit-2-2 but left Before selected, so the marker did not exist. A hashchange handler
+now switches to the state that owns the fragment before scrolling. Checked: forward
+chain ends #cit-1-2 Before; Back twice gives #cit-2-2 After with the marker 56 px from
+the top; Forward twice gives #cit-1-2 Before.

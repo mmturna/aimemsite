@@ -777,6 +777,14 @@ sup.cit:target a,ol.sources li:target .num,.tag:target{outline:2px solid var(--i
   show(hashLink ? hashLink.getAttribute("data-state") : "before");
   lockHeights();
   if (hashLink) { var t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); } }
+  // Back and Forward can land on a marker that only exists in the other state.
+  window.addEventListener("hashchange", function(){
+    var l = location.hash && document.querySelector('a[data-state][href="' + location.hash + '"]');
+    if (!l) { return; }
+    show(l.getAttribute("data-state"));
+    var t = document.getElementById(location.hash.slice(1));
+    if (t) { t.scrollIntoView(); }
+  });
 })();
 </script>
 
