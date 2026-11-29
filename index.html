@@ -2648,6 +2648,237 @@ table.decision-index{
   .correction-claim q{font-size:17px;line-height:21px}
 }
 
+/* Open reading table. Only the exposed edges of the records are shaped. */
+#evidence-room{
+  scroll-margin-top:16px;
+  padding-block:10px 34px;
+}
+#evidence-room .room-stage-head{
+  align-items:center;padding:12px 0 7px;border-color:var(--ink);
+}
+#evidence-room .room-stage-head h2{
+  font-size:clamp(30px,4.1vw,58px);line-height:1.03;letter-spacing:-.045em;
+}
+#evidence-room .room-tabs .room-options{gap:0 clamp(14px,2.4vw,33px)}
+#evidence-room .room-tabs .room-option{font-size:clamp(14px,1.3vw,18px)}
+#evidence-room .room-option:has(input:checked){text-underline-offset:5px}
+#evidence-room .room-folio{padding-top:24px}
+#evidence-room .room-record-head{
+  align-items:end;border-top:1px solid var(--rule);padding-top:15px;margin:0 0 27px;
+}
+#evidence-room .room-record-head h3{
+  max-width:37ch;font-size:clamp(25px,3.2vw,45px);line-height:1.03;letter-spacing:-.04em;
+}
+#evidence-room .room-record-head>div>p{margin:0 0 5px}
+#evidence-room .room-reading{
+  display:grid;grid-template-columns:minmax(0,2.58fr) minmax(230px,1fr);
+  gap:0 clamp(24px,4.2vw,61px);align-items:start;
+}
+#evidence-room .room-compare{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(14px,2.5vw,35px);
+  align-items:start;
+}
+#evidence-room .room-witness + .room-witness::before{content:none}
+#evidence-room .room-witness .room-locator{margin-bottom:13px}
+#evidence-room .room-notes{
+  display:block;padding:10px 0 0;border-top:1px solid var(--ink);
+}
+#evidence-room .room-notes h4{
+  margin:0 0 10px;font-size:15px;line-height:19px;
+}
+#evidence-room .room-notes p{max-width:46ch;margin-bottom:11px}
+#evidence-room .room-notes nav{justify-content:start;gap:0 15px;margin-top:9px}
+#evidence-room .room-notes nav a{min-height:44px}
+
+/* The command and its selected file-tree path share a ruled object. */
+#evidence-room .room-object-tree{
+  min-width:0;padding:14px 14px 17px;
+  background:linear-gradient(143deg,#fff 34%,#eeeeee 100%);
+  position:relative;isolation:isolate;
+  border-radius:3px 32px 27% 8px / 3px 30px 13% 8px;
+  box-shadow:inset 0 -1px #d1d1d1,0 14px 18px -17px #1118;
+}
+#evidence-room .room-tree-root{
+  font-size:clamp(16px,1.45vw,22px);line-height:1.3;color:#444;margin:0 0 6px;
+}
+#evidence-room .room-tree-leg{
+  position:relative;margin-inline-start:9px;padding:5px 1px 8px 20px;
+  min-height:37px;line-height:1.6;isolation:isolate;
+}
+#evidence-room .room-tree-leg::before{
+  content:"";position:absolute;inset:-4px auto auto 0;width:15px;height:22px;
+  border-inline-start:1px solid #7b7b7b;border-block-end:1px solid #7b7b7b;
+  border-end-start-radius:7px;
+}
+#evidence-room .room-tree-file{
+  font-size:clamp(18px,2.05vw,29px);letter-spacing:-.033em;font-weight:700;
+  white-space:normal;overflow-wrap:anywhere;line-height:1.16;margin:0;
+}
+#evidence-room .room-tree-tier{
+  display:inline-block;padding:0 3px 1px;margin-inline-end:1px;
+  background:#fff;border-radius:2px 7px 3px 4px;
+  box-shadow:0 3px 0 -1px #b2b2b2,0 7px 8px -4px #40404099;
+  color:var(--ink);vertical-align:baseline;
+  transform:translateY(-2px);text-underline-offset:.15em;
+}
+#evidence-room .room-object-tree .room-full{
+  font-size:clamp(17px,1.53vw,22px);letter-spacing:-.028em;
+  margin:11px 0 0;padding-top:10px;border-top:1px solid #aaa;
+}
+#evidence-room .room-object-tree .room-zoom{
+  font-size:clamp(24px,2.85vw,39px);font-weight:700;
+}
+#evidence-room[data-zoom] .room-object-tree .room-tree-file{display:none}
+#evidence-room[data-zoom] .room-object-tree{padding-bottom:21px}
+
+/* The authored observations are printed on the exposed transcript leaves. */
+#evidence-room .room-object-observation{
+  min-height:144px;display:grid;align-content:center;position:relative;isolation:isolate;
+  padding:14px clamp(14px,2.5vw,34px) 21px clamp(16px,2.1vw,31px);
+}
+#evidence-room .room-object-observation::before{
+  content:"";position:absolute;z-index:-1;inset:1px 1px 8px 0;
+  border-radius:11px 45% 8% 15px / 11px 18% 8% 15px;
+  background:linear-gradient(153deg,#fafafa,#ececec 70%,#fff 100%);
+  box-shadow:inset 0 -1px #bbb,0 16px 16px -15px #08080880;
+  transform:rotate(-2deg);
+}
+#evidence-room .room-object-observation::after{
+  content:"";position:absolute;inset:auto 0 5px auto;z-index:-1;width:38%;height:11px;
+  border-radius:0 0 92% 0;
+  background:linear-gradient(176deg,#d9d9d9,#f7f7f7);
+  transform:rotate(-4deg);
+}
+#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::before{
+  transform:rotate(1.7deg);border-radius:8px 11px 48% 9px / 8px 11px 17% 9px;
+}
+#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::after{
+  border-radius:0 0 0 82%;inset:auto auto 6px 0;transform:rotate(3deg);
+}
+#evidence-room .room-object-observation .room-full{
+  font-size:clamp(23px,2.65vw,39px);
+}
+#evidence-room .room-object-observation .room-zoom{
+  font-size:clamp(35px,4.2vw,59px);font-weight:700;
+}
+
+/* The stored plan sits beside the saved digital clock, with no sample run. */
+#evidence-room .room-object-plan,#evidence-room .room-object-clock{
+  min-height:152px;display:grid;align-content:center;position:relative;isolation:isolate;
+}
+#evidence-room .room-object-plan{
+  padding:19px 18px 22px;
+}
+#evidence-room .room-object-plan::before{
+  content:"";position:absolute;z-index:-1;inset:2px 0 5px;
+  transform:rotate(-1.8deg);
+  border-radius:16px 12px 38% 4px / 16px 12px 18% 4px;
+  box-shadow:inset 0 -1px #c3c3c3,0 12px 13px -13px #16161677;
+  background:repeating-linear-gradient(#f5f5f5 0,#f5f5f5 28px,#ececec 29px,#f5f5f5 30px);
+}
+#evidence-room .room-object-plan .room-full{
+  font-size:clamp(22px,2.55vw,36px);
+}
+#evidence-room .room-object-plan .room-zoom{
+  font-size:clamp(34px,3.4vw,49px);font-weight:700;font-variant-numeric:tabular-nums;
+}
+#evidence-room .room-object-clock{
+  padding:19px 20px 20px 24px;
+}
+#evidence-room .room-object-clock::before{
+  content:"";position:absolute;z-index:-1;inset:2px 0 5px;
+  background:linear-gradient(126deg,#eee,#fff 63%);
+  border-radius:62px 21px 61px 16px / 32px 21px 38px 16px;
+  box-shadow:inset 0 -1px #c4c4c4,0 12px 15px -14px #15151599;
+}
+#evidence-room .room-object-clock blockquote{
+  font-size:clamp(33px,3.4vw,51px);font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:-.048em;
+}
+#evidence-room .room-object-clock .room-clock-date{
+  display:block;margin-bottom:2px;font-size:14px;line-height:19px;font-weight:400;
+  letter-spacing:0;color:var(--secondary);
+}
+#evidence-room[data-zoom] .room-object-clock::before{inset:13px 0 12px}
+#evidence-room[data-zoom] .room-object-plan::before{inset:8px 0 12px}
+#evidence-room[data-zoom] .room-object-observation::after,#evidence-room[data-zoom] .room-object-observation::before{
+  transform:none;
+}
+@media(prefers-reduced-motion:no-preference){
+  #evidence-room .room-object-observation::before,#evidence-room .room-object-observation::after{
+    transition:transform 140ms ease-out;
+  }
+}
+@media(max-width:899px){
+  #evidence-room .room-reading{display:block}
+  #evidence-room .room-notes{margin-top:25px;padding-top:9px}
+  #evidence-room .room-record-head{gap:8px 15px;margin-bottom:18px}
+}
+@media(max-width:767px){
+  #evidence-room{padding-block:3px 25px}
+  #evidence-room .room-stage-head{padding:9px 0 3px}
+  #evidence-room .room-tabs{width:100%}
+  #evidence-room .room-tabs .room-options{gap:0 19px}
+  #evidence-room .room-record-head{grid-template-columns:minmax(0,1fr);padding-top:10px}
+  #evidence-room .room-record-head .room-mode{grid-column:1}
+  #evidence-room .room-folio{padding-top:4px}
+  #evidence-room .room-compare{grid-template-columns:minmax(0,1fr);gap:15px}
+  #evidence-room .room-witness .room-locator{margin-bottom:8px}
+  #evidence-room .room-witness + .room-witness{border-top:1px solid var(--rule);padding-top:10px}
+  #evidence-room .room-object-observation{min-height:77px;padding:12px 13px 15px}
+  #evidence-room .room-object-observation .room-full{font-size:25px}
+  #evidence-room .room-object-tree{padding:10px 12px 13px}
+  #evidence-room .room-object-tree .room-full{font-size:19px;margin-top:6px;padding-top:6px}
+  #evidence-room .room-tree-root{margin-bottom:3px}
+  #evidence-room .room-tree-leg{min-height:29px;padding-bottom:3px}
+  #evidence-room .room-object-plan,#evidence-room .room-object-clock{
+    min-height:95px;padding:11px 16px 13px;
+  }
+  #evidence-room .room-notes{margin-top:17px}
+  #evidence-room .room-notes p{font-size:14px;line-height:20px;margin-bottom:6px}
+}
+@media(max-width:359px){
+  #evidence-room .room-tabs .room-options{gap:0 12px}
+  #evidence-room .room-object-observation .room-full{font-size:23px}
+  #evidence-room .room-object-tree .room-full{font-size:16px}
+}
+
+/* Favor exposed fold edges over filled panels. */
+#evidence-room .room-object-tree{
+  background:linear-gradient(160deg,#fff 22%,#f8f8f8 66%,#eeeeee 100%);
+  border-radius:2px 20px 23% 6px / 2px 20px 14% 6px;
+  box-shadow:inset 0 -1px #cfcfcf,0 12px 14px -14px #1118;
+}
+#evidence-room .room-object-tree .room-zoom u{
+  display:inline-block;
+  padding:0 .09em 1px;
+  border-start-end-radius:5px;
+  background:#fff;
+  box-shadow:0 3px 0 -1px #b4b4b4,0 8px 9px -6px #20202095;
+  transform:translateY(-3px);
+}
+#evidence-room .room-object-observation::before{
+  background:linear-gradient(173deg,#fff 0,#fff 29%,#f4f4f4 75%,#f9f9f9 100%);
+  border-radius:1px 32% 15% 6px / 1px 16% 13% 6px;
+  box-shadow:inset 0 -1px #bfbfbf,0 14px 17px -15px #0b0b0b7a;
+}
+#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::before{
+  border-radius:4px 6px 41% 7px / 4px 6px 18% 7px;
+}
+#evidence-room .room-object-observation::after{
+  bottom:6px;height:8px;width:32%;
+  background:linear-gradient(175deg,#d8d8d8,#fafafa);
+}
+#evidence-room .room-object-plan::before{
+  background:linear-gradient(173deg,#fff 0,#fff 29%,#f3f3f3 100%);
+  border-radius:3px 8px 31% 4px / 3px 8px 16% 4px;
+}
+#evidence-room .room-object-clock::before{
+  width:min(100%,23em);
+  background:linear-gradient(128deg,#ededed,#fafafa 58%,#fff);
+}
+#evidence-room .room-object-clock .room-full u{letter-spacing:-.035em}
+
 </style>
 </head>
 <body>
@@ -3611,28 +3842,42 @@ table.decision-index{
             <h3>The spreadsheet script moved</h3>
           </div>
         </div>
+        <div class="room-reading">
         <div class="room-compare">
           <section class="room-witness">
             <h4>Archived instruction</h4>
             <p class="room-locator"><a href="#b-m1">B.M1</a> · 69c0b1a · Line 136 <sup class="cit" id="cit-1-30"><a href="#src-1">[1]</a></sup></p>
-            <blockquote class="room-full">python recalc.py output.xlsx</blockquote>
-            <blockquote class="room-zoom">recalc.py</blockquote>
+            <div class="room-object room-object-tree">
+              <p class="room-tree-root">skills/xlsx/</p>
+              <div class="room-tree-leg">
+                <p class="room-tree-file">recalc.py</p>
+                <blockquote class="room-zoom">recalc.py</blockquote>
+              </div>
+              <blockquote class="room-full">python recalc.py output.xlsx</blockquote>
+            </div>
           </section>
           <section class="room-witness">
             <h4>Revised instruction</h4>
             <p class="room-locator"><a href="#b-s1">B.S1</a> · 4e6907a · Line 139 <sup class="cit" id="cit-2-30"><a href="#src-2">[2]</a></sup></p>
-            <blockquote class="room-full">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
-            <blockquote class="room-zoom"><u class="evm">scripts/</u>recalc.py</blockquote>
+            <div class="room-object room-object-tree">
+              <p class="room-tree-root">skills/xlsx/</p>
+              <div class="room-tree-leg">
+                <p class="room-tree-file"><u class="evm room-tree-tier">scripts/</u>recalc.py</p>
+                <blockquote class="room-zoom"><u class="evm">scripts/</u>recalc.py</blockquote>
+              </div>
+              <blockquote class="room-full">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
+            </div>
           </section>
         </div>
         <div class="room-notes">
-          <div>
+          <div><h4>Findings</h4>
             <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
             <p><strong>× Contradicted</strong> · The commit removes the file at the old script location.</p>
           </div>
           <nav aria-label="Instruction evidence">
-            <a href="#path-artifact">Inspect the changed paths</a><a href="#demo">Run the replay</a>
+            <a href="#b-s2">Inspect the file change</a><a href="#path-artifact">Turn the path model</a><a href="#demo">Run the replay</a>
           </nav>
+        </div>
         </div>
       </article>
 
@@ -3643,26 +3888,28 @@ table.decision-index{
             <h3>Two observations of cabinet 2</h3>
           </div>
         </div>
+        <div class="room-reading">
         <div class="room-compare">
           <section class="room-witness">
             <h4>After going to cabinet 2</h4>
             <p class="room-locator"><a href="#a-m1">A.M1</a> · 6bdb3a1 · react_put_0 <sup class="cit" id="cit-36-30"><a href="#src-36">[36]</a></sup></p>
-            <blockquote class="room-full">The cabinet 2 is <u class="evm">closed</u>.</blockquote>
-            <blockquote class="room-zoom"><u class="evm">closed</u></blockquote>
+            <div class="room-object room-object-observation"><blockquote class="room-full">The cabinet 2 is <u class="evm">closed</u>.</blockquote>
+            <blockquote class="room-zoom"><u class="evm">closed</u></blockquote></div>
           </section>
           <section class="room-witness">
             <h4>After opening cabinet 2</h4>
             <p class="room-locator"><a href="#a-s1">A.S1</a> · 6bdb3a1 · react_put_0</p>
-            <blockquote class="room-full">The cabinet 2 is <u class="evm">open</u>.</blockquote>
-            <blockquote class="room-zoom"><u class="evm">open</u></blockquote>
+            <div class="room-object room-object-observation"><blockquote class="room-full">The cabinet 2 is <u class="evm">open</u>.</blockquote>
+            <blockquote class="room-zoom"><u class="evm">open</u></blockquote></div>
           </section>
         </div>
         <div class="room-notes">
-          <div>
+          <div><h4>Findings</h4>
             <p><strong>= Confirmed</strong> · Both observations refer to cabinet 2.</p>
             <p><strong>× Contradicted</strong> · The earlier state no longer holds after the open action.</p>
           </div>
           <nav aria-label="Observation evidence"><a href="#exhibit-a">Read the demonstration excerpt</a></nav>
+        </div>
         </div>
       </article>
 
@@ -3673,23 +3920,25 @@ table.decision-index{
             <h3>A plan and the clock of the same run</h3>
           </div>
         </div>
+        <div class="room-reading">
         <div class="room-compare">
           <section class="room-witness">
             <h4>Stored plan</h4>
             <p class="room-locator"><a href="#c-m1">C.M1</a> · fe05a71 · node_912 <sup class="cit" id="cit-37-30"><a href="#src-37">[37]</a></sup></p>
-            <blockquote class="room-full">open Hobbs Cafe at <u class="evm">8:00 am</u></blockquote>
-            <blockquote class="room-zoom"><u class="evm">8:00 am</u></blockquote>
+            <div class="room-object room-object-plan"><blockquote class="room-full">open Hobbs Cafe at <u class="evm">8:00 am</u></blockquote>
+            <blockquote class="room-zoom"><u class="evm">8:00 am</u></blockquote></div>
           </section>
           <section class="room-witness">
             <h4>Saved clock</h4>
             <p class="room-locator"><a href="#c-s1">C.S1</a> · fe05a71 · curr_time <sup class="cit" id="cit-38-30"><a href="#src-38">[38]</a></sup></p>
-            <blockquote class="room-full">February 14, 2023, <u class="evm">00:02:30</u></blockquote>
-            <blockquote class="room-zoom"><u class="evm">00:02:30</u></blockquote>
+            <div class="room-object room-object-clock"><blockquote class="room-full"><span class="room-clock-date">February 14, 2023,</span> <u class="evm">00:02:30</u></blockquote>
+            <blockquote class="room-zoom"><u class="evm">00:02:30</u></blockquote></div>
           </section>
         </div>
         <div class="room-notes">
-          <div><p><strong>? Unresolved</strong> · The clock precedes the planned time. The pair cannot establish that the café opened.</p></div>
+          <div><h4>Findings</h4><p><strong>? Unresolved</strong> · The clock precedes the planned time. The pair cannot establish that the café opened.</p></div>
           <nav aria-label="Plan evidence"><a href="#exhibit-c">Inspect the saved run</a></nav>
+        </div>
         </div>
       </article>
     </div>
@@ -5099,7 +5348,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   const folios = [...room.querySelectorAll("[data-room-record]")];
   const records = [...room.querySelectorAll('input[name="room-record"]')];
   const mode = room.querySelector("#room-mode");
-  const announcement = room.querySelector(".room-announcement");
+  const announcement = room.querySelector('[role="status"]');
   const roomTargets = new Map();
   for (const folio of folios) {
     if (folio.id) roomTargets.set("#" + folio.id, folio.dataset.roomRecord);
