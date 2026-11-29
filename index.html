@@ -977,21 +977,21 @@ header.site-header{padding-top:17px}
   .rule-witness{padding-inline-start:8px}
   .rule-witness > div{grid-template-columns:5.4em minmax(0,1fr)}
 }
-#globe-summaries-index .memory-maintenance{
+:is(#globe-summaries-index,#globe-summaries-correction) .memory-maintenance{
   display:grid;
   gap:18px;
 }
-#globe-summaries-index .memory-maintenance h4{
+:is(#globe-summaries-index,#globe-summaries-correction) .memory-maintenance h4{
   margin:0 0 7px;
   font-size:16px;
   line-height:22px;
 }
-#globe-summaries-index .memory-maintenance p{
+:is(#globe-summaries-index,#globe-summaries-correction) .memory-maintenance p{
   margin:0;
   font-size:14px;
   line-height:20px;
 }
-#globe-summaries-index .maintenance-file{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-file{
   display:flex;
   flex-wrap:wrap;
   align-items:baseline;
@@ -1000,23 +1000,23 @@ header.site-header{padding-top:17px}
   margin-bottom:6px;
   border-block:1px solid var(--rule);
 }
-#globe-summaries-index .maintenance-file b{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-file b{
   font-size:22px;
   font-weight:400;
   letter-spacing:-.02em;
 }
-#globe-summaries-index .maintenance-file span{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-file span{
   color:var(--secondary);
   font-size:14px;
 }
-#globe-summaries-index .maintenance-trace{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-trace{
   display:grid;
   list-style:none;
   margin:0;
   padding:0;
   border-block-start:1px solid var(--rule);
 }
-#globe-summaries-index .maintenance-trace li{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-trace li{
   display:grid;
   grid-template-columns:minmax(100px,.43fr) minmax(0,1fr);
   align-items:baseline;
@@ -1024,23 +1024,23 @@ header.site-header{padding-top:17px}
   padding:8px 0;
   border-block-end:1px solid var(--rule);
 }
-#globe-summaries-index .maintenance-trace li>b{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-trace li>b{
   font-size:13px;
   line-height:18px;
 }
-#globe-summaries-index .memory-maintenance blockquote{
+:is(#globe-summaries-index,#globe-summaries-correction) .memory-maintenance blockquote{
   margin:0;
   color:var(--ink);
   font-size:17px;
   line-height:23px;
 }
-#globe-summaries-index .maintenance-runs{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-runs{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
   margin-top:11px;
 }
-#globe-summaries-index .maintenance-runs>section{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-runs>section{
   display:grid;
   grid-template-rows:subgrid;
   grid-row:span 3;
@@ -1050,18 +1050,18 @@ header.site-header{padding-top:17px}
   border-block-end:1px solid var(--rule);
   padding-bottom:9px;
 }
-#globe-summaries-index .maintenance-runs h5{
+:is(#globe-summaries-index,#globe-summaries-correction) .maintenance-runs h5{
   margin:0;
   color:var(--secondary);
   font-size:13px;
   line-height:18px;
 }
-#globe-summaries-index .memory-maintenance figcaption{margin:0}
+:is(#globe-summaries-index,#globe-summaries-correction) .memory-maintenance figcaption{margin:0}
 
 @media(max-width:359px){
-  #globe-summaries-index .maintenance-trace li{grid-template-columns:1fr}
-  #globe-summaries-index .maintenance-runs{grid-template-columns:1fr;gap:9px}
-  #globe-summaries-index .maintenance-runs>section{grid-template-rows:auto;grid-row:auto}
+  :is(#globe-summaries-index,#globe-summaries-correction) .maintenance-trace li{grid-template-columns:1fr}
+  :is(#globe-summaries-index,#globe-summaries-correction) .maintenance-runs{grid-template-columns:1fr;gap:9px}
+  :is(#globe-summaries-index,#globe-summaries-correction) .maintenance-runs>section{grid-template-rows:auto;grid-row:auto}
 }
 .globe-steps :is(a,summary){
   scroll-margin-top:var(--globe-reading-line,20px);
@@ -1902,6 +1902,179 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
     inset-inline-end: calc(100% + 3px);
   }
 }
+#globe-skills-store .voyager-examples{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+#globe-skills-store .voyager-examples > div{
+  min-width:0;
+  border-block-start:1px solid var(--ink);
+}
+#globe-skills-store .voyager-examples h4{
+  margin:7px 0 3px;
+  color:var(--ink);
+  font-size:15px;
+  line-height:22px;
+}
+#globe-skills-store .voyager-examples .skill-wiring{
+  grid-template-columns:minmax(0,1fr);
+  gap:5px;
+}
+#globe-skills-store .voyager-examples .skill-wiring > div{
+  padding:5px 0 0;
+  border-block-start:1px solid var(--rule);
+}
+#globe-skills-store .voyager-examples .skill-wiring dd{font-size:15px;line-height:21px}
+#globe-summaries .instruction-handoff{
+  margin-block-start:29px;
+  padding-block:14px 0;
+  border-block-start:1px solid var(--ink);
+}
+#globe-summaries .instruction-handoff h3{
+  margin:0 0 9px;
+  font-size:clamp(21px,2vw,27px);
+  line-height:1.15;
+  font-weight:400;
+  letter-spacing:-.025em;
+  text-wrap:pretty;
+}
+#globe-summaries .instruction-handoff dl{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:0;
+}
+#globe-summaries .instruction-handoff dl > div{
+  min-width:0;
+  padding-top:6px;
+  border-block-start:1px solid var(--rule);
+}
+#globe-summaries .instruction-handoff dt{font-size:13px;line-height:18px;color:var(--secondary)}
+#globe-summaries .instruction-handoff dd{font-size:15px;line-height:21px;margin:3px 0 0}
+#globe-summaries .instruction-handoff .globe-evidence-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin:5px 0 0;
+}
+@media(max-width:520px){
+  #globe-skills-store .voyager-examples,
+  #globe-summaries .instruction-handoff dl{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+.decision-bridge{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.decision-bridge > li{
+  min-width:0;
+  padding:8px 0 9px;
+  border-top:1px solid var(--ink);
+}
+.decision-bridge > li + li{
+  position:relative;
+  border-inline-start:1px dashed var(--rule);
+  padding-inline-start:10px;
+}
+.decision-bridge > li + li::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:-9px;
+  inset-block-start:4px;
+  width:7px;
+  border-top:1px solid var(--ink);
+}
+.decision-time,.decision-bridge strong,.decision-bridge > li > span{
+  display:block;
+}
+.decision-time{
+  color:var(--secondary);
+  font-size:12px;
+  line-height:17px;
+}
+.decision-bridge strong{
+  margin:4px 0;
+  font-size:17px;
+  line-height:21px;
+}
+.decision-bridge > li > span:not(.decision-time),.decision-side-record{
+  font-size:14px;
+  line-height:20px;
+}
+.decision-side-record{
+  margin:0;
+  padding:7px 0;
+  border-block:1px solid var(--rule);
+}
+.decision-side-record > div{
+  display:grid;
+  grid-template-columns:minmax(0,7.4em) minmax(0,1fr);
+  gap:0 10px;
+}
+.decision-side-record dt{font-weight:700}
+.decision-side-record dd{margin:0}
+.globe-beat > .decision-kicker{
+  color:var(--secondary);
+  font-size:12px;
+  line-height:17px;
+  margin:0 0 6px;
+}
+.decision-witness .decision-bridge blockquote,.decision-query blockquote{
+  margin:0;
+  padding:3px 0 0;
+  border:0;
+  font-size:15px;
+  line-height:21px;
+}
+.decision-bridge > li > .decision-expected{
+  font-size:18px;
+  font-weight:700;
+  line-height:23px;
+  margin-top:5px;
+}
+.decision-query{
+  border-inline-start:2px solid var(--ink);
+  padding:4px 0 5px 10px;
+  margin-bottom:13px;
+}
+table.decision-index{
+  table-layout:fixed;
+  margin:0;
+}
+.decision-index caption{
+  text-align:start;
+  font-weight:700;
+  margin:0 0 6px;
+}
+.decision-index th,.decision-index td{
+  padding:7px 5px;
+}
+.decision-index th:first-child{
+  padding-inline-start:0;
+}
+.decision-index td{
+  vertical-align:middle;
+}
+.decision-index-match{
+  background:#F1F1F1;
+}
+.decision-index meter{
+  appearance:none;
+  display:block;
+  width:min(100%,95px);
+  height:3px;
+  margin-top:2px;
+  border:0;
+  background:var(--rule);
+}
+.decision-index meter::-webkit-meter-bar{background:none;border:0}
+.decision-index meter::-webkit-meter-optimum-value{background:var(--ink)}
+.decision-index meter::-moz-meter-bar{background:var(--ink)}
+
 </style>
 </head>
 <body>
@@ -2059,7 +2232,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
       <li class="globe-step" id="globe-rules" data-globe-focus="Production rule">
         <p class="globe-era-range">Through 2019 · MYCIN</p>
         <h2>Written rules</h2>
-        <p>MYCIN kept medical knowledge as individual rules that experts could inspect.</p>
+        <p>MYCIN read written rules during a consultation. The team also kept initial case conditions for reevaluation when new information arrived or the rule base changed. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Production rule</dd></div>
           <div><dt>Where it sits</dt><dd>Rule base</dd></div>
@@ -2069,7 +2242,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era1">Inspect the rule base</a>
           <a data-stage-source="MYCIN, p. 56" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Consultation records</a></nav>
+        <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Revisit a case</a><a href="#globe-rules-story">Memory Networks</a></nav>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -2129,37 +2302,35 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           </figure>
           <p>Preview checks the entire premise for values already known. The rule monitor gives priority to rules that can reach certainty, including a chain whose rules each have a certainty factor of 1. If the path succeeds it can skip the alternatives. Explicit default rules run after the other relevant rules have been tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></p>
         </section>
-        <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Consultation records">
-          <h3>A trace of the reasoning and a way to rerun it</h3>
-          <figure class="globe-proof">
-            <div class="rule-reconstruction">
-              <section>
-                <h4>HERSTORY List</h4>
-                <ol>
-                  <li>Rule invoked</li>
-                  <li>Success or failure</li>
-                  <li>Reason for the outcome</li>
-                </ol>
-                <p>Explain the consultation</p>
-              </section>
-              <section>
-                <h4>Patient Data Table</h4>
-                <ol>
-                  <li>Initial case conditions</li>
-                  <li>New information or a changed rule base</li>
-                </ol>
-                <p>Reevaluate the case</p>
-              </section>
-            </div>
-            <figcaption>One path uses the history tree to explain a consultation. The other begins from saved case conditions. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
+        <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Case reevaluation">
+          <h3>What MYCIN kept for the next consultation</h3>
+          <figure class="globe-proof decision-proof">
+            <ol class="decision-bridge" aria-label="From the first case evaluation to reevaluation">
+              <li><span class="decision-time">Earlier consultation</span><strong>Initial case conditions</strong><span>Saved in the Patient Data Table</span></li>
+              <li><span class="decision-time">Case reevaluation</span><strong>Same starting case</strong><span>Read after new information or a change to the rule base</span></li>
+            </ol>
+            <dl class="decision-side-record">
+              <div><dt>HERSTORY List</dt><dd>Rules tried, outcomes and reasons available to explain the consultation</dd></div>
+            </dl>
+            <figcaption>The case table provided the starting conditions for a further evaluation. The history tree recorded what had happened in the consultation. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
           </figure>
-          <p>The consultation trace captured which rules were tried, what happened and why. The Patient Data Table stored the initial conditions needed to evaluate a case again. The team used it to revisit cases when new information arrived and to check the effect of changing the knowledge base on cases it had previously handled well. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
+        </section>
+        <section class="globe-beat decision-witness" id="globe-rules-story" data-globe-focus="Memory Networks’ story" data-globe-title="Memory Networks">
+          <p class="decision-kicker">Related witness · Memory Networks, 2014</p>
+          <h3>Earlier sentences stay in the story’s memory</h3>
+          <figure class="globe-proof">
+            <ol class="decision-bridge" aria-label="From earlier story sentences to a later question">
+              <li><span class="decision-time">Before the question</span><strong>Three story sentences</strong><blockquote>Joe travelled to the office.<br>Joe left the milk there.<br>Joe went to the bathroom.</blockquote></li>
+              <li><span class="decision-time">Later in the same episode</span><strong>Where is the milk now?</strong><span>Expected answer in the figure</span><span class="decision-expected">office</span></li>
+            </ol>
+            <figcaption>The authors print a simulated story and its expected answer. Their text implementation appends each incoming sentence to a new memory slot and scores stored sentences for the question. <a data-stage-source="Fig. 1" href="https://arxiv.org/pdf/1410.3916v1#page=6">Memory Networks v1, Figure 1</a> and <a href="https://arxiv.org/pdf/1410.3916v1#page=3">§3</a>.</figcaption>
+          </figure>
         </section>
       </li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
         <p class="globe-era-range">2020 to 2022 · GPT-3</p>
         <h2>Prompt examples</h2>
-        <p>GPT-3 could use examples supplied in the current prompt to infer the task.</p>
+        <p>GPT-3 used examples supplied with the task. The authors assembled a fresh prompt for each evaluation item. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
         <dl class="globe-scope">
           <div><dt>Record</dt><dd>Worked translation</dd></div>
           <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
@@ -2169,7 +2340,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era2">Examine the prompt</a>
           <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">Context window</a><a href="#globe-prompts-measurement">WebQuestions results</a></nav>
+        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">Next evaluation item</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt layout">
           <h3>What the model sees before it answers</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -2192,17 +2363,18 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           </figure>
           <p>Brown and colleagues illustrate three settings with the same English-to-French task. Each prompt gives the task description and leaves the translation of the last word open. The one-shot prompt puts one completed translation before that last line, and the few-shot prompt puts several there. The completed lines show the model both the task and the answer format. All three settings run with the same trained weights. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></p>
         </section>
-        <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Context window">
-          <h3>The examples have to fit on each call</h3>
-          <figure class="globe-proof">
-            <ol class="prompt-assembly" aria-label="How a few-shot prompt is assembled">
-              <li><b>Draw</b><span>K examples from the task’s training set</span></li>
-              <li><b>Join</b><span>One or two newlines between examples</span></li>
-              <li><b>Append</b><span>The evaluation item to answer</span></li>
+        <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="A fresh prompt for each item">
+          <h3>Which examples reach the next evaluation item?</h3>
+          <figure class="globe-proof decision-proof">
+            <ol class="decision-bridge" aria-label="From available examples to the prompt for an evaluation item">
+              <li><span class="decision-time">Before the item</span><strong>Task training set</strong><span>Examples available to draw</span></li>
+              <li><span class="decision-time">For each new item</span><strong>New input assembled</strong><span>Draw examples, join with one or two newlines, append the item to answer</span></li>
             </ol>
-            <figcaption>The input is built again for each evaluation item. <a data-stage-source="GPT-3, §2.4" href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4, evaluation procedure</a></figcaption>
+            <dl class="decision-side-record">
+              <div><dt>GPT-3’s trained weights</dt><dd>Held fixed while the supplied text changes</dd></div>
+            </dl>
+            <figcaption>The paper describes drawing examples at random for each item, typically from that task’s training set. The demonstrations and the item to answer share one input window. <a data-stage-source="GPT-3, §2.4" href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a> and <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>.</figcaption>
           </figure>
-          <p>The context window sets a limit on how much text can enter one call. In a typical few-shot evaluation, the authors drew examples at random from the task’s training set for each evaluation item. They joined the examples with one or two newlines and placed the item to answer after them. Longer examples take up more of the window, which changes how many the prompt can hold. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
         </section>
         <section class="globe-beat" id="globe-prompts-measurement" data-globe-focus="WebQuestions · 14.4% to 41.5%">
           <h3>What changed when the prompt included examples</h3>
@@ -2218,6 +2390,25 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             <figcaption>Reported scores for GPT-3 175B on one closed-book dataset. <a data-stage-source="GPT-3, Table 3.3" href="https://arxiv.org/pdf/2005.14165v1#page=13">GPT-3 v1, Table 3.3, WebQS column</a></figcaption>
           </figure>
           <p>On WebQuestions, the 175-billion-parameter GPT-3 model scored 14.4% with zero examples and 41.5% in the few-shot setting. The paper calls this a closed-book evaluation. The model answers from its trained weights and the supplied prompt, which can include task demonstrations. Each number measures performance under one prompt setting on the same benchmark. Table 3.3 reports separate scores for Natural Questions and TriviaQA. <a href="https://arxiv.org/pdf/2005.14165v1#page=13">GPT-3 v1, §3.2 and Table 3.3</a></p>
+        </section>
+        <section class="globe-beat decision-witness" id="globe-prompts-index-swap" data-globe-focus="RAG’s dated index swap" data-globe-title="RAG index swap">
+          <p class="decision-kicker">Related witness · Retrieval-augmented generation, 2020</p>
+          <h3>Change the index, keep the trained RAG model fixed</h3>
+          <figure class="globe-proof">
+            <div class="decision-query">
+              <span class="decision-time">Example question held fixed</span>
+              <blockquote>Who is the prime minister of the UK?</blockquote>
+            </div>
+            <table class="globe-table decision-index">
+              <caption>Accuracy against answers for each reference year</caption>
+              <thead><tr><th scope="col">Wikipedia index</th><th scope="col">2016 leaders</th><th scope="col">2018 leaders</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">21 Dec 2016</th><td class="decision-index-match"><b>70%</b><meter min="0" max="100" value="70" aria-hidden="true"></meter></td><td><b>4%</b><meter min="0" max="100" value="4" aria-hidden="true"></meter></td></tr>
+                <tr><th scope="row">20 Dec 2018</th><td><b>12%</b><meter min="0" max="100" value="12" aria-hidden="true"></meter></td><td class="decision-index-match"><b>68%</b><meter min="0" max="100" value="68" aria-hidden="true"></meter></td></tr>
+              </tbody>
+            </table>
+            <figcaption>The study queried the same model with each dated index. The shaded cells match the index year to the answer year. Scores are for the full experiment’s questions. <a data-stage-source="RAG, §4.7" href="https://arxiv.org/pdf/2005.11401v1#page=10">RAG v1, §4.7, Hot-swapping indices</a>.</figcaption>
+          </figure>
         </section>
       </li>
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
@@ -2235,32 +2426,43 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         </div>
         <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Spyglass · Success: False">
-          <h3>The program runs before it is saved</h3>
+          <h3>What did the spyglass completion check find?</h3>
           <figure class="globe-proof">
             <dl class="globe-literal">
               <div><dt>Task from the partial prompt</dt><dd>Craft a spyglass</dd></div>
               <div><dt>Model’s completion check</dt><dd>Success: False</dd></div>
               <div><dt>Model’s critique</dt><dd>Find and mine an amethyst shard underground.</dd></div>
             </dl>
-            <figcaption>The paper prints this check of the task and inventory. <a data-stage-source="Voyager, Fig. 6" href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, Figure 6</a></figcaption>
+            <figcaption>This figure shows one completion check of the spyglass task and inventory. <a data-stage-source="Voyager, Fig. 6" href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, Figure 6</a></figcaption>
           </figure>
           <p>Voyager gives GPT-4 a Minecraft task and asks it to write a program for the game’s control APIs. Running the code produces feedback from the game and may expose errors from the interpreter. Both can inform the next code prompt. A separate GPT-4 call checks the objective against the current game state. In the spyglass example, that check detects a missing ingredient and proposes how to get it. After four stalled rounds of code generation, Voyager requests a new task. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
         </section>
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="Descriptions index code">
-          <h3>The library keeps code and searches descriptions</h3>
+          <h3>How does a new task find code to reuse?</h3>
           <figure class="globe-proof">
-            <dl class="skill-wiring" aria-label="One library entry in Figure 4">
-              <div><dt>Description</dt><dd>Combat Zombie<small>Its embedding is the search key.</small></dd></div>
-              <div><dt>Stored program excerpt</dt><dd>async function combatZombie(bot) {<small>The library returns programs for reuse.</small></dd></div>
-            </dl>
-            <p class="skill-query"><span>New task</span>Craft Iron Pickaxe</p>
-            <p class="skill-query"><span>First two of five matches in the figure</span>Smelt Iron Ingot · Craft Stick</p>
-            <figcaption>The authors’ diagram shows how an entry is saved, then shows a separate retrieval example. <a data-stage-source="Voyager, Fig. 4" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
+            <div class="voyager-examples">
+              <div>
+                <h4>A saved skill</h4>
+                <dl class="skill-wiring">
+                  <div><dt>Description</dt><dd>Combat Zombie<small>Its embedding is the search key.</small></dd></div>
+                  <div><dt>Stored program excerpt</dt><dd>async function combatZombie(bot) {</dd></div>
+                </dl>
+              </div>
+              <div>
+                <h4>A separate retrieval example</h4>
+                <dl class="skill-wiring">
+                  <div><dt>New task</dt><dd>Craft Iron Pickaxe</dd></div>
+                  <div><dt>First two of five matches</dt><dd>Smelt Iron Ingot · Craft Stick<small>The library returns the matching programs.</small></dd></div>
+                </dl>
+              </div>
+            </div>
+            <figcaption>Figure 4 prints different examples for saving and retrieving code. <a data-stage-source="Voyager, Fig. 4" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
           </figure>
           <p>When the completion check passes, Voyager adds the executable program to its skill library. GPT-3.5 writes a description of the program. Its embedding is the search key, and the code is the stored value. For a new task, GPT-3.5 suggests an approach and Voyager combines it with game feedback to search for five relevant skills. Those programs can enter GPT-4’s next prompt. The system accumulates reusable procedures while leaving GPT-4’s weights fixed. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2 and Figure 4</a></p>
         </section>
         <section class="globe-beat" id="globe-skills-transfer" data-globe-focus="Test in a fresh world">
-          <h3>The skill library crosses into a fresh world</h3>
+          <h3>Does the library help on unseen Minecraft tasks?</h3>
+          <p>A separate experiment compares Voyager with and without the library in a newly created world.</p>
           <figure class="globe-proof edition-reader voyager-transfer" data-edition-reader aria-label="Voyager’s transfer test">
             <fieldset class="edition-choices" hidden>
               <legend>Transfer task</legend>
@@ -2359,7 +2561,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             </details>
             <figcaption>Each trace marks the first number printed for prompting iterations. The table reports three attempts per task with a limit of 50 iterations per attempt in the new Minecraft world. <a data-stage-source="Voyager, Table 2" href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, Table 2</a></figcaption>
           </figure>
-          <p>The authors clear the agent’s inventory and start it in a newly created Minecraft world on tasks it has yet to see. They compare Voyager with its accumulated skill library against a version without the library. With the library, Voyager solves every task in all three attempts. Without the library, one attempt fails on Diamond Pickaxe. The paper reports fewer prompting iterations with the library on each of the four tasks. The experiment allows up to 50 prompting iterations per attempt within this Minecraft setup. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
+          <p>The authors clear the agent’s inventory before testing tasks it has yet to see. With the library, Voyager solves every task in all three attempts. Without the library, one attempt fails on Diamond Pickaxe. The paper reports fewer prompting iterations with the library on each of the four tasks. The experiment allows up to 50 prompting iterations per attempt within this Minecraft setup. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
         </section>
       </li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
@@ -2377,7 +2579,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
         </div>
         <nav class="globe-proof-nav" aria-label="ChatGPT evidence"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a></nav>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
-          <h3>What a later chat could use</h3>
+          <h3>What changed from the 2024 test to the 2025 rollout?</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>ChatGPT memory announcement</legend>
@@ -2401,9 +2603,9 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
                 <dl class="globe-literal">
                   <div><dt>A later chat could use</dt><dd>Saved memories and details gathered through <u class="evm">chat history</u>.</dd></div>
                   <div><dt>Manage what is referenced</dt><dd>Settings name saved memories and chat history as sources users can turn off.</dd></div>
-                <div><dt>Use Temporary Chat</dt><dd>The conversation bypasses memory use and updates.</dd></div>
+                  <div><dt>Use Temporary Chat</dt><dd>The conversation bypasses memory use and updates.</dd></div>
                 </dl>
-                <p>OpenAI announced the update for Plus and Pro users. <a data-stage-source="OpenAI, Apr 2025" data-stage-for="update" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</p>
+                <p>OpenAI began the rollout with Plus and Pro users. <a data-stage-source="OpenAI, Apr 2025" data-stage-for="update" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</p>
               </section>
             </div>
             <figcaption>Compare the sources a later reply could draw on and the controls named at each date. The records are OpenAI’s original announcement and its dated update.</figcaption>
@@ -2411,7 +2613,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <p>OpenAI’s limited test started with a small portion of Free and Plus users. A user could ask ChatGPT to remember a detail, and ChatGPT could also pick up information during a chat. A saved preference could then inform a new conversation. The management screen made an individual memory reviewable and deletable, even after the conversation that supplied it was gone.</p>
         </section>
         <section class="globe-beat" id="globe-chats-history" data-globe-focus="Past-chat reference">
-          <h3>April 2025: earlier conversations become a second source</h3>
+          <h3>What can a reply use beyond the saved list?</h3>
           <figure class="globe-proof">
             <dl class="join-sources" aria-label="Two sources a later response could use">
               <div><dt>Existing source</dt><dd>Saved memories<small>Entries the user can review</small></dd></div>
@@ -2420,10 +2622,11 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             </dl>
             <figcaption>OpenAI describes past-chat reference as an addition to the earlier saved entries. <a data-stage-source="OpenAI, Apr 2025" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</figcaption>
           </figure>
-          <p>The 10 April update began with Plus and Pro users. A later reply could draw on the existing saved entries and also pick up information from prior conversations. The distinction matters when inspecting the list of saved memories: the reply can incorporate something that does not appear there. Settings name both sources, and a Temporary Chat can run without using or updating memory for that conversation.</p>
+          <p>Chat history could inform a reply with details absent from the saved list. Temporary Chat skips both sources and prevents that conversation from updating memory.</p>
         </section>
-        <section class="globe-beat" id="globe-chats-paging" data-globe-focus="Storage and context">
-          <h3>MemGPT puts the move into a function call</h3>
+        <section class="globe-beat" id="globe-chats-paging" data-globe-focus="Storage and context" data-globe-title="MemGPT">
+          <h3>How does MemGPT bring an older chat into context?</h3>
+          <p>This 2023 research preprint documents MemGPT’s storage design.</p>
           <figure class="globe-proof">
             <ol class="globe-flow">
               <li>Search recall storage</li>
@@ -2432,7 +2635,7 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
             </ol>
             <figcaption>The paper traces a request from external storage into the current context. <a data-stage-source="MemGPT, §2.3" href="https://arxiv.org/html/2310.08560v1#S2.SS3">MemGPT v1, section 2.3</a>.</figcaption>
           </figure>
-          <p>A 2023 research preprint shows another way to manage the boundary between stored information and a model call. MemGPT keeps a fixed-size main context and maintains separate external stores. The model can generate a function call to search earlier conversations and bring the results into its working context. Results are paginated to fit the available space, so the model can request more in a later call. This is the paper’s own architecture.</p>
+          <p>MemGPT keeps a fixed-size main context and maintains separate external stores. The model can generate a function call to search earlier conversations and bring the results into its working context. Results are paginated to fit the available space, so the model can request more in a later call.</p>
         </section>
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
@@ -2448,9 +2651,10 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
           <a href="#system-era5">Follow the summary process</a>
           <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-updated-record">Choose a record</a><a href="#globe-summaries-dreaming">Factual recall</a><a href="#globe-summaries-index">Startup index</a></nav>
-        <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?">
-          <h3>LongMemEval asks which record answers the question</h3>
+        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-updated-record">Choose a record</a><a href="#globe-summaries-dreaming">Factual recall</a><a href="#globe-summaries-index">Startup index</a><a href="#globe-summaries-correction">Transcript check</a></nav>
+        <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?" data-globe-title="LongMemEval">
+          <h3>Which message answers each benchmark question?</h3>
+          <p>These are two LongMemEval items. The authors simulated evidence sessions with language models and screened them by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19">Evidence session construction</a></p>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>Questions from two benchmark items</legend>
@@ -2477,24 +2681,25 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
                 </dl>
               </section>
             </div>
-            <figcaption>The underline locates the source value that matches the dataset’s reference answer. The authors created these evidence sessions with language models and edited them by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">LongMemEval proceedings, Figure 2</a>.</figcaption>
+            <figcaption>The underline locates the source value that matches the dataset’s reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">LongMemEval proceedings, Figure 2</a>.</figcaption>
           </figure>
           <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each selection shows one item from the benchmark.</p>
         </section>
         <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Factual recall · 41.5% to 82.8%">
-          <h3>Dreaming can revise what is carried forward</h3>
+          <h3>OpenAI measures factual recall across three memory versions</h3>
+          <p>The bars show task success in OpenAI’s evaluation of ChatGPT Plus and Pro memory. OpenAI measures staying current separately.</p>
           <figure class="globe-proof">
             <dl class="globe-literal">
               <div><dt>2024 · Saved memories</dt><dd><span class="globe-measure"><span>41.5%</span><meter min="0" max="100" value="41.5" aria-hidden="true"></meter></span></dd></div>
               <div><dt>2025 · With Dreaming V0</dt><dd><span class="globe-measure"><span>67.9%</span><meter min="0" max="100" value="67.9" aria-hidden="true"></meter></span></dd></div>
               <div><dt>2026 · Dreaming V3</dt><dd><span class="globe-measure"><span>82.8%</span><meter min="0" max="100" value="82.8" aria-hidden="true"></meter></span></dd></div>
             </dl>
-            <figcaption>The percentages are task success on OpenAI’s factual recall evaluation, one of the three measures described in the release. <a data-stage-source="OpenAI recall chart" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">OpenAI’s 2026 rollout and factual recall chart</a>.</figcaption>
+            <figcaption><a data-stage-source="OpenAI recall chart" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">OpenAI’s 2026 rollout and factual recall chart</a>.</figcaption>
           </figure>
           <p>OpenAI describes the April 2025 change retrospectively as the first version of dreaming, a background process that curates memory across conversations. The June 2026 Dreaming V3 rollout began with Plus and Pro users in the US. It made the synthesized memory reviewable through a summary where users could give corrections. OpenAI’s report tests three things separately: carrying facts forward, following preferences and staying current as situations change.</p>
         </section>
-        <section class="globe-beat" id="globe-summaries-index" data-globe-focus="Claude Code startup">
-          <h3>Loading an index and correcting a note</h3>
+        <section class="globe-beat" id="globe-summaries-index" data-globe-focus="Startup index" data-globe-title="Claude Code">
+          <h3>What enters a new session?</h3>
           <figure class="globe-proof memory-maintenance">
             <section class="maintenance-index" aria-labelledby="maintenance-index-title">
               <h4 id="maintenance-index-title">Claude Code startup</h4>
@@ -2504,6 +2709,12 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
               </div>
               <p>This header enters each session as an index to notes Claude can consult when needed.</p>
             </section>
+            <figcaption>The index is the first part of the memory file that enters the session. It points to notes that can be read as needed. <a data-stage-source="Anthropic, index" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Claude Code startup index</a>.</figcaption>
+          </figure>
+        </section>
+        <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
+          <h3>What changed after the note was checked?</h3>
+          <figure class="globe-proof memory-maintenance">
             <section class="maintenance-test" aria-labelledby="maintenance-test-title">
               <h4 id="maintenance-test-title">Managed Agents correction test</h4>
               <ol class="maintenance-trace">
@@ -2512,8 +2723,8 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
                   <blockquote>Mt Moon DONE.</blockquote>
                 </li>
                 <li>
-                  <b>Independent witness</b>
-                  <p>A dreaming pass checked the PokéCenter’s location against the original session transcript and rewrote the note.</p>
+                  <b>Transcript check in the report</b>
+                  <p>Anthropic reports that a dreaming pass checked the PokéCenter’s location against the original session transcript and rewrote the note.</p>
                 </li>
               </ol>
               <div class="maintenance-runs" role="group" aria-label="Two reported runs">
@@ -2529,10 +2740,23 @@ section.major,.era,.exhibit,.era-demo{border-top-color:var(--rule)}
                 </section>
               </div>
             </section>
-            <figcaption>One example documents what enters a new session. The other shows how a stored claim was checked. <a data-stage-source="Anthropic, index" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s report, startup index</a> and <a href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">correction test, Figures 7 and 8</a>.</figcaption>
+            <figcaption>Anthropic reports the results of two runs, one with the original note and one with the corrected note. <a data-stage-source="Figs. 7 and 8" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Managed Agents correction test, Figures 7 and 8</a>.</figcaption>
           </figure>
         </section>
-        <a class="globe-evidence-link" href="#room-instruction">Continue to the instruction exhibit</a>
+        <div class="instruction-handoff">
+          <h3>Check a stored instruction against the repository</h3>
+          <dl>
+            <div>
+              <dt>In the Managed Agents report</dt>
+              <dd>Anthropic describes how a dreaming pass used a transcript to check a stored note.</dd>
+            </div>
+            <div>
+              <dt>In the Evidence Room</dt>
+              <dd>Read two pinned revisions of the instruction, then check the commit for the archived script path.</dd>
+            </div>
+          </dl>
+          <a class="globe-evidence-link" href="#room-instruction">Compare the pinned instructions</a>
+        </div>
       </li>
     </ol>
   </section>
@@ -4826,16 +5050,19 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let inspected = steps[0];
   let frame = 0;
   let inscriptionKey = "";
-  const inspectionAngles = [0, -.16, .14, -.09];
+  const inspectionAngles = [0, -.16, .14, -.09, .08];
   const proofRoutes = {
-    "globe-rules-trace": [["Records","History tree and case data"],["From","A consultation"],["When used","Explain or reevaluate"]],
-    "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Current prompt"],["When used","An evaluation item"]],
+    "globe-rules-trace": [["Record","Initial case conditions"],["Where it sits","Patient Data Table"],["When used","Case reevaluation"]],
+    "globe-rules-story": [["Record","Story sentence"],["Where it sits","External memory slot"],["When used","Later question"]],
+    "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Drawn for each item"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
+    "globe-prompts-index-swap": [["Model","RAG"],["Input","Fixed question"],["What changes","Wikipedia index"]],
     "globe-chats-history": [["Record","Prior conversation"],["Where it sits","Chat history"],["When used","A later reply"]],
     "globe-chats-saved-entry:update": [["Records","Saved detail and past chat"],["Where they sit","Saved memories and chat history"],["When used","A later reply"]],
     "globe-chats-paging": [["Record","Earlier conversation"],["Where it sits","MemGPT recall storage"],["When used","A page enters main context"]],
     "globe-summaries-updated-record": [["Benchmark","LongMemEval"],["Evidence","Two dated values"],["Answers","The selected question"]],
-    "globe-summaries-index": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup index to notes"]]
+    "globe-summaries-index": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup index to notes"]],
+    "globe-summaries-correction": [["Record","Stored note"],["Checked against","Session transcript"],["Effect","Rewritten note for a later run"]]
   };
 
   function showRoute(index, target, edition) {
@@ -4931,16 +5158,20 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows:[heading, intervention], small};
       }
       case "globe-rules-trace":
-        return {key, rows:["HERSTORY List", "Patient Data Table"], small:["Trace", "Rerun"]};
+        return {key, rows:["Initial case conditions", "Patient Data Table"], small:["Case", "Rerun"]};
+      case "globe-rules-story":
+        return {key, rows:["Story memory", "Expected answer: office"], small:["Story", "Office"]};
       case "globe-prompts-pattern": {
         const lines = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden]), .prompt-manuscript > :last-child");
         const rows = Array.from(lines, node => node.textContent.trim());
         return {key, rows, small:[String(rows.length - 1), rows.length === 2 ? "example" : "examples"]};
       }
       case "globe-prompts-budget":
-        return {key, rows:["Draw K examples", "Append the item"], small:["Examples", "Item"]};
+        return {key, rows:["Training examples", "A fresh prompt for each item"], small:["Draw", "Prompt"]};
       case "globe-prompts-measurement":
         return {key, rows:["WebQuestions", "GPT-3 175B"], small:["GPT-3", "175B"]};
+      case "globe-prompts-index-swap":
+        return {key, rows:["RAG index swap", "2016 and 2018"], small:["RAG", "Index"]};
       case "globe-skills-run":
         return {key, rows:["Craft a spyglass", "Success: False"], small:["Spyglass", "False"]};
       case "globe-skills-transfer": {
@@ -4967,6 +5198,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key:"recall-chart", small:["Factual", "recall"]};
       case "globe-summaries-index":
         return {key, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
+      case "globe-summaries-correction":
+        return {key, rows:["Stored note", "Transcript check"], small:["Note", "Check"]};
       default:
         return null;
     }
@@ -4985,7 +5218,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
       inscribe(active);
       links[active].removeAttribute("aria-current");
       links[index].setAttribute("aria-current", "step");
-      label.textContent = steps[index].querySelector("h2").textContent;
       story.dataset.globeStep = index;
       active = index;
     }
@@ -5005,6 +5237,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
     if (focusLink.textContent !== caption) focusLink.textContent = caption;
     if (target !== inspected) {
+      label.textContent = target.dataset.globeTitle ?? steps[index].querySelector("h2").textContent;
       focusLink.setAttribute("href", "#" + target.id);
       story.dataset.globeBeat = phase ? target.id : "";
       inspected = target;
