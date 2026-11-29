@@ -3645,6 +3645,77 @@ table.decision-index{
   }
 }
 
+/* The first view of the artifact occupies the page beside the two fixed instructions. */
+@media (min-width:1100px){
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread{
+    width:calc((100% - clamp(32px,4vw,60px)) * .49);
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"head" "proof";
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-head{
+    padding-block:23px 19px;
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-title h1{
+    font-size:clamp(46px,5.7vw,83px);
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-proof{
+    border:0;border-block-start:1px solid var(--ink);
+    padding:10px 0 3px;
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-proof h2{
+    font-size:clamp(24px,2.13vw,31px);
+    margin-block-end:7px;
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-witness{
+    grid-template-columns:minmax(0,.78fr) minmax(0,1.67fr);
+    padding-block:5px;
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-command{
+    font-size:clamp(16px,1.68vw,24px);
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion{
+    margin-block-start:6px;
+  }
+  .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion nav a{min-height:34px}
+  #memory-globe[data-globe-ready] .globe-stage{
+    margin-block-start:calc(25px - var(--cover-block-size, 0px));
+  }
+  #memory-globe[data-globe-ready] .globe-stage[data-top-record]{
+    padding-top:12px;
+  }
+  .globe-stage[data-top-record] canvas{width:min(100%,64svh,555px)}
+  .globe-stage[data-top-record] .globe-stage-top{padding-top:0}
+  .globe-stage[data-top-record] .globe-focus a{font-size:15px}
+}
+
+/* These are five records to select. The bands below show the dated ranges. */
+.time-axis::after{inset-block-end:0}
+.time-axis label{padding-block-end:10px}
+.time-axis label::after{display:none}
+.time-axis label:has(:checked)::after{
+  display:block;inset:auto 8px 0 4px;width:auto;height:3px;
+  border:0;outline:0;background:var(--ink);border-radius:2px 2px 0 0;
+}
+@media (min-width:1100px){
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-head{padding-block:13px 15px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-intro .definition{margin-block-start:13px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-witness{padding-block:3px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-witness > p{margin-block-end:0;line-height:19px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion{padding-block-start:2px}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion p{line-height:18px}
+  .opening:has(#memory-globe[data-globe-ready]) .time-workbench{margin-block-start:18px}
+  .opening:has(#memory-globe[data-globe-ready]) .records-lead h2{font-size:clamp(35px,3.3vw,48px)}
+  .opening:has(#memory-globe[data-globe-ready]) .records-lead p{display:none}
+  .opening:has(#memory-globe[data-globe-ready]) .time-panel{padding-block-start:7px}
+}
+@media (min-width:372px) and (max-width:899px){
+  .time-axis label > span{display:block;font-size:11px;line-height:13px}
+  .time-axis label{min-height:58px;padding-block-start:4px;padding-block-end:7px}
+}
+@media(max-width:599px){
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{gap:2px 9px}
+}
+
 </style>
 </head>
 <body>
@@ -3706,11 +3777,11 @@ table.decision-index{
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
           <div class="time-axis">
-            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN"><time datetime="1984">1984</time><b>MYCIN</b><span>Consultation</span></label>
-            <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span>Prompt</span></label>
+            <label><input type="radio" name="workbench-era" value="mycin" aria-label="1984, MYCIN"><time datetime="1984">1984</time><b>MYCIN</b><span>Cases</span></label>
+            <label><input type="radio" name="workbench-era" value="gpt3" aria-label="2020, GPT-3"><time datetime="2020">2020</time><b>GPT-3</b><span>Examples</span></label>
             <label><input type="radio" name="workbench-era" value="voyager" aria-label="2023, GPT-4 in Voyager" checked><time datetime="2023">2023</time><b>GPT-4</b><span>Voyager</span></label>
-            <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><time datetime="2024">2024</time><b>ChatGPT</b><span>Cross-chat</span></label>
-            <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span>ChatGPT</span></label>
+            <label><input type="radio" name="workbench-era" value="chatgpt" aria-label="2024 and 2025, ChatGPT"><time datetime="2024">2024</time><b>ChatGPT</b><span>Saved details</span></label>
+            <label><input type="radio" name="workbench-era" value="dreaming" aria-label="2026, ChatGPT with Dreaming V3"><time datetime="2026">2026</time><b>Dreaming</b><span>Summaries</span></label>
           </div>
         </fieldset>
         <div class="time-panels">
@@ -3930,7 +4001,7 @@ table.decision-index{
           <a href="#system-era1">Rule-base diagram</a>
           <a data-stage-source="MYCIN, p. 56" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Revisit a case</a><a href="#globe-rules-story">Memory Networks</a></nav>
+        <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Case and consultation records</a><a href="#globe-rules-story">Memory Networks</a></nav>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -4227,7 +4298,7 @@ table.decision-index{
           <a href="#system-era3">Voyager’s skill-library diagram</a>
           <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Save and retrieve a skill</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s note</a></nav>
+        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-store">Save and retrieve a skill</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s note</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -4433,7 +4504,7 @@ table.decision-index{
               <li><span>Written reflection</span><b>The lamp is on <u class="evm">desk 1</u>.</b></li>
               <li><span>Next attempt</span><q>go to <u class="evm">desk 1</u></q><small>The trace ends in success.</small></li>
             </ol>
-            <figcaption>The location in the written reflection matches the next trial’s first action. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4 and section 4.1</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</figcaption>
+            <figcaption>The location in the written reflection matches the next trial’s first action. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4</a> · <a href="https://arxiv.org/pdf/2303.11366v1#page=7">Section 4.1</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</figcaption>
           </figure>
         </section>
       </li>
@@ -7368,7 +7439,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     "globe-summaries-updated-record": [["Benchmark","LongMemEval"],["Evidence","Two dated values"],["Answers","The selected question"]],
     "globe-summaries-index:startup": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup with auto memory on"]],
     "globe-summaries-index:note": [["Record","A linked topic note"],["Where it sits","Memory folder"],["When used","Read as needed during a session"]],
-    "globe-summaries-correction:original": [["Record","Stored note"],["Claim","PokéCenter east of the cave"],["Run ends","Back on earlier route"]],
+    "globe-summaries-correction:original": [["Record","Stored note"],["Claim","PokéCenter east of the cave"],["After the ledge","Back on earlier route"]],
     "globe-summaries-correction:transcript": [["Record","Rewritten note"],["Checked against","Session transcript"],["Run reaches","Cerulean City"]]
   };
 
@@ -7579,7 +7650,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const target = panel.querySelector(".time-action a");
 
     const topAxis = bench.dataset.boundaryAxis || "carry";
-    if (stage.dataset.topRecord !== inputs[index].value || stage.dataset.topAxis !== topAxis) {
+    const guideChanged = stageSource.href !== source.href || stageSource.textContent !== source.textContent
+      || focusLink.href !== target.href || focusLink.textContent !== target.textContent;
+    if (stage.dataset.topRecord !== inputs[index].value || stage.dataset.topAxis !== topAxis || guideChanged) {
       const previous = inputs.findIndex(input => input.value === stage.dataset.topRecord);
       if (previous >= 0 && previous !== index) inscribe(previous, retainedInscription(previous));
       stage.dataset.topRecord = inputs[index].value;
@@ -7743,6 +7816,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     schedule();
   });
   bench.addEventListener("change", schedule);
+  bench.addEventListener("memory-boundaries-ready", schedule);
+  const cover = story.parentElement.querySelector(".cover-spread");
+  const updateCoverSize = () => story.style.setProperty("--cover-block-size", cover.offsetHeight + "px");
+  new ResizeObserver(updateCoverSize).observe(cover);
+  updateCoverSize();
   new ResizeObserver(measure).observe(stage);
   window.addEventListener("hashchange", schedule);
   window.addEventListener("pageshow", schedule);
@@ -8002,7 +8080,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     },
     voyager: {
       names:["Voyager, Fig. 4"],
-      proof:["Open the saved program", "save"],
+      proof:["Open the program entry", "save"],
       next:["Open the pickaxe search", "retrieve"]
     },
     chatgpt: {
@@ -8012,7 +8090,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     },
     dreaming: {
       names:["OpenAI screenshot", "OpenAI, June 2026"],
-      proof:["Open summary controls"]
+      proof:["Inspect summary controls"]
     }
   };
 
@@ -8135,6 +8213,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   bench.dataset.boundaryWorkbench = "";
   showAxis(active);
+  bench.dispatchEvent(new Event("memory-boundaries-ready"));
   window.addEventListener("pageshow", () => {
     if (history.state?.workbenchAxis) showAxis(history.state.workbenchAxis);
   });
