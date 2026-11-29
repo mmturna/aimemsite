@@ -3193,6 +3193,7 @@ table.decision-index{
 .boundary-chat-paths{position:relative;display:grid;gap:8px;align-self:stretch}
 .boundary-chat-record{padding:6px 4px 7px;border-block-start:1px solid #a3a3a3;}
 .boundary-chat-record b{margin:2px 0}
+.boundary-chat-example{display:inline-flex;align-items:center;min-height:24px;font-size:13px;line-height:17px}
 .boundary-chat-read{position:relative;padding:4px 6px;}
 .boundary-chat-read::before{
   content:"";position:absolute;top:50%;right:100%;width:17px;
@@ -4219,7 +4220,7 @@ table.decision-index{
             <header><p>Product test · 13 February 2024</p><h3 id="workbench-chatgpt">ChatGPT memory</h3></header>
             <figure class="time-specimen time-setting">
               <dl>
-                <div><dt>February 2024 · Limited test</dt><dd>Saved memories</dd><dd><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">Original test and controls</a></dd></div>
+                <div><dt>February 2024 · Limited test</dt><dd>Saved memories</dd><dd><a class="boundary-chat-example" data-chat-example href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#how-memory-works">OpenAI’s meeting-note example</a></dd><dd><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">Original test and controls</a></dd></div>
                 <div><dt>April 2025 · Plus and Pro rollout</dt><dd>Saved memories + <u class="evm">chat history</u></dd><dd><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">Dated update</a></dd></div>
               </dl>
               <figcaption>Records available to a later reply.</figcaption>
@@ -4228,7 +4229,7 @@ table.decision-index{
             <details class="time-reading opening-explanation" id="opening-chatgpt-comparison">
               <summary>Compare programs and saved chat details</summary>
               <dl class="time-route">
-                <div><dt>Record</dt><dd data-note="Users could choose a detail to save.">A detail from a conversation.</dd></div>
+                <div><dt>Record</dt><dd data-note="The example asks for headings, bullet points and a closing action list.">A detail from a conversation.</dd></div>
                 <div><dt>Where it sits</dt><dd data-note="The two sources have separate controls.">In saved memories, or in past chats from April 2025.</dd></div>
                 <div><dt>What reads it</dt><dd data-note="A later chat can use details beyond saved entries.">A response in a later chat.</dd></div>
               </dl>
@@ -8850,11 +8851,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     return group("div", "boundary-diagram boundary-library", [write, search]);
   }
 
-  function crossChat() {
+  function crossChat(specimen) {
     const saved = group("div", "boundary-chat-record", [
       make("small", "", "February 2024 test"),
       cue(make("b", "", "Saved memories"), "where"),
-      openAt(cue(make("small", "", "Saved detail"), "carry"), "carry")
+      openAt(specimen.querySelector("[data-chat-example]").cloneNode(true), "carry")
     ]);
     const added = openAt(group("div", "boundary-chat-record", [
       make("small", "", "Added in April 2025"),
