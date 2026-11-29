@@ -4082,6 +4082,33 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
   }
 }
 
+.related-records{
+  border-block-start:1px solid var(--rule);
+  margin-block:29px 0;
+}
+.related-records > summary{
+  min-height:44px;padding-block:11px;color:var(--ink);cursor:pointer;
+  font-size:15px;line-height:22px;
+}
+.related-records > summary:focus-visible{
+  outline:2px solid var(--ink);outline-offset:2px;
+}
+.related-records > .globe-beat:first-of-type{margin-block-start:10px}
+.globe-era-explanation .globe-step-links{margin-block-start:8px}
+.globe-era-explanation .globe-proof-nav{margin-block-end:16px}
+.boundary-diagram:is(.boundary-prompt,.boundary-chat):not([data-boundary-axis="read"]){
+  grid-template-columns:minmax(0,1fr);
+}
+.boundary-prompt-line > span{overflow-wrap:anywhere}
+@media(max-width:420px){
+  .boundary-diagram:is(.boundary-prompt,.boundary-chat){grid-template-columns:minmax(0,1fr)}
+  .boundary-chat-read::before{display:none}
+}
+.opening-delta > [hidden]{display:none}
+@media(max-width:390px){
+  .opening-explanation .opening-delta{grid-template-columns:minmax(0,1fr);row-gap:8px}
+}
+
 </style>
 </head>
 <body>
@@ -4307,7 +4334,7 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
         <p class="globe-era-range">Through 2019</p>
         <h2>MYCIN</h2>
         <p>MYCIN kept starting conditions so it could reevaluate a case. A separate trace recorded which rules it tried, their outcomes and why they succeeded or failed. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></p>
-        <details class="globe-era-explanation">
+        <details class="globe-era-explanation" id="globe-rules-explanation">
           <summary>When the saved case is read again</summary>
           <p>The authors describe two triggers for reevaluation. New information can arrive about the case, or a change to the rule base can call for checking earlier cases. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
           <dl class="globe-scope">
@@ -4315,6 +4342,11 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <div><dt>Where it sits</dt><dd>Patient Data Table</dd></div>
             <div><dt>When used</dt><dd>Case reevaluation</dd></div>
           </dl>
+          <div class="globe-step-links">
+            <a href="#system-era1">Rule-base diagram</a>
+            <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-story">Memory Networks</a></nav>
         </details>
         <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Case reevaluation">
           <h3>Which record does MYCIN read again?</h3>
@@ -4342,11 +4374,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>The authors describe keeping a history tree for explanations and a separate case table for reevaluation. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a></figcaption>
           </figure>
         </section>
-        <div class="globe-step-links">
-          <a href="#system-era1">Rule-base diagram</a>
-          <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
-        </div>
-        <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Case and consultation records</a><a href="#globe-rules-story">Memory Networks</a></nav>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -4464,37 +4491,40 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>Schematic of the published procedures. <a data-stage-source="MYCIN, p. 63" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10">MYCIN chapter, p. 63, preview and unity path</a> <a data-stage-source="MYCIN, p. 61" data-stage-for="default" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61, default reasoning</a></figcaption>
           </figure>
         </section>
-        <section class="globe-beat decision-witness" id="globe-rules-story" data-globe-focus="Memory Networks’ story" data-globe-title="Memory Networks">
-          <p class="decision-kicker">Related witness · Memory Networks, 2014</p>
-          <h3>Earlier sentences stay in the story’s memory</h3>
-          <figure class="globe-proof edition-reader memory-story" data-edition-reader>
-            <fieldset class="edition-choices" hidden>
-              <legend>Question from the published story</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="memory-story-question" value="milk" checked>Milk’s location</label>
-                <label><input type="radio" name="memory-story-question" value="joe">Joe’s location</label>
-              </div>
-            </fieldset>
-            <ol class="decision-bridge" aria-label="From earlier story sentences to a later question">
-              <li>
-                <span class="decision-time">Before the questions</span><strong>Story excerpt</strong>
-                <blockquote>Joe picked up the milk.<br>Joe travelled to the <u class="memory-clue" data-clue="milk">office</u>.<br>Joe left the milk <u class="memory-clue" data-clue="milk">there</u>.<br>Joe went to the <u class="memory-clue" data-clue="joe">bathroom</u>.</blockquote>
-              </li>
-              <li>
-                <span class="decision-time">Later in the same episode</span>
-                <div data-edition="milk"><strong>Where is the milk now?</strong><span class="decision-time">Expected answer in the figure</span><span class="decision-expected">office</span></div>
-                <div data-edition="joe"><strong>Where is Joe?</strong><span class="decision-time">Expected answer in the figure</span><span class="decision-expected">bathroom</span></div>
-              </li>
-            </ol>
-            <figcaption>The authors print both questions and expected answers for the same simulated story. Their text implementation appends sentences to new memory slots and scores stored sentences for the question. <a data-stage-source="Fig. 1" href="https://arxiv.org/pdf/1410.3916v1#page=6">Memory Networks v1, Figure 1</a> and <a href="https://arxiv.org/pdf/1410.3916v1#page=3">§3</a>.</figcaption>
-          </figure>
-        </section>
+        <details class="related-records" data-related-records id="related-rules" open>
+          <summary>Related records · Memory Networks</summary>
+          <section class="globe-beat decision-witness" id="globe-rules-story" data-globe-focus="Memory Networks’ story" data-globe-title="Memory Networks">
+            <p class="decision-kicker">Related witness · Memory Networks, 2014</p>
+            <h3>Earlier sentences stay in the story’s memory</h3>
+            <figure class="globe-proof edition-reader memory-story" data-edition-reader>
+              <fieldset class="edition-choices" hidden>
+                <legend>Question from the published story</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="memory-story-question" value="milk" checked>Milk’s location</label>
+                  <label><input type="radio" name="memory-story-question" value="joe">Joe’s location</label>
+                </div>
+              </fieldset>
+              <ol class="decision-bridge" aria-label="From earlier story sentences to a later question">
+                <li>
+                  <span class="decision-time">Before the questions</span><strong>Story excerpt</strong>
+                  <blockquote>Joe picked up the milk.<br>Joe travelled to the <u class="memory-clue" data-clue="milk">office</u>.<br>Joe left the milk <u class="memory-clue" data-clue="milk">there</u>.<br>Joe went to the <u class="memory-clue" data-clue="joe">bathroom</u>.</blockquote>
+                </li>
+                <li>
+                  <span class="decision-time">Later in the same episode</span>
+                  <div data-edition="milk"><strong>Where is the milk now?</strong><span class="decision-time">Expected answer in the figure</span><span class="decision-expected">office</span></div>
+                  <div data-edition="joe"><strong>Where is Joe?</strong><span class="decision-time">Expected answer in the figure</span><span class="decision-expected">bathroom</span></div>
+                </li>
+              </ol>
+              <figcaption>The authors print both questions and expected answers for the same simulated story. Their text implementation appends sentences to new memory slots and scores stored sentences for the question. <a data-stage-source="Fig. 1" href="https://arxiv.org/pdf/1410.3916v1#page=6">Memory Networks v1, Figure 1</a> and <a href="https://arxiv.org/pdf/1410.3916v1#page=3">§3</a>.</figcaption>
+            </figure>
+          </section>
+        </details>
       </li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
         <p class="globe-era-range">2020 to 2022</p>
         <h2>GPT-3</h2>
         <p><a href="#globe-rules-trace">MYCIN could reevaluate a saved case.</a> In GPT-3’s few-shot evaluation, examples and the item to answer went into the same prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=10">GPT-3 v1, §2.4</a></p>
-        <details class="globe-era-explanation">
+        <details class="globe-era-explanation" id="globe-prompts-explanation">
           <summary>What stays in one model call</summary>
           <p>A worked translation and the unfinished translation appear in the same input. The prompt itself supplies that example. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
           <dl class="globe-scope">
@@ -4502,6 +4532,11 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
             <div><dt>When used</dt><dd>This call’s completion</dd></div>
           </dl>
+          <div class="globe-step-links">
+            <a href="#system-era2">Prompt and retrieval diagram</a>
+            <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
         </details>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
           <h3>Put the examples into GPT-3’s input</h3>
@@ -4535,11 +4570,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>Examples move into or out of the input. The task and the unfinished translation stay fixed in <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>. <a href="#globe-prompts-measurement">Read the separate WebQuestions evaluation</a>.</figcaption>
           </figure>
         </section>
-        <div class="globe-step-links">
-          <a href="#system-era2">Prompt and retrieval diagram</a>
-          <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
-        </div>
-        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Published prompt panels</a><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
         <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Examples in the current input">
           <h3>How do worked examples reach the input?</h3>
           <figure class="globe-proof decision-proof">
@@ -4568,51 +4598,54 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
           </figure>
           <p>On WebQuestions, the 175-billion-parameter GPT-3 model scored 14.4% with zero examples and 41.5% in the few-shot setting. The paper calls this a closed-book evaluation. The model answers from its trained weights and the supplied prompt, which can include task demonstrations. Each number measures performance under one prompt setting on the same benchmark. Table 3.3 reports separate scores for Natural Questions and TriviaQA. <a href="https://arxiv.org/pdf/2005.14165v1#page=13">GPT-3 v1, §3.2 and Table 3.3</a></p>
         </section>
-        <section class="globe-beat related-specimen" id="globe-prompts-realm" data-globe-focus="Training-time retrieval" data-globe-title="REALM">
-          <p class="decision-kicker">Related system · REALM v1, February 2020</p>
-          <h3>REALM retrieves a passage during training</h3>
-          <p>GPT-3’s translation example arrives in the supplied prompt. In REALM’s training illustration, the system retrieves the passage that helps it fill a blank.</p>
-          <figure class="globe-proof">
-            <ol class="record-sequence realm-sequence">
-              <li><span>Masked input</span><q>The [MASK] at the top of the pyramid</q></li>
-              <li><span>Text fetched from the corpus</span><b>Passage containing <u class="evm">pyramidion</u></b></li>
-              <li><span>Answer shown in the figure</span><b><u class="evm">pyramidion</u></b></li>
-            </ol>
-            <figcaption>The retrieved passage contains the word the encoder predicts in the shown training example. <a data-stage-source="REALM, Fig. 1" href="https://arxiv.org/pdf/2002.08909v1#page=1">REALM v1, Figure 1</a> · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
-          </figure>
-        </section>
-        <section class="globe-beat decision-witness" id="globe-prompts-index-swap" data-globe-focus="RAG’s dated index swap" data-globe-title="RAG index swap">
-          <p class="decision-kicker">Related witness · Retrieval-augmented generation, 2020</p>
-          <h3>Change the index, keep the trained RAG model fixed</h3>
-          <figure class="globe-proof edition-reader" data-edition-reader>
-            <div class="decision-query">
-              <span class="decision-time">Example input in the index-swap study</span>
-              <blockquote>Who is the prime minister of the UK?</blockquote>
-            </div>
-            <fieldset class="edition-choices" hidden>
-              <legend>Published index result to inspect</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="rag-index-edition" value="2016" checked>2016 index</label>
-                <label><input type="radio" name="rag-index-edition" value="2018">2018 index</label>
+        <details class="related-records" data-related-records id="related-prompts" open>
+          <summary>Related records · REALM and RAG</summary>
+          <section class="globe-beat related-specimen" id="globe-prompts-realm" data-globe-focus="Training-time retrieval" data-globe-title="REALM">
+            <p class="decision-kicker">Related system · REALM v1, February 2020</p>
+            <h3>REALM retrieves a passage during training</h3>
+            <p>GPT-3’s translation example arrives in the supplied prompt. In REALM’s training illustration, the system retrieves the passage that helps it fill a blank.</p>
+            <figure class="globe-proof">
+              <ol class="record-sequence realm-sequence">
+                <li><span>Masked input</span><q>The [MASK] at the top of the pyramid</q></li>
+                <li><span>Text fetched from the corpus</span><b>Passage containing <u class="evm">pyramidion</u></b></li>
+                <li><span>Answer shown in the figure</span><b><u class="evm">pyramidion</u></b></li>
+              </ol>
+              <figcaption>The retrieved passage contains the word the encoder predicts in the shown training example. <a data-stage-source="REALM, Fig. 1" href="https://arxiv.org/pdf/2002.08909v1#page=1">REALM v1, Figure 1</a> · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
+            </figure>
+          </section>
+          <section class="globe-beat decision-witness" id="globe-prompts-index-swap" data-globe-focus="RAG’s dated index swap" data-globe-title="RAG index swap">
+            <p class="decision-kicker">Related witness · Retrieval-augmented generation, 2020</p>
+            <h3>Change the index, keep the trained RAG model fixed</h3>
+            <figure class="globe-proof edition-reader" data-edition-reader>
+              <div class="decision-query">
+                <span class="decision-time">Example input in the index-swap study</span>
+                <blockquote>Who is the prime minister of the UK?</blockquote>
               </div>
-            </fieldset>
-            <table class="globe-table decision-index">
-              <caption>Aggregate accuracy by reference year</caption>
-              <thead><tr><th scope="col">Wikipedia index</th><th scope="col">2016 leaders</th><th scope="col">2018 leaders</th></tr></thead>
-              <tbody>
-                <tr data-index="2016"><th scope="row">21 Dec 2016</th><td class="decision-index-match"><b>70%</b><meter min="0" max="100" value="70" aria-hidden="true"></meter></td><td><b>4%</b><meter min="0" max="100" value="4" aria-hidden="true"></meter></td></tr>
-                <tr data-index="2018"><th scope="row">20 Dec 2018</th><td><b>12%</b><meter min="0" max="100" value="12" aria-hidden="true"></meter></td><td class="decision-index-match"><b>68%</b><meter min="0" max="100" value="68" aria-hidden="true"></meter></td></tr>
-              </tbody>
-            </table>
-            <figcaption>The study queried the same model with each dated index. The shaded cells match the index year to the answer year. Scores are for the full experiment’s questions. <a data-stage-source="RAG, §4.7" href="https://arxiv.org/pdf/2005.11401v1#page=10">RAG v1, §4.7, Hot-swapping indices</a>.</figcaption>
-          </figure>
-        </section>
+              <fieldset class="edition-choices" hidden>
+                <legend>Published index result to inspect</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="rag-index-edition" value="2016" checked>2016 index</label>
+                  <label><input type="radio" name="rag-index-edition" value="2018">2018 index</label>
+                </div>
+              </fieldset>
+              <table class="globe-table decision-index">
+                <caption>Aggregate accuracy by reference year</caption>
+                <thead><tr><th scope="col">Wikipedia index</th><th scope="col">2016 leaders</th><th scope="col">2018 leaders</th></tr></thead>
+                <tbody>
+                  <tr data-index="2016"><th scope="row">21 Dec 2016</th><td class="decision-index-match"><b>70%</b><meter min="0" max="100" value="70" aria-hidden="true"></meter></td><td><b>4%</b><meter min="0" max="100" value="4" aria-hidden="true"></meter></td></tr>
+                  <tr data-index="2018"><th scope="row">20 Dec 2018</th><td><b>12%</b><meter min="0" max="100" value="12" aria-hidden="true"></meter></td><td class="decision-index-match"><b>68%</b><meter min="0" max="100" value="68" aria-hidden="true"></meter></td></tr>
+                </tbody>
+              </table>
+              <figcaption>The study queried the same model with each dated index. The shaded cells match the index year to the answer year. Scores are for the full experiment’s questions. <a data-stage-source="RAG, §4.7" href="https://arxiv.org/pdf/2005.11401v1#page=10">RAG v1, §4.7, Hot-swapping indices</a>.</figcaption>
+            </figure>
+          </section>
+        </details>
       </li>
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
         <p class="globe-era-range">2023</p>
         <h2>GPT-4 in Voyager</h2>
         <p>Voyager saves a program when GPT-4’s completion check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. A later task can retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
-        <details class="globe-era-explanation">
+        <details class="globe-era-explanation" id="globe-skills-explanation">
           <summary>What can be reused on another task</summary>
           <p>Voyager saves a program when its completion check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>. A separate library search can retrieve related programs for another task. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>.</p>
           <dl class="globe-scope">
@@ -4620,6 +4653,11 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <div><dt>Where it sits</dt><dd>Skill library</dd></div>
             <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
           </dl>
+          <div class="globe-step-links">
+            <a href="#system-era3">Voyager’s skill-library diagram</a>
+            <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
         </details>
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="How Voyager indexes programs">
           <h3>What the library stores and what it returns</h3>
@@ -4672,11 +4710,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <p>The appendix lists an amethyst shard and a spyglass among the items collected in trial 2. The released program, the trial item list and the <a href="?view=spyglass#globe-skills-run">published completion check</a> have separate locators. <a href="https://arxiv.org/pdf/2305.16291v1#page=39">Voyager v1, Appendix B.4.1</a>.</p>
           </details>
         </section>
-        <div class="globe-step-links">
-          <a href="#system-era3">Voyager’s skill-library diagram</a>
-          <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
-        </div>
-        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-store">Save and retrieve a skill</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -4821,48 +4854,51 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
           </figure>
           <p>The authors clear the agent’s inventory before testing unseen tasks. With the library, Voyager solves every task in all three attempts. Without it, one Diamond Pickaxe attempt fails. The paper reports fewer prompting iterations with the library on all four tasks. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
         </section>
-        <section class="globe-beat related-specimen" id="globe-skills-reflexion" data-globe-focus="A note for another attempt" data-globe-title="Reflexion">
-          <p class="decision-kicker">Related system · Reflexion v1, March 2023</p>
-          <h3>Where does Reflexion go first on a retry?</h3>
-          <p>The paper prints two trials from the same ALFWorld environment. Between them the agent writes a reflection about its plan and the lamp’s location. <a href="https://arxiv.org/pdf/2303.11366v1#page=7">Reflexion v1, section 4.1, p. 7</a></p>
-          <figure class="globe-proof edition-reader reflexion-reader" data-edition-reader>
-            <p class="reflexion-task"><span>Same task</span><q>examine the mug with the desklamp.</q></p>
-            <fieldset class="edition-choices" hidden>
-              <legend>Compare the published trials</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="reflexion-trial" value="first" checked>First attempt</label>
-                <label><input type="radio" name="reflexion-trial" value="retry">Retry</label>
+        <details class="related-records" data-related-records id="related-skills" open>
+          <summary>Related records · Reflexion</summary>
+          <section class="globe-beat related-specimen" id="globe-skills-reflexion" data-globe-focus="A note for another attempt" data-globe-title="Reflexion">
+            <p class="decision-kicker">Related system · Reflexion v1, March 2023</p>
+            <h3>Where does Reflexion go first on a retry?</h3>
+            <p>The paper prints two trials from the same ALFWorld environment. Between them the agent writes a reflection about its plan and the lamp’s location. <a href="https://arxiv.org/pdf/2303.11366v1#page=7">Reflexion v1, section 4.1, p. 7</a></p>
+            <figure class="globe-proof edition-reader reflexion-reader" data-edition-reader>
+              <p class="reflexion-task"><span>Same task</span><q>examine the mug with the desklamp.</q></p>
+              <fieldset class="edition-choices" hidden>
+                <legend>Compare the published trials</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="reflexion-trial" value="first" checked>First attempt</label>
+                  <label><input type="radio" name="reflexion-trial" value="retry">Retry</label>
+                </div>
+              </fieldset>
+              <section class="edition-reading reflexion-reading" data-edition="first" data-reflexion-scene="Closed drawer">
+                <h4>Trial 1 · First attempt</h4>
+                <dl class="reflexion-trace">
+                  <div><dt>First move</dt><dd><q>go to <span data-reflexion-location>drawer 1</span></q></dd></div>
+                  <div><dt>Immediate observation</dt><dd><q>The drawer 1 is closed.</q></dd></div>
+                  <div><dt>Reported result</dt><dd><b data-reflexion-result>Fail</b></dd></div>
+                </dl>
+              </section>
+              <section class="edition-reading reflexion-reading" data-edition="retry" data-reflexion-scene="Desk inventory">
+                <h4>Trial 2 · Retry</h4>
+                <dl class="reflexion-trace">
+                  <div><dt>First move</dt><dd><q>go to <u class="evm" data-reflexion-location>desk 1</u></q></dd></div>
+                  <div><dt>Immediate observation</dt><dd><q>On the desk 1, … a desklamp 1, … a mug 1, …</q><small>Desk inventory excerpt</small></dd></div>
+                  <div><dt>Reported result</dt><dd><b data-reflexion-result>Success</b></dd></div>
+                </dl>
+              </section>
+              <div class="reflexion-note">
+                <h4>Written between trials</h4>
+                <p>The reflection records that the lamp was found on <u class="evm">desk 1</u>.</p>
               </div>
-            </fieldset>
-            <section class="edition-reading reflexion-reading" data-edition="first" data-reflexion-scene="Closed drawer">
-              <h4>Trial 1 · First attempt</h4>
-              <dl class="reflexion-trace">
-                <div><dt>First move</dt><dd><q>go to <span data-reflexion-location>drawer 1</span></q></dd></div>
-                <div><dt>Immediate observation</dt><dd><q>The drawer 1 is closed.</q></dd></div>
-                <div><dt>Reported result</dt><dd><b data-reflexion-result>Fail</b></dd></div>
-              </dl>
-            </section>
-            <section class="edition-reading reflexion-reading" data-edition="retry" data-reflexion-scene="Desk inventory">
-              <h4>Trial 2 · Retry</h4>
-              <dl class="reflexion-trace">
-                <div><dt>First move</dt><dd><q>go to <u class="evm" data-reflexion-location>desk 1</u></q></dd></div>
-                <div><dt>Immediate observation</dt><dd><q>On the desk 1, … a desklamp 1, … a mug 1, …</q><small>Desk inventory excerpt</small></dd></div>
-                <div><dt>Reported result</dt><dd><b data-reflexion-result>Success</b></dd></div>
-              </dl>
-            </section>
-            <div class="reflexion-note">
-              <h4>Written between trials</h4>
-              <p>The reflection records that the lamp was found on <u class="evm">desk 1</u>.</p>
-            </div>
-            <figcaption>The first trial also reaches desk 1 later. The retry starts there. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4, p. 8</a></figcaption>
-          </figure>
-        </section>
+              <figcaption>The first trial also reaches desk 1 later. The retry starts there. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4, p. 8</a></figcaption>
+            </figure>
+          </section>
+        </details>
       </li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
         <p class="globe-era-range">2023 to 2025</p>
         <h2>ChatGPT memory</h2>
         <p><a href="#globe-skills-store">Voyager saved reusable code.</a> In the February 2024 ChatGPT test, a saved detail could inform a later chat. Users could view or delete the saved entry.</p>
-        <details class="globe-era-explanation">
+        <details class="globe-era-explanation" id="globe-chats-explanation">
           <summary>What can reach another conversation</summary>
           <p>A saved detail can remain after its source chat is deleted. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>. The April 2025 rollout also lets a later reply draw on past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April 2025 update</a>.</p>
           <dl class="globe-scope">
@@ -4870,6 +4906,11 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
             <div><dt>When used</dt><dd>A later chat</dd></div>
           </dl>
+          <div class="globe-step-links">
+            <a href="#system-era4">ChatGPT memory-flow diagram</a>
+            <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
         </details>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
           <h3>ChatGPT’s 2024 test and 2025 rollout</h3>
@@ -4923,11 +4964,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
           </figure>
           <p>The February test made an individual memory reviewable and deletable after the conversation that supplied it was gone. The April update added reference to details from prior chats alongside saved memories.</p>
         </section>
-        <div class="globe-step-links">
-          <a href="#system-era4">ChatGPT memory-flow diagram</a>
-          <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
-        </div>
-        <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-saved-entry">ChatGPT releases</a><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
         <section class="globe-beat" id="globe-chats-history" data-globe-focus="Past-chat reference">
           <h3>What can a reply use beyond the saved list?</h3>
           <figure class="globe-proof">
@@ -4938,81 +4974,84 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             </dl>
             <figcaption>OpenAI describes past-chat reference as an addition to the earlier saved entries. <a data-stage-source="OpenAI, Apr 2025" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</figcaption>
           </figure>
-          <p>A past chat can supply details absent from the saved list. Temporary Chat skips both sources and prevents updates from that conversation.</p>
+          <p>A past chat can supply details absent from the saved list. <a href="?view=update&amp;mode=temporary#globe-chats-saved-entry">Compare Temporary Chat in the April release</a>.</p>
         </section>
-        <section class="globe-beat" id="globe-chats-paging" data-globe-focus="Storage and context" data-globe-title="MemGPT">
-          <p class="decision-kicker">Related research · MemGPT preprint, 12 October 2023</p>
-          <h3>What enters MemGPT’s main context?</h3>
-          <p>The paper illustrates a retrieval benchmark with a question about an artist named in an earlier session.</p>
-          <figure class="globe-proof edition-reader memgpt-reader" data-edition-reader>
-            <fieldset class="edition-choices" hidden>
-              <legend>Step through the published example</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="memgpt-page" value="before" checked>Before search</label>
-                <label><input type="radio" name="memgpt-page" value="returned">Return page 1</label>
+        <details class="related-records" data-related-records id="related-chats" open>
+          <summary>Related records · MemGPT and Claude projects</summary>
+          <section class="globe-beat" id="globe-chats-paging" data-globe-focus="Storage and context" data-globe-title="MemGPT">
+            <p class="decision-kicker">Related research · MemGPT preprint, 12 October 2023</p>
+            <h3>What enters MemGPT’s main context?</h3>
+            <p>The paper illustrates a retrieval benchmark with a question about an artist named in an earlier session.</p>
+            <figure class="globe-proof edition-reader memgpt-reader" data-edition-reader>
+              <fieldset class="edition-choices" hidden>
+                <legend>Step through the published example</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="memgpt-page" value="before" checked>Before search</label>
+                  <label><input type="radio" name="memgpt-page" value="returned">Return page 1</label>
+                </div>
+              </fieldset>
+              <div class="memgpt-call">
+                <p data-edition="before"><span>Next action</span><strong>Search recall storage</strong></p>
+                <p data-edition="returned"><span>Function call</span><code>search_recall_storage('music')</code></p>
               </div>
-            </fieldset>
-            <div class="memgpt-call">
-              <p data-edition="before"><span>Next action</span><strong>Search recall storage</strong></p>
-              <p data-edition="returned"><span>Function call</span><code>search_recall_storage('music')</code></p>
-            </div>
-            <div class="memgpt-route">
-              <div class="memgpt-store">
-                <header>
-                  <h4>Recall storage</h4>
-                  <p>Earlier conversations</p>
-                </header>
-                <div class="memgpt-page-rack" data-edition="returned">
-                  <p>10 pages of matches</p>
-                  <div class="memgpt-pages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="memgpt-route">
+                <div class="memgpt-store">
+                  <header>
+                    <h4>Recall storage</h4>
+                    <p>Earlier conversations</p>
+                  </header>
+                  <div class="memgpt-page-rack" data-edition="returned">
+                    <p>10 pages of matches</p>
+                    <div class="memgpt-pages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="memgpt-return-route" data-edition="returned">
+                    <p class="memgpt-transfer"><span>Page 1</span><span aria-hidden="true">→</span></p>
+                    <p>Pages 2 to 10 stay outside this return.</p>
+                  </div>
                 </div>
-                <div class="memgpt-return-route" data-edition="returned">
-                  <p class="memgpt-transfer"><span>Page 1</span><span aria-hidden="true">→</span></p>
-                  <p>Pages 2 to 10 stay outside this return.</p>
-                </div>
-              </div>
-              <div class="memgpt-context">
-                <header>
-                  <h4>Main context</h4>
-                  <p>Fixed token limit</p>
-                </header>
-                <div class="memgpt-context-current">
-                  <h5>Current question · excerpt</h5>
-                  <q>What was the artist you mentioned you could get into?</q>
-                </div>
-                <div class="memgpt-context-slot" aria-live="polite">
-                  <p class="memgpt-waiting" data-edition="before">Before search · The input has yet to receive this recall page.</p>
-                  <div class="memgpt-result" data-edition="returned">
-                    <h5>Function return · excerpt</h5>
-                    <samp>Showing 5 of 50 results (page 1/10):</samp>
-                    <q>A little bit. I can get into <u class="evm">taylor swift</u>.</q>
+                <div class="memgpt-context">
+                  <header>
+                    <h4>Main context</h4>
+                    <p>Fixed token limit</p>
+                  </header>
+                  <div class="memgpt-context-current">
+                    <h5>Current question · excerpt</h5>
+                    <q>What was the artist you mentioned you could get into?</q>
+                  </div>
+                  <div class="memgpt-context-slot" aria-live="polite">
+                    <p class="memgpt-waiting" data-edition="before">Before search · The input has yet to receive this recall page.</p>
+                    <div class="memgpt-result" data-edition="returned">
+                      <h5>Function return · excerpt</h5>
+                      <samp>Showing 5 of 50 results (page 1/10):</samp>
+                      <q>A little bit. I can get into <u class="evm">taylor swift</u>.</q>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <p class="memgpt-reply" data-edition="returned"><span>Reply shown in the paper</span> <q><u class="evm">Taylor Swift</u>!</q></p>
-            <figcaption>This schematic follows the authors’ retrieval-task example. The marked words appear in the returned page and in the reply. <a data-stage-source="MemGPT, Fig. 5" href="https://arxiv.org/pdf/2310.08560v1#page=7">MemGPT v1, Figure 5</a>.</figcaption>
-          </figure>
-          <p>The model generates the call. MemGPT checks the arguments and feeds the result back into main context. The model can request another page in a later call. The context limit stays fixed. <a href="https://arxiv.org/pdf/2310.08560v1#page=2">MemGPT v1, Figure 1</a> · <a href="https://arxiv.org/html/2310.08560v1#S2.SS3">Section 2.3</a> · <a href="https://arxiv.org/pdf/2310.08560v1#page=5">Section 2.4</a></p>
-        </section>
-        <section class="globe-beat related-specimen" id="globe-chats-claude-app" data-globe-focus="Project memory" data-globe-title="Claude app">
-          <p class="decision-kicker">Product announcement · 11 September 2025</p>
-          <h3>Project memory in the Claude app</h3>
-          <p>ChatGPT’s April 2025 update added past-chat access. Anthropic’s later announcement used projects as a memory boundary.</p>
-          <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Boundary</dt><dd>Separate memory for each project.</dd></div>
-              <div><dt>User control</dt><dd>View or edit the memory summary.</dd></div>
-            </dl>
-            <figcaption>The September rollout began with Team and Enterprise users. <a data-stage-source="Claude app, Sep 2025" href="https://claude.com/resources/articles/memory#:~:text=If%20you%20use%20projects">Anthropic’s announcement, Memory built for work</a> · <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s April update</a>.</figcaption>
-          </figure>
-        </section>
+              <p class="memgpt-reply" data-edition="returned"><span>Reply shown in the paper</span> <q><u class="evm">Taylor Swift</u>!</q></p>
+              <figcaption>This schematic follows the authors’ retrieval-task example. The marked words appear in the returned page and in the reply. <a data-stage-source="MemGPT, Fig. 5" href="https://arxiv.org/pdf/2310.08560v1#page=7">MemGPT v1, Figure 5</a>.</figcaption>
+            </figure>
+            <p>The model generates the call. MemGPT checks the arguments and feeds the result back into main context. The model can request another page in a later call. The context limit stays fixed. <a href="https://arxiv.org/pdf/2310.08560v1#page=2">MemGPT v1, Figure 1</a> · <a href="https://arxiv.org/html/2310.08560v1#S2.SS3">Section 2.3</a> · <a href="https://arxiv.org/pdf/2310.08560v1#page=5">Section 2.4</a></p>
+          </section>
+          <section class="globe-beat related-specimen" id="globe-chats-claude-app" data-globe-focus="Project memory" data-globe-title="Claude app">
+            <p class="decision-kicker">Product announcement · 11 September 2025</p>
+            <h3>Project memory in the Claude app</h3>
+            <p>ChatGPT’s April 2025 update added past-chat access. Anthropic’s later announcement used projects as a memory boundary.</p>
+            <figure class="globe-proof">
+              <dl class="globe-literal">
+                <div><dt>Boundary</dt><dd>Separate memory for each project.</dd></div>
+                <div><dt>User control</dt><dd>View or edit the memory summary.</dd></div>
+              </dl>
+              <figcaption>The September rollout began with Team and Enterprise users. <a data-stage-source="Claude app, Sep 2025" href="https://claude.com/resources/articles/memory#:~:text=If%20you%20use%20projects">Anthropic’s announcement, Memory built for work</a> · <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s April update</a>.</figcaption>
+            </figure>
+          </section>
+        </details>
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
         <p class="globe-era-range">2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
         <p><a href="#globe-chats-saved-entry">The 2024 ChatGPT test carried individual saved details into a later chat.</a> Dreaming V3 synthesizes memory in the background. Users can review its summary and update information about themselves.</p>
-        <details class="globe-era-explanation">
+        <details class="globe-era-explanation" id="globe-summaries-explanation">
           <summary>What the summary carries forward</summary>
           <p>The June 2026 rollout describes synthesizing information from earlier conversations in the background. A user can review or correct the summary. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">OpenAI’s June 2026 rollout</a>.</p>
           <dl class="globe-scope">
@@ -5020,6 +5059,11 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
             <div><dt>When used</dt><dd>Later chats</dd></div>
           </dl>
+          <div class="globe-step-links">
+            <a href="#system-era5">Memory maintenance diagram</a>
+            <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
         </details>
         <section class="globe-beat" id="globe-summaries-controls" data-globe-focus="Published memory summary">
           <p class="decision-kicker">Product rollout · June 2026</p>
@@ -5061,11 +5105,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>Grayscale crops from <a data-stage-source="OpenAI screenshot" href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">OpenAI’s published screenshot</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Rollout description</a> · <a href="#dreaming-summary-controls">Follow the process that builds the summary</a>.</figcaption>
           </figure>
         </section>
-        <div class="globe-step-links">
-          <a href="#system-era5">Memory maintenance diagram</a>
-          <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
-        </div>
-        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-controls">Published summary</a><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
         <section class="globe-beat" id="globe-summaries-reply" data-globe-focus="What reached a later reply">
           <p class="decision-kicker">Published illustration · June 2026</p>
           <h3>What changes in a later camera question?</h3>
@@ -5098,39 +5137,6 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <figcaption>The labels and question summarize OpenAI’s illustrative example. The camera model and trigger identifier appear in the reply that uses memory. <a data-stage-source="OpenAI, camera replies" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Read both replies in the June 2026 announcement</a> · <a href="#globe-summaries-dreaming">See the separate recall evaluation</a>.</figcaption>
           </figure>
         </section>
-        <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?" data-globe-title="LongMemEval">
-          <h3>LongMemEval’s two 5K questions</h3>
-          <p>These two 2024 LongMemEval items use evidence sessions simulated with language models and screened by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19">Evidence session construction</a></p>
-          <figure class="globe-proof edition-reader" data-edition-reader>
-            <fieldset class="edition-choices" hidden>
-              <legend>Questions from two benchmark items</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="longmemeval-edition" value="best" checked>Personal best</label>
-                <label><input type="radio" name="longmemeval-edition" value="previous">Previous personal best</label>
-              </div>
-            </fieldset>
-            <div class="edition-readings">
-              <section class="edition-reading" data-edition="best">
-                <h4>What was my personal best time in the charity 5K run?</h4>
-                <dl class="globe-literal benchmark-pair">
-                  <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23015">25 May 2023, 20:21</a></dt><dd>27:12</dd></div>
-                  <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23057">27 May 2023, 10:20</a></dt><dd><u class="evm">25:50</u></dd></div>
-                  <div><dt>Reference answer · <a data-stage-source="Item 6a1eabeb" data-stage-for="best" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">item 6a1eabeb</a></dt><dd>25:50</dd></div>
-                </dl>
-              </section>
-              <section class="edition-reading" data-edition="previous">
-                <h4>What was my previous personal best time for the charity 5K run?</h4>
-                <dl class="globe-literal benchmark-pair">
-                  <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30060">11 April 2023, 23:44</a></dt><dd><u class="evm">27:45</u></dd></div>
-                  <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30152">30 July 2023, 22:59</a></dt><dd>26:30</dd></div>
-                  <div><dt>Reference answer · <a data-stage-source="Item e66b632c" data-stage-for="previous" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a></dt><dd>27:45</dd></div>
-                </dl>
-              </section>
-            </div>
-            <figcaption>Times are shown as minutes:seconds. The underline marks the message value that matches the reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">The paper’s example of item construction, Figure 2</a>.</figcaption>
-          </figure>
-          <p>Each selection shows a distinct item. The later time answers the personal-best question. The earlier time answers the previous-best question.</p>
-        </section>
         <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Fact recall results">
           <h3>OpenAI’s factual recall test</h3>
           <p>The bars show task success in OpenAI’s evaluation of ChatGPT Plus and Pro memory. OpenAI measures staying current separately.</p>
@@ -5144,80 +5150,116 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
           </figure>
           <p>OpenAI describes the April 2025 change retrospectively as the first version of dreaming, a background process that curates memory across conversations. The June 2026 Dreaming V3 rollout began with Plus and Pro users in the US. It made the synthesized memory reviewable through a summary where users could give corrections. OpenAI’s report tests three things separately: carrying facts forward, following preferences and staying current as situations change.</p>
         </section>
-        <section class="globe-beat" id="globe-summaries-index" data-globe-focus="Startup index" data-globe-title="Claude Code">
-          <h3>What enters a Claude Code session?</h3>
-          <figure class="globe-proof edition-reader index-reader" data-edition-reader>
-            <fieldset class="edition-choices" hidden>
-              <legend>What Claude Code reads with auto memory enabled</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="claude-code-read" value="startup" checked>Start a session</label>
-                <label><input type="radio" name="claude-code-read" value="note">Consult a topic note</label>
+        <details class="related-records" data-related-records id="related-summaries" open>
+          <summary>Related records · LongMemEval, Claude Code and Managed Agents</summary>
+          <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?" data-globe-title="LongMemEval">
+            <h3>LongMemEval’s two 5K questions</h3>
+            <p>These two 2024 LongMemEval items use evidence sessions simulated with language models and screened by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19">Evidence session construction</a></p>
+            <figure class="globe-proof edition-reader" data-edition-reader>
+              <fieldset class="edition-choices" hidden>
+                <legend>Questions from two benchmark items</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="longmemeval-edition" value="best" checked>Personal best</label>
+                  <label><input type="radio" name="longmemeval-edition" value="previous">Previous personal best</label>
+                </div>
+              </fieldset>
+              <div class="edition-readings">
+                <section class="edition-reading" data-edition="best">
+                  <h4>What was my personal best time in the charity 5K run?</h4>
+                  <dl class="globe-literal benchmark-pair">
+                    <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23015">25 May 2023, 20:21</a></dt><dd>27:12</dd></div>
+                    <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23057">27 May 2023, 10:20</a></dt><dd><u class="evm">25:50</u></dd></div>
+                    <div><dt>Reference answer · <a data-stage-source="Item 6a1eabeb" data-stage-for="best" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">item 6a1eabeb</a></dt><dd>25:50</dd></div>
+                  </dl>
+                </section>
+                <section class="edition-reading" data-edition="previous">
+                  <h4>What was my previous personal best time for the charity 5K run?</h4>
+                  <dl class="globe-literal benchmark-pair">
+                    <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30060">11 April 2023, 23:44</a></dt><dd><u class="evm">27:45</u></dd></div>
+                    <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30152">30 July 2023, 22:59</a></dt><dd>26:30</dd></div>
+                    <div><dt>Reference answer · <a data-stage-source="Item e66b632c" data-stage-for="previous" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a></dt><dd>27:45</dd></div>
+                  </dl>
+                </section>
               </div>
-            </fieldset>
-            <div class="edition-readings" aria-live="polite">
-              <section class="edition-reading index-reading" data-edition="startup">
-                <h4>Auto memory at startup</h4>
-                <ol class="index-path">
-                  <li><span>Memory folder</span><b>MEMORY.md</b></li>
-                  <li class="index-boundary"><span>Part loaded into context</span><b>First 200 lines or 25 KB</b><small>Whichever limit comes first</small></li>
-                  <li><span>Current session</span><b>The header serves as an index</b></li>
-                </ol>
-                <p>The header directs Claude to other notes. <a data-stage-source="Anthropic, index" data-stage-for="startup" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s 6 November 2026 report, memory hierarchy</a>.</p>
-              </section>
-              <section class="edition-reading index-reading" data-edition="note">
-                <h4>Find a note during the session</h4>
-                <ol class="index-path">
-                  <li><span>Current context</span><b>The loaded index</b></li>
-                  <li class="index-boundary"><span>Referenced record</span><b>A topic note from the memory folder</b></li>
-                  <li><span>When read</span><b>As needed during the session</b></li>
-                </ol>
-                <p>Claude uses its ordinary file tools to read the topic file. <a data-stage-source="Claude Code docs" data-stage-for="note" href="https://code.claude.com/docs/en/memory#how-it-works">Claude Code documentation, How it works</a>.</p>
-              </section>
-            </div>
-            <figcaption>The <a href="https://code.claude.com/docs/en/memory#how-it-works">official docs</a> specify which startup limit applies and when topic files enter context.</figcaption>
-          </figure>
-        </section>
-        <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
-          <h3>Managed Agents checks a stored note</h3>
-          <p>The PokéCenter stands at Mt. Moon’s western entrance. Anthropic reports that a stored note placed it on the east side. A dreaming pass checked the note against the original session transcript and rewrote it.</p>
-          <figure class="globe-proof correction-proof edition-reader" data-edition-reader>
-            <fieldset class="edition-choices" hidden>
-              <legend>Run reported by Anthropic</legend>
-              <div class="edition-options">
-                <label><input type="radio" name="note-correction" value="original" checked>Original note</label>
-                <label><input type="radio" name="note-correction" value="transcript">Transcript-checked note</label>
+              <figcaption>Times are shown as minutes:seconds. The underline marks the message value that matches the reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">The paper’s example of item construction, Figure 2</a>.</figcaption>
+            </figure>
+            <p>Each selection shows a distinct item. The later time answers the personal-best question. The earlier time answers the previous-best question.</p>
+          </section>
+          <section class="globe-beat" id="globe-summaries-index" data-globe-focus="Startup index" data-globe-title="Claude Code">
+            <h3>What enters a Claude Code session?</h3>
+            <figure class="globe-proof edition-reader index-reader" data-edition-reader>
+              <fieldset class="edition-choices" hidden>
+                <legend>What Claude Code reads with auto memory enabled</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="claude-code-read" value="startup" checked>Start a session</label>
+                  <label><input type="radio" name="claude-code-read" value="note">Consult a topic note</label>
+                </div>
+              </fieldset>
+              <div class="edition-readings" aria-live="polite">
+                <section class="edition-reading index-reading" data-edition="startup">
+                  <h4>Auto memory at startup</h4>
+                  <ol class="index-path">
+                    <li><span>Memory folder</span><b>MEMORY.md</b></li>
+                    <li class="index-boundary"><span>Part loaded into context</span><b>First 200 lines or 25 KB</b><small>Whichever limit comes first</small></li>
+                    <li><span>Current session</span><b>The header serves as an index</b></li>
+                  </ol>
+                  <p>The header directs Claude to other notes. <a data-stage-source="Anthropic, index" data-stage-for="startup" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s 6 November 2026 report, memory hierarchy</a>.</p>
+                </section>
+                <section class="edition-reading index-reading" data-edition="note">
+                  <h4>Find a note during the session</h4>
+                  <ol class="index-path">
+                    <li><span>Current context</span><b>The loaded index</b></li>
+                    <li class="index-boundary"><span>Referenced record</span><b>A topic note from the memory folder</b></li>
+                    <li><span>When read</span><b>As needed during the session</b></li>
+                  </ol>
+                  <p>Claude uses its ordinary file tools to read the topic file. <a data-stage-source="Claude Code docs" data-stage-for="note" href="https://code.claude.com/docs/en/memory#how-it-works">Claude Code documentation, How it works</a>.</p>
+                </section>
               </div>
-            </fieldset>
-            <div class="edition-readings" aria-live="polite">
-              <section class="edition-reading correction-reading" data-edition="original">
-                <h4>Run with the original note</h4>
-                <dl class="correction-claim">
-                  <div><dt>Stored note</dt><dd>Placed the PokéCenter east of the cave.</dd></div>
-                  <div><dt>Agent’s statement</dt><dd><q>Mt Moon is <u class="evm">behind me</u></q></dd></div>
-                </dl>
-                <ol class="correction-route">
-                  <li>PokéCenter</li>
-                  <li>One-way ledge</li>
-                  <li>Back on the earlier route</li>
-                </ol>
-                <p>Claude dropped off the ledge. Its navigation tool did not show the drop. The run ended before Cerulean City.</p>
-              </section>
-              <section class="edition-reading correction-reading" data-edition="transcript">
-                <h4>Run with the transcript-checked note</h4>
-                <dl class="correction-claim">
-                  <div><dt>Transcript check</dt><dd>The report says Claude checked the location against its earlier transcript and rewrote the note.</dd></div>
-                  <div><dt>Agent’s statement</dt><dd><q>Now I need to find the Mt Moon <u class="evm">cave entrance</u> to re-enter</q></dd></div>
-                </dl>
-                <ol class="correction-route">
-                  <li>PokéCenter</li>
-                  <li>Back into Mt. Moon</li>
-                  <li>Reached Cerulean City</li>
-                </ol>
-              </section>
-            </div>
-            <figcaption>The routes follow the two reported runs that used different notes. The statements are excerpts from Figure 7. <a data-stage-source="Figs. 7 and 8" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Managed Agents correction test, Figures 7 and 8</a>.</figcaption>
-          </figure>
-        </section>
+              <figcaption>The <a href="https://code.claude.com/docs/en/memory#how-it-works">official docs</a> specify which startup limit applies and when topic files enter context.</figcaption>
+            </figure>
+          </section>
+          <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
+            <h3>Managed Agents checks a stored note</h3>
+            <p>The PokéCenter stands at Mt. Moon’s western entrance. Anthropic reports that a stored note placed it on the east side. A dreaming pass checked the note against the original session transcript and rewrote it.</p>
+            <figure class="globe-proof correction-proof edition-reader" data-edition-reader>
+              <fieldset class="edition-choices" hidden>
+                <legend>Run reported by Anthropic</legend>
+                <div class="edition-options">
+                  <label><input type="radio" name="note-correction" value="original" checked>Original note</label>
+                  <label><input type="radio" name="note-correction" value="transcript">Transcript-checked note</label>
+                </div>
+              </fieldset>
+              <div class="edition-readings" aria-live="polite">
+                <section class="edition-reading correction-reading" data-edition="original">
+                  <h4>Run with the original note</h4>
+                  <dl class="correction-claim">
+                    <div><dt>Stored note</dt><dd>Placed the PokéCenter east of the cave.</dd></div>
+                    <div><dt>Agent’s statement</dt><dd><q>Mt Moon is <u class="evm">behind me</u></q></dd></div>
+                  </dl>
+                  <ol class="correction-route">
+                    <li>PokéCenter</li>
+                    <li>One-way ledge</li>
+                    <li>Back on the earlier route</li>
+                  </ol>
+                  <p>Claude dropped off the ledge. Its navigation tool did not show the drop. The run ended before Cerulean City.</p>
+                </section>
+                <section class="edition-reading correction-reading" data-edition="transcript">
+                  <h4>Run with the transcript-checked note</h4>
+                  <dl class="correction-claim">
+                    <div><dt>Transcript check</dt><dd>The report says Claude checked the location against its earlier transcript and rewrote the note.</dd></div>
+                    <div><dt>Agent’s statement</dt><dd><q>Now I need to find the Mt Moon <u class="evm">cave entrance</u> to re-enter</q></dd></div>
+                  </dl>
+                  <ol class="correction-route">
+                    <li>PokéCenter</li>
+                    <li>Back into Mt. Moon</li>
+                    <li>Reached Cerulean City</li>
+                  </ol>
+                </section>
+              </div>
+              <figcaption>The routes follow the two reported runs that used different notes. The statements are excerpts from Figure 7. <a data-stage-source="Figs. 7 and 8" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Managed Agents correction test, Figures 7 and 8</a>.</figcaption>
+            </figure>
+          </section>
+        </details>
         <div class="instruction-handoff">
           <h3>From a transcript to a file tree</h3>
           <p>The Managed Agents report checks a note against a transcript. The archived instruction and the revised file tree supply the two records for the spreadsheet path check.</p>
@@ -5242,7 +5284,7 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
               <span class="overlap-name"><b>MYCIN</b><span>Through 2019</span></span>
               <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
-            <a class="overlap-record" href="#globe-rules-execution"><span class="overlap-record-wide">MYCIN rule paths</span><span class="overlap-record-short">Rules</span></a>
+            <a class="overlap-record" href="#globe-rules-trace"><span class="overlap-record-wide">MYCIN case records</span><span class="overlap-record-short">Cases</span></a>
           </li>
           <li class="overlap-row overlap-prompts">
             <a class="overlap-example" href="#globe-prompts">
@@ -5256,7 +5298,7 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
               <span class="overlap-name"><b>GPT-4 in Voyager</b><span>2023</span></span>
               <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
-            <a class="overlap-record" href="#globe-skills-transfer" aria-label="Voyager transfer test"><span class="overlap-record-wide">Voyager transfer test</span><span class="overlap-record-short">Transfer</span></a>
+            <a class="overlap-record" href="#globe-skills-store" aria-label="Voyager’s saved program"><span class="overlap-record-wide">Voyager’s saved program</span><span class="overlap-record-short">Program</span></a>
           </li>
           <li class="overlap-row overlap-chats">
             <a class="overlap-example" href="#globe-chats">
@@ -5270,7 +5312,7 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
               <span class="overlap-name"><b>ChatGPT with Dreaming V3</b><span>2025 to 26 Nov 2026</span></span>
               <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
-            <a class="overlap-record" href="#globe-summaries-updated-record" aria-label="LongMemEval’s 5K times in two questions"><span class="overlap-record-wide">LongMemEval’s 5K times</span><span class="overlap-record-short">5K times</span></a>
+            <a class="overlap-record" href="#globe-summaries-controls" aria-label="Dreaming’s published summary"><span class="overlap-record-wide">Dreaming’s published summary</span><span class="overlap-record-short">Summary</span></a>
           </li>
         </ol>
       </div>
@@ -7974,7 +8016,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function showSource(target, edition, view) {
     const source = (view === "test:temporary" ? target.querySelector("[data-mode-source=temporary]") : null)
-      ?? target.querySelector(":scope > .globe-step-links [data-stage-source]")
+      ?? target.querySelector(":scope > .globe-era-explanation .globe-step-links [data-stage-source]")
       ?? target.querySelector(`[data-stage-source][data-stage-for="${edition}"]`)
       ?? target.querySelector("[data-stage-source]:not([data-stage-for])");
     stageSource.hidden = !source;
@@ -8338,10 +8380,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     showPieces(index);
-    const detailTops = details[index].map(beat => beat.getBoundingClientRect().top);
+    const visibleDetails = details[index].filter(beat => !beat.closest("[data-related-records]:not([open])"));
+    const detailTops = visibleDetails.map(beat => beat.getBoundingClientRect().top);
     let phase = 0;
     while (phase < detailTops.length && detailTops[phase] <= line + anchorTolerance) phase++;
-    const target = phase ? details[index][phase - 1] : steps[index];
+    const target = phase ? visibleDetails[phase - 1] : steps[index];
     const {edition, caption, view, key:nextInscription} = scopedState(target);
     if (nextInscription !== inscriptionKey) {
       const inscription = inscriptionFor(target, edition, nextInscription);
@@ -8393,11 +8436,28 @@ function createMemoryGlobe(canvas, onUnavailable) {
     schedule();
   }
 
-  function jumpToHash() {
-    const hash = location.hash;
+  const relatedRecords = [...story.querySelectorAll("[data-related-records]")];
+  const expandedRecords = new Set(history.state?.expandedRecords);
+  for (const disclosure of relatedRecords) disclosure.open = expandedRecords.has(disclosure.id);
+
+  function revealRelated(hash) {
     const target = document.getElementById(hash.slice(1));
+    const disclosure = target?.closest("[data-related-records]");
+    if (!disclosure || disclosure.open) return null;
+    disclosure.open = true;
+    return target;
+  }
+
+  function jumpToHash() {
+    const target = revealRelated(location.hash) ?? document.getElementById(location.hash.slice(1));
     if (target?.matches(".globe-step, .globe-beat") && story.contains(target)) target.scrollIntoView();
   }
+
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href^="#"]');
+    if (link) revealRelated(link.hash);
+  }, true);
 
   stage.addEventListener("pointermove", event => {
     if (event.target.id !== "memory-globe-canvas") return;
@@ -8441,7 +8501,13 @@ function createMemoryGlobe(canvas, onUnavailable) {
     schedule();
   });
   bench.addEventListener("change", schedule);
-  story.addEventListener("toggle", schedule, true);
+  story.addEventListener("toggle", event => {
+    if (event.target.matches("[data-related-records]")) {
+      const expandedRecords = relatedRecords.filter(disclosure => disclosure.open).map(disclosure => disclosure.id);
+      history.replaceState({...history.state, expandedRecords}, "");
+    }
+    schedule();
+  }, true);
   bench.addEventListener("memory-boundaries-ready", schedule);
   stacked.addEventListener("change", schedule);
   const cover = story.parentElement.querySelector(".cover-spread");
@@ -8449,7 +8515,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
   new ResizeObserver(updateCoverSize).observe(cover);
   updateCoverSize();
   new ResizeObserver(measure).observe(stage);
-  window.addEventListener("hashchange", schedule);
+  window.addEventListener("hashchange", () => {
+    revealRelated(location.hash)?.scrollIntoView();
+    schedule();
+  });
   window.addEventListener("pageshow", schedule);
   window.addEventListener("scroll", schedule, {passive:true});
   window.addEventListener("resize", measure);
@@ -8479,7 +8548,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   function restore() {
     const direct = directPanels.get(location.hash);
     const wasHidden = direct?.hidden;
-    const value = history.state?.workbenchSystem ?? direct?.dataset.timePanel;
+    const value = direct?.dataset.timePanel ?? history.state?.workbenchSystem;
     const selected = inputs.find(input => input.value === value);
     if (selected) selected.checked = true;
     showSystem();
@@ -8503,6 +8572,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const sourceVisit = {
       top: scrollY, width: innerWidth, href: link.href,
       focus: event.detail === 0 ? primaryLinks().indexOf(link) : -1,
+      disclosure: link.closest(".globe-era-explanation, [data-related-records]")?.id,
       open: story.querySelector(".globe-stage").hasAttribute("data-mobile-open")
     };
     history.replaceState({ ...history.state, sourceVisit }, "");
@@ -8513,6 +8583,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const visit = history.state?.sourceVisit ?? history.state?.workbenchSourceY;
     if (event.persisted || visit?.width !== innerWidth || !Number.isFinite(visit.top)
       || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    const disclosure = document.getElementById(visit.disclosure);
+    if (disclosure) disclosure.open = true;
     requestAnimationFrame(() => {
       scrollTo(0, visit.top);
       requestAnimationFrame(() => {
@@ -8614,11 +8686,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     return group("div", "boundary-diagram boundary-case", cells);
   }
 
-  function promptWindow() {
+  function promptWindow(source) {
+    const lines = [...source.querySelectorAll("dd")].map(line => line.textContent);
     const window = cue(group("div", "boundary-window", [
       make("small", "", "Text in the current input"),
-      cue(group("div", "boundary-prompt-line", [make("b", "", "Worked example")]), "carry"),
-      cue(group("div", "boundary-prompt-line", [make("span", "", "Unfinished translation")]), "carry")
+      ...lines.map(text => cue(group("div", "boundary-prompt-line", [make("span", "", text)]), "carry"))
     ]), "where");
     const reader = openAt(cue(make("p", "boundary-prompt-call", "GPT-3 reads both in one call."), "read"), "read");
     return group("div", "boundary-diagram boundary-prompt", [window, reader]);
@@ -8660,11 +8732,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
       cue(make("b", "", "Saved memories"), "where"),
       openAt(cue(make("small", "", "Saved detail"), "carry"), "carry")
     ]);
-    const added = group("div", "boundary-chat-record", [
+    const added = openAt(group("div", "boundary-chat-record", [
       make("small", "", "Added in April 2025"),
-      cue(group("b", "", [make("u", "evm", "chat history")]), "where"),
-      openAt(cue(make("small", "", "Past conversation"), "carry"), "carry")
-    ]);
+      cue(group("b", "", [make("u", "evm", "chat history")]), "where")
+    ]), "where read");
     const routes = group("div", "boundary-chat-paths", [saved, added]);
     const later = openAt(cue(group("div", "boundary-chat-read", [
       make("b", "", "A later reply"),
@@ -8822,7 +8893,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       for (const node of diagram.querySelectorAll("[data-cue]")) {
         node.classList.toggle("boundary-current", node.dataset.cue === axis);
       }
-      for (const node of diagram.querySelectorAll("[data-open-at]")) node.hidden = node.dataset.openAt !== axis;
+      for (const node of diagram.querySelectorAll("[data-open-at]")) {
+        node.hidden = !node.dataset.openAt.split(" ").includes(axis);
+      }
       showLinks(record, axis);
     }
   }
@@ -8830,7 +8903,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   for (const panel of bench.querySelectorAll("[data-time-panel]")) {
     const id = panel.dataset.timePanel;
     const figure = panel.querySelector(".time-specimen");
-    const diagram = painters[id]();
+    const diagram = painters[id](figure);
     diagram.id = "boundary-diagram-" + id;
     const response = make("p", "boundary-readout");
     response.setAttribute("role", "status");
