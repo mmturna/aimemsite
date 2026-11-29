@@ -3954,6 +3954,30 @@ table.decision-index{
   .stack-trace .stackrow{padding-block:8px}
 }
 
+/* Enlarge the active opening globe in the phone reading column. */
+.opening-globe-toggle{display:none}
+@media(max-width:599px){
+  #memory-globe[data-globe-ready] .boundary-pins:has(>.opening-globe-toggle){column-gap:6px}
+  #memory-globe[data-globe-ready] .opening-globe-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:36px;min-width:44px;padding:0;border:0;background:none;
+    color:var(--ink);font:inherit;font-size:13px;line-height:17px;white-space:pre;
+    text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+  }
+  .opening-globe-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  #memory-globe[data-globe-ready] .boundary-pins:has(>.opening-globe-toggle) .time-action{text-align:right}
+  #memory-globe[data-globe-ready] [data-opening-globe-expanded] .time-panel{
+    grid-template-areas:"head head" "probe probe" "pin pin" "art art" "specimen specimen" "reading reading";
+  }
+  #memory-globe[data-globe-ready] [data-opening-globe-expanded] .time-globe-preview{
+    width:min(100%,380px,max(240px,48svh));margin-inline:auto;
+  }
+}
+@media(max-width:359px){
+  .opening-globe-toggle span{display:none}
+  #memory-globe[data-globe-ready] .opening-globe-toggle{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -7818,6 +7842,63 @@ function createMemoryGlobe(canvas, onUnavailable) {
   story.dataset.globeBeat = "";
 
   const mobileToggle = stage.querySelector(".globe-mobile-toggle");
+  const phoneInspection = matchMedia("(max-width: 599px)");
+  const openingToggle = document.createElement("button");
+  openingToggle.type = "button";
+  openingToggle.className = "opening-globe-toggle";
+  openingToggle.setAttribute("aria-controls", "opening-globe-preview");
+  const openingWord = document.createElement("span");
+  openingWord.textContent = " globe";
+  let openingScroll = null;
+
+  function setOpeningGlobe(open, keepSight = false) {
+    const panel = openingToggle.closest(".time-panel");
+    const host = panel?.querySelector(".time-globe-preview");
+    const before = scrollY;
+    bench.toggleAttribute("data-opening-globe-expanded", open);
+    openingToggle.setAttribute("aria-expanded", String(open));
+    openingToggle.setAttribute("aria-label", open ? "Shrink globe" : "Enlarge globe");
+    openingToggle.replaceChildren(open ? "Shrink" : "Enlarge", openingWord);
+    schedule();
+    if (!keepSight || !host) return;
+    history.replaceState({ ...history.state, openingGlobeExpanded: open }, "");
+    if (open) {
+      const first = Math.max(0, before + host.getBoundingClientRect().bottom - innerHeight + 16);
+      const last = Math.max(first, before + choices.getBoundingClientRect().top - 12);
+      const position = Math.min(last, Math.max(first, before));
+      window.scrollTo({top: position, behavior: "instant"});
+      openingScroll = {before, after: scrollY};
+    } else {
+      if (openingScroll && Math.abs(before - openingScroll.after) <= 2) {
+        window.scrollTo({top: openingScroll.before, behavior: "instant"});
+      }
+      openingScroll = null;
+    }
+  }
+
+  function restoreOpeningGlobe() {
+    const expanded = history.state?.openingGlobeExpanded;
+    if (typeof expanded === "boolean") setOpeningGlobe(expanded);
+  }
+
+  setOpeningGlobe(Boolean(history.state?.openingGlobeExpanded));
+  window.addEventListener("popstate", restoreOpeningGlobe);
+  window.addEventListener("pageshow", restoreOpeningGlobe);
+  phoneInspection.addEventListener("change", () => {
+    if (!phoneInspection.matches && document.activeElement === openingToggle) {
+      systemInputs.find(input => input.checked)?.focus({preventScroll:true});
+    }
+  });
+  openingToggle.addEventListener("click", () => {
+    setOpeningGlobe(!bench.hasAttribute("data-opening-globe-expanded"), true);
+  });
+  bench.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !phoneInspection.matches
+      || !bench.hasAttribute("data-opening-globe-expanded") || !openingToggle.getClientRects().length) return;
+    event.preventDefault();
+    setOpeningGlobe(false, true);
+    openingToggle.focus({preventScroll:true});
+  });
 
   function setMobileGlobe(open, keepReadingPosition = false) {
     const before = keepReadingPosition ? stage.getBoundingClientRect() : null;
@@ -8027,6 +8108,13 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const index = inputs.findIndex(input => input.checked);
     const panel = bench.querySelector(".time-panel:not([hidden])");
     const host = stacked.matches ? panel.querySelector(".time-globe-preview") : stage;
+    if (stacked.matches && openingToggle.closest(".time-panel") !== panel) {
+      bench.querySelector("#opening-globe-preview")?.removeAttribute("id");
+      host.removeAttribute("aria-hidden");
+      host.id = "opening-globe-preview";
+      const pins = panel.querySelector(".boundary-pins");
+      pins?.querySelector(".boundary-pin")?.after(openingToggle);
+    }
     if (sculpture.parentElement !== host) {
       if (host === stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       else host.append(sculpture);
