@@ -3355,6 +3355,184 @@ table.decision-index{
   [data-boundary-workbench] .boundary-pins a{min-height:36px}
 }
 
+.feedback-reader .feedback-trace{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:start;
+  gap:0 22px;
+  margin:11px 0 9px;
+}
+.feedback-trace > div{
+  min-width:0;
+  padding-block:9px 6px;
+  border-block-start:1px solid var(--ink);
+}
+.feedback-trace > div:last-child{border-color:var(--rule)}
+.feedback-trace b{
+  display:block;
+  color:var(--secondary);
+  font-size:13px;
+  line-height:18px;
+}
+.feedback-reader .feedback-trace blockquote{
+  padding:0;
+  border:0;
+  background:none;
+  margin:5px 0 8px;
+  font-size:clamp(19px,2.1vw,28px);
+  line-height:1.12;
+  letter-spacing:-.035em;
+  overflow-wrap:anywhere;
+}
+.feedback-trace small{
+  display:block;
+  font-size:13px;
+  line-height:18px;
+  color:var(--secondary);
+}
+.feedback-trace dl{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:4px 8px;
+  align-items:baseline;
+  margin:6px 0;
+  font-size:15px;
+  line-height:20px;
+}
+.feedback-trace dd{margin:0;font-weight:700}
+@media(max-width:355px){
+  .feedback-reader .feedback-trace{gap:0 12px}
+  .feedback-trace dl,.feedback-trace small{font-size:13px}
+}
+.released-skill{
+  margin:15px 0 6px;
+  border-block-start:1px solid var(--rule);
+}
+.released-skill summary{
+  min-height:44px;
+  padding:10px 0;
+  cursor:pointer;
+  font-size:15px;
+  line-height:22px;
+}
+.released-skill p{
+  margin:0 0 9px;
+  max-width:49ch;
+  font-size:15px;
+  line-height:22px;
+}
+.released-skill dl{margin:0 0 12px}
+
+.memgpt-reader .edition-choices{margin-block-end:8px}
+.memgpt-call,.memgpt-reply{
+  margin:0;border-block-start:1px solid var(--rule);padding:7px 0;
+  font-size:13px;line-height:18px;
+}
+.memgpt-call{display:grid}
+.memgpt-call > p{margin:0}
+.memgpt-call span,.memgpt-reply span{margin-inline-end:6px}
+.memgpt-reader[data-active-edition] :is(.memgpt-call,.memgpt-context-slot) > *{grid-area:1 / 1}
+.memgpt-reader[data-active-edition] :is(.memgpt-call,.memgpt-context-slot) > [hidden]{
+  display:block;visibility:hidden;
+}
+.memgpt-call span,.memgpt-reply span{color:var(--secondary)}
+.memgpt-call code,.memgpt-result samp{font-family:Arial,sans-serif}
+.memgpt-call code{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.memgpt-route{
+  --page-gap:16px;
+  display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  grid-template-rows:auto auto auto;column-gap:var(--page-gap);
+}
+.memgpt-store,.memgpt-context{
+  min-width:0;padding-block:8px;font-size:14px;line-height:20px;
+  display:grid;grid-row:1 / span 3;grid-template-rows:subgrid;
+}
+.memgpt-store{grid-column:1;border-block:1px solid var(--ink)}
+.memgpt-context{grid-column:2}
+.memgpt-store > header,.memgpt-context > header{grid-row:1}
+.memgpt-context{
+  position:relative;border-inline:2px solid var(--ink);
+  padding-inline:clamp(9px,1.15vw,15px);
+}
+.memgpt-context::before,.memgpt-context::after{
+  content:"";position:absolute;inset-block:0;
+  width:10px;border-block:2px solid var(--ink);pointer-events:none;
+}
+.memgpt-context::before{inset-inline-start:0}
+.memgpt-context::after{inset-inline-end:0}
+.memgpt-store h4,.memgpt-context h4{margin:0;font-size:17px;line-height:22px}
+.memgpt-context h5{
+  margin:0 0 3px;font-size:12px;line-height:17px;font-weight:400;color:var(--secondary);
+}
+.memgpt-route p{margin:2px 0 0}
+.memgpt-context > header p,.memgpt-store > header p{color:var(--secondary);font-size:13px;line-height:19px}
+.memgpt-context-current,.memgpt-context-slot,.memgpt-page-rack,.memgpt-return-route{
+  margin:7px 0 0;padding:6px 0 0;border-block-start:1px solid var(--rule);
+}
+.memgpt-context-current,.memgpt-page-rack{grid-row:2}
+.memgpt-context-slot,.memgpt-return-route{grid-row:3}
+.memgpt-context-slot{display:grid}
+.memgpt-context q,.memgpt-context samp{display:block}
+.memgpt-result samp{margin:0 0 5px;font-size:13px;line-height:19px}
+.memgpt-waiting{color:var(--secondary)}
+.memgpt-pages{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;margin:6px 0 5px}
+.memgpt-pages i{height:11px;border:1px solid var(--rule);border-block-start-color:var(--ink)}
+.memgpt-pages i:first-child{border-color:var(--ink);background:var(--ink)}
+.memgpt-transfer{
+  position:relative;display:flex;justify-content:space-between;align-items:baseline;
+  color:var(--ink);font-weight:700;font-size:13px;
+}
+.memgpt-transfer::after{
+  content:"";position:absolute;inset-inline-start:100%;inset-block-start:50%;
+  width:var(--page-gap);border-block-start:1px solid var(--ink);
+}
+.memgpt-transfer + p{font-size:12px;line-height:17px;color:var(--secondary)}
+.memgpt-reply{margin-top:9px;border-block-start-color:var(--ink)}
+.memgpt-reply q{font-size:15px}
+@keyframes memgpt-transfer{from{clip-path:inset(0 100% 0 0)}}
+@media(prefers-reduced-motion:no-preference){
+  .memgpt-reader[data-active-edition="returned"] .memgpt-transfer::after{animation:memgpt-transfer .22s ease-out both}
+}
+@media(max-width:380px){
+  .memgpt-route{--page-gap:11px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .memgpt-store h4,.memgpt-context h4{font-size:15px}
+}
+
+.index-path{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  align-items:start;
+  gap:8px 14px;
+  list-style:none;
+  margin:10px 0 12px;
+  padding:0;
+}
+.index-path li{
+  min-width:0;
+  border-block-start:1px solid var(--rule);
+  padding:9px 0 5px;
+}
+.index-path .index-boundary{border-color:var(--ink);border-width:2px;padding-block-start:8px}
+.index-path span{
+  display:block;
+  color:var(--secondary);
+  font-size:12px;
+  line-height:16px;
+  margin-block-end:4px;
+}
+.index-path b{
+  font-weight:400;
+  display:block;
+  font-size:clamp(16px,1.4vw,22px);
+  line-height:1.14;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+@media(max-width:380px){
+  .index-path{column-gap:8px}
+  .index-path b{font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -3649,9 +3827,9 @@ table.decision-index{
               <li>Team writes one rule</li>
               <li>Experts inspect its effect in a chain</li>
             </ol>
-            <dl class="rule-witness" aria-label="The printed default rule, excerpt">
-              <div><dt>If</dt><dd><q>a value for X is not known</q></dd></div>
-              <div><dt>Then conclude</dt><dd><q>the value of X is Z.</q></dd></div>
+            <dl class="rule-witness" aria-label="The default rule, paraphrased">
+              <div><dt>If</dt><dd>X remains unknown</dd></div>
+              <div><dt>Then conclude</dt><dd>Apply the value specified by the rule</dd></div>
             </dl>
             <figcaption>The authors describe how experts helped build and inspect individual rules. X and Z are placeholders in the printed example of default reasoning. <a data-stage-source="MYCIN, p. 56" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a> <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8">p. 61</a></figcaption>
           </figure>
@@ -3925,17 +4103,46 @@ table.decision-index{
           <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
         <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a></nav>
-        <section class="globe-beat" id="globe-skills-run" data-globe-focus="Spyglass · Success: False">
-          <h3>What did the spyglass completion check find?</h3>
-          <figure class="globe-proof">
-            <dl class="globe-literal">
-              <div><dt>Task from the partial prompt</dt><dd>Craft a spyglass</dd></div>
-              <div><dt>Model’s completion check</dt><dd>Success: False</dd></div>
-              <div><dt>Model’s critique</dt><dd>Find and mine an amethyst shard underground.</dd></div>
-            </dl>
-            <figcaption>This figure shows one completion check of the spyglass task and inventory. <a data-stage-source="Voyager, Fig. 6" href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, Figure 6</a></figcaption>
+        <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
+          <h3>What does Voyager read after a program runs?</h3>
+          <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
+          <figure class="globe-proof edition-reader feedback-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Published feedback record</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="voyager-feedback" value="error" checked>Interpreter error</label>
+                <label><input type="radio" name="voyager-feedback" value="spyglass">Spyglass check</label>
+                <label><input type="radio" name="voyager-feedback" value="coal">Coal check</label>
+              </div>
+            </fieldset>
+            <div class="edition-readings" aria-live="polite">
+              <section class="edition-reading feedback-reading" data-edition="error">
+                <h4>Interpreter error in Figure 5</h4>
+                <div class="feedback-trace">
+                  <div><b>Interpreter returned</b><blockquote>No item named <u class="evm">acacia_axe</u></blockquote><small>Line 18 of the earlier program</small></div>
+                  <div><b>Item in the revised line</b><blockquote><u class="evm">wooden_axe</u></blockquote><small>GPT-4 changes the item name</small></div>
+                </div>
+                <p>The figure shows the proposed program edit. <a data-stage-source="Voyager, Fig. 5" data-stage-for="error" href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, Figure 5, right</a>.</p>
+              </section>
+              <section class="edition-reading feedback-reading" data-edition="spyglass">
+                <h4>Craft a spyglass</h4>
+                <div class="feedback-trace">
+                  <div><b>Inventory supplied to GPT-4</b><dl><dt>Copper ingots</dt><dd>3</dd><dt>Amethyst shards</dt><dd>None</dd></dl></div>
+                  <div><b>GPT-4’s completion check</b><blockquote>Success: False</blockquote><small>The critic suggests finding the missing shard.</small></div>
+                </div>
+                <p>Voyager uses a failed check’s critique in the next code prompt. <a data-stage-source="Voyager, Fig. 6" data-stage-for="spyglass" href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, Figure 6 and section 2.3</a>.</p>
+              </section>
+              <section class="edition-reading feedback-reading" data-edition="coal">
+                <h4>Mine 5 coal ores</h4>
+                <div class="feedback-trace">
+                  <div><b>Inventory supplied to GPT-4</b><dl><dt>Coal</dt><dd>5</dd></dl></div>
+                  <div><b>GPT-4’s completion check</b><blockquote>Success: True</blockquote><small>The checker treats the five coal as evidence of completion.</small></div>
+                </div>
+                <p>The paper’s rule adds a program to the library after a successful check. <a data-stage-source="Voyager, Fig. 6" data-stage-for="coal" href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, Figure 6 and section 2.3</a>.</p>
+              </section>
+            </div>
+            <figcaption>Three independent examples from the preprint. The checks show GPT-4’s reported decisions on the inputs shown. <a href="#globe-skills-store">Continue to the separate library examples</a>.</figcaption>
           </figure>
-          <p>Voyager gives GPT-4 a Minecraft task and asks it to write a program for the game’s control APIs. Running the code produces feedback from the game and may expose errors from the interpreter. Both can inform the next code prompt. A separate GPT-4 call checks the objective against the current game state. In the spyglass example, that check detects a missing ingredient and proposes how to get it. After four stalled rounds of code generation, Voyager requests a new task. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
         </section>
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="How Voyager indexes programs">
           <h3>What the library stores and what it returns</h3>
@@ -3977,6 +4184,16 @@ table.decision-index{
             <figcaption>Figure 4 uses a zombie skill to illustrate saving and an iron pickaxe task to illustrate retrieval. <a data-stage-source="Voyager, Fig. 4" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4 and §2.2</a></figcaption>
           </figure>
           <p>The stored program enters the library once its task passes the completion check. In a later task the library supplies relevant programs for reuse. The task prompts and available library can change while GPT-4’s trained weights stay fixed. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a></p>
+          <details class="released-skill">
+            <summary>Inspect the released trial 2 spyglass program</summary>
+            <p>The trial 2 library contains <b>craftSpyglass.js</b>. Its inventory guard returns early if either requirement is unmet. <a href="https://github.com/MineDojo/Voyager/blob/a9eb1a5f72cff463f88a685a1acc84f73b00429b/skill_library/trial2/skill/code/craftSpyglass.js#L1-L8">Released program, lines 1 to 8</a>.</p>
+            <dl class="globe-literal">
+              <div><dt>Copper ingots required</dt><dd>2</dd></div>
+              <div><dt>Amethyst shards required</dt><dd>1</dd></div>
+              <div><dt>Crafting call</dt><dd>await craftItem(bot, "spyglass", 1); <a href="https://github.com/MineDojo/Voyager/blob/a9eb1a5f72cff463f88a685a1acc84f73b00429b/skill_library/trial2/skill/code/craftSpyglass.js#L18">Line 18</a>.</dd></div>
+            </dl>
+            <p>The appendix lists an amethyst shard and a spyglass among the items collected in trial 2. The released program, the trial item list and the <a href="?view=spyglass#globe-skills-run">published completion check</a> have separate locators. <a href="https://arxiv.org/pdf/2305.16291v1#page=39">Voyager v1, Appendix B.4.1</a>.</p>
+          </details>
         </section>
         <section class="globe-beat" id="globe-skills-transfer" data-globe-focus="Test in a fresh world">
           <h3>Does the library help on unseen Minecraft tasks?</h3>
@@ -4161,17 +4378,59 @@ table.decision-index{
           <p>Chat history could inform a reply with details absent from the saved list. Temporary Chat skips both sources and prevents that conversation from updating memory.</p>
         </section>
         <section class="globe-beat" id="globe-chats-paging" data-globe-focus="Storage and context" data-globe-title="MemGPT">
-          <h3>How does MemGPT bring an older chat into context?</h3>
-          <p>This 2023 research preprint documents MemGPT’s storage design.</p>
-          <figure class="globe-proof">
-            <ol class="globe-flow">
-              <li>Search recall storage</li>
-              <li>Return a page of results</li>
-              <li>Read it in main context</li>
-            </ol>
-            <figcaption>The paper traces a request from external storage into the current context. <a data-stage-source="MemGPT, §2.3" href="https://arxiv.org/html/2310.08560v1#S2.SS3">MemGPT v1, section 2.3</a>.</figcaption>
+          <p class="decision-kicker">Related research · MemGPT preprint, 12 October 2023</p>
+          <h3>What enters MemGPT’s main context?</h3>
+          <p>The authors’ example starts with a question about an artist from an earlier session. The older exchange is in MemGPT’s recall store.</p>
+          <figure class="globe-proof edition-reader memgpt-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>Step through the published example</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="memgpt-page" value="before" checked>Before search</label>
+                <label><input type="radio" name="memgpt-page" value="returned">Return page 1</label>
+              </div>
+            </fieldset>
+            <div class="memgpt-call">
+              <p data-edition="before"><span>Next action</span><strong>Search recall storage</strong></p>
+              <p data-edition="returned"><span>Function call</span><code>search_recall_storage('music')</code></p>
+            </div>
+            <div class="memgpt-route">
+              <div class="memgpt-store">
+                <header>
+                  <h4>Recall storage</h4>
+                  <p>Earlier conversations</p>
+                </header>
+                <div class="memgpt-page-rack" data-edition="returned">
+                  <p>10 pages of matches</p>
+                  <div class="memgpt-pages" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="memgpt-return-route" data-edition="returned">
+                  <p class="memgpt-transfer"><span>Page 1</span><span aria-hidden="true">→</span></p>
+                  <p>Pages 2 to 10 stay outside this return.</p>
+                </div>
+              </div>
+              <div class="memgpt-context">
+                <header>
+                  <h4>Main context</h4>
+                  <p>Fixed token limit</p>
+                </header>
+                <div class="memgpt-context-current">
+                  <h5>Current question · excerpt</h5>
+                  <q>What was the artist you mentioned you could get into?</q>
+                </div>
+                <div class="memgpt-context-slot" aria-live="polite">
+                  <p class="memgpt-waiting" data-edition="before">Before search · The input has yet to receive this recall page.</p>
+                  <div class="memgpt-result" data-edition="returned">
+                    <h5>Function return · excerpt</h5>
+                    <samp>Showing 5 of 50 results (page 1/10):</samp>
+                    <q>A little bit. I can get into <u class="evm">taylor swift</u>.</q>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="memgpt-reply" data-edition="returned"><span>Reply shown in the paper</span> <q><u class="evm">Taylor Swift</u>!</q></p>
+            <figcaption>This schematic follows the authors’ retrieval-task example. The marked words appear in the returned page and in the reply. <a data-stage-source="MemGPT, Fig. 5" href="https://arxiv.org/pdf/2310.08560v1#page=7">MemGPT v1, Figure 5</a>.</figcaption>
           </figure>
-          <p>MemGPT keeps a fixed-size main context and maintains separate external stores. The model can generate a function call to search earlier conversations and bring the results into its working context. Results are paginated to fit the available space, so the model can request more in a later call.</p>
+          <p>The model generates the call. MemGPT checks the arguments and feeds the result back into main context. The model can request another page in a later call. The context limit stays fixed. <a href="https://arxiv.org/pdf/2310.08560v1#page=2">MemGPT v1, Figure 1</a> · <a href="https://arxiv.org/html/2310.08560v1#S2.SS3">Section 2.3</a> · <a href="https://arxiv.org/pdf/2310.08560v1#page=5">Section 2.4</a></p>
         </section>
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
@@ -4205,19 +4464,19 @@ table.decision-index{
                 <dl class="globe-literal benchmark-pair">
                   <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23015">25 May 2023, 20:21</a></dt><dd>27:12</dd></div>
                   <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L23057">27 May 2023, 10:20</a></dt><dd><u class="evm">25:50</u></dd></div>
-                  <div><dt>Reference answer · <a data-stage-source="Item 6a1eabeb" data-stage-for="best" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">item 6a1eabeb</a></dt><dd>25 minutes and 50 seconds (or 25:50)</dd></div>
+                  <div><dt>Reference answer · <a data-stage-source="Item 6a1eabeb" data-stage-for="best" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L22978">item 6a1eabeb</a></dt><dd>25:50</dd></div>
                 </dl>
               </section>
               <section class="edition-reading" data-edition="previous">
                 <h4>What was my previous personal best time for the charity 5K run?</h4>
                 <dl class="globe-literal benchmark-pair">
-                  <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30060">11 April 2023, 23:44</a></dt><dd><u class="evm">27 minutes and 45 seconds</u></dd></div>
-                  <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30152">30 July 2023, 22:59</a></dt><dd>26 minutes and 30 seconds</dd></div>
-                  <div><dt>Reference answer · <a data-stage-source="Item e66b632c" data-stage-for="previous" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a></dt><dd>27 minutes and 45 seconds</dd></div>
+                  <div><dt>Earlier · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30060">11 April 2023, 23:44</a></dt><dd><u class="evm">27:45</u></dd></div>
+                  <div><dt>Later · <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30152">30 July 2023, 22:59</a></dt><dd>26:30</dd></div>
+                  <div><dt>Reference answer · <a data-stage-source="Item e66b632c" data-stage-for="previous" href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json#L30033">item e66b632c</a></dt><dd>27:45</dd></div>
                 </dl>
               </section>
             </div>
-            <figcaption>The underline locates the source value that matches the dataset’s reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">LongMemEval proceedings, Figure 2</a>.</figcaption>
+            <figcaption>Times are shown as minutes:seconds. The underline marks the message value that matches the reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">LongMemEval proceedings, Figure 2</a>.</figcaption>
           </figure>
           <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each selection shows one item from the benchmark.</p>
         </section>
@@ -4235,17 +4494,36 @@ table.decision-index{
           <p>OpenAI describes the April 2025 change retrospectively as the first version of dreaming, a background process that curates memory across conversations. The June 2026 Dreaming V3 rollout began with Plus and Pro users in the US. It made the synthesized memory reviewable through a summary where users could give corrections. OpenAI’s report tests three things separately: carrying facts forward, following preferences and staying current as situations change.</p>
         </section>
         <section class="globe-beat" id="globe-summaries-index" data-globe-focus="Startup index" data-globe-title="Claude Code">
-          <h3>What enters a new session?</h3>
-          <figure class="globe-proof memory-maintenance">
-            <section class="maintenance-index" aria-labelledby="maintenance-index-title">
-              <h4 id="maintenance-index-title">Claude Code startup</h4>
-              <div class="maintenance-file">
-                <b>MEMORY.md</b>
-                <span>First 200 lines or 25 KB</span>
+          <h3>What enters a Claude Code session?</h3>
+          <figure class="globe-proof edition-reader index-reader" data-edition-reader>
+            <fieldset class="edition-choices" hidden>
+              <legend>What Claude Code reads with auto memory enabled</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="claude-code-read" value="startup" checked>Start a session</label>
+                <label><input type="radio" name="claude-code-read" value="note">Consult a topic note</label>
               </div>
-              <p>Claude Code loads this header at startup when auto memory is on. The index points to notes that can be read when needed.</p>
-            </section>
-            <figcaption>The index is the first part of the memory file that enters the session. It points to notes that can be read as needed. <a data-stage-source="Anthropic, index" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Claude Code startup index</a>.</figcaption>
+            </fieldset>
+            <div class="edition-readings" aria-live="polite">
+              <section class="edition-reading index-reading" data-edition="startup">
+                <h4>Auto memory at startup</h4>
+                <ol class="index-path">
+                  <li><span>Memory folder</span><b>MEMORY.md</b></li>
+                  <li class="index-boundary"><span>Part loaded into context</span><b>First 200 lines or 25 KB</b></li>
+                  <li><span>Current session</span><b>The header serves as an index</b></li>
+                </ol>
+                <p>The index can direct Claude to other notes. The dated report describes a bounded header as the material loaded for a new session.</p>
+              </section>
+              <section class="edition-reading index-reading" data-edition="note">
+                <h4>Find a note during the session</h4>
+                <ol class="index-path">
+                  <li><span>Current context</span><b>The loaded index</b></li>
+                  <li class="index-boundary"><span>Referenced record</span><b>A topic note from the memory folder</b></li>
+                  <li><span>When read</span><b>As needed during the session</b></li>
+                </ol>
+                <p>Anthropic describes topic files in the memory folder that Claude can read as needed.</p>
+              </section>
+            </div>
+            <figcaption>Two reads in Anthropic’s account of Claude Code auto memory. <a data-stage-source="Anthropic, index" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy">Anthropic’s 6 November 2026 report, memory hierarchy</a>.</figcaption>
           </figure>
         </section>
         <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
@@ -4416,7 +4694,7 @@ table.decision-index{
         </div>
         <div class="room-notes">
           <div><h4>Findings</h4>
-            <p><strong>= Confirmed</strong> · The workbook argument stays <b>output.xlsx</b>.</p>
+            <p><strong>= Confirmed</strong> · Both commands name the same workbook.</p>
             <p><strong>× Contradicted</strong> · The commit removes the file at the old script location.</p>
           </div>
           <nav aria-label="Instruction evidence">
@@ -4530,7 +4808,7 @@ table.decision-index{
               <p class="ev">python recalc.py output.xlsx</p>
               <ul class="demo-input-facts">
                 <li>The frozen command matches this instruction <sup class="cit" id="cit-1-2"><a href="#src-1">[1]</a></sup>.</li>
-                <li>Reuse input: the frozen command names recalc.py in the skill directory <sup class="cit" id="cit-1-3"><a href="#src-1">[1]</a></sup>.</li>
+                <li>Reuse input: the frozen command calls the script from the skill root <sup class="cit" id="cit-1-3"><a href="#src-1">[1]</a></sup>.</li>
                 <li>Read input: line 136 in the earlier revision <sup class="cit" id="cit-1-4"><a href="#src-1">[1]</a></sup>.</li>
                 <li>Check input: the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">earlier file tree</a> contains skills/xlsx/recalc.py <sup class="cit" id="cit-1-5"><a href="#src-1">[1]</a></sup>.</li>
               </ul>
@@ -4599,7 +4877,7 @@ table.decision-index{
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The workbook argument is still output.xlsx. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></td>
+        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>Both instructions name the same workbook. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></td>
         <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></td>
         <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
       </tr>
@@ -4637,12 +4915,12 @@ table.decision-index{
       <div class="pair off">
         <div class="witbox" id="a-m1">
           <p class="tag">A.M1 · Retained text</p>
-          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "go to cabinet 2"</p>
+          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after arrival at cabinet 2</p>
           <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
         </div>
         <div class="witbox" id="a-s1">
           <p class="tag">A.S1 · System witness</p>
-          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "open cabinet 2"; opening two sentences of the observation</p>
+          <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, first two sentences after the cabinet was opened</p>
           <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
         </div>
       </div>
@@ -4672,7 +4950,7 @@ table.decision-index{
         </div>
       </div>
       <div class="judge off">
-        <p><span class="sym">= Confirmed:</span> the workbook argument. output.xlsx is identical in B.M1 and B.S1; that part of the retained instruction still holds.</p>
+        <p><span class="sym">= Confirmed:</span> the workbook argument. B.M1 and B.S1 name the same workbook.</p>
       </div>
       <div class="witbox bs2 off" id="b-s2">
         <p class="tag">B.S2 · Repository change record</p>
@@ -4686,7 +4964,7 @@ table.decision-index{
         </table>
       </div>
       <div class="judge off">
-        <p><span class="sym">× Contradicted:</span> the script location. B.M1 names recalc.py at the skill root. B.S2 shows that 4e6907a removed that path and added the path under scripts/.</p>
+        <p><span class="sym">× Contradicted:</span> the script location. B.M1 calls the script from the skill root. B.S2 shows that 4e6907a removed that path and added the path under scripts/.</p>
       </div>
       <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands, and a workbook run would supply execution evidence.</figcaption>
     </figure>
@@ -5144,9 +5422,7 @@ table.decision-index{
         </section>
       </div>
       <div class="system-artifact">
-        <p><b>Generated program</b><br>async function <u class="evm">combatZombie</u>(bot) {</p>
-        <p><b>Added library entry</b><br><u class="evm">Combat Zombie</u></p>
-        <p><a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a> shows these matching labels in the authors’ diagram.</p>
+        <p><a href="#globe-skills-store">Inspect the stored function and its library entry in the Figure 4 proof</a>.</p>
       </div>
       <figcaption>The write path checks task completion before adding code to the library. The read path searches descriptions and supplies the corresponding programs to the next prompt.</figcaption>
     </figure>
@@ -5188,7 +5464,7 @@ table.decision-index{
           </section>
           <section class="era-compare-record" data-compare-record="3">
             <h5><a href="#c-m1">Generative Agents</a></h5>
-            <p>7 April 2023 · Preprint and released simulation</p>
+            <p>7 April 2023 · Preprint</p>
             <dl>
               <dt>Record</dt><dd>A natural-language plan stored as a thought.</dd>
               <dt>Where it is used</dt><dd>The agent can retrieve from its stream of experiences and reflections.</dd>
@@ -5209,7 +5485,7 @@ table.decision-index{
         </div>
         <figure>
           <div class="active-turn" id="cabinet-active-turn">After going to cabinet 2</div>
-          <output class="ev" id="cabinet-observation" for="cabinet-turn">The cabinet 2 is closed.</output>
+          <output class="ev" id="cabinet-observation" for="cabinet-turn"><u class="evm">closed</u></output>
           <figcaption>The turns are excerpts from the authors’ ALFWorld demonstration prompt. <a id="cabinet-source" href="#a-m1">Read A.M1 in Exhibit A</a>.</figcaption>
         </figure>
       </div>
@@ -5810,10 +6086,10 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 
   function showTurn() {
     const turn = turns[seek.valueAsNumber];
-    const excerpt = document.getElementById(turn.witness).querySelector(".ev");
+    const stateWord = document.getElementById(turn.witness).querySelector(".ev u");
     seek.setAttribute("aria-valuetext", turn.label);
     activeTurn.textContent = turn.label;
-    observation.replaceChildren(...Array.from(excerpt.childNodes, node => node.cloneNode(true)));
+    observation.replaceChildren(stateWord.cloneNode(true));
     source.href = "#" + turn.witness;
     source.textContent = "Read " + turn.locator + " in Exhibit A";
   }
@@ -6049,11 +6325,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function skillPlate() {
     engravingInk.textAlign = "center";
-    mark("combatZombie(bot)", 200, 52, 47, 356);
+    mark("Program", 200, 52, 47, 356);
     line(200, 78, 200, 120, 5, .65);
     line(186, 106, 200, 120, 5, .65);
     line(214, 106, 200, 120, 5, .65);
-    mark("Combat Zombie", 200, 160, 43, 335);
+    mark("Skill library", 200, 160, 43, 335);
   }
 
   function settingsPlate() {
@@ -6790,15 +7066,20 @@ function createMemoryGlobe(canvas, onUnavailable) {
     "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Supplied in the current input"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
     "globe-prompts-index-swap": [["Model","RAG"],["Input","Fixed question"],["What changes","Wikipedia index"]],
+    "globe-skills-run:error": [["Record","Interpreter error"],["Changed","Item name"],["Used for","A refined program"]],
+    "globe-skills-run:spyglass": [["Record","Inventory"],["Check by","GPT-4"],["Result","Missing ingredient"]],
+    "globe-skills-run:coal": [["Record","Inventory"],["Check by","GPT-4"],["Result","Reported success"]],
     "globe-skills-store:save": [["Record","Program that passed the check"],["Where it sits","Skill library"],["Indexed by","The skill description"]],
-    "globe-skills-store:retrieve": [["Task","Craft Iron Pickaxe"],["Query","Suggestion and environment feedback"],["Next input","Relevant programs"]],
+    "globe-skills-store:retrieve": [["Task","Make a pickaxe"],["Query","Suggestion and environment feedback"],["Next input","Relevant programs"]],
     "globe-chats-history": [["Record","Prior conversation"],["Where it sits","Chat history"],["When used","A later reply"]],
     "globe-chats-saved-entry:test:temporary": [["Mode","Temporary Chat"],["Saved memory","Unused"],["When","This conversation"]],
     "globe-chats-saved-entry:update:temporary": [["Mode","Temporary Chat"],["Sources","Saved memories and chat history"],["Effect","Neither used or updated"]],
     "globe-chats-saved-entry:update": [["Records","Saved detail and past chat"],["Where they sit","Saved memories and chat history"],["When used","A later reply"]],
-    "globe-chats-paging": [["Record","Earlier conversation"],["Where it sits","MemGPT recall storage"],["When used","A page enters main context"]],
+    "globe-chats-paging": [["Record","Earlier exchange"],["Where it sits","MemGPT recall storage"],["When read","After a search returns it"]],
+    "globe-chats-paging:returned": [["Search","Music"],["Returned","The first page"],["Where read","Fixed main context"]],
     "globe-summaries-updated-record": [["Benchmark","LongMemEval"],["Evidence","Two dated values"],["Answers","The selected question"]],
-    "globe-summaries-index": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup index to notes"]],
+    "globe-summaries-index:startup": [["Record","MEMORY.md"],["System","Claude Code"],["When used","Startup with auto memory on"]],
+    "globe-summaries-index:note": [["Record","A linked topic note"],["Where it sits","Memory folder"],["When used","Read as needed during a session"]],
     "globe-summaries-correction:original": [["Record","Stored note"],["Claim","PokéCenter east of the cave"],["Run ends","Back on earlier route"]],
     "globe-summaries-correction:transcript": [["Record","Rewritten note"],["Checked against","Session transcript"],["Run reaches","Cerulean City"]]
   };
@@ -6926,21 +7207,24 @@ function createMemoryGlobe(canvas, onUnavailable) {
         const [older, newer] = Array.from(row.querySelectorAll("td b"), cell => cell.textContent);
         return {key, rows:[row.querySelector("th").textContent, "2016 leaders · " + older, "2018 leaders · " + newer], small:[choice, "index"]};
       }
-      case "globe-skills-run":
-        return {key, rows:["Craft a spyglass", "Success: False"], small:["Spyglass", "False"]};
+      case "globe-skills-run": {
+        const shapes = {
+          error: {rows:["Interpreter error", "Revised item name"], small:["Error", "Edit"]},
+          spyglass: {rows:["Spyglass check", "Missing ingredient"], small:["Check", "False"]},
+          coal: {rows:["Coal check", "Reported completion"], small:["Check", "True"]}
+        };
+        return {key, ...shapes[choice]};
+      }
       case "globe-skills-store": {
         if (choice !== "retrieve") return null;
         const view = edition.querySelector('[data-edition="retrieve"]');
-        const task = view.querySelector('.skill-request dd').textContent;
-        const result = view.querySelector('.skill-return li').textContent;
-        return {key, rows:[task, result], small:["Task", "Search"]};
+        const count = view.querySelectorAll('.skill-return li').length;
+        return {key, rows:["Library search", count + " programs"], small:["Search", String(count)]};
       }
       case "globe-skills-transfer": {
         const reading = edition.querySelector("[data-edition]:not([hidden])");
         const counts = Array.from(reading.querySelectorAll(".voyager-transfer-count"), field => field.firstChild.textContent.trim());
-        const task = reading.querySelector("h4").textContent;
-        const central = counts.map(count => count.split(" ")[0]).join(" → ");
-        return {key, rows:[task, counts.join(" → ")], small:[central, "iterations"]};
+        return {key, rows:["Without library · " + counts[0], "With library · " + counts[1]], small:["Transfer", "Trial"]};
       }
       case "globe-chats-saved-entry":
         if (key.endsWith(":temporary")) return {key, rows:["Temporary Chat", "Memory not used"], small:["Temporary", "Chat"]};
@@ -6949,7 +7233,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       case "globe-chats-history":
         return {key, rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
       case "globe-chats-paging":
-        return {key, rows:["Recall storage", "Main context"], small:["Recall", "Context"]};
+        return choice === "returned"
+          ? {key, rows:["First page", "Fixed main context"], small:["Page 1", "Context"]}
+          : {key, rows:["Recall storage", "Earlier exchange"], small:["Recall", "Store"]};
       case "globe-summaries-updated-record": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .benchmark-pair u").textContent;
         const minutes = /^(\d+) minutes and (\d+) seconds$/.exec(answer);
@@ -6959,7 +7245,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       case "globe-summaries-dreaming":
         return {key:"recall-chart", small:["Factual", "recall"]};
       case "globe-summaries-index":
-        return {key, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
+        return choice === "note"
+          ? {key, rows:["Topic note", "Read when needed"], small:["Topic", "Note"]}
+          : {key, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
       case "globe-summaries-correction": {
         const reached = edition.querySelector(".correction-reading:not([hidden]) .correction-route li:last-child");
         const parts = ["Stored note", reached.textContent];
@@ -7011,7 +7299,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       focusLink.href = target.href;
       focusLink.textContent = target.textContent;
       const faces = {
-        "mycin:where": [["Patient Data Table", "HERSTORY List"], ["Table", "History"]],
+        "mycin:where": [["Initial case conditions", "Consultation decisions"], ["Case", "Trace"]],
         "mycin:read": [["Case reevaluation", "Consultation explanation"], ["Rerun", "Explain"]],
         "gpt3:where": [["Current prompt", "Worked example"], ["Prompt", "Example"]],
         "gpt3:read": [["GPT-3", "One completion"], ["GPT-3", "This call"]],
@@ -7323,8 +7611,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
   function voyagerLibrary() {
     const stored = cue(group("div", "boundary-sample", [
       openAt(make("small", "", "Library entry"), "where"),
-      make("b", "", "Combat Zombie"),
-      cue(make("span", "boundary-where", "combatZombie(bot)"), "carry"),
+      make("b", "", "Zombie combat"),
+      cue(make("span", "boundary-where", "JavaScript function"), "carry"),
       openAt(cue(make("small", "", "Search key: embedding of the description"), "where"), "where")
     ]), "where");
     const write = group("section", "boundary-operation boundary-save", [
@@ -7335,7 +7623,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const head = group("h4", "", [document.createTextNode("Search the library"), make("span", "", "Separate example")]);
     const request = group("div", "boundary-search-kernel", [
       openAt(make("small", "", "New task"), "where"),
-      make("b", "", "Craft Iron Pickaxe")
+      make("b", "", "Make an iron pickaxe")
     ]);
     const readout = openAt(cue(group("div", "boundary-search-output", [
       make("small", "", "Programs returned in the figure"),
