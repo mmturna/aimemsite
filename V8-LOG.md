@@ -642,3 +642,19 @@ Three words or phrases in the saved and Temporary Chat states lost part of their
 ### Passes 33 and 34. Enlarge comparison controls and keep the years fixed
 
 The opening modes use 15 px type and primary actions use 14 px. The paired source links have 18.43 px of estimated space at the tightest 320 px width. ChatGPT's timeline label stays at 2024/25 while its selected record gives the exact February or April date. Its comparison disclosure now names the pair in view. All 15 opening views passed at six simulated widths, including the year rail, source and disclosure changes. [Font width audit](/workspace/scratch/v8-clarity/fit-audit/fit-da30d31-phone.json) · [Interaction results](/workspace/scratch/v8-clarity/pass-34-dom.json)
+
+### Pass 35. Draw storage and later use as different operations
+
+MYCIN’s Record view engraves the inputs and rule log. ChatGPT’s Storage view stacks two independent entries and its Next use view converges them into a reply. Dreaming’s later reply uses a two-part reading with an arrow from the earlier setup. In the matched 15-view comparison, the twelve other poses match their prior artwork pixel for pixel. The selected change passed 480 direct-view checks, 36 cold source returns and 285 native engraving checks. [Three before and after crops](/workspace/scratch/v8-clarity/next-use-study/next-use-compact.png) · [Direct-view matrix](/workspace/scratch/v8-clarity/permalink-review/pass35/matrix.json) · [Engraving edge measurements](/workspace/scratch/v8-clarity/engraving-audit/pass-35.json)
+
+### Pass 36. Say what the record shows
+
+The short readings now explain the operation or limit visible in each selection. GPT-3’s lines stop before the target translation. Voyager’s admission check has its own section 2.3 pin. Dreaming’s reply comparison uses the same question in both published examples and links the separate product image by name. An independent check compared these paraphrases with the pinned primary records. [GPT-3, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager, section 2.3](https://arxiv.org/pdf/2305.16291v1#page=6) · [Published camera replies](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context)
+
+### Passes 37 and 38. Open the record edges
+
+The regular opening reads on a single charcoal surface. Open rules group the MYCIN records, a bracket groups the prompt lines, a dashed edge separates the two Voyager examples, and an offset rule separates Dreaming’s input from its summary. The colored underscore still marks exact compared words. The wider single-column case headings fit the narrow phones and the cover credit names the original repository using its short path. [Runnable flat-rule study](/workspace/scratch/v8-clarity/ruled-study/index.html) · [Font metrics at eleven widths](/workspace/scratch/v8-clarity/fit-audit/PASS38-PHONE-TYPE.md)
+
+### Passes 39 to 42. Bring the five lead proofs forward
+
+Each era reaches its first record before the optional explanation. The phone globe keeps the assembly count in the existing inspection control. The lower-width cover gives each command a full line. Voyager’s link to its earlier library examples says where it goes, and the source returns name the file trees in their new location. The replay retains its fixed question and identifies its path check before the results. [Six reading paths](/workspace/scratch/v8-clarity/pass39-reader-audit/MEMO.md) · [Opening, source and replay checks](/workspace/scratch/v8-clarity/pass-42-poses.json)
