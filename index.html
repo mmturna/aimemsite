@@ -7519,7 +7519,49 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const materials = [107, 126, 93, 135, 113];
     let mask;
     let maskVersion = -1;
+    let filteredAlpha;
+    let filteredWidth;
+    let filteredHeight;
+    let filterFactor = 0;
     let image;
+
+    function prefilter(factor) {
+      filteredWidth = plateWidth / factor;
+      filteredHeight = plateHeight / factor;
+      const atlasHeight = filteredHeight * plateCount;
+      filteredAlpha = new Uint8Array(filteredWidth * atlasHeight);
+      const area = factor * factor;
+      for (let y = 0; y < atlasHeight; y++) {
+        for (let x = 0; x < filteredWidth; x++) {
+          let alpha = 0;
+          for (let row = 0; row < factor; row++) {
+            let sample = ((y * factor + row) * plateWidth + x * factor) * 4 + 3;
+            for (let column = 0; column < factor; column++, sample += 4) alpha += mask[sample];
+          }
+          filteredAlpha[y * filteredWidth + x] = Math.round(alpha / area);
+        }
+      }
+    }
+
+    function coverageAt(piece, u, v, raw) {
+      // Preserve the original coverage where a record touches the edge of its piece.
+      if (edgeDistance <= .05) return raw;
+      const x = Math.max(0, Math.min(filteredWidth - 1, u * filteredWidth - .5));
+      const y = Math.max(0, Math.min(filteredHeight - 1, v * filteredHeight - .5));
+      const x0 = Math.floor(x);
+      const y0 = Math.floor(y);
+      const x1 = Math.min(x0 + 1, filteredWidth - 1);
+      const y1 = Math.min(y0 + 1, filteredHeight - 1);
+      const first = (piece * filteredHeight + y0) * filteredWidth;
+      const second = (piece * filteredHeight + y1) * filteredWidth;
+      const tx = x - x0;
+      const ty = y - y0;
+      const top = filteredAlpha[first + x0] * (1 - tx) + filteredAlpha[first + x1] * tx;
+      const bottom = filteredAlpha[second + x0] * (1 - tx) + filteredAlpha[second + x1] * tx;
+      const alpha = top * (1 - ty) + bottom * ty;
+      if (edgeDistance >= .085) return alpha;
+      return raw + (alpha - raw) * ease(.05, .085, edgeDistance);
+    }
 
     function engravedTone(piece, light, strength, position, radius) {
       const focus = Math.max(0, 1 - Math.abs(piece - position));
@@ -7538,7 +7580,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return surface;
       const x = Math.floor(u * plateWidth);
       const y = piece * plateHeight + Math.floor(v * plateHeight);
-      const depth = mask[(y * plateWidth + x) * 4 + 3] / 255 * strength * (.70 + .23 * focus);
+      const raw = mask[(y * plateWidth + x) * 4 + 3];
+      const depth = coverageAt(piece, u, v, raw) / 255 * strength * (.70 + .23 * focus);
       return surface + (245 - surface) * depth;
     }
 
@@ -7548,13 +7591,19 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     return (width, height, position, labelStrength, yaw) => {
-      if (maskVersion !== artVersion) {
+      const changed = maskVersion !== artVersion;
+      if (changed) {
         mask = engravingInk.getImageData(0, 0, plateWidth, plateHeight * plateCount).data;
         maskVersion = artVersion;
       }
       const scale = Math.min(1, 260 / Math.max(width, height));
       const w = Math.max(1, Math.round(width * scale));
       const h = Math.max(1, Math.round(height * scale));
+      const factor = w <= 168 ? 4 : 2;
+      if (changed || factor !== filterFactor) {
+        prefilter(factor);
+        filterFactor = factor;
+      }
       if (!image || image.width !== w || image.height !== h) {
         raster.width = w;
         raster.height = h;
