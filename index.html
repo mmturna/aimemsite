@@ -2041,20 +2041,19 @@ table.decision-index{
 }
 
 .cover-spread{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  grid-template-areas:"head proof";
-  gap:0 clamp(26px,4vw,58px);
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"head";
 }
 .cover-spread .cover-head{padding:28px 0 14px}
 .cover-spread .room-title h1{font-size:clamp(49px,6.2vw,86px)}
-.cover-spread .cover-proof{
+.globe-intro .cover-proof{
   border:0;
   border-inline-start:1px solid var(--rule);
   padding:28px 0 3px clamp(19px,3vw,34px);
 }
-.cover-spread .cover-proof h2{font-size:clamp(26px,3.05vw,39px);margin-bottom:10px;text-wrap:initial}
-.cover-spread .cover-witnesses{display:block}
-.cover-spread .cover-witness{
+.globe-intro .cover-proof h2{font-size:clamp(26px,3.05vw,39px);margin-bottom:10px;text-wrap:initial}
+.globe-intro .cover-witnesses{display:block}
+.globe-intro .cover-witness{
   display:grid;
   grid-template-columns:minmax(95px,.9fr) minmax(0,1.7fr);
   grid-template-areas:"name command" "pin command";
@@ -2062,41 +2061,41 @@ table.decision-index{
   padding:4px 0 6px;
   border:0;
 }
-.cover-spread .cover-witness > p:first-child{grid-area:name}
-.cover-spread .cover-witness > .cover-pin{grid-area:pin}
-.cover-spread .cover-command{
+.globe-intro .cover-witness > p:first-child{grid-area:name}
+.globe-intro .cover-witness > .cover-pin{grid-area:pin}
+.globe-intro .cover-command{
   grid-area:command;margin:0;
   font-size:clamp(15px,1.75vw,24px);line-height:1.22;
 }
-.cover-spread .cover-conclusion{gap:7px 15px;padding-top:4px}
-.cover-spread .cover-conclusion nav{gap:0 16px}
+.globe-intro .cover-conclusion{gap:7px 15px;padding-top:4px}
+.globe-intro .cover-conclusion nav{gap:0 16px}
 @media (width < 900px){
   .cover-spread{
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"head" "proof";
+    grid-template-areas:"head";
   }
   .cover-spread .cover-head{padding:15px 0 12px}
   .cover-spread .room-title h1{font-size:clamp(39px,10.2vw,64px)}
   .cover-spread .room-intro .definition{margin-top:10px}
-  .cover-spread .cover-proof{
+  .globe-intro .cover-proof{
     padding:9px 0 0;
     border-inline-start:0;
     border-top:1px solid var(--ink);
   }
-  .cover-spread .cover-proof h2{font-size:clamp(24px,5.6vw,30px);margin-bottom:5px}
-  .cover-spread .cover-command{font-size:clamp(14px,4vw,19px)}
-  .cover-spread .cover-witness{grid-template-columns:121px minmax(0,1fr)}
-  .cover-spread .cover-witness > p{font-size:12px;line-height:17px;margin:0}
-  .cover-spread .cover-conclusion{gap:0 12px}
-  .cover-spread .cover-conclusion nav a{min-height:34px}
+  .globe-intro .cover-proof h2{font-size:clamp(24px,5.6vw,30px);margin-bottom:5px}
+  .globe-intro .cover-command{font-size:clamp(14px,4vw,19px)}
+  .globe-intro .cover-witness{grid-template-columns:121px minmax(0,1fr)}
+  .globe-intro .cover-witness > p{font-size:12px;line-height:17px;margin:0}
+  .globe-intro .cover-conclusion{gap:0 12px}
+  .globe-intro .cover-conclusion nav a{min-height:34px}
 }
 @media(width < 390px){
-  .cover-spread .cover-witness{
+  .globe-intro .cover-witness{
     grid-template-columns:auto minmax(0,1fr);
     grid-template-areas:"name pin" "command command";
     gap:3px 8px;
   }
-  .cover-spread .cover-witness .cover-pin{text-align:end}
+  .globe-intro .cover-witness .cover-pin{text-align:end}
 }
 .time-workbench{
   margin:25px 0 12px;
@@ -2309,16 +2308,16 @@ table.decision-index{
   .cover-spread .cover-head{padding-block:10px 9px}
   .cover-spread .room-intro .definition{margin-block-start:9px;line-height:23px}
   .cover-spread .room-intro .coverage{margin-block-start:5px}
-  .cover-spread .cover-proof{padding-block-start:9px}
-  .cover-spread .cover-proof > p{font-size:12px;line-height:17px}
-  .cover-spread .cover-proof h2{margin-bottom:3px}
-  .cover-spread .cover-witness{padding-block:3px}
-  .cover-spread .cover-conclusion{
+  .globe-intro .cover-proof{padding-block-start:9px}
+  .globe-intro .cover-proof > p{font-size:12px;line-height:17px}
+  .globe-intro .cover-proof h2{margin-bottom:3px}
+  .globe-intro .cover-witness{padding-block:3px}
+  .globe-intro .cover-conclusion{
     display:grid;
     grid-template-columns:minmax(0,1fr);
   }
-  .cover-spread .cover-conclusion a{min-height:31px}
-  .cover-spread .cover-conclusion p{font-size:13px;line-height:18px}
+  .globe-intro .cover-conclusion a{min-height:31px}
+  .globe-intro .cover-conclusion p{font-size:13px;line-height:18px}
   .time-axis label{min-height:54px}
 }
 .mycin-execution .edition-choices,
@@ -3024,22 +3023,22 @@ table.decision-index{
 #evidence-room .room-object-clock .room-full u{letter-spacing:-.035em}
 
 @media (width < 900px){
-  .cover-spread .cover-proof{
+  .globe-intro .cover-proof{
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
     grid-template-areas:"credit action" "title title" "commands commands" "finding finding";
     align-items:start;
     gap:0 8px;
   }
-  .cover-spread .cover-proof > p{grid-area:credit;margin:0}
-  .cover-spread .cover-proof > h2{grid-area:title;margin-top:3px}
-  .cover-spread .cover-witnesses{grid-area:commands}
-  .cover-spread .cover-conclusion{display:contents}
-  .cover-spread .cover-conclusion > div{
+  .globe-intro .cover-proof > p{grid-area:credit;margin:0}
+  .globe-intro .cover-proof > h2{grid-area:title;margin-top:3px}
+  .globe-intro .cover-witnesses{grid-area:commands}
+  .globe-intro .cover-conclusion{display:contents}
+  .globe-intro .cover-conclusion > div{
     grid-area:finding;margin-top:4px;padding-top:5px;border-block-start:1px solid var(--rule)
   }
-  .cover-spread .cover-conclusion nav{grid-area:action}
-  .cover-spread .cover-conclusion nav a{font-size:12px;line-height:17px;min-height:24px}
+  .globe-intro .cover-conclusion nav{grid-area:action}
+  .globe-intro .cover-conclusion nav a{font-size:12px;line-height:17px;min-height:24px}
   .time-workbench{margin-block-start:16px}
 }
 [data-boundary-workbench] .boundary-picks{
@@ -3589,7 +3588,7 @@ table.decision-index{
 @media(min-width:1150px){
   .cover-spread .room-title h1{font-size:clamp(58px,6.15vw,88px)}
   .cover-spread .cover-head{padding-block:17px 9px}
-  .cover-spread .cover-proof{padding-block-start:19px}
+  .globe-intro .cover-proof{padding-block-start:19px}
   .cover-spread .room-intro .definition{margin-top:15px}
   .globe-stage[data-top-record]{width:100%}
   #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{gap:6px}
@@ -3599,11 +3598,11 @@ table.decision-index{
   .site-header .room-nav{padding-block:1px}
   .cover-spread .cover-head{padding-block:8px 8px}
   .cover-spread .room-intro .definition{margin-block-start:9px;line-height:22px}
-  .cover-spread .cover-proof{padding-block-start:7px}
-  .cover-spread .cover-proof > h2{margin-block-start:1px}
-  .cover-spread .cover-witness{padding-block:2px}
-  .cover-spread .cover-witness+.cover-witness{padding-block:3px}
-  .cover-spread .cover-conclusion > div{margin-top:3px}
+  .globe-intro .cover-proof{padding-block-start:7px}
+  .globe-intro .cover-proof > h2{margin-block-start:1px}
+  .globe-intro .cover-witness{padding-block:2px}
+  .globe-intro .cover-witness+.cover-witness{padding-block:3px}
+  .globe-intro .cover-conclusion > div{margin-top:3px}
   .time-workbench{margin-block-start:11px;padding-block-start:8px}
   #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{gap:3px 9px}
   .time-panel > header h3{font-size:clamp(30px,8.4vw,36px)}
@@ -3617,19 +3616,19 @@ table.decision-index{
   .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-title h1{
     font-size:clamp(46px,5.7vw,83px);
   }
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-proof{
+  .opening:has(#memory-globe[data-globe-ready]) .globe-intro .cover-proof{
     border:0;border-block-start:1px solid var(--ink);
     padding:10px 0 3px;
   }
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-proof h2{
+  .opening:has(#memory-globe[data-globe-ready]) .globe-intro .cover-proof h2{
     font-size:clamp(24px,2.13vw,31px);
     margin-block-end:7px;
   }
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-witness{
+  .opening:has(#memory-globe[data-globe-ready]) .globe-intro .cover-witness{
     grid-template-columns:minmax(0,.78fr) minmax(0,1.67fr);
     padding-block:5px;
   }
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-command{
+  .opening:has(#memory-globe[data-globe-ready]) .globe-intro .cover-command{
     font-size:clamp(16px,1.68vw,24px);
   }
   .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion{
@@ -3654,7 +3653,7 @@ table.decision-index{
 @media (min-width:1100px){
   .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-head{padding-block:13px 15px}
   .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-intro .definition{margin-block-start:13px}
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-witness{padding-block:3px}
+  .opening:has(#memory-globe[data-globe-ready]) .globe-intro .cover-witness{padding-block:3px}
   .opening:has(#memory-globe[data-globe-ready]) .cover-witness > p{margin-block-end:0;line-height:19px}
   .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion{padding-block-start:2px}
   .opening:has(#memory-globe[data-globe-ready]) .cover-conclusion p{line-height:18px}
@@ -3950,14 +3949,14 @@ table.decision-index{
 @media(min-width:1100px){
   .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-head{padding-block:10px 7px}
   .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-intro .definition{margin-block-start:8px}
-  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .cover-proof h2{margin-block-end:4px}
+  .opening:has(#memory-globe[data-globe-ready]) .globe-intro .cover-proof h2{margin-block-end:4px}
   .opening:has(#memory-globe[data-globe-ready]) .time-workbench{margin-block-start:12px}
 }
 @media(max-width:599px){
   .cover-spread .cover-head{padding-block:5px 3px}
   .cover-spread .room-intro .definition{margin-block-start:8px;line-height:20px}
-  .cover-spread .cover-proof{padding-block-start:5px}
-  .cover-spread .cover-proof > h2{margin-block-start:0}
+  .globe-intro .cover-proof{padding-block-start:5px}
+  .globe-intro .cover-proof > h2{margin-block-start:0}
 }
 
 
@@ -4000,7 +3999,7 @@ table.decision-index{
     width:var(--reading-width);
     margin-inline-start:auto;
     grid-template-columns:minmax(0,1fr);
-    grid-template-areas:"head" "proof";
+    grid-template-areas:"head";
   }
   #memory-globe[data-globe-ready] .globe-stage{
     margin-block-start:calc(25px - var(--cover-block-size, 0px));
@@ -4089,6 +4088,14 @@ table.decision-index{
   .opening-explanation .opening-delta{grid-template-columns:minmax(0,1fr);row-gap:8px}
 }
 
+
+/* Keep the two pinned revisions in the same reading column after the abstract. */
+#opening-proof{
+  border:0;border-block-start:1px solid var(--rule);
+  margin-block:clamp(15px,2.1vw,30px) 0;
+  padding:10px 0 3px;
+  scroll-margin-block-start:16px;
+}
 </style>
 </head>
 <body>
@@ -4114,31 +4121,6 @@ table.decision-index{
         </div>
       </div>
     </div>
-    <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
-      <p>anthropics/skills · 4 February 2026 UTC</p>
-      <h2 id="opening-proof-title">One instruction, two revisions</h2>
-      <div class="cover-witnesses">
-        <div class="cover-witness">
-          <p><strong>Archived instruction</strong></p>
-          <p class="cover-pin">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">Line 136</a> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
-          <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
-        </div>
-        <div class="cover-witness">
-          <p><strong>Revised instruction</strong></p>
-          <p class="cover-pin">4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">Line 139</a> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
-          <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
-        </div>
-      </div>
-      <div class="cover-conclusion">
-        <div>
-          <p><strong>= Confirmed</strong> · The argument stays <b>output.xlsx</b>.</p>
-          <p><strong>× Contradicted</strong> · The old path is absent in the <a href="#path-artifact">revised tree</a>.</p>
-        </div>
-        <nav aria-label="Continue from the opening proof">
-          <a href="#demo">Run the replay</a>
-        </nav>
-      </div>
-    </section>
   </div>
   <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
     <div class="globe-intro">
@@ -4285,6 +4267,31 @@ table.decision-index{
     </header>
     <p>This survey follows what AI systems carry forward, from MYCIN’s written rules to reviewable summaries in ChatGPT. Five eras trace what each system keeps, where it keeps it and when it can use it. Three exhibits examine a cabinet observation, an archived spreadsheet instruction and a stored plan. The replay checks the archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> against a revised file tree <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
   </aside>
+    <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
+      <p>anthropics/skills · 4 February 2026 UTC</p>
+      <h2 id="opening-proof-title">One instruction, two revisions</h2>
+      <div class="cover-witnesses">
+        <div class="cover-witness">
+          <p><strong>Archived instruction</strong></p>
+          <p class="cover-pin">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">Line 136</a> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
+          <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
+        </div>
+        <div class="cover-witness">
+          <p><strong>Revised instruction</strong></p>
+          <p class="cover-pin">4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">Line 139</a> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
+          <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
+        </div>
+      </div>
+      <div class="cover-conclusion">
+        <div>
+          <p><strong>= Confirmed</strong> · The argument stays <b>output.xlsx</b>.</p>
+          <p><strong>× Contradicted</strong> · The old path is absent in the <a href="#path-artifact">revised tree</a>.</p>
+        </div>
+        <nav aria-label="Continue from the opening proof">
+          <a href="#demo">Run the replay</a>
+        </nav>
+      </div>
+    </section>
     </div>
     <figure class="globe-stage" aria-label="Memory globe" hidden>
       <div class="globe-stage-top">
