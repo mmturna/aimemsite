@@ -2,6 +2,8 @@
 
 27 November 2026. Branch `design/v8`. The available repository, `mmturna/aimemsite`, exposes the v7 import at `a52115212651c627486c27ce3c477f2092f6c6bb` on its remote `main`. The import commit, page and v7 log identify the same v7 snapshot. I set a local `design/v7` ref to that exact object and branched from it.
 
+The current draft uses the charcoal chronology and the left-hand globe. The earlier screenshot scores below belong to their own drafts. [Current checks and 20-test status](#selected-charcoal-draft-checks) · [Compare the three working openings](/workspace/scratch/v8-clarity/delivery/index.html)
+
 ## Iterations
 
 | Pass | Verdict | What the captures showed |
@@ -687,9 +689,17 @@ Opening comparisons, chapter explanations and related records keep their indepen
 
 The expanded mobile globe gives the current proof its own line through 350 px, keeping WebQuestions whole. The two Temporary Chat engravings describe the source available in their own release. February's opening Record view links the announcement's meeting-note example and paraphrases the preference. Storage and Next use retain their own dated evidence. [Narrow proof measurements](/workspace/scratch/v8-clarity/fit-audit/PASS55-MOBILE-REVIEW.md) · [February publication example](https://openai.com/index/memory-and-new-controls-for-chatgpt/#how-memory-works) · [Source visit and motion checks](/workspace/scratch/v8-clarity/permalink-review/pass57/README.md)
 
+### Pass 58. Keep engraved records crisp across density changes
+
+A size and density change can leave a canvas with the same backing dimensions. The lettering also depends on its CSS size. All three such transitions reproduced a stale drawing in Pass 57 and refreshed to match a new renderer after the fix. Eight repeated cycles submitted 2,832 frames using the recorded forward and reverse poses. The 203 repeated image checks and 22 comparisons with fresh renderers matched. [Original three reproductions](/workspace/scratch/v8-clarity/artwork-runtime/pass-57-equal-backing.json) · [Retest and cycle results](/workspace/scratch/v8-clarity/artwork-runtime/pass-58-soak.json)
+
+### Pass 59. Keep each incoming piece inside the frame
+
+The old pose put part of the incoming piece beyond the right edge during some joins. The camera shifts and pulls back slightly while the piece enters, then returns to the same settled composition. Of 288 sampled desktop and phone poses, 96 previously reached the drawing edge in Canvas2D and 95 with each shader precision. The revised artwork stayed inside the frame in all 288 samples. All 48 settled shader poses had identical pixels before and after. The native shader film uses 106 app-traced poses and their actual engravings. [Before and after](/workspace/scratch/v8-clarity/delivery/visuals/arrival-framing.png) · [Shader checks](/workspace/scratch/v8-clarity/shader-audit/native-pass59/README.md) · [Canvas2D checks](/workspace/scratch/v8-clarity/artwork-runtime/pass-59-arrival-final.json) · [Assembly film](/workspace/scratch/v8-clarity/delivery/visuals/globe-in-motion.mp4)
+
 ## Selected charcoal draft checks
 
-The selected HTML is `52e0288`, SHA-256 `310d222fe06b37972998ef1046181677f32c82cdb9ff364007872e08edb1ec59`. It passed the 15-view opening suite at six simulated widths, 240 direct proof checks at 1440, 390 and 320 px with both motion settings, and all 91 source returns across eight profiles. The local-file test exercised another 160 direct proof selections. Both replay states still come from the same pinned files. The exact controller supplied the artwork trace for four era joins. The managed preview relay timed out again on the chronology-first draft. Full-page color and grayscale screenshots and the resulting 20-test screenshot score remain pending. [Interaction tests](/workspace/scratch/v8-clarity/permalink-review/pass57/README.md) · [Reciprocal source checks](/workspace/scratch/v8-clarity/citations/pass-57-citations.json) · [Local-file proofs](/workspace/scratch/v8-clarity/offline/bookmarks/pass-57.json) · [Native artwork, replay and scorecard evidence](/workspace/scratch/v8-clarity/delivery/index.html)
+The selected HTML is `803516c`, SHA-256 `890a615fc6aebf60c6e5c42e4d8e6e4a298d1e2f879f473b073ce63ad631a5dc`. It passed the 15-view opening suite at six simulated widths, 240 direct proof checks at 1440, 390 and 320 px with both motion settings, and all 91 source returns across eight profiles. The local-file test exercised another 160 direct proof selections. Both replay states come from the same pinned files. The exact controller supplied the artwork trace for four era joins. The managed preview relay timed out again on the chronology-first draft. Full-page color and grayscale screenshots and the resulting 20-test screenshot score remain pending. [Interaction tests](/workspace/scratch/v8-clarity/permalink-review/pass59/README.md) · [Reciprocal source checks](/workspace/scratch/v8-clarity/citations/pass-59-citations.json) · [Local-file proofs](/workspace/scratch/v8-clarity/offline/bookmarks/pass-59.json) · [Native artwork, replay and scorecard evidence](/workspace/scratch/v8-clarity/delivery/index.html)
 
 | Screenshot criterion | Source, logic or native check | Capture status |
 | --- | --- | --- |
@@ -712,4 +722,4 @@ The selected HTML is `52e0288`, SHA-256 `310d222fe06b37972998ef1046181677f32c82c
 | 17. Grayscale | Symbols, words and clock cutoff are present. Native replay outputs also render in grayscale. | Pending |
 | 18. Open questions | All three identify the record and its missing observation. | Pending |
 | 19. Citation tracing | 38 source entries, 91 exact reciprocal markers and distinct source [2] return labels. | Pending |
-| 20. Edges | Font checks cover eleven widths and all the opening source/action pairs. | Pending |
+| 20. Edges | Font checks cover eleven widths and all the opening source/action pairs. All 288 native artwork samples keep the arriving piece inside the canvas. | Pending |
