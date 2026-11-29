@@ -3615,6 +3615,36 @@ table.decision-index{
   .reading-index .register-tests .register-links{display:grid;grid-auto-flow:row;gap:0}
 }
 
+/* Keep the pinned commands in the opening, and give the selected record the first fold. */
+@media(min-width:1150px){
+  .cover-spread .room-title h1{font-size:clamp(58px,6.15vw,88px)}
+  .cover-spread .cover-head{padding-block:17px 9px}
+  .cover-spread .cover-proof{padding-block-start:19px}
+  .cover-spread .room-intro .definition{margin-top:15px}
+  .globe-stage[data-top-record]{width:100%}
+  .globe-stage[data-top-record] canvas{width:min(100%,57svh,510px)}
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{gap:6px}
+}
+@media(max-width:599px){
+  header.site-header{padding-top:0}
+  .site-header .room-nav{padding-block:1px}
+  .cover-spread .cover-head{padding-block:8px 8px}
+  .cover-spread .room-intro .definition{margin-block-start:9px;line-height:22px}
+  .cover-spread .cover-proof{padding-block-start:7px}
+  .cover-spread .cover-proof > h2{margin-block-start:1px}
+  .cover-spread .cover-witness{padding-block:2px}
+  .cover-spread .cover-witness+.cover-witness{padding-block:3px}
+  .cover-spread .cover-conclusion > div{margin-top:3px}
+  .time-workbench{margin-block-start:11px;padding-block-start:8px}
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{gap:3px 9px}
+  .time-panel > header h3{font-size:clamp(30px,8.4vw,36px)}
+}
+@media(min-width:372px) and (max-width:599px){
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
+    grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3861,7 +3891,7 @@ table.decision-index{
     <p>This survey traces what AI systems carry into a later decision, from rules written by people to memory features in consumer products. The five eras follow where a record lives and who can write or revise it. The exhibits compare a cabinet observation with a later observation, an archived instruction with a revised file tree, and a stored plan with a saved clock. The worked example compares an archived instruction <sup class="cit" id="cit-1-1"><a href="#src-1">[1]</a></sup> with a later repository change <sup class="cit" id="cit-2-1"><a href="#src-2">[2]</a></sup>. For a record carried across an update, retention is automatic and validity is not.</p>
   </aside>
       <p class="globe-method">
-        <span class="globe-method-desktop">Each piece shows a record from a documented system. Scroll through the eras or select a piece to revisit its evidence.</span>
+        <span class="globe-method-desktop">Each era adds a piece. Its engraving follows the proof in view. Select a piece to revisit that era.</span>
         <span class="globe-method-mobile">The globe follows the current record.</span>
       </p>
     </div>
@@ -6408,21 +6438,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   function promptPlate() {
-    mark("sea otter", 19, 68, 42, 116);
-    mark("=>", 146, 68, 36, 43);
-    mark("loutre de mer", 197, 68, 42, 188);
-    line(19, 108, 382, 108, 4, .5);
-    mark("cheese", 19, 145, 42, 116);
-    mark("=>", 146, 145, 36, 43);
+    printedPrompt(["Worked example","Unfinished translation"],1);
   }
 
   function skillPlate() {
-    engravingInk.textAlign = "center";
-    mark("Program", 200, 52, 47, 356);
-    line(200, 78, 200, 120, 5, .65);
-    line(186, 106, 200, 120, 5, .65);
-    line(214, 106, 200, 120, 5, .65);
-    mark("Skill library", 200, 160, 43, 335);
+    printedSkill(["Program", "Skill library"], false);
   }
 
   function settingsPlate() {
@@ -6435,7 +6455,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   function summaryPlate() {
-    textPlate(["Memory summary", "Review and update"]);
+    longerSheet(["Memory summary", "Review and update"]);
   }
 
   // OpenAI's June 2026 release: the printed Factual recall results.
@@ -6464,12 +6484,178 @@ function createMemoryGlobe(canvas, onUnavailable) {
     if (rows.length === 2) line(34, plateHeight / 2, 366, plateHeight / 2, 4, .55);
   }
 
+  function outline(x, y, width, height, radius = 5, opacity = .52) {
+    engravingInk.globalAlpha = opacity;
+    engravingInk.lineWidth = 4;
+    engravingInk.beginPath();
+    if (typeof engravingInk.roundRect === "function") engravingInk.roundRect(x, y, width, height, radius);
+    else engravingInk.rect(x, y, width, height);
+    engravingInk.stroke();
+    engravingInk.globalAlpha = 1;
+  }
+
+  function arrow(x0, y0, x1, y1, width = 4) {
+    line(x0,y0,x1,y1,width,.68);
+    const angle = Math.atan2(y1-y0,x1-x0);
+    for (const offset of [-.58,.58]) {
+      line(x1,y1,x1-13*Math.cos(angle+offset),y1-13*Math.sin(angle+offset),width,.68);
+    }
+  }
+
+  function indexMarks(y, height) {
+    outline(28,y,344,height,8,.28);
+    line(55,y+2,55,y+height-2,3,.38);
+    for (const offset of [13,height-13]) line(39,y+offset,46,y+offset,4,.64);
+  }
+
+  function printedPrompt(rows, count) {
+    engravingInk.textAlign = "center";
+    outline(28,24,344,169,12,.53);
+    mark(rows[0], 200, 61, 47, 302);
+    for (let row = 0; row < count; row++) {
+      const y = 92 + row * 11;
+      line(105,y,295,y,4,.6);
+    }
+    line(43,134,355,134,3,.56);
+    mark(rows[1],200,163,36,310,400);
+  }
+
+  function printedChat(rows, state) {
+    engravingInk.textAlign = "center";
+    if (state === "temporary") {
+      mark(rows[0],200,57,53,353);
+      line(127,103,270,103,4,.4);
+      line(185,86,216,120,5,.7);
+      mark(rows[1],200,156,45,351,400);
+      return;
+    }
+
+    if (state === "history") {
+      outline(29,33,167,72,8,.48);
+      outline(202,33,168,72,8,.48);
+      mark(rows[0],112,68,35,148);
+      mark(rows[1],286,68,35,149);
+      line(112,105,112,127,4,.7);
+      line(286,105,286,127,4,.7);
+      line(112,128,286,128,4,.7);
+      arrow(200,129,200,153);
+      mark("Can inform a reply",200,179,36,300,400);
+      return;
+    }
+
+    outline(55,24,290,78,7,.52);
+    mark(rows[0],200,63,43,263);
+    arrow(200,105,200,135);
+    mark(rows[1],200,166,42,300,400);
+  }
+
+  function printedPaging(rows, arrived) {
+    engravingInk.textAlign = "center";
+    outline(23,34,146,139,8,.53);
+    outline(232,25,145,157,8,.7);
+    mark("Recall",96,58,39,128);
+    mark("Context",304,58,39,130);
+    mark(rows[0],96,133,36,130,400);
+    mark(rows[1],304,133,36,132,400);
+    if (arrived) arrow(173,135,226,135);
+    else line(176,135,220,135,3,.26);
+  }
+
+  function longerSheet(rows) {
+    engravingInk.textAlign = "center";
+    outline(49,24,306,134,9,.36);
+    outline(39,42,306,137,9,.59);
+    mark(rows[0],193,76,47,272);
+    line(64,110,322,110,4,.42);
+    mark(rows[1],193,148,44,274,400);
+  }
+
+  function printedSkill(rows, retrieving) {
+    engravingInk.textAlign = "center";
+    if (retrieving) {
+      outline(27,34,346,58,7,.53);
+      mark(rows[0],200,62,40,310);
+      arrow(200,95,200,124);
+      outline(44,130,312,54,7,.48);
+      mark(rows[1],200,155,37,288,400);
+      return;
+    }
+    outline(41,25,318,62,7,.48);
+    mark(rows[0],200,56,43,286);
+    arrow(200,88,200,119);
+    outline(41,126,318,57,7,.62);
+    mark(rows[1],200,155,41,290,400);
+  }
+
+  function printedIndex(rows, onDemand) {
+    engravingInk.textAlign = "center";
+    const y = onDemand ? 110 : 24;
+    const height = onDemand ? 77 : 165;
+    outline(32,24,336,165,7,.35);
+    outline(42,y,316,height,5,.63);
+    if (onDemand) {
+      mark(rows[0],200,66,45,290);
+      arrow(200,85,200,105);
+      mark(rows[1],200,151,39,282,400);
+      return;
+    }
+    mark(rows[0],200,62,49,278);
+    line(56,99,345,99,3,.43);
+    mark(rows[1],200,136,39,283,400);
+  }
+
+  function printedComparison(rows) {
+    engravingInk.textAlign = "center";
+    for (const [index, row] of rows.entries()) {
+      const y = 27 + index * 79;
+      indexMarks(y,66);
+      mark(row,213,y + 32,42,278,index ? 700 : 400);
+    }
+  }
+
+  function drawnRecord(index, current, rows) {
+    switch (current?.form) {
+      case "prompt":
+        printedPrompt(rows,current.count);
+        return;
+      case "chat":
+        printedChat(rows,current.state);
+        return;
+      case "paging":
+        printedPaging(rows,current.arrived);
+        return;
+      case "skill":
+        printedSkill(rows, current.retrieving);
+        return;
+      case "index":
+        printedIndex(rows, current.onDemand);
+        return;
+      case "comparison":
+        printedComparison(rows);
+        return;
+    }
+    if (index === 0) {
+      indexMarks(36,62);
+      indexMarks(120,62);
+    } else if (index === 2) {
+      outline(27,31,347,154,10,.38);
+      line(32,54,75,54,4,.66);
+      line(325,166,368,166,4,.66);
+    } else if (index === 4 && rows.length === 2) {
+      longerSheet(rows);
+      return;
+    }
+    textPlate(rows);
+  }
+
   function paintPlate(index) {
     const current = activeEngravings[index];
     const rows = compact ? current?.small ?? smallPlates[index] : current?.rows;
     plate(index, () => {
-      if (rows) textPlate(rows);
-      else if (current?.key === "recall-chart") recallPlate();
+      if (rows) {
+        if (compact) textPlate(rows);
+        else drawnRecord(index, current, rows);
+      } else if (current?.key === "recall-chart") recallPlate();
       else defaultPlates[index]();
     });
   }
@@ -6549,11 +6735,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     vec3 material(float piece) {
-      if (piece < .5) return vec3(.735);
-      if (piece < 1.5) return vec3(.638);
-      if (piece < 2.5) return vec3(.768);
-      if (piece < 3.5) return vec3(.590);
-      return vec3(.683);
+      if (piece < .5) return vec3(.36);
+      if (piece < 1.5) return vec3(.43);
+      if (piece < 2.5) return vec3(.315);
+      if (piece < 3.5) return vec3(.47);
+      return vec3(.39);
     }
 
     float labelMask(vec4 info) {
@@ -6567,23 +6753,23 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     vec3 ivory(vec3 n, vec4 info, float aa) {
-      vec3 lightDirection = vec3(-.485, .62, .615);
-      float diffuse = max(dot(n, lightDirection), 0.0);
-      float rimLight = pow(max(dot(n, vec3(.58, -.34, .74)), 0.0), 6.0);
-      float sheen = pow(max(dot(n, vec3(-.22, .32, .921)), 0.0), 15.0) * .085;
-      float grain = fract(sin(dot(gl_FragCoord.xy, vec2(127.1, 311.7))) * 43758.5453) - .5;
-      float tone = .64 + .37 * diffuse + .10 * rimLight;
-      float bevel = 1.0 - smoothstep(.008, .038, info.y);
-      float valley = 1.0 - smoothstep(.003, .005 + aa, info.y);
-      vec3 shaded = material(info.x) * tone + sheen + grain * .018;
-      shaded = mix(shaded, vec3(.073), labelMask(info) * .76);
-      return mix(shaded - bevel * (.055 + .025 * diffuse), vec3(.178), valley * .7);
+      vec3 lamp = normalize(vec3(-.52,.77,.48));
+      float diffuse = pow(max(dot(n,lamp),0.0),1.15);
+      float rimLight = pow(max(dot(n,vec3(.75,-.22,.62)),0.0),14.0);
+      float grazing = pow(1.0 - n.z,5.0);
+      float highlight = pow(max(dot(n,vec3(-.33,.67,.66)),0.0),15.0);
+      float edge = 1.0 - smoothstep(.010,.028,info.y);
+      float seam = 1.0 - smoothstep(.004,.008 + aa,info.y);
+      vec3 shaded = material(info.x) * (.33 + .67 * diffuse) + .20 * rimLight + .052 * grazing + .068 * highlight;
+      shaded = mix(shaded,vec3(.955),labelMask(info) * .89);
+      shaded += edge * (.07 + .15 * diffuse);
+      return mix(shaded,vec3(.055),seam * .93);
     }
 
     vec4 ghost(vec3 n, vec4 info, float aa) {
       float seamLine = 1.0 - smoothstep(.002, .006 + aa, info.y);
       float rim = .19 * pow(1.0 - n.z, 6.0);
-      return color(vec3(.392), .045 + .21 * seamLine + rim);
+      return color(vec3(.18), .015 + .33 * seamLine + rim);
     }
 
     void main() {
@@ -6597,7 +6783,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float arrival = smoothstep(.12, .98, phase);
       vec3 offset = vec3(.46, .235, .36) * (1.0 - arrival);
       vec2 shade = (q - vec2(.08, -1.105)) / vec2(.68, .147);
-      float shadow = exp(-dot(shade, shade) * 2.4) * .19;
+      float shadow = exp(-dot(shade, shade) * 2.6) * .17;
       vec4 pixel = color(vec3(.161), shadow);
 
       float baseZ = -2.0;
@@ -6746,14 +6932,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const raster = document.createElement("canvas");
     const pixels = raster.getContext("2d");
     if (!context || !pixels) return null;
-    const materials = [187, 163, 196, 150, 174];
+    const materials = [92, 110, 80, 120, 99];
     let mask;
     let maskVersion = -1;
     let image;
 
     function engravedTone(piece, light, strength) {
       const bevel = (1 - Math.min(edgeDistance / .012, 1)) * 75;
-      const base = materials[piece] * light - bevel;
+      const base = materials[piece] * light + bevel * .18;
       const offset = surfaceLon + Math.PI - (piece + .5) * sector;
       const angle = Math.abs(offset) <= Math.PI ? offset : offset - Math.sign(offset) * Math.PI * 2;
       const u = angle / .925 + .5;
@@ -6763,7 +6949,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const x = Math.floor(u * plateWidth);
       const y = piece * plateHeight + Math.floor(v * plateHeight);
       const depth = mask[(y * plateWidth + x) * 4 + 3] / 255 * strength * .76;
-      return base + (19 - base) * depth;
+      return base + (245 - base) * depth;
     }
 
     function ease(min, max, value) {
@@ -7151,6 +7337,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let inspected = steps[0];
   let frame = 0;
   let inscriptionKey = "";
+  const readingInscriptions = Array(steps.length).fill(null);
+  const chosenInscriptions = new Map();
+
+  function retainedInscription(index) {
+    return chosenInscriptions.get(index) ?? readingInscriptions[index];
+  }
   const inspectionAngles = [0, -.16, .14, -.09, .08, -.05];
   const proofRoutes = {
     "globe-rules-trace": [["Record","Initial case conditions"],["Where it sits","Patient Data Table"],["When used","Case reevaluation"]],
@@ -7292,7 +7484,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       case "globe-prompts-pattern": {
         const count = target.querySelectorAll(".prompt-manuscript > [data-edition]:not([hidden])").length;
         const noun = count === 1 ? "example" : "examples";
-        return {key, rows:[count + " " + noun, "Unfinished translation"], small:[String(count), noun]};
+        return {key, form:"prompt", count, rows:[count + " " + noun, "Unfinished translation"], small:[String(count), noun]};
       }
       case "globe-prompts-budget":
         return {key, rows:["Training examples", "Current input"], small:["Draw", "Prompt"]};
@@ -7318,26 +7510,26 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, ...shapes[choice]};
       }
       case "globe-skills-store": {
-        if (choice !== "retrieve") return null;
+        if (choice !== "retrieve") return {key, form:"skill", rows:["Program", "Skill library"], small:["Code", "Skill"]};
         const view = edition.querySelector('[data-edition="retrieve"]');
         const count = view.querySelectorAll('.skill-return li').length;
-        return {key, rows:["Library search", count + " programs"], small:["Search", String(count)]};
+        return {key, form:"skill", retrieving:true, rows:["Library search", count + " programs"], small:["Search", String(count)]};
       }
       case "globe-skills-transfer": {
         const reading = edition.querySelector("[data-edition]:not([hidden])");
         const counts = Array.from(reading.querySelectorAll(".voyager-transfer-count"), field => field.firstChild.textContent.trim());
-        return {key, rows:["Without library · " + counts[0], "With library · " + counts[1]], small:["Transfer", "Trial"]};
+        return {key, form:"comparison", rows:["Without library · " + counts[0], "With library · " + counts[1]], small:["Transfer", "Trial"]};
       }
       case "globe-chats-saved-entry":
-        if (key.endsWith(":temporary")) return {key, rows:["Temporary Chat", "Memory not used"], small:["Temporary", "Chat"]};
-        if (choice !== "update") return null;
-        return {key, rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
+        if (key.endsWith(":temporary")) return {key, form:"chat", state:"temporary", rows:["Temporary Chat", "Memory unavailable"], small:["Temporary", "Chat"]};
+        if (choice !== "update") return {key, form:"chat", state:"saved", rows:["Saved memory", "Can inform a reply"], small:["Saved", "Reply"]};
+        return {key, form:"chat", state:"history", rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
       case "globe-chats-history":
-        return {key, rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
+        return {key, form:"chat", state:"history", rows:["Saved memories", "Chat history"], small:["Saved", "History"]};
       case "globe-chats-paging":
         return choice === "returned"
-          ? {key, rows:["First page", "Fixed main context"], small:["Page 1", "Context"]}
-          : {key, rows:["Recall storage", "Earlier exchange"], small:["Recall", "Store"]};
+          ? {key, form:"paging", arrived:true, rows:["First page", "Returned"], small:["Page 1", "Read"]}
+          : {key, form:"paging", arrived:false, rows:["Earlier chat", "Awaiting page"], small:["Store", "Wait"]};
       case "globe-summaries-updated-record": {
         const answer = edition.querySelector("[data-edition]:not([hidden]) .benchmark-pair u").textContent;
         const minutes = /^(\d+) minutes and (\d+) seconds$/.exec(answer);
@@ -7348,8 +7540,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key:"recall-chart", small:["Factual", "recall"]};
       case "globe-summaries-index":
         return choice === "note"
-          ? {key, rows:["Topic note", "Read when needed"], small:["Topic", "Note"]}
-          : {key, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
+          ? {key, form:"index", onDemand:true, rows:["Topic note", "Read when needed"], small:["Topic", "Note"]}
+          : {key, form:"index", onDemand:false, rows:["MEMORY.md", "200 lines or 25 KB"], small:["200 lines", "or 25 KB"]};
       case "globe-summaries-correction": {
         const reached = edition.querySelector(".correction-reading:not([hidden]) .correction-route li:last-child");
         const parts = ["Stored note", reached.textContent];
@@ -7366,7 +7558,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       if (stage.hasAttribute("data-top-record")) {
         const top = [...bench.querySelectorAll(".time-choices input")].findIndex(input => input.value === stage.dataset.topRecord);
-        if (top >= 0) inscribe(top);
+        if (top >= 0) inscribe(top, retainedInscription(top));
         stage.removeAttribute("data-top-record");
         inscriptionKey = "";
         inspected = null;
@@ -7389,7 +7581,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const topAxis = bench.dataset.boundaryAxis || "carry";
     if (stage.dataset.topRecord !== inputs[index].value || stage.dataset.topAxis !== topAxis) {
       const previous = inputs.findIndex(input => input.value === stage.dataset.topRecord);
-      if (previous >= 0 && previous !== index) inscribe(previous);
+      if (previous >= 0 && previous !== index) inscribe(previous, retainedInscription(previous));
       stage.dataset.topRecord = inputs[index].value;
       stage.dataset.topAxis = topAxis;
       label.textContent = title;
@@ -7414,7 +7606,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       };
       const faceKey = inputs[index].value + ":" + topAxis;
       const face = faces[faceKey];
-      inscribe(index, face ? {key:"opening:" + faceKey, rows:face[0], small:face[1]} : null);
+      const engraving = face ? {key:"opening:" + faceKey, rows:face[0], small:face[1]} : null;
+      if (faceKey === "voyager:read") Object.assign(engraving,{form:"skill", retrieving:true});
+      inscribe(index, engraving);
     }
 
     if (stacked.matches) {
@@ -7427,6 +7621,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
     return true;
   }
 
+  function scopedState(target) {
+    const edition = target.matches(".globe-beat") ? target.querySelector("[data-active-edition-label]") : null;
+    const temporary = target.matches(".globe-beat") && target.querySelector(".chat-mode [value='temporary']:checked");
+    const caption = temporary ? "Temporary Chat" : edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
+    const view = (edition?.dataset.activeEdition ?? "") + (temporary ? ":temporary" : "");
+    return {edition, caption, view, key:target.id + ":" + view};
+  }
+
   function update() {
     frame = 0;
     if (stage.hidden || showOpeningRecord()) return;
@@ -7437,7 +7639,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     let index = 0;
     while (index < steps.length - 1 && tops[index + 1] <= line + anchorTolerance) index++;
     if (index !== active) {
-      inscribe(active);
+      inscribe(active, retainedInscription(active));
       links[active].removeAttribute("aria-current");
       links[index].setAttribute("aria-current", "step");
       story.dataset.globeStep = index;
@@ -7448,13 +7650,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     let phase = 0;
     while (phase < detailTops.length && detailTops[phase] <= line + anchorTolerance) phase++;
     const target = phase ? details[index][phase - 1] : steps[index];
-    const edition = phase ? target.querySelector("[data-active-edition-label]") : null;
-    const temporaryChat = target.querySelector(".chat-mode [value='temporary']:checked");
-    const caption = temporaryChat ? "Temporary Chat" : edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
-    const view = (edition?.dataset.activeEdition ?? "") + (temporaryChat ? ":temporary" : "");
-    const nextInscription = target.id + ":" + view;
+    const {edition, caption, view, key:nextInscription} = scopedState(target);
     if (nextInscription !== inscriptionKey) {
-      inscribe(index, inscriptionFor(target, edition, nextInscription));
+      const inscription = inscriptionFor(target, edition, nextInscription);
+      readingInscriptions[index] = inscription;
+      inscribe(index, inscription);
       showRoute(index, target.id, view);
       showSource(target, edition?.dataset.activeEdition, view);
       inscriptionKey = nextInscription;
@@ -7532,7 +7732,16 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (clearance < 0 || correction > 0) window.scrollBy(0, Math.min(clearance, correction));
     });
   });
-  narrative.addEventListener("change", schedule);
+  narrative.addEventListener("change", event => {
+    const beat = event.target.closest(".globe-beat");
+    if (beat) {
+      const index = steps.indexOf(beat.closest(".globe-step"));
+      const {edition, key} = scopedState(beat);
+      const inscription = inscriptionFor(beat, edition, key);
+      if (inscription) chosenInscriptions.set(index, inscription);
+    }
+    schedule();
+  });
   bench.addEventListener("change", schedule);
   new ResizeObserver(measure).observe(stage);
   window.addEventListener("hashchange", schedule);
