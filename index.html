@@ -4187,9 +4187,9 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <details class="time-reading opening-explanation">
               <summary>Compare the case and trace</summary>
               <dl class="time-route">
-                <div><dt>Record</dt><dd>Initial case conditions.</dd></div>
-                <div><dt>Where it sits</dt><dd>In a table of previous cases.</dd></div>
-                <div><dt>What reads it</dt><dd>A reevaluation of the case can start with the same conditions.</dd></div>
+                <div><dt>Record</dt><dd data-note="The saved inputs let MYCIN revisit a case.">Initial case conditions.</dd></div>
+                <div><dt>Where it sits</dt><dd data-note="The rule monitor adds to the trace during a consultation.">In a table of previous cases.</dd></div>
+                <div><dt>What reads it</dt><dd data-note="New information can prompt a reevaluation.">A reevaluation of the case can start with the same conditions.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>Patient conditions</dt><dd><a href="?view=reevaluate#globe-rules-trace" data-where="A case table stores the starting conditions." data-read="A reevaluation can start with the same conditions.">The case’s starting conditions.</a></dd></div>
@@ -4211,9 +4211,9 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <details class="time-reading opening-explanation">
               <summary>Compare case records and prompt examples</summary>
               <dl class="time-route">
-                <div><dt>Record</dt><dd>A worked translation.</dd></div>
-                <div><dt>Where it sits</dt><dd>In the current text input.</dd></div>
-                <div><dt>What reads it</dt><dd>The model reads the example and query in a single call.</dd></div>
+                <div><dt>Record</dt><dd data-note="The worked line supplies the answer format.">A worked translation.</dd></div>
+                <div><dt>Where it sits</dt><dd data-note="Adding a prompt example leaves GPT-3’s weights fixed.">In the current text input.</dd></div>
+                <div><dt>What reads it</dt><dd data-note="The published input leaves the target translation unfinished.">The model reads the example and query in a single call.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>1984 · MYCIN</dt><dd><a href="?view=reevaluate#globe-rules-trace" data-where="A table preserves the case inputs." data-read="The conditions can start a reevaluation.">Starting conditions from an earlier case.</a></dd></div>
@@ -4229,15 +4229,15 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
                 <div><dt>Library entry</dt><dd>Combat Zombie</dd></div>
                 <div><dt>Stored function</dt><dd>combatZombie(bot)</dd></div>
               </dl>
-              <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a></figcaption>
+              <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, section 2.3</a></figcaption>
             </figure>
             <div class="time-globe-preview" aria-hidden="true"></div>
             <details class="time-reading opening-explanation">
               <summary>Compare prompt examples and saved programs</summary>
               <dl class="time-route">
-                <div><dt>Record</dt><dd>A program saved when GPT-4 reports success.</dd></div>
-                <div><dt>Where it sits</dt><dd>In a skill library indexed by description.</dd></div>
-                <div><dt>What reads it</dt><dd>A new task can retrieve related programs.</dd></div>
+                <div><dt>Record</dt><dd data-note="Voyager saves code when GPT-4’s check reports success.">A program saved when GPT-4 reports success.</dd></div>
+                <div><dt>Where it sits</dt><dd data-note="The index uses descriptions to find code.">In a skill library indexed by description.</dd></div>
+                <div><dt>What reads it</dt><dd data-note="A suggested plan and environment feedback guide the search.">A new task can retrieve related programs.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>2020 · GPT-3</dt><dd><a href="?view=one#globe-prompts-pattern" data-where="The example stays inside one input." data-read="GPT-3 reads the example in the current call.">One worked translation.</a></dd></div>
@@ -4259,9 +4259,9 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <details class="time-reading opening-explanation">
               <summary>Compare programs and saved chat details</summary>
               <dl class="time-route">
-                <div><dt>Record</dt><dd>A detail from a conversation.</dd></div>
-                <div><dt>Where it sits</dt><dd>In saved memories, or in past chats from April 2025.</dd></div>
-                <div><dt>What reads it</dt><dd>A response in a later chat.</dd></div>
+                <div><dt>Record</dt><dd data-note="Users could choose a detail to save.">A detail from a conversation.</dd></div>
+                <div><dt>Where it sits</dt><dd data-note="The two sources have separate controls.">In saved memories, or in past chats from April 2025.</dd></div>
+                <div><dt>What reads it</dt><dd data-note="A later chat can use details beyond saved entries.">A response in a later chat.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>2023 · GPT-4 in Voyager</dt><dd><a href="?view=save#globe-skills-store" data-where="" data-read="">A stored program in the skill library.</a></dd></div>
@@ -4282,9 +4282,9 @@ body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
             <details class="time-reading opening-explanation">
               <summary>Compare saved details and synthesized summaries</summary>
               <dl class="time-route">
-                <div><dt>Record</dt><dd>Information from many earlier chats.</dd></div>
-                <div><dt>Where it sits</dt><dd>In memory synthesized in the background.</dd></div>
-                <div><dt>What reads it</dt><dd>A later reply can use information from earlier chats.</dd></div>
+                <div><dt>Record</dt><dd data-note="Users can review and correct the summary.">Information from many earlier chats.</dd></div>
+                <div><dt>Where it sits</dt><dd data-note="The summary shows highlights of that memory.">In memory synthesized in the background.</dd></div>
+                <div><dt>What reads it</dt><dd data-note="Both published replies answer the same question.">A later reply can use information from earlier chats.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>February 2024 · ChatGPT test</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="Selected details sit in saved memories." data-read="A later reply can use a saved detail.">An individual detail kept between chats.</a></dd></div>
@@ -8806,7 +8806,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       proof:["Read the one-shot prompt", "one"]
     },
     voyager: {
-      names:["Voyager, Fig. 4"],
+      names:["Voyager, Fig. 4", "Completion check, §2.3"],
       proof:["Read the saved program", "save"],
       next:["Read the pickaxe search", "retrieve"]
     },
@@ -8824,10 +8824,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
   };
 
   function makeCaption(id) {
-    const lines = {
-      voyager:"Figure 4 uses separate examples for saving and searching.",
-      dreaming:"The published screenshot shows the summary and correction option."
-    };
+    const lines = {voyager:"Figure 4 uses separate examples for saving and searching."};
     return make("figcaption", "", lines[id]);
   }
 
@@ -8872,10 +8869,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
       extra.textContent = labels.names[alternateIndex];
     }
     if (id === "dreaming") {
-      caption.firstChild.textContent = axis === "read"
-        ? "The primary link opens the published replies. Related product image. "
-        : "The product image shows the summary and correction controls. ";
-      extra.textContent = "Published summary screenshot";
+      extra.textContent = axis === "read" ? "Related summary screenshot" : "Published summary screenshot";
+      if (axis === "read") caption.replaceChildren(extra);
+      else caption.replaceChildren("The product image shows the summary and correction controls. ", extra);
     }
 
     const [label, view] = id === "chatgpt" && axis !== "carry" ? labels.changed
@@ -8960,7 +8956,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     figure.replaceChildren(diagram, response, caption);
     mounted.push({
       panel, controls, diagram, response, source, action, address, caption, extra, references:links,
-      descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.textContent.trim()),
+      descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.dataset.note ?? field.textContent.trim()),
       comparison:[...panel.querySelectorAll(".opening-delta a")].map(link => ({
         link, text:link.textContent, address:link.href
       }))
