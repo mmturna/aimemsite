@@ -8121,6 +8121,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
       ordered = [screenshot, announcement];
     }
     const index = id === "chatgpt" ? Number(axis !== "carry") : id === "dreaming" ? Number(axis !== "read") : 0;
+    if (id === "chatgpt") {
+      panel.querySelector("header p").textContent = index
+        ? "Product rollout · 10 April 2025"
+        : "Product test · 13 February 2024";
+    }
     const chosen = ordered[index];
     if (chosen) {
       source.href = chosen.href;
