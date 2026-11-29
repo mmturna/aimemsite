@@ -4160,6 +4160,15 @@ table.decision-index{
   }
 }
 
+/* Pass 62. At 200 percent zoom on a phone (under 240 CSS px) nothing widens the page. */
+@media(max-width:239px){
+  .room-nav{display:block}
+  .room-nav ul{justify-content:flex-start;gap:0 12px}
+  .time-axis{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:6px}
+  table.demo-t,table.tax{display:block;max-width:100%;overflow-x:auto}
+  .timeline-ticks span:last-child{font-size:11px}
+  .timeline-ticks span:last-child > span:nth-child(2){display:none}
+}
 /* Pass 62. On desktop the scenes span the same reading column as the opening. */
 @media(min-width:900px){
   #memory-globe[data-globe-ready] .globe-step{max-width:none}
