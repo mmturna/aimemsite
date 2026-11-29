@@ -3733,6 +3733,80 @@ table.decision-index{
   .summary-source h4{margin-block-end:10px}
 }
 
+.reflexion-reader {
+  --reflexion-label: clamp(92px, 29%, 135px);
+  --reflexion-gap: clamp(10px, 3vw, 20px);
+}
+.reflexion-reader .reflexion-task,
+.reflexion-trace > div,
+.reflexion-note {
+  display: grid;
+  grid-template-columns: var(--reflexion-label) minmax(0, 1fr);
+  column-gap: var(--reflexion-gap);
+  align-items: baseline;
+}
+.reflexion-reader .reflexion-task {
+  padding: 10px 0;
+  margin: 0 0 14px;
+  border-block: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.25;
+}
+.reflexion-task span,
+.reflexion-trace dt,
+.reflexion-note h4 {
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 400;
+}
+.reflexion-reader .edition-choices {
+  margin-bottom: 8px;
+}
+.reflexion-reading h4 {
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+.reflexion-reader[data-active-edition] .reflexion-reading h4 {
+  display: none;
+}
+.reflexion-trace {
+  padding: 0;
+  margin: 0;
+}
+.reflexion-trace > div {
+  border-top: 1px solid var(--rule);
+  padding: 8px 0;
+}
+.reflexion-trace dd {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.26;
+}
+.reflexion-trace q {
+  font-weight: 700;
+}
+.reflexion-trace small {
+  display: block;
+  margin-top: 3px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+.reflexion-note {
+  margin-top: 13px;
+  padding: 8px 0 8px 9px;
+  border-left: 2px solid var(--ink);
+}
+.reflexion-note h4,
+.reflexion-note p {
+  margin: 0;
+}
+.reflexion-note p {
+  font-size: 15px;
+  line-height: 1.28;
+}
 </style>
 </head>
 <body>
@@ -4315,7 +4389,7 @@ table.decision-index{
           <a href="#system-era3">Voyager’s skill-library diagram</a>
           <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-store">Save and retrieve a skill</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s note</a></nav>
+        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-store">Save and retrieve a skill</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -4513,15 +4587,38 @@ table.decision-index{
         </section>
         <section class="globe-beat related-specimen" id="globe-skills-reflexion" data-globe-focus="A note for another attempt" data-globe-title="Reflexion">
           <p class="decision-kicker">Related system · Reflexion v1, March 2023</p>
-          <h3>Reflexion carries a note into the next attempt</h3>
-          <p>Voyager’s library stores reusable programs. Reflexion’s agent can carry written feedback from a failure into a later attempt. One published ALFWorld trace pairs a reflection with the first action in the retry.</p>
-          <figure class="globe-proof">
-            <ol class="record-sequence">
-              <li><span>First attempt</span><b>The trace ends in failure.</b></li>
-              <li><span>Written reflection</span><b>The lamp is on <u class="evm">desk 1</u>.</b></li>
-              <li><span>Next attempt</span><q>go to <u class="evm">desk 1</u></q><small>The trace ends in success.</small></li>
-            </ol>
-            <figcaption>The location in the written reflection matches the next trial’s first action. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4</a> · <a href="https://arxiv.org/pdf/2303.11366v1#page=7">Section 4.1</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</figcaption>
+          <h3>Where does Reflexion go first on a retry?</h3>
+          <p>The paper prints two trials from the same ALFWorld environment. Between them the agent writes a reflection about its plan and the lamp’s location. <a href="https://arxiv.org/pdf/2303.11366v1#page=7">Reflexion v1, section 4.1, p. 7</a></p>
+          <figure class="globe-proof edition-reader reflexion-reader" data-edition-reader>
+            <p class="reflexion-task"><span>Same task</span><q>examine the mug with the desklamp.</q></p>
+            <fieldset class="edition-choices" hidden>
+              <legend>Compare the published trials</legend>
+              <div class="edition-options">
+                <label><input type="radio" name="reflexion-trial" value="first" checked>First attempt</label>
+                <label><input type="radio" name="reflexion-trial" value="retry">Retry</label>
+              </div>
+            </fieldset>
+            <section class="edition-reading reflexion-reading" data-edition="first" data-reflexion-scene="Closed drawer">
+              <h4>Trial 1 · First attempt</h4>
+              <dl class="reflexion-trace">
+                <div><dt>First move</dt><dd><q>go to <span data-reflexion-location>drawer 1</span></q></dd></div>
+                <div><dt>Immediate observation</dt><dd><q>The drawer 1 is closed.</q></dd></div>
+                <div><dt>Reported result</dt><dd><b data-reflexion-result>Fail</b></dd></div>
+              </dl>
+            </section>
+            <section class="edition-reading reflexion-reading" data-edition="retry" data-reflexion-scene="Desk inventory">
+              <h4>Trial 2 · Retry</h4>
+              <dl class="reflexion-trace">
+                <div><dt>First move</dt><dd><q>go to <u class="evm" data-reflexion-location>desk 1</u></q></dd></div>
+                <div><dt>Immediate observation</dt><dd><q>On the desk 1, … a desklamp 1, … a mug 1, …</q><small>Desk inventory excerpt</small></dd></div>
+                <div><dt>Reported result</dt><dd><b data-reflexion-result>Success</b></dd></div>
+              </dl>
+            </section>
+            <div class="reflexion-note">
+              <h4>Written between trials</h4>
+              <p>The reflection records that the lamp was found on <u class="evm">desk 1</u>.</p>
+            </div>
+            <figcaption>The first trial also reaches desk 1 later. The retry starts there. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4, p. 8</a></figcaption>
           </figure>
         </section>
       </li>
@@ -7480,7 +7577,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
     "globe-rules-story": [["Record","Story sentence"],["Where it sits","External memory slot"],["When used","Later question"]],
     "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Supplied in the current input"]],
     "globe-prompts-realm": [["Record","Retrieved passage"],["When used","A masked training input"],["Model","REALM"]],
-    "globe-skills-reflexion": [["Record","Written reflection"],["Where it sits","Memory from the prior attempt"],["When used","The next ALFWorld trial"]],
     "globe-chats-claude-app": [["Record","Project memory"],["User control","Inspect and edit the summary"],["Product","Claude app"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
     "globe-prompts-index-swap": [["Model","RAG"],["Input","Fixed question"],["What changes","Wikipedia index"]],
@@ -7505,8 +7601,21 @@ function createMemoryGlobe(canvas, onUnavailable) {
     "globe-summaries-correction:transcript": [["Record","Rewritten note"],["Checked against","Session transcript"],["Run reaches","Cerulean City"]]
   };
 
+  function reflexionTrial(edition) {
+    const trial = document.querySelector('#globe-skills-reflexion [data-edition="' + edition + '"]');
+    return {
+      location: trial.querySelector("[data-reflexion-location]").textContent,
+      result: trial.querySelector("[data-reflexion-result]").textContent === "Fail" ? "Trial failed" : "Trial succeeded",
+      scene: trial.dataset.reflexionScene
+    };
+  }
+
   function showRoute(index, target, edition) {
-    const route = proofRoutes[target + ":" + edition] ?? proofRoutes[target];
+    let route = proofRoutes[target + ":" + edition] ?? proofRoutes[target];
+    if (target === "globe-skills-reflexion") {
+      const trial = reflexionTrial(edition);
+      route = [["Task","Same ALFWorld task"],["First move to",trial.location],["Reported result",trial.result]];
+    }
     const fields = Array.from(stepRoutes[index].children, field => field.cloneNode(true));
     if (route) {
       for (const [i, [heading, value]] of route.entries()) {
@@ -7623,8 +7732,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
         return {key, rows:["Training examples", "Current input"], small:["Draw", "Prompt"]};
       case "globe-prompts-realm":
         return {key, rows:["A retrieved passage", "A masked input"], small:["Training", "Retrieval"]};
-      case "globe-skills-reflexion":
-        return {key, rows:["Written reflection", "A new trial"], small:["Note", "Retry"]};
+      case "globe-skills-reflexion": {
+        const trial = reflexionTrial(choice);
+        return {key, rows:["After first move", trial.scene], small:trial.scene.split(" ")};
+      }
       case "globe-chats-claude-app":
         return {key, rows:["Project memory", "Editable summary"], small:["Project", "Summary"]};
       case "globe-prompts-measurement":
