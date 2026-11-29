@@ -7408,6 +7408,8 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let inspected = steps[0];
   let frame = 0;
   let inscriptionKey = "";
+  let openingPose = null;
+  let openingTurn = null;
   const readingInscriptions = Array(steps.length).fill(null);
   const chosenInscriptions = new Map();
 
@@ -7623,11 +7625,42 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
   }
 
+  function drawOpening(index, yaw) {
+    if (reducedMotion.matches) {
+      openingTurn = null;
+      openingPose = null;
+      draw(index, 0);
+      return;
+    }
+    const now = performance.now();
+    if (openingTurn && openingTurn.to === null) {
+      const from = openingTurn.from;
+      const duration = 140 + 52 * Math.abs(index - from.index);
+      openingTurn = {from, to:index, yaw, time:now, duration};
+    }
+    if (openingTurn) {
+      const {from, to, time, duration} = openingTurn;
+      const amount = Math.min(1, (now - time) / duration);
+      const ease = amount * amount * (3 - 2 * amount);
+      openingPose = {index:from.index + (to - from.index) * ease, yaw:from.yaw + (openingTurn.yaw - from.yaw) * ease};
+      if (amount < 1) {
+        draw(openingPose.index, openingPose.yaw);
+        schedule();
+        return;
+      }
+      openingTurn = null;
+    }
+    openingPose = {index, yaw};
+    draw(index, yaw);
+  }
+
   function showOpeningRecord() {
     const sculpture = story.querySelector("#memory-globe-canvas");
     if (narrative.getBoundingClientRect().top <= line + anchorTolerance || stage.hasAttribute("data-mobile-open")) {
       if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       if (stage.hasAttribute("data-top-record")) {
+        openingTurn = null;
+        openingPose = null;
         const top = [...bench.querySelectorAll(".time-choices input")].findIndex(input => input.value === stage.dataset.topRecord);
         if (top >= 0) inscribe(top, retainedInscription(top));
         stage.removeAttribute("data-top-record");
@@ -7690,7 +7723,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
     const progress = Math.min(1, Math.max(0, (line - bench.getBoundingClientRect().top) / 480));
     const focusYaw = {carry:-.25, where:-.08, read:.14}[topAxis];
-    draw(index, reducedMotion.matches ? 0 : focusYaw + progress * .16);
+    drawOpening(index, focusYaw + progress * .16);
     return true;
   }
 
@@ -7815,7 +7848,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
     schedule();
   });
-  bench.addEventListener("change", schedule);
+  bench.addEventListener("change", event => {
+    if (!reducedMotion.matches && openingPose && event.target.matches('input[name="workbench-era"]')) {
+      openingTurn = {from:openingPose, to:null};
+    }
+    schedule();
+  });
   bench.addEventListener("memory-boundaries-ready", schedule);
   const cover = story.parentElement.querySelector(".cover-spread");
   const updateCoverSize = () => story.style.setProperty("--cover-block-size", cover.offsetHeight + "px");
