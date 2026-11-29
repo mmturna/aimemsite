@@ -537,3 +537,44 @@ At 390 px, Enlarge globe opens the same canvas at 350 px from its compact 148 px
 ### Pass 18. Follow an earlier record into a later reply
 
 The last era compares two illustrative replies from OpenAI's June 2026 announcement. The paraphrased question stays fixed. The reply that uses earlier context names the camera and exact trigger identifier. Its separate recall evaluation keeps its own heading and source. Dreaming's Next use view now opens the context section and the case. The revised excerpt audit gives 48 words for the source family when it also counts repeated references to the metric name. The seven pinned repository inputs for the replay and exhibits were retrieved again and checked against the displayed words, paths and clock. [OpenAI source audit and reading routes](/workspace/scratch/rebuild-v8/axis-pair-evidence-audit/AUDIT.md) · [Pinned repository byte checks](/workspace/scratch/rebuild-v8/final-primary/checks.json) · [Full captures](/workspace/scratch/rebuild-v8/pass-18-verified/replay)
+
+### Pass 19. Keep the source and engraving on the same question
+
+Dreaming's Next use view now engraves the earlier camera setup and later reply. The diagram and its attached source now describe the published camera example. The summary and correction controls still have their own evidence view. Keyboard, raw touch, two accessibility-tree states, real 200% browser reflow and source return were checked. The two alternatives use the same 23 proof stops and 38 selectable views. [Before and after](/workspace/scratch/rebuild-v8/accessibility/c18/next-use-comparison.png) · [Routed interaction and accessibility checks](/workspace/scratch/rebuild-v8/accessibility/c18/integrated/report.json) · [Alternate drafts](/workspace/scratch/rebuild-v8/alternates-c18/README.md)
+
+### Passes 20 to 22. Test the sculpture during sustained reading
+
+I compared the 468 px reading canvas with two steady desktop scales of 518 and 555 px. At 1440 × 900, the steady variants remove a backing resize during the first handoff and keep every source link visible. The 555 px variant slowed the later turns in repeated Chromium wheel tests. The 518 px variant also slowed later turns in both regular-rate wheel pairs. A third study kept the 468 px renderer and moved its center down. Its source label became visually detached from the sculpture. The release keeps the 555 px opening canvas and the 468 px reading canvas at the target desktop size. The compact phone and its optional enlargement keep their existing sizes. [Three desktop scales](/workspace/scratch/rebuild-v8/c20-steady-qa/reading-globe-three-sizes.png) · [Scroll performance and capture results](/workspace/scratch/rebuild-v8/c20-steady-qa/FINDINGS.md) · [Reader centering study](/workspace/scratch/rebuild-v8/release/center-studies/large-reply.png)
+
+The working comparison includes Graphite globe, Curved sheets and Typeset trace on the same proof corpus, plus a black color study. Its 48 paired visual treatments support approval, denial and a local Markdown export. The browser film plays the same sequence of real native selections through all three. [Review gallery](/workspace/scratch/rebuild-v8/review-bundle/index.html) · [Three-draft film](/workspace/scratch/rebuild-v8/review-bundle/three-draft-record-readers.mp4) · [Recorded era joins](/workspace/scratch/rebuild-v8/review-bundle/four-era-joins.mp4)
+
+## Final screenshot scorecard
+
+At 1440 × 900 and 390 × 844 I read the opening and the native sections, including both replay revisions. The complete captures preserve the entire scrollable page at each width. The grayscale copies have the same bounds and pixels as the luminance conversion of the matching color captures.
+
+| Test | Result | What the captures show |
+| --- | --- | --- |
+| 1. Opening | Approved exception | The title, working definition and coverage date appear above the two pinned instructions. The abstract follows the dated evidence, as approved. |
+| 2. Alignment | Pass | The title, abstract and five main era headings share x=104 on desktop and x=20 on the phone. |
+| 3. Measure | Pass | The abstract's median full line is 67 characters on desktop and 42 on the phone. The sampled main era prose medians are 65.5 and 45. |
+| 4. Typeface | Pass | Arial is used for the visible headings, controls, commands, notes and source IDs. |
+| 5. Cover furniture | Pass | The opening has no stock imagery, badges, interface gradients or promotional controls. The shaded globe is the rendered comparison artifact. |
+| 6. Contents | Pass | The five exact chapter titles and their direct links are visible in the default open ranges. |
+| 7. Era boundaries | Pass | The chart separates the 2023 and 2025 overlaps. Every chapter opens with its editorial range and the practice it introduces. |
+| 8. Scholarly entries | Pass | The Voyager preprint and the two dated ChatGPT releases show their event type, date, source and the specific record beside the claim. |
+| 9. Rhythm | Pass | The main era gaps are larger than proof gaps. Figure captions sit next to their evidence. |
+| 10. Controlled comparison | Pass | Both replay states keep the same question and three policies in the same order, with one revision selected. |
+| 11. Retained bytes | Pass | The frozen command remains the same. The system instruction adds `scripts/` in the revised record. |
+| 12. Output provenance | Pass | All three responses are visible and described as a deterministic editorial replay using the pinned inputs. |
+| 13. Taxonomy | Pass | Each occupied cell states the proposition and its exhibit locator. “No cited example” is the printed convention for the four empty cells. |
+| 14. Layer stack | Pass | Three inherited layers show the exact command. The separate current file-tree witness links to B.S2. |
+| 15. Exhibit provenance | Pass | All three exhibits name both witnesses, their pinned versions or time, and the native location of each. |
+| 16. Annotation precision | Pass | Underlines isolate `closed`, `open`, the changed path segment and the two compared times. The comparison notes identify both sides. |
+| 17. Grayscale | Pass | The three judgments retain their words and symbols. The saved cutoff remains 00:02:30. |
+| 18. Open questions | Pass | Every question names the existing evidence and the additional observation that could resolve it. |
+| 19. Citation tracing | Pass | The 38 numbered sources have 91 reciprocal claim markers. Figures retain direct primary links beside their evidence. |
+| 20. Edges | Pass | The phone contains the compared commands, matrix labels, locators and notes. The wide layout keeps those objects and annotations inside the frame. |
+
+**19/20 against the original brief.** The approved abstract placement accounts for the exception.
+
+The Graphite deliverable is the HTML from commit `446a2ee`, SHA-256 `ba9ce46d24b4099f3278075514679f3f83d010f0a04a05359a3c348611b016f9`. Its full pages measure 1440 × 24753 and 390 × 31342 in both replay states. The 22 capture and browser jobs pass. A fresh extraction of the review archive opened the three drafts and black study, changed the Dreaming view, saved approval and exported choices at both widths with external asset requests blocked. [Exact job results](/workspace/scratch/rebuild-v8/pass-19-verified/run.json) · [Opening layout audit](/workspace/scratch/rebuild-v8/release/Opening-audit.json) · [Native captures and grayscale](/workspace/scratch/rebuild-v8/release/design-v8-native-captures.zip) · [Archive check](/workspace/scratch/rebuild-v8/release/Archive-checks.json)
