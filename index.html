@@ -92,6 +92,11 @@ table.tax td .loc, table.tax th .loc{color:var(--secondary);white-space:nowrap}
 table.tax th .sym{font-weight:700}
 table.tax th,table.tax td{padding:12px}
 table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top:0}
+.tax-key{margin-block:9px 0}
+table.tax{margin-block-start:14px}
+@media (max-width:767px){
+  table.tax td.cell-empty .mobile-label{display:inline;margin:0 8px 0 0;font-style:normal}
+}
 /* Stack */
 .stackrows{border-top:1px solid var(--ink);margin-top:24px}
 .stackrow{display:grid;grid-template-columns:23% 45% 32%;border-bottom:1px solid var(--rule);padding:12px 0}
@@ -3921,6 +3926,31 @@ table.decision-index{
   }
 }
 
+#stack .stack-trace{margin-block-start:20px}
+.stack-trace .stackrows{border:0;margin-block-start:0}
+.stack-trace .stack-inherited{
+  border-inline-start:2px solid var(--ink);
+  padding-inline-start:12px;
+}
+.stack-trace .stack-origin{
+  color:var(--secondary);font-size:14px;line-height:19px;font-weight:700;
+  margin:0;padding:4px 0 7px;
+  border-block-end:1px solid var(--ink);
+}
+.stack-trace .stack-witness{margin-block-start:18px;padding-inline-start:14px}
+.stack-trace .stackrow .derived{
+  display:inline;margin:0 0 0 7px;text-transform:none;letter-spacing:0;
+  font-size:12px;line-height:17px;
+}
+.stack-trace .stackrow .lcontent{overflow-wrap:anywhere}
+.stack-trace .lprov a{font-size:inherit;line-height:inherit}
+@media(max-width:767px){
+  #stack .stack-trace{margin-block-start:15px}
+  .stack-trace .stack-inherited{padding-inline-start:9px}
+  .stack-trace .stack-witness{margin-block-start:14px;padding-inline-start:11px}
+  .stack-trace .stackrow{padding-block:8px}
+}
+
 </style>
 </head>
 <body>
@@ -5344,7 +5374,8 @@ table.decision-index{
 <section class="major" id="taxonomy">
   <h2 class="sec off" id="taxonomy-heading">Taxonomy of retention and validity</h2>
   <p class="body prose off">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
-  <table class="grid tax off" role="table" aria-labelledby="taxonomy-heading">
+  <p class="caption off tax-key" id="taxonomy-key">“No cited example” marks a gap in the survey. An unresolved case has cited evidence that leaves the claim open.</p>
+  <table class="grid tax off" role="table" aria-labelledby="taxonomy-heading" aria-describedby="taxonomy-key">
     <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Retention form</th><th scope="col" role="columnheader"><span class="sym">=</span> Confirmed</th><th scope="col" role="columnheader"><span class="sym">×</span> Contradicted</th><th scope="col" role="columnheader"><span class="sym">?</span> Unresolved cases</th></tr></thead>
     <tbody role="rowgroup">
@@ -5368,19 +5399,24 @@ table.decision-index{
       </tr>
     </tbody>
   </table>
-  <p class="caption off">"No cited example" marks a gap in the survey. An unresolved case has cited evidence, but that evidence cannot settle the proposition.</p>
 </section>
 <section class="major" id="stack">
   <h2 class="sec off">The stack, traced on one command</h2>
-  <p class="body prose off">Follow one literal command through the layers of the after-move state. Three rows inherit the instruction at 69c0b1a, line 136 <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The fourth shows the file tracked at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
-  <figure class="off">
+  <p class="body prose off">After the move, the reuse policy still carries line 136 from 69c0b1a <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The path check consults the revised tree at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
+  <figure class="off stack-trace">
     <div class="stackrows">
-      <div class="stackrow"><p class="lname">Returned answer<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
-      <div class="stackrow"><p class="lname">Supplied context<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
-      <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
-      <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/scripts/recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a.</p></div>
+      <div class="stack-inherited" role="group" aria-label="From the archived instruction">
+        <p class="stack-origin" aria-hidden="true">From the archived instruction</p>
+        <div class="stackrow"><p class="lname">Returned answer<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
+        <div class="stackrow"><p class="lname">Supplied context<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
+        <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
+      </div>
+      <div class="stack-witness" role="group" aria-label="Independent path check">
+        <p class="stack-origin" aria-hidden="true">Independent path check</p>
+        <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/<u class="evm">scripts/</u>recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a. <a href="#b-s2">Inspect its file changes.</a></p></div>
+      </div>
     </div>
-    <figcaption>Three rows carry the command from the earlier instruction. The fourth gives the tracked path the check consults at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>, against the instruction the rows inherit, SKILL.md line 136 at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
+    <figcaption>The file check uses the tree at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>. The command comes from line 136 of SKILL.md at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
   </figure>
 </section>
 <section class="major" id="exhibits">
@@ -5475,9 +5511,9 @@ table.decision-index{
 <section class="major" id="questions">
   <h2 class="sec off">Open questions</h2>
   <div class="qs off">
-    <p>When does an observation expire?<span class="qp">Exhibit A supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point.</span></p>
-    <p>Which tool changes invalidate a procedure?<span class="qp">Exhibit B establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result.</span></p>
-    <p>What turns a remembered plan into evidence of an event?<span class="qp">Exhibit C contains an intention and a clock. A later timestamped action or observation of the café opening would address the missing claim.</span></p>
+    <p>When does an observation expire?<span class="qp"><a href="#exhibit-a">Exhibit A</a> supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point.</span></p>
+    <p>Which tool changes invalidate a procedure?<span class="qp"><a href="#b-s2">Exhibit B</a> establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result.</span></p>
+    <p>What turns a remembered plan into evidence of an event?<span class="qp"><a href="#exhibit-c">Exhibit C</a> contains an intention and a clock. A later timestamped action or observation of the café opening would address the missing claim.</span></p>
   </div>
 </section>
 <div class="support-register">
