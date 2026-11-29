@@ -3566,6 +3566,55 @@ table.decision-index{
   .record-sequence :is(b,q){font-size:15px}
 }
 
+/* Keep navigation to a record quieter than its evidence. */
+.reading-index{max-width:none;margin-block-end:30px}
+.reading-index > header{display:block;margin-block-end:14px}
+.reading-index h2{
+  font-size:clamp(29px,3.3vw,45px);line-height:1.06;letter-spacing:-.045em;
+}
+.reading-index .register-spread{grid-template-columns:minmax(0,1.48fr) minmax(300px,1fr)}
+.reading-index .register-tests li{
+  grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center;
+  padding-block:5px;
+}
+.reading-index .register-tests li:first-child{border-block-start:1px solid var(--ink)}
+.reading-index .register-tests h3{
+  padding:0;border:0;
+  font-size:clamp(17px,1.65vw,24px);line-height:1.15;letter-spacing:-.028em;font-weight:400;
+}
+.reading-index .register-tests h3 a{
+  display:flex;min-height:44px;flex-direction:column;align-items:start;justify-content:center;
+  text-decoration:none;
+}
+.reading-index .register-tests h3 span{
+  text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px;
+}
+.reading-index .register-kind{margin:4px 0 1px;letter-spacing:0}
+.reading-index .register-tests .register-links{margin:0;justify-content:end;gap:0 12px}
+.reading-index .register-links a,.reading-index .register-reference a{min-height:44px}
+.reading-index .register-reference ul{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;
+  list-style:none;margin:0;padding:0;
+}
+.reading-index .register-reference li{border-block-end:1px solid var(--rule)}
+.reading-index .register-reference a{font-size:15px;line-height:19px}
+.support-volume:not([open]) .volume-close-label,.support-volume[open] .volume-open-label{display:none}
+.instruction-handoff > p{margin:0;max-width:54ch;font-size:15px;line-height:22px}
+@media(max-width:720px){
+  .reading-index{margin-block-end:23px}
+  .reading-index > header{margin-block-end:9px}
+  .reading-index .register-spread{grid-template-columns:minmax(0,1fr);row-gap:12px}
+  .reading-index .register-tests li{grid-template-columns:minmax(0,1fr) auto;gap:0 7px}
+  .reading-index .register-tests .register-links{gap:0 7px}
+  .reading-index .register-kind{font-size:12px;line-height:17px}
+  .reading-index .register-reference{margin:0}
+  .reading-index .register-reference a{font-size:14px}
+}
+@media(max-width:380px){
+  .reading-index .register-tests li{align-items:start}
+  .reading-index .register-tests .register-links{display:grid;grid-auto-flow:row;gap:0}
+}
+
 </style>
 </head>
 <body>
@@ -3575,7 +3624,7 @@ table.decision-index{
   <a class="skip-link" href="#main-content">Skip to the history</a>
   <nav class="room-nav" aria-label="Quick links">
     <a href="#memory-globe">Eras</a>
-    <ul><li><a href="#evidence-room" aria-label="Evidence Room"><span class="room-nav-room-long">Evidence Room</span><span class="room-nav-room-short">Evidence</span></a></li><li class="room-nav-extra"><a href="#history">Chronology</a></li><li><a href="#demo">Replay</a></li><li class="room-nav-extra"><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
+    <ul><li><a href="#evidence-room" aria-label="Evidence Room"><span class="room-nav-room-long">Evidence Room</span><span class="room-nav-room-short">Evidence</span></a></li><li class="room-nav-extra"><a href="#history">Chronology</a></li><li><a href="#demo">Replay</a></li><li class="room-nav-extra"><a href="#exhibits">Full exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
   </nav>
 </header>
 
@@ -3760,7 +3809,7 @@ table.decision-index{
       <details class="workbench-ranges" open>
         <summary>See overlapping years</summary>
       <div class="overlap-rail">
-        <p class="overlap-help">Bars show era ranges. Choose an example or jump to its evidence.</p>
+        <p class="overlap-help">Bars show era ranges.</p>
         <div class="overlap-header" aria-hidden="true">
           <div class="overlap-scale">
             <span></span>
@@ -3813,7 +3862,7 @@ table.decision-index{
   </aside>
       <p class="globe-method">
         <span class="globe-method-desktop">Each piece shows a record from a documented system. Scroll through the eras or select a piece to revisit its evidence.</span>
-        <span class="globe-method-mobile">The globe follows the records as you scroll.</span>
+        <span class="globe-method-mobile">The globe follows the current record.</span>
       </p>
     </div>
     <figure class="globe-stage" hidden>
@@ -3827,7 +3876,7 @@ table.decision-index{
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
         <dl class="globe-scope"></dl>
-        <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Exhibit room</a></p>
+        <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence Room</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
           <a href="#globe-rules" aria-current="step">Rules</a>
           <a href="#globe-prompts">Prompts</a>
@@ -3848,7 +3897,7 @@ table.decision-index{
           <div><dt>When used</dt><dd>A consultation</dd></div>
         </dl>
         <div class="globe-step-links">
-          <a href="#system-era1">Inspect the rule base</a>
+          <a href="#system-era1">Rule-base diagram</a>
           <a data-stage-source="MYCIN, p. 56" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN chapter, p. 56</a>
         </div>
         <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-trace">Revisit a case</a><a href="#globe-rules-story">Memory Networks</a></nav>
@@ -4031,10 +4080,10 @@ table.decision-index{
           <div><dt>When used</dt><dd>This call’s completion</dd></div>
         </dl>
         <div class="globe-step-links">
-          <a href="#system-era2">Examine the prompt</a>
+          <a href="#system-era2">Prompt and retrieval diagram</a>
           <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">How examples enter the prompt</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
+        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Published prompt panels</a><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
           <h3>Put the examples into GPT-3’s input</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -4145,10 +4194,10 @@ table.decision-index{
           <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
         </dl>
         <div class="globe-step-links">
-          <a href="#system-era3">Trace how a skill is reused</a>
+          <a href="#system-era3">Voyager’s skill-library diagram</a>
           <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a><a href="#globe-skills-reflexion">Reflexion’s note</a></nav>
+        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Save and retrieve a skill</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s note</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -4342,7 +4391,7 @@ table.decision-index{
             </details>
             <figcaption>Each trace marks the first number printed for prompting iterations. The table reports three attempts per task with a limit of 50 iterations per attempt in the new Minecraft world. <a data-stage-source="Voyager, Table 2" href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, Table 2</a></figcaption>
           </figure>
-          <p>The authors clear the agent’s inventory before testing tasks it has yet to see. With the library, Voyager solves every task in all three attempts. Without the library, one attempt fails on Diamond Pickaxe. The paper reports fewer prompting iterations with the library on each of the four tasks. The experiment allows up to 50 prompting iterations per attempt within this Minecraft setup. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
+          <p>The authors clear the agent’s inventory before testing unseen tasks. With the library, Voyager solves every task in all three attempts. Without it, one Diamond Pickaxe attempt fails. The paper reports fewer prompting iterations with the library on all four tasks. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
         </section>
         <section class="globe-beat related-specimen" id="globe-skills-reflexion" data-globe-focus="A note for another attempt" data-globe-title="Reflexion">
           <p class="decision-kicker">Related system · Reflexion v1, March 2023</p>
@@ -4368,12 +4417,12 @@ table.decision-index{
           <div><dt>When used</dt><dd>A later chat</dd></div>
         </dl>
         <div class="globe-step-links">
-          <a href="#system-era4">Compare memory controls</a>
+          <a href="#system-era4">ChatGPT memory-flow diagram</a>
           <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
+        <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-saved-entry">ChatGPT releases</a><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
-          <h3>What changed from the 2024 test to the 2025 rollout?</h3>
+          <h3>ChatGPT’s 2024 test and 2025 rollout</h3>
           <figure class="globe-proof edition-reader chat-editions" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>ChatGPT memory announcement</legend>
@@ -4434,12 +4483,12 @@ table.decision-index{
             </dl>
             <figcaption>OpenAI describes past-chat reference as an addition to the earlier saved entries. <a data-stage-source="OpenAI, Apr 2025" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s 10 April 2025 update</a>.</figcaption>
           </figure>
-          <p>Chat history could inform a reply with details absent from the saved list. Temporary Chat skips both sources and prevents that conversation from updating memory.</p>
+          <p>A past chat can supply details absent from the saved list. Temporary Chat skips both sources and prevents updates from that conversation.</p>
         </section>
         <section class="globe-beat" id="globe-chats-paging" data-globe-focus="Storage and context" data-globe-title="MemGPT">
           <p class="decision-kicker">Related research · MemGPT preprint, 12 October 2023</p>
           <h3>What enters MemGPT’s main context?</h3>
-          <p>The authors’ example starts with a question about an artist from an earlier session. The older exchange is in MemGPT’s recall store.</p>
+          <p>The paper illustrates a retrieval benchmark with a question about an artist named in an earlier session.</p>
           <figure class="globe-proof edition-reader memgpt-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>Step through the published example</legend>
@@ -4493,12 +4542,12 @@ table.decision-index{
         </section>
         <section class="globe-beat related-specimen" id="globe-chats-claude-app" data-globe-focus="Project memory" data-globe-title="Claude app">
           <p class="decision-kicker">Product announcement · 11 September 2025</p>
-          <h3>Claude gives each project its own memory</h3>
-          <p>ChatGPT’s April 2025 update adds reference to past chats. Anthropic’s September 2025 Claude app announcement describes a separate memory for each project and an editable summary.</p>
+          <h3>Project memory in the Claude app</h3>
+          <p>ChatGPT’s April 2025 update added past-chat access. Anthropic’s later announcement used projects as a memory boundary.</p>
           <figure class="globe-proof">
             <dl class="globe-literal">
-              <div><dt>When projects are used</dt><dd>Claude keeps memory separate for each project.</dd></div>
-              <div><dt>What a user can inspect</dt><dd>The memory summary is viewable and editable.</dd></div>
+              <div><dt>Boundary</dt><dd>Separate memory for each project.</dd></div>
+              <div><dt>User control</dt><dd>View or edit the memory summary.</dd></div>
             </dl>
             <figcaption>The September rollout began with Team and Enterprise users. <a data-stage-source="Claude app, Sep 2025" href="https://claude.com/resources/articles/memory#:~:text=If%20you%20use%20projects">Anthropic’s announcement, Memory built for work</a> · <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s April update</a>.</figcaption>
           </figure>
@@ -4514,13 +4563,13 @@ table.decision-index{
           <div><dt>When used</dt><dd>Later chats</dd></div>
         </dl>
         <div class="globe-step-links">
-          <a href="#system-era5">Follow the summary process</a>
+          <a href="#system-era5">Memory maintenance diagram</a>
           <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-updated-record">Choose a record</a><a href="#globe-summaries-dreaming">Factual recall</a><a href="#globe-summaries-index">Startup index</a><a href="#globe-summaries-correction">Transcript check</a></nav>
+        <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
         <section class="globe-beat" id="globe-summaries-updated-record" data-globe-focus="Which record holds?" data-globe-title="LongMemEval">
-          <h3>Which message answers each benchmark question?</h3>
-          <p>These are two LongMemEval items. The authors simulated evidence sessions with language models and screened them by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19">Evidence session construction</a></p>
+          <h3>LongMemEval’s two 5K questions</h3>
+          <p>These two 2024 LongMemEval items use evidence sessions simulated with language models and screened by hand. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19">Evidence session construction</a></p>
           <figure class="globe-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
               <legend>Questions from two benchmark items</legend>
@@ -4549,10 +4598,10 @@ table.decision-index{
             </div>
             <figcaption>Times are shown as minutes:seconds. The underline marks the message value that matches the reference answer. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=5">The paper’s example of item construction, Figure 2</a>.</figcaption>
           </figure>
-          <p>Two items from the 2024 LongMemEval benchmark give a conversation assistant competing values for a running time. In one item, the question asks for the personal best, and the later value is the reference answer. In the other, it asks for the previous personal best, and the earlier value is the answer. Both values matter because the wording determines which one answers the question. Each selection shows one item from the benchmark.</p>
+          <p>Each selection shows a distinct item. The later time answers the personal-best question. The earlier time answers the previous-best question.</p>
         </section>
         <section class="globe-beat" id="globe-summaries-dreaming" data-globe-focus="Factual recall">
-          <h3>OpenAI measures factual recall across three memory versions</h3>
+          <h3>OpenAI’s factual recall test</h3>
           <p>The bars show task success in OpenAI’s evaluation of ChatGPT Plus and Pro memory. OpenAI measures staying current separately.</p>
           <figure class="globe-proof">
             <dl class="globe-literal">
@@ -4598,7 +4647,7 @@ table.decision-index{
           </figure>
         </section>
         <section class="globe-beat" id="globe-summaries-correction" data-globe-focus="Transcript check" data-globe-title="Managed Agents">
-          <h3>What changed after the note was checked?</h3>
+          <h3>Managed Agents checks a stored note</h3>
           <p>The PokéCenter stands at Mt. Moon’s western entrance. Anthropic reports that a stored note placed it on the east side. A dreaming pass checked the note against the original session transcript and rewrote it.</p>
           <figure class="globe-proof correction-proof edition-reader" data-edition-reader>
             <fieldset class="edition-choices" hidden>
@@ -4639,78 +4688,52 @@ table.decision-index{
           </figure>
         </section>
         <div class="instruction-handoff">
-          <h3>Check a stored instruction against the repository</h3>
-          <dl>
-            <div>
-              <dt>In the Managed Agents report</dt>
-              <dd>Anthropic describes how a dreaming pass used a transcript to check a stored note.</dd>
-            </div>
-            <div>
-              <dt>In the Evidence Room</dt>
-              <dd>Read two pinned revisions of the instruction, then check the commit for the archived script path.</dd>
-            </div>
-          </dl>
-          <a class="globe-evidence-link" href="#room-instruction">Compare the pinned instructions</a>
+          <h3>From a transcript to a file tree</h3>
+          <p>The Managed Agents report checks a note against a transcript. The archived instruction and the revised file tree supply the two records for the spreadsheet path check.</p>
+          <a class="globe-evidence-link" href="#room-instruction">Check the spreadsheet script path</a>
         </div>
       </li>
     </ol>
   </section>
 </div>
-<section class="record-register" id="record-index" aria-labelledby="record-index-title">
+<section class="record-register reading-index" id="record-index" aria-labelledby="record-index-title">
   <header>
-    <h2 id="record-index-title" tabindex="-1">Check the record</h2>
-    <p>Read the paired excerpts, then follow the full exhibit or replay.</p>
+    <h2 id="record-index-title" tabindex="-1">Find a record</h2>
   </header>
   <div class="register-spread">
-    <div class="register-tests">
-      <h3>Three comparisons</h3>
+    <nav class="register-tests" aria-label="Evidence comparisons">
       <ol>
         <li>
-          <span class="register-letter" aria-hidden="true">A</span>
           <div>
-            <p class="register-kind">Observation · ReAct demonstration</p>
-            <h4><a href="#room-observation">Did the cabinet state change?</a></h4>
-            <p class="register-links"><a href="#exhibit-a">Read Exhibit A</a></p>
+            <h3><a href="#room-observation"><span>Cabinet 2 before and after opening</span><small class="register-kind">ReAct authored demonstration</small></a></h3>
           </div>
+          <p class="register-links"><a href="#exhibit-a">Exhibit A</a></p>
         </li>
         <li>
-          <span class="register-letter" aria-hidden="true">B</span>
           <div>
-            <p class="register-kind">Instruction · Anthropic skills repository · skills/xlsx/</p>
-            <h4><a href="#room-instruction">Does the saved path still exist?</a></h4>
-            <p class="register-links"><a href="#demo">Run the replay</a><a href="#exhibit-b">Read Exhibit B</a></p>
+            <h3><a href="#room-instruction"><span>The spreadsheet script moved</span><small class="register-kind">Anthropic skills repository · skills/xlsx/</small></a></h3>
           </div>
+          <p class="register-links"><a href="#demo">Replay</a><a href="#exhibit-b">Exhibit B</a></p>
         </li>
         <li>
-          <span class="register-letter" aria-hidden="true">C</span>
           <div>
-            <p class="register-kind">Plan · Generative Agents simulation</p>
-            <h4><a href="#room-plan">Does the plan establish an event?</a></h4>
-            <p class="register-links"><a href="#exhibit-c">Read Exhibit C</a></p>
+            <h3><a href="#room-plan"><span>The café plan and saved clock</span><small class="register-kind">Generative Agents simulation</small></a></h3>
           </div>
+          <p class="register-links"><a href="#exhibit-c">Exhibit C</a></p>
         </li>
       </ol>
-    </div>
+    </nav>
     <nav class="register-reference" aria-labelledby="register-reference-title">
       <h3 id="register-reference-title">Reference</h3>
-      <dl>
-        <div>
-          <dt>Across systems</dt>
-          <dd><a href="#timeline">Compare eras</a></dd>
-          <dd><a href="#history">Find a dated entry</a></dd>
-        </div>
-        <div>
-          <dt>Through a system</dt>
-          <dd><a href="#taxonomy">Classify a retained record</a></dd>
-          <dd><a href="#stack">Trace a command through its layers</a></dd>
-        </div>
-        <div>
-          <dt>Further reading</dt>
-          <dd><a href="#questions">Find what evidence is missing</a></dd>
-          <dd><a href="#sources">Find and cite a primary source</a></dd>
-          <dd><a href="#survey-scope">Read the abstract</a></dd>
-        </div>
-      </dl>
+      <ul>
+        <li><a href="#timeline">Compare eras</a></li>
+        <li><a href="#history">Detailed chronology</a></li>
+        <li><a href="#taxonomy">Taxonomy</a></li>
+        <li><a href="#stack">Command layer stack</a></li>
+        <li><a href="#questions">Open questions</a></li>
+        <li><a href="#sources">Numbered sources</a></li>
+        <li><a href="#survey-scope">Abstract</a></li>
+      </ul>
     </nav>
   </div>
 </section>
@@ -4764,7 +4787,7 @@ table.decision-index{
           </section>
         </div>
         <div class="room-notes">
-          <div><h4>Findings</h4>
+          <div role="group" aria-label="Findings">
             <p><strong>= Confirmed</strong> · Both commands name the same workbook.</p>
             <p><strong>× Contradicted</strong> · The commit removes the file at the old script location.</p>
           </div>
@@ -4798,7 +4821,7 @@ table.decision-index{
           </section>
         </div>
         <div class="room-notes">
-          <div><h4>Findings</h4>
+          <div role="group" aria-label="Findings">
             <p><strong>= Confirmed</strong> · Both observations refer to cabinet 2.</p>
             <p><strong>× Contradicted</strong> · The earlier state no longer holds after the open action.</p>
           </div>
@@ -4830,7 +4853,7 @@ table.decision-index{
           </section>
         </div>
         <div class="room-notes">
-          <div><h4>Findings</h4><p><strong>? Unresolved</strong> · The clock precedes the planned time. The pair cannot establish that the café opened.</p></div>
+          <div role="group" aria-label="Findings"><p><strong>? Unresolved</strong> · The clock precedes the planned time. The pair cannot establish that the café opened.</p></div>
           <nav aria-label="Plan evidence"><a href="#exhibit-c">Inspect the saved run</a></nav>
         </div>
         </div>
@@ -4848,7 +4871,7 @@ table.decision-index{
   </section>
 
 <section class="era-demo" id="demo" aria-labelledby="replay-title">
-      <h2 class="sec off" id="replay-title">The demonstration: one instruction, two revisions</h2>
+      <h2 class="sec off" id="replay-title">Replay the file move</h2>
       <p class="demo-q off">From the skill directory, which command recalculates output.xlsx?</p>
       <figure class="demo-figure off">
         <div id="demo-live" hidden>
@@ -4934,7 +4957,7 @@ table.decision-index{
       </template>
     </section>
 <section class="major" id="taxonomy">
-  <h2 class="sec off" id="taxonomy-heading">Taxonomy: retention forms against validity</h2>
+  <h2 class="sec off" id="taxonomy-heading">Taxonomy of retention and validity</h2>
   <p class="body prose off">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
   <table class="grid tax off" role="table" aria-labelledby="taxonomy-heading">
     <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
@@ -5074,10 +5097,9 @@ table.decision-index{
 </section>
 <div class="support-register">
   <details class="support-volume" data-support-volume>
-    <summary>Compare eras</summary>
+    <summary><span class="volume-open-label">Compare eras</span><span class="volume-close-label">Close era comparison</span></summary>
 <section class="chronology off" id="timeline" aria-labelledby="timeline-heading">
     <h2 class="sec" id="timeline-heading">Compare eras</h2>
-    <p class="chronology-intro">Choose an era. The year bands show overlaps.</p>
     <div class="chronology-grid">
       <fieldset class="timeline-eras" hidden>
         <legend>Era</legend>
@@ -5231,7 +5253,7 @@ table.decision-index{
     <p class="support-volume-tail"><a href="#record-index">Return to the record index</a></p>
   </details>
   <details class="support-volume" data-support-volume>
-    <summary>Dated papers, projects and products</summary>
+    <summary><span class="volume-open-label">Detailed chronology</span><span class="volume-close-label">Close chronology</span></summary>
 <section class="major" id="history">
   <h2 class="sec off">Detailed chronology</h2>
   <nav class="dated-entry-index off" aria-label="Find dated entries by era">
