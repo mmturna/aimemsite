@@ -3974,7 +3974,7 @@ table.decision-index{
   </div>
   <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
     <div class="globe-intro">
-      <section class="time-workbench" aria-labelledby="overlap-title" data-time-workbench>
+      <section class="time-workbench" data-time-workbench>
         <header class="records-lead">
           <h2 id="overlap-title">What gets read next?</h2>
           <a class="era-overlap-jump" href="#era-overlaps" aria-label="See where the survey eras overlap">Era overlaps</a>
@@ -4186,7 +4186,7 @@ table.decision-index{
         <span class="globe-method-mobile">The globe follows the current record.</span>
       </p>
     </div>
-    <figure class="globe-stage" hidden>
+    <figure class="globe-stage" aria-label="Memory globe" hidden>
       <div class="globe-stage-top">
         <p class="globe-position"><strong>Written rules</strong><a class="globe-source" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN, p. 56</a></p>
         <div class="globe-mobile-actions">
@@ -7665,12 +7665,16 @@ function createMemoryGlobe(canvas, onUnavailable) {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(max-width: 899px)");
   function placeChoices() {
-    const host = stageChooser.matches && !stage.hidden ? stage : bench;
-    if (choices.parentElement === host) return;
-    const focus = choices.contains(document.activeElement) ? document.activeElement : null;
-    if (host === stage) stage.insertBefore(choices, stage.querySelector("figcaption"));
-    else bench.querySelector(".records-lead").after(choices);
-    focus?.focus({preventScroll:true});
+    const wide = stageChooser.matches && !stage.hidden;
+    const host = wide ? stage : bench;
+    const stageBefore = wide ? bench.closest(".globe-intro") : narrative;
+    const focus = document.activeElement;
+    if (stage.nextElementSibling !== stageBefore) stageBefore.before(stage);
+    if (choices.parentElement !== host) {
+      if (wide) stage.insertBefore(choices, stage.querySelector("figcaption"));
+      else bench.querySelector(".records-lead").after(choices);
+    }
+    if (focus !== document.activeElement) focus?.focus({preventScroll:true});
   }
 
   function showStaticStory() {
@@ -7964,7 +7968,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function showOpeningRecord() {
     const sculpture = story.querySelector("#memory-globe-canvas");
-    if (narrative.getBoundingClientRect().top <= line + anchorTolerance || stage.hasAttribute("data-mobile-open")) {
+    const entry = narrative.getBoundingClientRect().top;
+    const chapterVisible = entry <= innerHeight * .75 && bench.getBoundingClientRect().bottom <= 0;
+    if (chapterVisible || entry <= line + anchorTolerance || stage.hasAttribute("data-mobile-open")) {
       if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       if (stage.hasAttribute("data-top-record")) {
         openingTurn = null;
