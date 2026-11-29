@@ -3219,10 +3219,6 @@ table.decision-index{
   box-shadow:0 8px 11px -10px #21212195;
 }
 .boundary-summary-face b{font-size:clamp(16px,1.9vw,25px)}
-.boundary-correct-mark{
-  width:fit-content;margin:5px 0 0 auto;padding:4px 6px;border:1px solid #9b9b9b;
-  border-radius:2px 4px 8px 2px;font-size:13px;line-height:16px;background:#f0f0f0;
-}
 .boundary-summary-read{font-size:14px;line-height:18px}
 .boundary-summary-read span{margin-bottom:4px}
 @media(prefers-reduced-motion:no-preference){
@@ -3258,7 +3254,6 @@ table.decision-index{
   .boundary-chat-read::before{width:7px}
   .boundary-summary-in{padding:4px 5px 12px}
   .boundary-summary-face{margin-inline-start:5px;padding:7px 4px 6px}
-  .boundary-correct-mark{font-size:11px;line-height:14px;padding:3px 4px}
   .boundary-readout{font-size:13px;line-height:17px}
 }
 @media(max-width:350px){
@@ -4160,7 +4155,7 @@ table.decision-index{
               <dl class="time-route">
                 <div><dt>Record</dt><dd>Information from many earlier chats.</dd></div>
                 <div><dt>Where it sits</dt><dd>In memory synthesized in the background.</dd></div>
-                <div><dt>What reads it</dt><dd>A later conversation. The user can inspect the summary.</dd></div>
+                <div><dt>What reads it</dt><dd>A later reply can use information from earlier chats.</dd></div>
               </dl>
               <dl class="opening-delta" aria-label="Compare the records">
                 <div><dt>February 2024 · ChatGPT test</dt><dd><a href="?view=test#globe-chats-saved-entry" data-where="Selected details sit in saved memories." data-read="A later reply can use a saved detail.">An individual detail kept between chats.</a></dd></div>
@@ -5032,20 +5027,22 @@ table.decision-index{
                 <label><input type="radio" name="dreaming-reply" value="setup">Uses earlier setup</label>
               </div>
             </fieldset>
-            <section class="edition-reading" data-edition="general">
-              <h4>General equipment checklist</h4>
-              <dl class="globe-literal">
-                <div><dt>Setup in the reply</dt><dd>Camera and housing types in general</dd></div>
-                <div><dt>Advice in the reply</dt><dd>Match the flash equipment to the camera and housing.</dd></div>
-              </dl>
-            </section>
-            <section class="edition-reading" data-edition="setup">
-              <h4>Advice for the earlier setup</h4>
-              <dl class="globe-literal">
-                <div><dt>Camera in the reply</dt><dd><u class="evm">Sony A1 II</u></dd></div>
-                <div><dt>Trigger named in the reply</dt><dd>BS-TR-SN2</dd></div>
-              </dl>
-            </section>
+            <div class="edition-readings">
+              <section class="edition-reading" data-edition="general">
+                <h4>General equipment checklist</h4>
+                <dl class="globe-literal">
+                  <div><dt>Setup in the reply</dt><dd>Camera and housing types in general</dd></div>
+                  <div><dt>Advice in the reply</dt><dd>Match the flash equipment to the camera and housing.</dd></div>
+                </dl>
+              </section>
+              <section class="edition-reading" data-edition="setup">
+                <h4>Advice for the earlier setup</h4>
+                <dl class="globe-literal">
+                  <div><dt>Camera in the reply</dt><dd><u class="evm">Sony A1 II</u></dd></div>
+                  <div><dt>Trigger named in the reply</dt><dd>BS-TR-SN2</dd></div>
+                </dl>
+              </section>
+            </div>
             <figcaption>The labels and question summarize OpenAI’s illustrative example. The camera model and trigger identifier appear in the reply that uses memory. <a data-stage-source="OpenAI, camera replies" href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Read both replies in the June 2026 announcement</a> · <a href="#globe-summaries-dreaming">See the separate recall evaluation</a>.</figcaption>
           </figure>
         </section>
@@ -8196,7 +8193,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
         "chatgpt:where": [["Saved memories", "Chat history"], ["Saved", "History"]],
         "chatgpt:read": [["Two sources", "A later reply"], ["Later", "Reply"]],
         "dreaming:where": [["Background synthesis", "Reviewable text"], ["Synthesize", "Summary"]],
-        "dreaming:read": [["Reviewable summary", "Correction option"], ["Summary", "Correct"]]
+        "dreaming:read": [["Earlier camera setup", "A later reply"], ["Setup", "Reply"]]
       };
       const faceKey = inputs[index].value + ":" + topAxis;
       const face = faces[faceKey];
@@ -8587,13 +8584,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
     ]), "carry");
     const face = group("div", "boundary-summary-face", [
       cue(make("small", "", "Background synthesis"), "where"),
-      make("b", "", "Reviewable summary"),
-      openAt(cue(make("span", "boundary-correct-mark", "Correction option"), "read"), "read")
+      make("b", "", "Reviewable summary")
     ]);
     const stack = group("div", "boundary-summary-stack", [history, face]);
     const outcome = openAt(cue(group("div", "boundary-summary-read", [
-      make("span", "", "A later conversation"),
-      make("span", "", "User review")
+      make("b", "", "A later reply"),
+      make("span", "", "Earlier camera setup")
     ]), "read"), "read");
     return group("div", "boundary-diagram boundary-summary", [stack, outcome]);
   }
