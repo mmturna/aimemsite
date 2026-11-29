@@ -3801,6 +3801,112 @@ table.decision-index{
   .stage-change .opening-delta{margin:0;padding:0;border:0;gap:19px}
 }
 
+#memory-globe .records-lead{
+  display:flex;align-items:center;justify-content:space-between;gap:0 8px;
+}
+#memory-globe .records-lead h2{margin:0;min-width:0}
+#memory-globe .records-lead p{display:none}
+.era-overlap-jump{
+  display:inline-flex;flex:none;align-items:center;min-height:44px;
+  color:var(--ink);font-size:13px;line-height:18px;text-underline-offset:4px;
+}
+.era-overlap-jump:focus-visible,#era-overlaps:focus-visible{
+  outline:2px solid var(--ink);outline-offset:3px;
+}
+#era-overlaps{scroll-margin-top:44px}
+
+@media(min-width:1100px){
+  .opening #memory-globe[data-globe-ready] .records-lead h2{
+    font-size:clamp(31px,2.5vw,36px);
+  }
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel{
+    grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);
+    grid-template-areas:"head head" "probe pin" "specimen specimen" "reading reading";
+    gap:6px 13px;
+  }
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel > header h3{
+    font-size:clamp(33px,2.75vw,40px);
+  }
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel .boundary-options{
+    gap:0 clamp(9px,1.25vw,18px);
+  }
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel .boundary-pins{
+    margin:0;gap:0 8px;min-height:44px;
+  }
+  #memory-globe[data-globe-ready] [data-boundary-workbench] .time-panel .boundary-pin{
+    flex:none;
+  }
+}
+@media(max-width:359px){
+  #memory-globe .records-lead h2{font-size:clamp(23px,7vw,26px)}
+}
+
+/* Each witness has an edge only where a record changes its level or role. */
+#evidence-room .room-object-tree,
+#evidence-room .room-object-tree .room-tree-tier,
+#evidence-room .room-object-tree .room-zoom u{
+  border-radius:0;background:none;box-shadow:none;transform:none;
+}
+#evidence-room .room-object-tree{
+  padding:9px 0 13px;
+}
+#evidence-room .room-tree-root{margin-inline-start:0}
+#evidence-room .room-object-tree .room-full{
+  border-top:1px solid var(--rule);padding-block-start:9px;margin-block-start:9px;
+}
+#evidence-room .room-object-tree .room-zoom u{padding:0 2px 1px}
+#evidence-room .room-tree-leg{margin-inline-start:8px}
+#evidence-room .room-tree-leg::before{
+  width:16px;height:23px;border-end-start-radius:10px;
+}
+#evidence-room .room-object-observation,
+#evidence-room .room-object-plan,#evidence-room .room-object-clock{
+  padding:9px 9px 15px 18px;
+  min-height:108px;
+}
+#evidence-room .room-object-observation::before,
+#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::before,
+#evidence-room .room-object-plan::before,#evidence-room .room-object-clock::before{
+  position:absolute;inset:0 auto 11px 0;width:12px;height:auto;
+  background:none;box-shadow:none;transform:none;
+  border-inline-start:1px solid #a2a2a2;border-block-end:1px solid #a2a2a2;
+  border-radius:0 0 0 12px;
+}
+#evidence-room .room-object-observation::after,#evidence-room [data-room-record="a"] .room-witness:nth-child(2) .room-object-observation::after{display:none}
+#evidence-room .room-object-clock blockquote{
+  font-size:clamp(34px,4vw,56px);line-height:1.12;
+}
+#evidence-room .room-object-plan .room-full{font-size:clamp(22px,2.2vw,33px)}
+#evidence-room .room-object-clock .room-clock-date{margin-block-end:5px}
+#evidence-room[data-zoom] .room-object-observation,
+#evidence-room[data-zoom] .room-object-plan,#evidence-room[data-zoom] .room-object-clock{
+  min-height:76px;
+}
+@media(max-width:767px){
+  #evidence-room .room-object-tree{padding:7px 0 10px}
+  #evidence-room .room-object-observation,#evidence-room .room-object-plan,#evidence-room .room-object-clock{
+    padding:8px 0 13px 15px;min-height:66px;
+  }
+  #evidence-room .room-object-clock blockquote{font-size:36px}
+  #evidence-room .room-object-observation .room-full{font-size:28px}
+  #evidence-room .room-compare{gap:11px}
+  #evidence-room .room-notes{margin-block-start:13px}
+  #evidence-room[data-zoom] .room-object-observation,
+  #evidence-room[data-zoom] .room-object-plan,#evidence-room[data-zoom] .room-object-clock{
+    min-height:64px;
+  }
+}
+
+@media(max-width:599px){
+  #memory-globe .records-lead{
+    position:relative;display:block;min-height:28px;padding-inline-end:80px;
+  }
+  #memory-globe .era-overlap-jump{
+    position:absolute;inset-block-start:calc(50% - 7px);inset-inline-end:0;
+    transform:translateY(-50%);
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3856,8 +3962,8 @@ table.decision-index{
     <div class="globe-intro">
       <section class="time-workbench" aria-labelledby="overlap-title" data-time-workbench>
         <header class="records-lead">
-          <h2 id="overlap-title">What can the next step read?</h2>
-          <p>Five dated records. The eras overlap.</p>
+          <h2 id="overlap-title">What gets read next?</h2>
+          <a class="era-overlap-jump" href="#era-overlaps" aria-label="See where the survey eras overlap">Era overlaps</a>
         </header>
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
@@ -4007,7 +4113,7 @@ table.decision-index{
     </details>
       <details class="workbench-ranges" open>
         <summary>See overlapping years</summary>
-      <div class="overlap-rail">
+      <div class="overlap-rail" id="era-overlaps" role="region" aria-label="Overlapping survey eras" tabindex="-1">
         <p class="overlap-help">Bars show era ranges.</p>
         <div class="overlap-header" aria-hidden="true">
           <div class="overlap-scale">
@@ -8460,6 +8566,28 @@ function createMemoryGlobe(canvas, onUnavailable) {
   window.addEventListener("pageshow", () => {
     if (history.state?.workbenchAxis) showAxis(history.state.workbenchAxis);
   });
+})();
+</script>
+<script>
+(() => {
+  const chart = document.getElementById("era-overlaps");
+  const disclosure = chart.closest("details");
+  const shortcut = document.querySelector(".era-overlap-jump");
+
+  function revealAddressedChart() {
+    if (location.hash === "#era-overlaps") disclosure.open = true;
+  }
+
+  shortcut.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    disclosure.open = true;
+    requestAnimationFrame(() => {
+      if (location.hash === "#era-overlaps") chart.focus({preventScroll:true});
+    });
+  });
+  window.addEventListener("hashchange", revealAddressedChart);
+  window.addEventListener("pageshow", revealAddressedChart);
+  revealAddressedChart();
 })();
 </script>
 </body>
