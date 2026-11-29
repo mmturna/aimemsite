@@ -3102,8 +3102,18 @@ table.decision-index{
 .boundary-diagram [data-cue]{
   position:relative;
 }
-.boundary-diagram .boundary-current{
-  box-shadow:0 0 0 1px #4c4c4 inset,0 7px 10px -10px #000a;
+.boundary-diagram :is(b,span,small).boundary-current{
+  text-decoration:underline;text-decoration-color:var(--proof-edge);text-underline-offset:3px;
+}
+.boundary-diagram :is(.boundary-sample,.boundary-prompt-call,.boundary-summary-in).boundary-current{
+  border-block-start-color:var(--ink);
+}
+.boundary-diagram :is(.boundary-search-output,.boundary-summary-read).boundary-current{
+  border-block-start:1px solid var(--ink);
+}
+.boundary-diagram .boundary-case-path.boundary-current span,
+.boundary-diagram .boundary-prompt-call.boundary-current{
+  font-weight:700;
 }
 .boundary-case{
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:6px 13px;
@@ -3111,10 +3121,7 @@ table.decision-index{
 }
 .boundary-case-record{
   min-width:0;padding:7px 9px 7px;
-  border-block-start:1px solid #bebebe;
-  border-inline-start:1px solid #c1c1c1;
-  background:var(--proof-paper);
-  border-radius:0 16px 31% 5px / 0 11px 16% 5px;
+  border-block-start:1px solid var(--rule);
 }
 .boundary-case-record b{margin:2px 0 0}
 .boundary-case-record small{margin-top:2px}
@@ -3134,21 +3141,27 @@ table.decision-index{
   align-items:center;gap:8px 13px;padding:3px 0;
 }
 .boundary-window{
-  min-width:0;border-inline-start:2px solid #7c7c7c;
-  padding:7px 0 4px 10px;
-  border-start-start-radius:12px;border-end-start-radius:12px;
-  background:var(--proof-paper);
+  --prompt-rule:var(--proof-edge);
+  min-width:0;border-inline-start:2px solid var(--prompt-rule);padding:7px 0 4px 10px;
 }
+.boundary-window.boundary-current{--prompt-rule:var(--ink)}
+.boundary-window::before,.boundary-window::after{
+  content:"";position:absolute;inset-inline-start:0;inline-size:8px;
+  border-block-start:1px solid var(--prompt-rule);pointer-events:none;
+}
+.boundary-window::before{inset-block-start:0}
+.boundary-window::after{inset-block-end:0}
 .boundary-window>small{margin-bottom:5px}
 .boundary-prompt-line{
-  padding:5px 5px 5px 2px;border-block-end:1px solid #c3c3c3;
+  padding:5px 5px 5px 2px;border-block-end:1px solid var(--rule);
 }
+.boundary-prompt-line.boundary-current{border-block-end-color:var(--ink)}
 .boundary-prompt-line span{font-size:14px;line-height:18px}
 .boundary-prompt-line:last-child{margin-inline-end:5px}
 .boundary-prompt-call{
   margin:0;padding:5px;
   font-size:13px;line-height:18px;
-  border-block-start:1px solid #999;
+  border-block-start:1px solid var(--rule);
 }
 .boundary-library{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 17px;
@@ -3160,14 +3173,11 @@ table.decision-index{
 }
 .boundary-operation h4 span{font-weight:400;color:var(--secondary)}
 .boundary-operation .boundary-sample{
-  padding:7px 9px 9px;background:var(--proof-paper);
-  border-block-start:1px solid #999;border-radius:0 14px 20% 3px / 0 10px 11% 3px;
+  padding:7px 9px 9px;border-block-start:1px solid var(--proof-edge);
 }
 .boundary-operation .boundary-sample b{margin:2px 0 4px}
 .boundary-operation .boundary-sample small{margin-top:3px}
-.boundary-search{
-  border-inline-start:1px dashed #a0a0a0;padding-inline-start:15px;
-}
+.boundary-search{border-inline-start:1px dashed var(--rule);padding-inline-start:15px}
 .boundary-search-kernel{padding:2px 0 4px;border-block-end:1px solid var(--rule)}
 .boundary-search-output{margin-top:6px;padding:3px 2px;font-size:14px;line-height:19px}
 .boundary-chat{
@@ -3183,31 +3193,25 @@ table.decision-index{
   border-block-start:1px solid #888;
 }
 .boundary-chat[data-boundary-axis="read"] .boundary-chat-read{
-  border-inline-start:1px solid #787878;
+  border-inline-start:1px solid var(--ink);
 }
 .boundary-chat-read b{font-size:16px}
 .boundary-chat-read span{font-size:13px;line-height:17px}
 .boundary-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:4px 12px;align-items:center;}
 .boundary-summary-stack{
-  position:relative;min-width:0;display:grid;gap:5px;padding:0 4px 8px 0;
+  position:relative;min-width:0;display:grid;padding:0 4px 8px 0;
 }
 .boundary-summary-in{
-  width:90%;margin-inline-end:9%;padding:5px 8px 11px;
-  background:var(--proof-paper);
-  border-block-start:1px solid #a0a0a0;border-start-end-radius:15px;
+  width:90%;margin-inline-end:9%;padding:5px 8px 6px;
+  border-block-start:1px solid var(--rule);
 }
 .boundary-summary-face{
-  margin:-10px 2px 0 13px;padding:9px 7px 10px 10px;
-  background:var(--lifted-proof);
-  border:1px solid #aaa;border-radius:3px 9px 14px 3px;
-  box-shadow:0 8px 11px -10px #21212195;
+  margin:0 2px 0 13px;padding:9px 7px 10px 10px;
+  border-block-start:1px solid var(--proof-edge);border-inline-start:2px solid var(--proof-edge);
 }
 .boundary-summary-face b{font-size:clamp(16px,1.9vw,25px)}
 .boundary-summary-read{font-size:14px;line-height:18px}
 .boundary-summary-read span{margin-bottom:4px}
-@media(prefers-reduced-motion:no-preference){
-  .boundary-diagram [data-cue]{transition:box-shadow 120ms ease-out}
-}
 @media(width < 900px){
   #memory-globe [data-boundary-workbench] .time-panel{
     grid-template-columns:minmax(0,1fr);
@@ -3223,7 +3227,7 @@ table.decision-index{
   .boundary-diagram b{font-size:16px}
   .boundary-diagram small{font-size:11px;line-height:14px}
   .boundary-library{grid-template-columns:minmax(0,1fr)}
-  .boundary-search{border:0;border-block-start:1px dashed #a0a0a0;padding:6px 0 0}
+  .boundary-search{border:0;border-block-start:1px dashed var(--rule);padding:6px 0 0}
   .boundary-operation h4{font-size:12px;line-height:16px;margin-bottom:3px}
   .boundary-operation h4 span{display:inline;margin-left:5px}
   .boundary-operation .boundary-sample{padding:4px 4px 5px}
@@ -3235,7 +3239,7 @@ table.decision-index{
     font-size:12px;line-height:16px;
   }
   .boundary-chat-read::before{width:7px}
-  .boundary-summary-in{padding:4px 5px 12px}
+  .boundary-summary-in{padding:4px 5px 6px}
   .boundary-summary-face{margin-inline-start:5px;padding:7px 4px 6px}
   .boundary-readout{font-size:13px;line-height:17px}
 }
@@ -3962,24 +3966,6 @@ table.decision-index{
 }
 body{-webkit-tap-highlight-color:rgba(235,235,235,.16)}
 ::selection{background:#DEDEDE;color:#000}
-
-.boundary-diagram .boundary-current{
-  box-shadow:0 0 0 1px var(--proof-edge) inset;
-}
-.boundary-diagram :is(b,span,small).boundary-current{
-  box-shadow:none;text-decoration:underline;
-  text-decoration-color:var(--proof-edge);text-underline-offset:3px;
-}
-.boundary-case-record{
-  border-block-start-color:var(--proof-edge);
-  border-inline-start-color:var(--rule);
-}
-.boundary-operation .boundary-sample{border-block-start-color:var(--proof-edge)}
-.boundary-search{border-color:var(--rule)}
-.boundary-summary-face{
-  background:var(--lifted-proof);border-color:var(--rule);
-  box-shadow:0 3px 0 -1px #000;
-}
 
 #evidence-room .room-tree-root{color:var(--secondary)}
 #evidence-room .room-object-tree .room-tree-leg::before{
