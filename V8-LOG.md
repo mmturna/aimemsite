@@ -548,13 +548,17 @@ I compared the 468 px reading canvas with two steady desktop scales of 518 and 5
 
 The working comparison includes Graphite globe, Curved sheets and Typeset trace on the same proof corpus, plus a black color study. Its 48 paired visual treatments support approval, denial and a local Markdown export. The browser film plays the same sequence of real native selections through all three. [Review gallery](/workspace/scratch/rebuild-v8/review-bundle/index.html) · [Three-draft film](/workspace/scratch/rebuild-v8/review-bundle/three-draft-record-readers.mp4) · [Recorded era joins](/workspace/scratch/rebuild-v8/review-bundle/four-era-joins.mp4)
 
-## Final screenshot scorecard
+### Pass 23. Restore the brief's full working definition
+
+The cover now uses the brief's definition verbatim, including text and structured context. Spacing changes keep the two commands and dated controls on the first screen. All 15 opening views passed at 1440, 1150, 390 and 320 px. The two alternate readings preserve their earlier proof and artwork positions while showing the same definition. The black study uses the same source material and supports the same phone enlargement and camera comparison. [Opening selection checks](/workspace/scratch/rebuild-v8/pass-23-definition/opening-checks/results.json) · [Alternative layout comparison](/workspace/scratch/rebuild-v8/alternates-c23/opening-pixel-diff.json) · [Black study captures](/workspace/scratch/rebuild-v8/c23-dark-review/NOTES.md)
+
+## Selected draft screenshot scorecard
 
 At 1440 × 900 and 390 × 844 I read the opening and the native sections, including both replay revisions. The complete captures preserve the entire scrollable page at each width. The grayscale copies have the same bounds and pixels as the luminance conversion of the matching color captures.
 
 | Test | Result | What the captures show |
 | --- | --- | --- |
-| 1. Opening | Approved exception | The title, working definition and coverage date appear above the two pinned instructions. The abstract follows the dated evidence, as approved. |
+| 1. Opening | Approved exception | The title, full working definition and coverage date appear above the two pinned instructions. The abstract follows the dated evidence, as approved. |
 | 2. Alignment | Pass | The title, abstract and five main era headings share x=104 on desktop and x=20 on the phone. |
 | 3. Measure | Pass | The abstract's median full line is 67 characters on desktop and 42 on the phone. The sampled main era prose medians are 65.5 and 45. |
 | 4. Typeface | Pass | Arial is used for the visible headings, controls, commands, notes and source IDs. |
@@ -577,4 +581,8 @@ At 1440 × 900 and 390 × 844 I read the opening and the native sections, includ
 
 **19/20 against the original brief.** The approved abstract placement accounts for the exception.
 
-The Graphite deliverable is the HTML from commit `446a2ee`, SHA-256 `ba9ce46d24b4099f3278075514679f3f83d010f0a04a05359a3c348611b016f9`. Its full pages measure 1440 × 24753 and 390 × 31342 in both replay states. The 22 capture and browser jobs pass. A fresh extraction of the review archive opened the three drafts and black study, changed the Dreaming view, saved approval and exported choices at both widths with external asset requests blocked. [Exact job results](/workspace/scratch/rebuild-v8/pass-19-verified/run.json) · [Opening layout audit](/workspace/scratch/rebuild-v8/release/Opening-audit.json) · [Native captures and grayscale](/workspace/scratch/rebuild-v8/release/design-v8-native-captures.zip) · [Archive check](/workspace/scratch/rebuild-v8/release/Archive-checks.json)
+The Graphite deliverable is the HTML from commit `da8ab2e`, SHA-256 `675b1e31b7d07089a791ce949953c2d43ef9006f5f039ec910565e435cc1f30c`. Its full pages measure 1440 × 24754 and 390 × 31344 in both replay states. All 22 capture and browser jobs pass. At native 200 percent browser zoom, 18 evidence profiles passed with the globe folded or expanded. All 91 numbered citation returns restored focus at both target sizes. [Exact job results](/workspace/scratch/rebuild-v8/pass-23-verified/run.json) · [Opening layout audit](/workspace/scratch/rebuild-v8/release/Opening-audit.json) · [Zoom profiles](/workspace/scratch/rebuild-v8/pass-23-verified/zoom/results.json) · [Full native captures and grayscale](/workspace/scratch/rebuild-v8/release/design-v8-native-captures.zip)
+
+The original source files and trees were retrieved again at their pinned revisions. The change is dated 4 February 2026 UTC. The archived instruction is from the earlier 20 December 2025 snapshot. The record for the move lists the old file as removed and the new script path as added. [Pinned repository dates and changes](/workspace/scratch/rebuild-v8/final-primary/commit-witnesses.json)
+
+The exported review was extracted to a fresh directory. The archive manifest matched all 192 covered files. At both target sizes, Chromium opened each of the three drafts and the black study, followed the records to the camera comparison, retained an approval and denial through reload, and exported the choices. The tests blocked all offsite requests. The drafts and review use local assets. [Review archive](/workspace/scratch/rebuild-v8/release/design-v8-review.zip) · [Fresh archive checks](/workspace/scratch/rebuild-v8/release/Archive-checks.json)
