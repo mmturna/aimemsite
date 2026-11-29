@@ -7085,9 +7085,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
   function printedPrompt(rows, count) {
     engravingInk.textAlign = "center";
-    line(39,25,39,187,6,.76);
-    line(39,25,64,25,5,.64);
-    line(39,187,64,187,5,.64);
+    line(50,25,50,187,6,.76);
+    line(50,25,75,25,5,.64);
+    line(50,187,75,187,5,.64);
     mark(rows[0],208,61,47,298);
     for (let row = 0; row < count; row++) {
       const y = 92 + row * 11;
@@ -7108,6 +7108,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
     }
 
     if (state === "history") {
+      engravingInk.save();
+      engravingInk.translate(22, 0);
+      engravingInk.scale(.89, 1);
       outline(29,33,167,72,24,.64);
       outline(202,33,168,72,24,.64);
       mark(rows[0],112,68,35,148);
@@ -7117,6 +7120,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       line(112,128,286,128,4,.7);
       arrow(200,129,200,153);
       mark(compact ? "Later reply" : "Can inform a reply",200,179,36,300,400);
+      engravingInk.restore();
       return;
     }
 
@@ -7128,6 +7132,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   function printedPaging(rows, arrived) {
+    engravingInk.save();
+    engravingInk.translate(48, 0);
+    engravingInk.scale(.76, 1);
     engravingInk.textAlign = "center";
     outline(23,34,146,139,8,.53);
     outline(232,25,145,157,8,.7);
@@ -7137,6 +7144,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     mark(rows[1],304,133,36,132,400);
     if (arrived) arrow(173,135,226,135);
     else line(176,135,220,135,3,.26);
+    engravingInk.restore();
   }
 
   function longerSheet(rows) {
@@ -7318,7 +7326,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float center = -pi + (info.x + .5) * sector;
       float heading = mod(info.z - center + pi, 2.0 * pi) - pi;
       float inset = info.x > 3.5 ? .155 : (info.x > 2.5 ? .29 : .0);
-      vec2 uv = vec2(heading / .925 + .5, (info.w - inset) / .44 + .5);
+      vec2 uv = vec2(heading / .925 + .5, (info.w - inset) / .52 + .5);
       if (uv.x <= .0 || uv.x >= 1.0 || uv.y <= .0 || uv.y >= 1.0) return 0.0;
       return texture2D(labels, vec2(uv.x, (4.0 - info.x + uv.y) / 5.0)).a * engraving;
     }
@@ -7522,7 +7530,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const angle = Math.abs(offset) <= Math.PI ? offset : offset - Math.sign(offset) * Math.PI * 2;
       const u = angle / .925 + .5;
       const inset = piece === 4 ? .155 : (piece === 3 ? .29 : 0);
-      const v = .5 - (surfaceLat - inset) / .44;
+      const v = .5 - (surfaceLat - inset) / .52;
       if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return surface;
       const x = Math.floor(u * plateWidth);
       const y = piece * plateHeight + Math.floor(v * plateHeight);
