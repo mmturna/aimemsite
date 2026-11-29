@@ -658,3 +658,54 @@ The regular opening reads on a single charcoal surface. Open rules group the MYC
 ### Passes 39 to 42. Bring the five lead proofs forward
 
 Each era reaches its first record before the optional explanation. The phone globe keeps the assembly count in the existing inspection control. The lower-width cover gives each command a full line. Voyager’s link to its earlier library examples says where it goes, and the source returns name the file trees in their new location. The replay retains its fixed question and identifies its path check before the results. [Six reading paths](/workspace/scratch/v8-clarity/pass39-reader-audit/MEMO.md) · [Opening, source and replay checks](/workspace/scratch/v8-clarity/pass-42-poses.json)
+
+### Passes 43 and 47. Improve the fallback lettering and drawing time
+
+The guarded alpha filter reconnects strokes in small engravings and preserves the original coverage at plate joins. Its largest additional near-edge ink loss was 0.159 percent across four native art sizes. I replaced two general distance calculations with equivalent bounded operations in the raster path. The paired samples measure about 28 to 31 percent shorter median draw times after that replacement. The pixel comparison matched all 118 poses at both tested sizes and both densities. The pick comparison also agreed at ordinary pointer positions. [Engraving samples](/workspace/scratch/v8-clarity/atlas-aa-study/NOTES.md) · [Paired drawing times](/workspace/scratch/v8-clarity/engraving-audit/sqrt-timing.json) · [Pixel and pointer comparisons](/workspace/scratch/v8-clarity/sqrt-equivalence/results.json)
+
+### Passes 44 to 48. Preserve the source through Back and rotation
+
+A cached return keeps focus on the Dreaming screenshot link. When a cold return follows a viewport change, the page goes back to the evidence link at its new position. The sticky globe also remembers the active proof independently of the opening's URL. Voyager's first proof credits the version 1 preprint beside its figure. [Cached-return integration check](/workspace/scratch/v8-clarity/pass-44-poses.json) · [Rotation and source-return checks](/workspace/scratch/v8-clarity/permalink-review/pass48/stress.json) · [Voyager preprint metadata](https://arxiv.org/abs/2305.16291v1)
+
+### Pass 49. Use more line width between 900 and 1200 px
+
+At 1100 px the estimated median full line increases from 49.5 to 61 characters in era leads and from 54 to 59 in proof prose. The 1440 and 390 px estimates remain 66 and 44 for the era leads. [Native font-metric comparison](/workspace/scratch/v8-clarity/fit-audit/prose-trial.json)
+
+### Pass 50. Protect the exact source while the guide repaints
+
+A delayed sticky-guide update now returns keyboard focus to the same primary link in the visible proof. At the same width it retains the saved scroll offset. [Delayed-repaint test](/workspace/scratch/v8-clarity/permalink-review/pass50/stress.json)
+
+### Passes 51 and 52. Start with the chronology and give the abstract room
+
+I compared openings with the repository commands first, the dates followed by the commands, and the dates followed by the abstract. The third brings the first dated record forward and gives the abstract the earliest start. The two pinned commands remain together after the abstract with both original citation markers. Relative to commands first, the font and line-box estimate puts the first era source about 180 px earlier on a 390 px phone and 210 px earlier on a 1440 px desktop. Shorter outer spacing leaves the controls the same height. [Three runnable drafts](/workspace/scratch/v8-clarity/delivery/index.html) · [Opening order estimates](/workspace/scratch/v8-clarity/fit-audit/final-order-estimates.json)
+
+### Passes 53 to 55. Preserve the reader's choices in the offline draft
+
+Opening comparisons, chapter explanations and related records keep their independent disclosure states on a cold return. The standalone opening keeps the chosen system and uses a same-document fragment when the file origin rejects the History API address. The three Evidence Room choices follow the same convention. The 45 standalone opening states and 12 direct fragment choices passed in the local-file fixture. [Disclosure restoration](/workspace/scratch/v8-clarity/disclosures/pass-53-restoration.json) · [Standalone navigation](/workspace/scratch/v8-clarity/offline/pass-55.json)
+
+## Selected charcoal draft checks
+
+The selected HTML is `44a272c`, SHA-256 `51da379565fb3e02e5b86c46e81fb8bb32f554692e128c340c704237f8ea99bb`. It passed the 15-view opening suite at six simulated widths, 160 direct proof checks across the two target widths and both motion settings, and all 91 source returns across eight profiles. Both replay states still come from the same pinned files. The exact controller supplied the artwork trace for four era joins. The managed preview relay timed out again on the chronology-first draft. Full-page color and grayscale screenshots and the resulting 20-test screenshot score remain pending. [Interaction tests](/workspace/scratch/v8-clarity/permalink-review/pass55/README.md) · [Reciprocal source checks](/workspace/scratch/v8-clarity/citations/pass-55-citations.json) · [Native artwork, replay and scorecard evidence](/workspace/scratch/v8-clarity/delivery/index.html)
+
+| Screenshot criterion | Source, logic or native check | Capture status |
+| --- | --- | --- |
+| 1. Opening | Title, definition and coverage precede the dates, record and abstract. The typography estimate puts the abstract heading inside both target heights. | Pending |
+| 2. Alignment | Desktop cover and chapter copy share the right track. Phone copy uses the reading frame. | Pending |
+| 3. Measure | Estimated full era lead lines contain 66 characters at 1440 and 44 at 390. | Pending |
+| 4. Typeface | Arial and plain sans-serif declarations throughout. | Pending |
+| 5. Cover furniture | The opening uses the record sculpture, literal evidence and navigation. | Pending |
+| 6. Contents | All five named destinations and the reference sections have open index links. | Pending |
+| 7. Era boundaries | Every chapter gives its range before the first proof. Both overlap periods appear in the range chart. | Pending |
+| 8. Scholarly entries | Voyager's preprint credit and ChatGPT's dated test appear beside the corresponding proofs. | Pending |
+| 9. Rhythm | Separate era, proof and caption spacing. | Pending |
+| 10. Controlled comparison | Both replay states retain the fixed question, frozen record and policy order. | Pending |
+| 11. Retained bytes | Both commands keep the saved workbook argument. Only `scripts/` marks the changed path. | Pending |
+| 12. Output provenance | The script calculates both sets of results and the caption names the execution boundary. | Pending |
+| 13. Taxonomy | Five linked propositions and four cells with the printed empty-cell convention. | Pending |
+| 14. Layer stack | Four literal rows include separate stored and current records. | Pending |
+| 15. Exhibit provenance | Seven witnesses carry pinned versions and locators. | Pending |
+| 16. Annotation precision | Exact compared words and paired witness notes. | Pending |
+| 17. Grayscale | Symbols, words and clock cutoff are present. Native replay outputs also render in grayscale. | Pending |
+| 18. Open questions | All three identify the record and its missing observation. | Pending |
+| 19. Citation tracing | 38 source entries, 91 exact reciprocal markers and distinct source [2] return labels. | Pending |
+| 20. Edges | Font checks cover eleven widths and all the opening source/action pairs. | Pending |
