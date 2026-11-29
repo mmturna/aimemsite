@@ -3837,7 +3837,7 @@ table.decision-index{
                   <summary>Delete the conversation that supplied a detail</summary>
                   <p>The saved entry remains. It can be removed separately in Settings, under Personalization and Manage Memory.</p>
                 </details>
-                <p>OpenAI announced a test with a small portion of Free and Plus users. <a data-stage-source="OpenAI, Feb 2024" data-stage-for="test" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s February 2024 test and controls</a>. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#use-temporary-chat-for-conversations-without-memory">Temporary Chat in the original announcement</a>.</p>
+                <p>OpenAI announced a test with a small portion of Free and Plus users. <a data-stage-source="OpenAI, Feb 2024" data-stage-for="test" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s February 2024 test and controls</a>. <a data-mode-source="temporary" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#use-temporary-chat-for-conversations-without-memory">Temporary Chat in the original announcement</a>.</p>
               </section>
               <section class="edition-reading" data-edition="update">
                 <h4>10 April 2025 · Plus and Pro rollout</h4>
@@ -6525,15 +6525,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
     stageRoute.replaceChildren(...fields);
   }
 
-  function showSource(target, edition) {
-    const source = target.querySelector(":scope > .globe-step-links [data-stage-source]")
+  function showSource(target, edition, view) {
+    const source = (view === "test:temporary" ? target.querySelector("[data-mode-source=temporary]") : null)
+      ?? target.querySelector(":scope > .globe-step-links [data-stage-source]")
       ?? target.querySelector(`[data-stage-source][data-stage-for="${edition}"]`)
       ?? target.querySelector("[data-stage-source]:not([data-stage-for])");
     stageSource.hidden = !source;
     if (!source) return;
     stageSource.href = source.href;
-    stageSource.textContent = source.dataset.stageSource;
-    stageSource.setAttribute("aria-label", "Primary source, " + source.dataset.stageSource);
+    const name = source.dataset.stageSource ?? "OpenAI, Temporary Chat";
+    stageSource.textContent = name;
+    stageSource.setAttribute("aria-label", "Primary source, " + name);
   }
 
   showRoute(active);
@@ -6741,14 +6743,14 @@ function createMemoryGlobe(canvas, onUnavailable) {
     while (phase < detailTops.length && detailTops[phase] <= line + 0.5) phase++;
     const target = phase ? details[index][phase - 1] : steps[index];
     const edition = phase ? target.querySelector("[data-active-edition-label]") : null;
-    const caption = edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
     const temporaryChat = target.querySelector(".chat-mode [value='temporary']:checked");
+    const caption = temporaryChat ? "Temporary Chat" : edition?.dataset.activeEditionLabel ?? target.dataset.globeFocus;
     const view = (edition?.dataset.activeEdition ?? "") + (temporaryChat ? ":temporary" : "");
     const nextInscription = target.id + ":" + view;
     if (nextInscription !== inscriptionKey) {
       inscribe(index, inscriptionFor(target, edition, nextInscription));
       showRoute(index, target.id, view);
-      showSource(target, edition?.dataset.activeEdition);
+      showSource(target, edition?.dataset.activeEdition, view);
       inscriptionKey = nextInscription;
     }
     if (focusLink.textContent !== caption) focusLink.textContent = caption;
