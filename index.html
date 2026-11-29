@@ -3533,6 +3533,38 @@ table.decision-index{
   .index-path b{font-size:15px}
 }
 
+.record-sequence{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px 13px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.record-sequence li{
+  border-block-start:1px solid var(--rule);
+  padding:8px 0 0;
+}
+.record-sequence span,.record-sequence small{
+  color:var(--secondary);
+  font-size:12px;
+  line-height:17px;
+  display:block;
+}
+.record-sequence :is(b,q){
+  display:block;
+  margin:4px 0 3px;
+  font-size:clamp(16px,1.68vw,23px);
+  line-height:1.16;
+  letter-spacing:-.022em;
+  overflow-wrap:anywhere;
+  font-weight:400;
+}
+@media(max-width:380px){
+  .record-sequence{gap:6px 8px}
+  .record-sequence :is(b,q){font-size:15px}
+}
+
 </style>
 </head>
 <body>
@@ -4001,7 +4033,7 @@ table.decision-index{
           <a href="#system-era2">Examine the prompt</a>
           <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">How examples enter the prompt</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
+        <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-pattern">Prompt panels</a><a href="#globe-prompts-budget">How examples enter the prompt</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
           <h3>Put the examples into GPT-3’s input</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -4022,9 +4054,9 @@ table.decision-index{
                 <h4 id="prompt-context-title">Input to GPT-3 <span data-prompt-inside></span></h4>
                 <blockquote class="edition-readings prompt-manuscript" aria-live="polite">
                   <div class="prompt-input-task"><span class="prompt-part">Task</span><span data-prompt-literal>Translate English to French:</span></div>
-                  <div data-edition="one few"><span class="prompt-part">Example</span><span data-prompt-literal>sea otter =&gt; loutre de mer</span></div>
-                  <div data-edition="few"><span class="prompt-part">Example</span><span data-prompt-literal>peppermint =&gt; menthe poivrée</span></div>
-                  <div data-edition="few"><span class="prompt-part">Example</span><span data-prompt-literal>plush girafe =&gt; girafe peluche</span></div>
+                  <div data-edition="one few"><span class="prompt-part">Example</span><u class="evm" data-prompt-literal>sea otter =&gt; loutre de mer</u></div>
+                  <div data-edition="few"><span class="prompt-part">Example</span><u class="evm" data-prompt-literal>peppermint =&gt; menthe poivrée</u></div>
+                  <div data-edition="few"><span class="prompt-part">Example</span><u class="evm" data-prompt-literal>plush girafe =&gt; girafe peluche</u></div>
                   <div class="prompt-input-target"><span class="prompt-part">To complete</span><span data-prompt-literal>cheese =&gt;</span></div>
                 </blockquote>
                 <p class="prompt-weights">Trained weights stay fixed</p>
@@ -4061,6 +4093,19 @@ table.decision-index{
             <figcaption>Reported scores for GPT-3 175B on one closed-book dataset. <a data-stage-source="GPT-3, Table 3.3" href="https://arxiv.org/pdf/2005.14165v1#page=13">GPT-3 v1, Table 3.3, WebQS column</a></figcaption>
           </figure>
           <p>On WebQuestions, the 175-billion-parameter GPT-3 model scored 14.4% with zero examples and 41.5% in the few-shot setting. The paper calls this a closed-book evaluation. The model answers from its trained weights and the supplied prompt, which can include task demonstrations. Each number measures performance under one prompt setting on the same benchmark. Table 3.3 reports separate scores for Natural Questions and TriviaQA. <a href="https://arxiv.org/pdf/2005.14165v1#page=13">GPT-3 v1, §3.2 and Table 3.3</a></p>
+        </section>
+        <section class="globe-beat related-specimen" id="globe-prompts-realm" data-globe-focus="Training-time retrieval" data-globe-title="REALM">
+          <p class="decision-kicker">Related system · REALM v1, February 2020</p>
+          <h3>REALM retrieves a passage during training</h3>
+          <p>GPT-3’s translation example arrives in the supplied prompt. In REALM’s training illustration, the system retrieves the passage that helps it fill a blank.</p>
+          <figure class="globe-proof">
+            <ol class="record-sequence realm-sequence">
+              <li><span>Masked input</span><q>The [MASK] at the top of the pyramid</q></li>
+              <li><span>Text fetched from the corpus</span><b>Passage containing <u class="evm">pyramidion</u></b></li>
+              <li><span>Answer shown in the figure</span><b><u class="evm">pyramidion</u></b></li>
+            </ol>
+            <figcaption>The authors show a masked training example and the word supplied by the retrieved passage. <a data-stage-source="REALM, Fig. 1" href="https://arxiv.org/pdf/2002.08909v1#page=1">REALM v1, Figure 1</a> · <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</figcaption>
+          </figure>
         </section>
         <section class="globe-beat decision-witness" id="globe-prompts-index-swap" data-globe-focus="RAG’s dated index swap" data-globe-title="RAG index swap">
           <p class="decision-kicker">Related witness · Retrieval-augmented generation, 2020</p>
@@ -4102,7 +4147,7 @@ table.decision-index{
           <a href="#system-era3">Trace how a skill is reused</a>
           <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a></nav>
+        <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Completion check</a><a href="#globe-skills-store">Skill search</a><a href="#globe-skills-transfer">Transfer results</a><a href="#globe-skills-reflexion">Reflexion’s note</a></nav>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -4298,6 +4343,19 @@ table.decision-index{
           </figure>
           <p>The authors clear the agent’s inventory before testing tasks it has yet to see. With the library, Voyager solves every task in all three attempts. Without the library, one attempt fails on Diamond Pickaxe. The paper reports fewer prompting iterations with the library on each of the four tasks. The experiment allows up to 50 prompting iterations per attempt within this Minecraft setup. <a href="https://arxiv.org/pdf/2305.16291v1#page=8">Voyager v1, section 3.3 and Table 2</a></p>
         </section>
+        <section class="globe-beat related-specimen" id="globe-skills-reflexion" data-globe-focus="A note for another attempt" data-globe-title="Reflexion">
+          <p class="decision-kicker">Related system · Reflexion v1, March 2023</p>
+          <h3>Reflexion carries a note into the next attempt</h3>
+          <p>Voyager’s library stores reusable programs. Reflexion’s agent can carry written feedback from a failure into a later attempt. One published ALFWorld trace shows how the note affects where the agent goes.</p>
+          <figure class="globe-proof">
+            <ol class="record-sequence">
+              <li><span>First attempt</span><b>The trace ends in failure.</b></li>
+              <li><span>Written reflection</span><b>The lamp is on <u class="evm">desk 1</u>.</b></li>
+              <li><span>Next attempt</span><q>go to <u class="evm">desk 1</u></q><small>The trace ends in success.</small></li>
+            </ol>
+            <figcaption>The location in the written reflection matches the next trial’s first action. <a data-stage-source="Reflexion, Fig. 4" href="https://arxiv.org/pdf/2303.11366v1#page=8">Reflexion v1, Figure 4 and section 4.1</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</figcaption>
+          </figure>
+        </section>
       </li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
         <p class="globe-era-range">2023 to 2025</p>
@@ -4312,7 +4370,7 @@ table.decision-index{
           <a href="#system-era4">Compare memory controls</a>
           <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
         </div>
-        <nav class="globe-proof-nav" aria-label="ChatGPT evidence"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a></nav>
+        <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-saved-entry">Compare releases</a><a href="#globe-chats-history">Past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
           <h3>What changed from the 2024 test to the 2025 rollout?</h3>
           <figure class="globe-proof edition-reader chat-editions" data-edition-reader>
@@ -4431,6 +4489,18 @@ table.decision-index{
             <figcaption>This schematic follows the authors’ retrieval-task example. The marked words appear in the returned page and in the reply. <a data-stage-source="MemGPT, Fig. 5" href="https://arxiv.org/pdf/2310.08560v1#page=7">MemGPT v1, Figure 5</a>.</figcaption>
           </figure>
           <p>The model generates the call. MemGPT checks the arguments and feeds the result back into main context. The model can request another page in a later call. The context limit stays fixed. <a href="https://arxiv.org/pdf/2310.08560v1#page=2">MemGPT v1, Figure 1</a> · <a href="https://arxiv.org/html/2310.08560v1#S2.SS3">Section 2.3</a> · <a href="https://arxiv.org/pdf/2310.08560v1#page=5">Section 2.4</a></p>
+        </section>
+        <section class="globe-beat related-specimen" id="globe-chats-claude-app" data-globe-focus="Project memory" data-globe-title="Claude app">
+          <p class="decision-kicker">Product announcement · 11 September 2025</p>
+          <h3>Claude gives each project its own memory</h3>
+          <p>ChatGPT’s April 2025 update adds reference to past chats. Anthropic’s September 2025 Claude app announcement describes a separate memory for each project and an editable summary.</p>
+          <figure class="globe-proof">
+            <dl class="globe-literal">
+              <div><dt>When projects are used</dt><dd>Claude keeps memory separate for each project.</dd></div>
+              <div><dt>What a user can inspect</dt><dd>The memory summary is viewable and editable.</dd></div>
+            </dl>
+            <figcaption>The September rollout began with Team and Enterprise users. <a data-stage-source="Claude app, Sep 2025" href="https://claude.com/resources/articles/memory#:~:text=If%20you%20use%20projects">Anthropic’s announcement, Memory built for work</a> · <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">OpenAI’s April update</a>.</figcaption>
+          </figure>
         </section>
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
@@ -7058,12 +7128,15 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let inspected = steps[0];
   let frame = 0;
   let inscriptionKey = "";
-  const inspectionAngles = [0, -.16, .14, -.09, .08];
+  const inspectionAngles = [0, -.16, .14, -.09, .08, -.05];
   const proofRoutes = {
     "globe-rules-trace": [["Record","Initial case conditions"],["Where it sits","Patient Data Table"],["When used","Case reevaluation"]],
     "globe-rules-trace:explain": [["Record","Rules and outcomes"],["Where it sits","HERSTORY List"],["When used","Consultation explanation"]],
     "globe-rules-story": [["Record","Story sentence"],["Where it sits","External memory slot"],["When used","Later question"]],
     "globe-prompts-budget": [["Record","Task examples"],["Where it sits","Task training set"],["When used","Supplied in the current input"]],
+    "globe-prompts-realm": [["Record","Retrieved passage"],["When used","A masked training input"],["Model","REALM"]],
+    "globe-skills-reflexion": [["Record","Written reflection"],["Where it sits","Memory from the prior attempt"],["When used","The next ALFWorld trial"]],
+    "globe-chats-claude-app": [["Record","Project memory"],["User control","Inspect and edit the summary"],["Product","Claude app"]],
     "globe-prompts-measurement": [["Model","GPT-3 175B"],["Input","Prompt examples"],["Measured on","WebQuestions"]],
     "globe-prompts-index-swap": [["Model","RAG"],["Input","Fixed question"],["What changes","Wikipedia index"]],
     "globe-skills-run:error": [["Record","Interpreter error"],["Changed","Item name"],["Used for","A refined program"]],
@@ -7200,6 +7273,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
       }
       case "globe-prompts-budget":
         return {key, rows:["Training examples", "Current input"], small:["Draw", "Prompt"]};
+      case "globe-prompts-realm":
+        return {key, rows:["A retrieved passage", "A masked input"], small:["Training", "Retrieval"]};
+      case "globe-skills-reflexion":
+        return {key, rows:["Written reflection", "A new trial"], small:["Note", "Retry"]};
+      case "globe-chats-claude-app":
+        return {key, rows:["Project memory", "Editable summary"], small:["Project", "Summary"]};
       case "globe-prompts-measurement":
         return {key, rows:["WebQuestions", "GPT-3 175B"], small:["GPT-3", "175B"]};
       case "globe-prompts-index-swap": {
