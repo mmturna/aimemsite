@@ -6287,9 +6287,17 @@ function createMemoryGlobe(canvas, onUnavailable) {
 (() => {
   const readersByHash = new Map();
   const chatMode = document.querySelector(".chat-mode");
+  const chatReader = chatMode.closest("[data-edition-reader]");
+  const chatHash = "#" + chatReader.closest(".globe-beat").id;
+  const chatModes = [...chatMode.querySelectorAll("input")];
+
+  function refreshChatView() {
+    readersByHash.get(chatHash)(chatReader.dataset.activeEdition);
+  }
 
   chatMode.addEventListener("change", event => {
     history.replaceState({ ...history.state, chatMemoryMode: event.target.value }, "");
+    refreshChatView();
   });
 
   for (const reader of document.querySelectorAll("[data-edition-reader]")) {
@@ -6317,10 +6325,13 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
       const shareURL = new URL(location.href);
       shareURL.searchParams.set("view", selected.value);
+      shareURL.searchParams.delete("mode");
+      const temporary = hash === chatHash && chatModes.some(input => input.checked && input.value === "temporary");
+      if (temporary) shareURL.searchParams.set("mode", "temporary");
       shareURL.hash = hash;
       link.href = shareURL.href;
       link.setAttribute("aria-label", "Link to this view, " + title + ", "
-        + reader.dataset.activeEditionLabel);
+        + reader.dataset.activeEditionLabel + (temporary ? ", Temporary Chat" : ""));
     }
 
     readersByHash.set(hash, value => {
@@ -6341,12 +6352,18 @@ function createMemoryGlobe(canvas, onUnavailable) {
   }
 
   function restoreAddressedView() {
-    const mode = history.state?.chatMemoryMode;
-    const savedMode = [...chatMode.querySelectorAll("input")].find(input => input.value === mode);
-    if (savedMode) savedMode.checked = true;
+    const query = new URLSearchParams(location.search);
+    const modes = query.getAll("mode");
+    const addressedMode = location.hash === chatHash && modes.length === 1 ? modes[0] : null;
+    const mode = history.state?.chatMemoryMode ?? addressedMode;
+    const savedMode = chatModes.find(input => input.value === mode);
+    if (savedMode) {
+      savedMode.checked = true;
+      refreshChatView();
+    }
     const saved = history.state?.editionViews ?? {};
     for (const [hash, value] of Object.entries(saved)) readersByHash.get(hash)?.(value);
-    const views = new URLSearchParams(location.search).getAll("view");
+    const views = query.getAll("view");
     // A shared URL sets its reader until the visitor changes that view.
     if (views.length === 1 && !Object.hasOwn(saved, location.hash)) {
       readersByHash.get(location.hash)?.(views[0]);
