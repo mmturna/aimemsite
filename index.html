@@ -4159,6 +4159,19 @@ table.decision-index{
     }
   }
 }
+
+/* Pass 62. Pins start at the command's edge at every width; the date stays on one line. */
+#opening-proof .cover-pin{text-align:start}
+#opening-proof .cover-date{white-space:nowrap}
+/* Pass 62. The first desktop screen ends below the dated chooser; the globe states its reason. */
+.globe-reason{display:none}
+@media(min-width:900px){
+  .globe-story[data-globe-ready] .globe-reason{display:block;margin:2px 0 0;color:var(--secondary);font-size:13px;line-height:18px}
+  .globe-story[data-globe-ready] .globe-method{display:none}
+  .opening:has(#memory-globe[data-globe-ready]) .cover-spread .room-title h1{font-size:clamp(49px,4.6vw,72px)}
+  #survey-scope{margin-block:10px 0}
+  .globe-story[data-globe-ready] .time-workbench{margin-block-start:6px;padding-block-start:10px}
+}
 </style>
 </head>
 <body>
@@ -4188,7 +4201,7 @@ table.decision-index{
   <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
     <div class="globe-intro">
     <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
-      <p>anthropics/skills · 4 February 2026 UTC</p>
+      <p>anthropics/skills · <span class="cover-date">4 February 2026 UTC</span></p>
       <h2 id="opening-proof-title">One instruction, two revisions</h2>
       <div class="cover-witnesses">
         <div class="cover-witness">
@@ -4225,7 +4238,7 @@ table.decision-index{
           <h2 id="overlap-title">Five eras</h2>
           <a class="era-overlap-jump" href="#era-overlaps" aria-label="See where the survey eras overlap">Era overlaps</a>
         </header>
-        <p class="globe-method">Scroll to assemble the globe.</p>
+        <p class="globe-method">Scroll to assemble the globe, one piece per era.</p>
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
           <div class="time-axis">
@@ -4369,6 +4382,7 @@ table.decision-index{
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
         <p class="globe-piece-count">1 of 5 pieces assembled</p>
+        <p class="globe-reason">Each era adds one piece: the record its system kept.</p>
         <dl class="globe-scope"></dl>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence Room</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
