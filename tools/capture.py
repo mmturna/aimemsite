@@ -60,13 +60,13 @@ MEASURE_JS = r"""
   const contentsMismatch = contents.filter(c => c.label !== c.heading);
   // citations
   const ids = new Set([...document.querySelectorAll('[id]')].map(e => e.id));
-  const brokenHrefs = [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)).filter(h => h && !ids.has(h));
+  const brokenHrefs = [...document.querySelectorAll('a[href^="#"]')].filter(a => { const h = a.getAttribute('href').slice(1); return h && !ids.has(h); }).map(a => a.getAttribute('href').slice(1) + (a.dataset.state ? '@' + a.dataset.state : ''));
   const cits = [...document.querySelectorAll('sup.cit')].map(s => ({id: s.id, src: s.querySelector('a').getAttribute('href').slice(1)}));
   const rets = {};
   document.querySelectorAll('ol.sources li').forEach(li => { rets[li.id] = [...li.querySelectorAll('.ret a')].map(a => a.getAttribute('href').slice(1)); });
   const bidi = [];
   for (const c of cits) { if (!(rets[c.src] || []).includes(c.id)) bidi.push('missing return ' + c.id); }
-  for (const [src, list] of Object.entries(rets)) for (const r of list) { const c = cits.find(c => c.id === r); if (!c || c.src !== src) bidi.push('bad return ' + src + ' -> ' + r); }
+  for (const [src, list] of Object.entries(rets)) for (const r of list) { const c = cits.find(c => c.id === r); if (!c && ids.has(r)) bidi.push('bad return ' + src + ' -> ' + r); else if (c && c.src !== src) bidi.push('wrong source ' + src + ' -> ' + r); }
   const retLabels = {};
   document.querySelectorAll('ol.sources li').forEach(li => { const ls = [...li.querySelectorAll('.ret a')].map(a => a.textContent.trim()); const d = ls.filter((l, i) => ls.indexOf(l) !== i); if (d.length) retLabels[li.id] = d; });
   // accent usage: any element whose computed color, border or decoration uses the accent
@@ -117,12 +117,34 @@ def main():
                 m = pg.evaluate(MEASURE_JS); m["consoleErrors"] = list(errs)
                 results[f"{name}-{state}"] = m
                 tiles(f, h, f"{name}-{state}")
+            # click every state-specific return from the opposite state; target must exist and be on screen
+            clicks = []
+            for a in pg.query_selector_all("a[data-state]"):
+                st = a.get_attribute("data-state"); href = a.get_attribute("href")
+                pg.check(f'input[name="rev"][value="{"after" if st == "before" else "before"}"]', force=True)
+                a.click(); pg.wait_for_timeout(50)
+                ok = pg.evaluate("h => { const t = document.getElementById(h.slice(1)); if (!t) return false; const r = t.getBoundingClientRect(); return r.top >= -1 && r.bottom <= innerHeight + 1 && document.querySelector('input[name=rev]:checked').value; }", href)
+                clicks.append(f"{href}:{ok}")
+            results.setdefault("returnClicks", {})[name] = [c for c in clicks if not c.endswith(":" + c.split("@")[0])] if False else clicks
             pg.close()
         b.close()
     d = results
     for v in VIEWS:
         d[f"{v}-shift"] = d[f"{v}-after"]["historyY"] - d[f"{v}-before"]["historyY"]
+        # a return dead in one state must resolve in the state it names
+        for st, other in (("before", "after"), ("after", "before")):
+            for h in d[f"{v}-{st}"]["brokenHrefs"]:
+                if not h.endswith("@" + other) or h.split("@")[0] in d[f"{v}-{other}"]["brokenHrefs"]:
+                    d.setdefault("realBroken", []).append(f"{v}-{st}:{h}")
     (OUT / "metrics.json").write_text(json.dumps(results, indent=1))
-    print(json.dumps(results, indent=1)[:6000])
+    print("static", static)
+    print("realBroken", d.get("realBroken", []), "returnClicks", d.get("returnClicks"))
+    for k in [k for k in d if k.count("-") == 1 and k.split("-")[1] in ("before", "after")]:
+        m = d[k]
+        lim = 75 if k.startswith("desktop") else 48
+        print(k, "h", m["height"], "ov", m["overflowX"], "clip", m["clipped"][:3], "bidi", m["bidi"], "dup", m["dupReturnLabels"], "contents", m["contentsMismatch"], "err", m["consoleErrors"], "accent", len(m["accentEls"]))
+        print("   measure", {a: (b["min"], b["max"], sum(1 for _ in [0]) and (b["over75"] if lim == 75 else b["over48"])) for a, b in m["measure"].items() if b})
+        print("   edges", sorted({x for vv in m["edges"].values() for x in (vv if isinstance(vv, list) else [vv])}))
+    print("shift", {v: d[f"{v}-shift"] for v in VIEWS})
 
 main()

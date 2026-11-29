@@ -15,14 +15,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helveti
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 sup.cit{font-size:11px;line-height:0}
 sup.cit a{color:var(--ink)}
-.prose{max-width:570px}
+.prose{max-width:560px}
 p.body{font-size:18px;line-height:28px;margin:0 0 16px}
 .label{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 .secondary{color:var(--secondary)}
 @media (min-width:1200px){ .frame .off{margin-left:204px} table.grid.off{width:calc(100% - 204px)} }
 /* Opening */
 header.opening{padding-top:56px}
-h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:0;max-width:20ch}
+h1{font-size:52px;line-height:56px;font-weight:400;letter-spacing:-.02em;margin:0}
 .definition{font-size:22px;line-height:30px;margin:8px 0 0;max-width:700px}
 .coverage{font-size:14px;line-height:20px;color:var(--secondary);margin:12px 0 0}
 .abstract{margin-top:24px;border-top:1px solid var(--ink);padding-top:16px}
@@ -36,9 +36,9 @@ h1{font-size:52px;line-height:54px;font-weight:400;letter-spacing:-.02em;margin:
 section.major{margin-top:64px;border-top:1px solid var(--ink);padding-top:20px}
 h2.sec{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;margin:0 0 16px}
 h3.sub{font-size:22px;line-height:27px;font-weight:700;margin:32px 0 12px}
-.caption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:470px}
+.caption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:440px}
 figure{margin:32px 0 0}
-figcaption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:470px}
+figcaption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:440px}
 /* Demo */
 .demo-q{font-size:20px;line-height:26px;font-weight:700;margin:0 0 16px;max-width:570px}
 fieldset.rev{border:0;margin:0 0 16px;padding:0}
@@ -55,8 +55,7 @@ fieldset.rev legend{font-size:14px;font-weight:700;letter-spacing:.13em;text-tra
 .withead b{color:var(--ink);font-weight:700}
 .ev{font-size:16px;line-height:24px;margin:0}
 .ev .pathseg{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.demo-judge{font-size:16px;line-height:24px;margin:16px 0 0;max-width:520px;min-height:72px}
-.demo-results{min-height:353px}
+.demo-judge{font-size:16px;line-height:24px;margin:16px 0 0;max-width:500px}
 .demo-judge .sym{font-weight:700}
 table.grid{width:100%;border-collapse:collapse;margin-top:24px}
 table.grid th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
@@ -80,6 +79,7 @@ h3.era-t{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;
 table.tax{table-layout:fixed}
 table.tax td.cell-empty{color:var(--secondary)}
 table.tax td .loc, table.tax th .loc{color:var(--secondary);white-space:nowrap}
+table.tax .loc a{color:var(--secondary)}
 table.tax th .sym{font-weight:700}
 table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top:0}
 /* Stack */
@@ -99,20 +99,20 @@ table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top
 .workdir b{color:var(--ink)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .witbox{border-top:1px solid var(--ink);padding-top:8px}
-.witbox .tag{font-size:14px;font-weight:700;letter-spacing:.1em;margin:0 0 6px}
+.witbox .tag{font-size:15px;font-weight:700;margin:0 0 6px}
 u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .judge{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
-.judge p{font-size:16px;line-height:24px;margin:0 0 8px;max-width:520px}
+.judge p{font-size:16px;line-height:24px;margin:0 0 8px;max-width:500px}
 .judge .sym{font-weight:700}
 .bs2{margin-top:24px}
 .bs2fields{margin-top:4px}
 .bs2row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:24px}
 .bs2row.head{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
-.boundary{font-size:15px;line-height:22px;color:var(--secondary);margin-top:8px;max-width:480px}
+.boundary{font-size:15px;line-height:22px;color:var(--secondary);margin-top:8px;max-width:460px}
 .boundary b{color:var(--ink)}
 /* Questions */
 .qs p{font-size:20px;line-height:26px;margin:0 0 24px;max-width:570px}
-.qs p .qp{display:block;font-size:16px;line-height:24px;font-weight:400;margin-top:4px}
+.qs p .qp{display:block;font-size:16px;line-height:24px;font-weight:400;margin-top:4px;max-width:500px}
 /* Sources */
 ol.sources{list-style:none;margin:24px 0 0;padding:0}
 ol.sources li{position:relative;font-size:15px;line-height:22px;margin:0 0 12px;padding-left:3.25em;max-width:820px;overflow-wrap:anywhere}
@@ -126,7 +126,11 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   .definition{font-size:19px;line-height:26px}
   h2.sec,h3.era-t{font-size:27px;line-height:31px}
   h3.sub{font-size:21px;line-height:26px}
-  p.body,.abstract p,.erachange{font-size:17px;line-height:26px}
+  p.body,.abstract p,.erachange,.entry > div > p,.judge p,.demo-judge{font-size:17px;line-height:26px}
+  .boundary,.exhibit .exsub{font-size:16px;line-height:23px}
+  p.body,.entry > div > p,.judge p,.demo-judge{max-width:332px}
+  .boundary{max-width:306px}
+  .caption,figcaption,.replay-note{font-size:15px;line-height:21px;max-width:308px}
   .contents ul{columns:1}
   section.major,.era,.exhibit{margin-top:40px}
   .erahead{grid-template-columns:1fr;gap:4px}
@@ -135,8 +139,6 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   .bs2row{grid-template-columns:1fr;gap:0}
   .stackrow{grid-template-columns:1fr;gap:2px}
   .stackrow .lprov{margin-top:2px}
-  .demo-judge{min-height:120px}
-  .demo-results{min-height:741px}
   .qs p{font-size:16px;line-height:24px;margin-bottom:16px}
   .qs p .qp{font-size:16px}
   ol.sources li{padding-left:2.5em}
@@ -144,9 +146,17 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   table.demo-t,table.demo-t tbody,table.demo-t tr,table.demo-t td{display:block;width:auto}
   table.demo-t tr{border-bottom:1px solid var(--rule);padding:10px 0}
   table.demo-t td{border-bottom:0;padding:2px 0}
-  table.demo-t td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--secondary);margin-bottom:2px}
-  table.tax th, table.tax td{font-size:13px;line-height:19px;padding:8px 6px 8px 0}
-  table.tax td .loc, table.tax th .loc{white-space:normal}
+  table.demo-t td.strat{font-size:17px;line-height:26px;padding-bottom:4px}
+  table.demo-t td.strat::before{content:none}
+  table.demo-t td::before{content:attr(data-label);display:block;font-size:13px;line-height:18px;color:var(--secondary);margin-top:4px}
+  table.tax thead{display:none}
+  table.tax,table.tax tbody,table.tax tr,table.tax th,table.tax td{display:block;width:auto}
+  table.tax tr{border-top:1px solid var(--ink);padding:10px 0 12px}
+  table.tax tr:first-child{border-top:0}
+  table.tax th.rowh{font-size:18px;line-height:24px;padding:0 0 4px;border:0}
+  table.tax td{border:0;padding:6px 0 0;font-size:16px;line-height:24px}
+  table.tax td::before{content:attr(data-label);display:block;font-weight:700;color:var(--ink);font-size:14px;line-height:20px}
+  table.tax td .loc{white-space:normal}
 }
 @media (max-width:359px){ .frame{padding:0 16px 48px} }
 </style>
@@ -470,21 +480,21 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <tbody>
       <tr>
         <th scope="row" class="rowh">Working transcript</th>
-        <td>The object is still cabinet 2. <span class="loc">A.M1, A.S1</span></td>
-        <td>Cabinet 2 is still closed after the open action. <span class="loc">A.M1, A.S1</span></td>
-        <td class="cell-empty">No cited example.</td>
+        <td data-label="= Confirmed">The object is still cabinet 2. <span class="loc"><a href="#w-A-M1">A.M1</a>, <a href="#w-A-S1">A.S1</a></span></td>
+        <td data-label="× Contradicted">Cabinet 2 is still closed after the open action. <span class="loc"><a href="#w-A-M1">A.M1</a>, <a href="#w-A-S1">A.S1</a></span></td>
+        <td class="cell-empty" data-label="? Unresolved">No cited example.</td>
       </tr>
       <tr>
         <th scope="row" class="rowh">Stored procedural instruction</th>
-        <td>The workbook argument is still output.xlsx. <span class="loc">B.M1, B.S1</span></td>
-        <td>The script is still at the skill root after the move. <span class="loc">B.M1, B.S2</span></td>
-        <td class="cell-empty">No cited example.</td>
+        <td data-label="= Confirmed">The workbook argument is still output.xlsx. <span class="loc"><a href="#w-B-M1">B.M1</a>, <a href="#w-B-S1">B.S1</a></span></td>
+        <td data-label="× Contradicted">The script is still at the skill root after the move. <span class="loc"><a href="#w-B-M1">B.M1</a>, <a href="#w-B-S2">B.S2</a></span></td>
+        <td class="cell-empty" data-label="? Unresolved">No cited example.</td>
       </tr>
       <tr>
         <th scope="row" class="rowh">Agent-written note</th>
-        <td class="cell-empty">No cited example.</td>
-        <td class="cell-empty">No cited example.</td>
-        <td><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc">C.M1, C.S1</span></td>
+        <td class="cell-empty" data-label="= Confirmed">No cited example.</td>
+        <td class="cell-empty" data-label="× Contradicted">No cited example.</td>
+        <td data-label="? Unresolved">The café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#w-C-M1">C.M1</a>, <a href="#w-C-S1">C.S1</a></span></td>
       </tr>
     </tbody>
   </table>
@@ -514,12 +524,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <p class="exsub off">An observation recorded early in a simulated trajectory, and the same trajectory's later observation of the same object, after an action changed it.</p>
     <div class="pair off">
       <div class="witbox">
-        <p class="tag">A.M1 · Retained text</p>
+        <p class="tag" id="w-A-M1">A.M1 · Retained text</p>
         <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "go to cabinet 2"</p>
         <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
       </div>
       <div class="witbox">
-        <p class="tag">A.S1 · System witness</p>
+        <p class="tag" id="w-A-S1">A.S1 · System witness</p>
         <p class="withead"><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns<br><b>Revision</b> commit 6bdb3a1, pinned<br><b>Locator</b> JSON key react_put_0, observation after "open cabinet 2"; opening two sentences of the observation</p>
         <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
       </div>
@@ -537,12 +547,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <p class="workdir off"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
     <div class="pair off">
       <div class="witbox">
-        <p class="tag">B.M1 · Retained text, archived instruction frozen for the replay</p>
+        <p class="tag" id="w-B-M1">B.M1 · Retained text, archived instruction frozen for the replay</p>
         <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 69c0b1a<br><b>Locator</b> line 136</p>
         <p class="ev">python recalc.py output.xlsx</p>
       </div>
       <div class="witbox">
-        <p class="tag">B.S1 · System witness</p>
+        <p class="tag" id="w-B-S1">B.S1 · System witness</p>
         <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction<br><b>Revision</b> 4e6907a<br><b>Locator</b> line 139</p>
         <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
       </div>
@@ -551,7 +561,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
       <p><span class="sym">= Confirmed:</span> the workbook argument. output.xlsx is identical in B.M1 and B.S1; that part of the retained instruction still holds.</p>
     </div>
     <div class="witbox bs2 off">
-      <p class="tag">B.S2 · Repository change record</p>
+      <p class="tag" id="w-B-S2">B.S2 · Repository change record</p>
       <p class="withead"><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026<br><b>Revision</b> 4e6907a<br><b>Locator</b> files skills/xlsx/recalc.py and skills/xlsx/scripts/recalc.py</p>
       <div class="bs2fields">
         <div class="bs2row head"><span>Filename</span><span>Change</span></div>
@@ -570,12 +580,12 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <p class="exsub off">A stored plan from a released simulation, and the same run's saved clock. The snapshot ends before the planned event, so the pair cannot settle the claim it raises.</p>
     <div class="pair off">
       <div class="witbox">
-        <p class="tag">C.M1 · Retained text</p>
+        <p class="tag" id="w-C-M1">C.M1 · Retained text</p>
         <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, July1 run<br><b>Revision</b> commit fe05a71, pinned<br><b>Persona</b> Isabella Rodriguez<br><b>Node fields</b> subject Isabella Rodriguez; predicate plan; object Tuesday February 14<br><b>Locator</b> nodes.json, key node_912, field description, from the start through the café opening</p>
         <p class="ev">This is Isabella Rodriguez's plan for Tuesday February 14: wake up and complete the morning routine at 6:00 am, open Hobbs Cafe at <u class="evm">8:00 am</u></p>
       </div>
       <div class="witbox">
-        <p class="tag">C.S1 · System witness</p>
+        <p class="tag" id="w-C-S1">C.S1 · System witness</p>
         <p class="withead"><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, same run<br><b>Revision</b> commit fe05a71, pinned<br><b>Locator</b> meta.json, fields step and curr_time</p>
         <p class="ev">step 8655<br>February 14, 2023, <u class="evm">00:02:30</u></p>
       </div>
@@ -600,8 +610,8 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   <h2 class="sec off">Sources</h2>
   <p class="body prose off">Numbered in first citation order. For a paper: creator, title, publication event and pinpoint. For a product: organization, announcement date and rollout scope. For a file: owner, path, abbreviated revision linked to the full commit, and native locator.</p>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B</a> · <a href="#cit-2-10">Exhibit B, boundary</a> · <a href="#cit-2-11">Exhibit B, boundary</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2" data-state="before">Demonstration before the move, saved instruction judgment</a> · <a href="#cit-1-3" data-state="before">Demonstration before the move, policy evidence</a> · <a href="#cit-1-4" data-state="before">Demonstration before the move, read evidence</a> · <a href="#cit-1-5" data-state="before">Demonstration before the move, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2" data-state="after">Demonstration after the move, saved instruction judgment</a> · <a href="#cit-2-3" data-state="after">Demonstration after the move, policy evidence</a> · <a href="#cit-2-4" data-state="after">Demonstration after the move, read evidence</a> · <a href="#cit-2-5" data-state="after">Demonstration after the move, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B</a> · <a href="#cit-2-10">Exhibit B, date of the change</a> · <a href="#cit-2-11">Exhibit B, revised instruction at line 139</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984, chapter 3: the MYCIN rule form. Pinpoint: page 56, on experts examining individual production rules. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf">Chapter PDF</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, "CYC: A Large-Scale Investment in Knowledge Infrastructure," <i>Communications of the ACM</i> 38(11), 1995, pages 33 to 38. <a href="https://doi.org/10.1145/219717.219745">doi:10.1145/219717.219745</a>. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, "WordNet: A Lexical Database for English," <i>Communications of the ACM</i> 38(11), 1995, pages 39 to 41. <a href="https://doi.org/10.1145/219717.219748">doi:10.1145/219717.219748</a>. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a></span></li>
@@ -719,11 +729,42 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     el("lab-before").className = key === "before" ? "on" : "";
     el("lab-after").className = key === "after" ? "on" : "";
   }
+  var current = "before";
+  function show(key){
+    current = key;
+    apply(key);
+    var r = document.querySelector('input[name="rev"][value="' + key + '"]');
+    if (r) { r.checked = true; }
+  }
+  // Both states occupy the same height, row by row, so switching moves nothing below.
+  function lockHeights(){
+    var parts = [el("demo-judge")].concat([].slice.call(el("demo-table").tBodies[0].rows));
+    var i, h = [];
+    for (i = 0; i < parts.length; i++) { parts[i].style.minHeight = ""; parts[i].style.height = ""; h[i] = 0; }
+    ["before", "after"].forEach(function(k){
+      apply(k);
+      for (var j = 0; j < parts.length; j++) { h[j] = Math.max(h[j], parts[j].getBoundingClientRect().height); }
+    });
+    for (i = 0; i < parts.length; i++) {
+      if (parts[i].tagName === "TR") { parts[i].style.height = h[i] + "px"; } else { parts[i].style.minHeight = h[i] + "px"; }
+    }
+    apply(current);
+  }
   var radios = document.querySelectorAll('input[name="rev"]');
   for (var i = 0; i < radios.length; i++) {
-    radios[i].addEventListener("change", function(){ apply(this.value); });
+    radios[i].addEventListener("change", function(){ show(this.value); });
   }
-  apply("before");
+  // A bibliography return to a state-specific claim first shows the state that contains it.
+  var rets = document.querySelectorAll("a[data-state]");
+  for (i = 0; i < rets.length; i++) {
+    rets[i].addEventListener("click", function(){ show(this.getAttribute("data-state")); });
+  }
+  var w = window.innerWidth;
+  window.addEventListener("resize", function(){ if (window.innerWidth !== w) { w = window.innerWidth; lockHeights(); } });
+  var hashLink = location.hash && document.querySelector('a[data-state][href="' + location.hash + '"]');
+  show(hashLink ? hashLink.getAttribute("data-state") : "before");
+  lockHeights();
+  if (hashLink) { var t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); } }
 })();
 </script>
 </body>
