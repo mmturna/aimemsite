@@ -159,3 +159,24 @@ edit: the MINJA version-1 title, and the Jev-Mem description (RESEARCH.md 6.6 st
 "typed classifier ... in charge of memory control decisions"; the paper's wording is a
 System-One controller realized with Jev). ERA-DETAIL.md item 5 carries the version-3
 MINJA title against the version-1 date.
+
+## Iteration 6: scroll flow
+
+The page is 17,351 px on desktop and 28,535 px on the phone. Below the contents, the
+reader had no way to tell where they were or to get back to the contents.
+- Running head: a 40 px bar, paper on a rule, appears once the contents block has scrolled
+  away. It holds a link back to the contents and the current position, for example
+  "History: five eras · Era 3. Agents keep their own notes". Below 1200 px it shortens to
+  "History · Era 3, 2023" (and to "History · Era 3" below 360 px), so it never truncates.
+  Checked every 300 px at 1440, 900, 390 and 320 px: no overflow.
+- Anchor jumps leave room for the head (scroll-padding-top 56 px). The cited marker, the
+  source number or the passage tag that a link lands on gets a 2 px ink outline, so a
+  jump shows where it landed. Keyboard focus on links shows the same outline.
+- Sources [1] and [2] group their returns ("Demonstration after the move: judgment,
+  reuse row, read row, check row · Stack: system record, caption · Exhibit B: ..."),
+  which cuts each list from 8 and 11 full labels to a few short ones.
+- Entries trimmed to the brief's 60 word limit (MYCIN 69, LongMemEval 61, Claude memory 73,
+  Dreaming 66, Anthropic 71 words before), and the Era 5 introduction from 95 to 64 words
+  (brief: 45 to 75). Nothing was added. The cuts remove restatements and two
+  qualifications (Claude retention settings, the Dreaming summary control).
+Harness: 0 broken, 0 one-way citations, 0 overflow, 0 clipped, 0 px shift.

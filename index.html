@@ -159,12 +159,24 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   table.tax td .loc{white-space:normal}
 }
 @media (max-width:359px){ .frame{padding:0 16px 48px} }
+
+html{scroll-padding-top:56px}
+.runhead{position:fixed;top:0;left:0;right:0;z-index:2;height:40px;box-sizing:border-box;padding:10px max(48px,calc((100% - 1200px)/2));background:var(--paper);border-bottom:1px solid var(--rule);font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;visibility:hidden}
+.runhead.on{visibility:visible}
+.runhead a{margin-right:16px}
+.runhead span{color:var(--secondary)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+sup.cit:target a,ol.sources li:target .num,.tag:target{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:1199px){ .runhead{padding:10px 32px} }
+@media (max-width:767px){ .runhead{padding:10px 20px} }
+@media (max-width:359px){ .runhead{padding:10px 16px} }
 </style>
 </head>
 <body>
 <div class="frame">
 
-<header class="opening">
+<nav class="runhead" id="runhead" aria-label="Position"><a href="#top">Contents</a><span id="rh"></span></nav>
+<header class="opening" id="top">
   <h1 class="off">A history of AI agent memory</h1>
   <p class="definition off">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
   <p class="coverage off">Coverage through 26 November 2026.</p>
@@ -264,7 +276,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">1984<span class="etype">Book chapter</span></p>
       <div><h4>Rule-Based Expert Systems, chapter 3: the MYCIN rule form</h4>
-      <p>Bruce G. Buchanan and Edward H. Shortliffe present MYCIN's knowledge as individual production rules, each one a statement a person could read, examine and rewrite <sup class="cit" id="cit-3-1"><a href="#src-3">[3]</a></sup>. On page 56 the authors report the consequence of encoding facts that way: the experts were able to examine and critique the rules without difficulty. In this form the unit of memory is a rule that a person wrote and a person revised.</p></div>
+      <p>Bruce G. Buchanan and Edward H. Shortliffe present MYCIN's knowledge as individual production rules, each one a statement a person could read, examine and rewrite <sup class="cit" id="cit-3-1"><a href="#src-3">[3]</a></sup>. On page 56 the authors report that the experts were able to examine and critique the rules without difficulty.</p></div>
     </div>
     <div class="entry">
       <p class="edate">1995<span class="etype">Journal article</span></p>
@@ -403,7 +415,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">14 October 2024<span class="etype">Preprint</span></p>
       <div><h4>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</h4>
-      <p>Di Wu and colleagues set 500 questions across five abilities; the abstract reports a 30 percent accuracy drop over sustained interactions, and the knowledge update slice holds 72 answerable questions plus 6 abstention variants, counted from the released dataset <sup class="cit" id="cit-25-1"><a href="#src-25">[25]</a></sup>. The paper's conference publication followed at ICLR 2025, a separate event from this preprint, and the distinction matters to Era 5.</p></div>
+      <p>Di Wu and colleagues set 500 questions across five abilities; the abstract reports a 30 percent accuracy drop over sustained interactions, and the knowledge update slice holds 72 answerable questions plus 6 abstention variants, counted from the released dataset <sup class="cit" id="cit-25-1"><a href="#src-25">[25]</a></sup>. The conference publication followed at ICLR 2025.</p></div>
     </div>
     <div class="entry">
       <p class="edate">20 January 2025<span class="etype">Preprint</span></p>
@@ -423,7 +435,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">11 September 2025<span class="etype">Rollout</span></p>
       <div><h4>Claude memory</h4>
-      <p>Anthropic began the rollout of memory for Team and Enterprise on this date and announced its expansion to Pro and Max on 23 October 2025: project scoped memory summaries that users can view and edit, and incognito chats that do not appear in conversation history and do not save to memory, with standard retention settings applying on Team and Enterprise plans <sup class="cit" id="cit-28-1"><a href="#src-28">[28]</a></sup>. Scoping and user editing are the controls that shipped with it.</p></div>
+      <p>Anthropic began the rollout of memory for Team and Enterprise on this date and extended it to Pro and Max on 23 October 2025: project scoped memory summaries that users can view and edit, and incognito chats that do not save to memory <sup class="cit" id="cit-28-1"><a href="#src-28">[28]</a></sup>.</p></div>
     </div>
   </article>
 
@@ -431,7 +443,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="erahead"><p class="range"><b>Era 5</b>2025 to 26 November 2026</p>
     <div>
       <h3 class="era-t">Maintenance and validity</h3>
-      <p class="erachange">The defining question stops being how an agent stores and retrieves memory and becomes how it checks memory: validity windows, offline correction passes, benchmarks audited for what they measure, gates in front of action, and updaters treated as trainable, fallible components. The era's own dates make the point about records: LongMemEval's preprint of October 2024 <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup> and its ICLR 2025 publication are different events, and this page dates each one separately. Coverage of this era runs to 26 November 2026, including a February 2026 repository change <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup> that this page uses as its working example.</p>
+      <p class="erachange">The defining question stops being how an agent stores memory and becomes how it checks it: validity windows, offline correction passes, gates in front of action, and updaters treated as trainable components. LongMemEval's preprint of October 2024 <sup class="cit" id="cit-25-2"><a href="#src-25">[25]</a></sup> and its ICLR 2025 publication are dated separately here. Coverage runs to 26 November 2026, including the February 2026 repository change <sup class="cit" id="cit-2-6"><a href="#src-2">[2]</a></sup> used as the working example.</p>
     </div></div>
     <div class="entry">
       <p class="edate">5 March 2025<span class="etype">Preprint</span></p>
@@ -446,7 +458,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">June 2026<span class="etype">Rollout</span></p>
       <div><h4>ChatGPT memory with dreaming, through Dreaming V3</h4>
-      <p>OpenAI's announcement describes memory synthesised in the background from many conversations and automatically revised as time passes. Its Factual recall evaluation reports task success of 41.5 percent for the 2024 saved memories system, 67.9 percent for the 2025 system and 82.8 percent for the 2026 Dreaming V3 system <sup class="cit" id="cit-31-1"><a href="#src-31">[31]</a></sup>. The synthesised memory is exposed as a summary: users can inspect and correct the resulting memory summary.</p></div>
+      <p>OpenAI's announcement describes memory synthesised in the background from many conversations and revised as time passes. Its Factual recall evaluation reports task success of 41.5 percent for the 2024 saved memories system, 67.9 percent for the 2025 system and 82.8 percent for the 2026 Dreaming V3 system <sup class="cit" id="cit-31-1"><a href="#src-31">[31]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">1 August 2026<span class="etype">Repository change</span></p>
@@ -466,7 +478,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
     <div class="entry">
       <p class="edate">6 November 2026<span class="etype">Vendor research report</span></p>
       <div><h4>The components of agent memory</h4>
-      <p>Anthropic's report sets out how the company builds memory for its own agents. Its Figure 3 reports mean reward on the CL-Bench database task for Claude Opus 5.5 rising from 0.655 for a stateless baseline to 0.838 with a memory store; the report also states that Claude Code loads only the first 200 lines or 25 KB of MEMORY.md, and that offline dreaming passes correct and prune the memory folder <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
+      <p>Anthropic's Figure 3 reports mean reward on the CL-Bench database task for Claude Opus 5.5 rising from 0.655 for a stateless baseline to 0.838 with a memory store; the report also states that Claude Code loads only the first 200 lines or 25 KB of MEMORY.md, and that offline dreaming passes correct and prune the memory folder <sup class="cit" id="cit-35-1"><a href="#src-35">[35]</a></sup>.</p></div>
     </div>
   </article>
 </section>
@@ -610,8 +622,8 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   <h2 class="sec off">Sources</h2>
   <p class="body prose off">Numbered in first citation order. For a paper: creator, title, publication event and pinpoint. For a product: organization, announcement date and rollout scope. For a file: owner, path, abbreviated revision linked to the full commit, and native locator.</p>
   <ol class="sources off">
-    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · <a href="#cit-1-2" data-state="before">Demonstration before the move, saved instruction judgment</a> · <a href="#cit-1-3" data-state="before">Demonstration before the move, policy evidence</a> · <a href="#cit-1-4" data-state="before">Demonstration before the move, read evidence</a> · <a href="#cit-1-5" data-state="before">Demonstration before the move, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B</a></span></li>
-    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · <a href="#cit-2-2" data-state="after">Demonstration after the move, saved instruction judgment</a> · <a href="#cit-2-3" data-state="after">Demonstration after the move, policy evidence</a> · <a href="#cit-2-4" data-state="after">Demonstration after the move, read evidence</a> · <a href="#cit-2-5" data-state="after">Demonstration after the move, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B</a> · <a href="#cit-2-10">Exhibit B, date of the change</a> · <a href="#cit-2-11">Exhibit B, revised instruction at line 139</a></span></li>
+    <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills repository. File: skills/xlsx/SKILL.md at revision <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">69c0b1a</a>, line 136: the recalculation instruction before the move. <span class="ret">Used in: <a href="#cit-1-1">Demonstration</a> · Demonstration before the move: <a href="#cit-1-2" data-state="before">judgment</a>, <a href="#cit-1-3" data-state="before">reuse row</a>, <a href="#cit-1-4" data-state="before">read row</a>, <a href="#cit-1-5" data-state="before">check row</a> · Stack: <a href="#cit-1-6">durable instruction</a>, <a href="#cit-1-7">caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a></span></li>
+    <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills repository. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026: skills/xlsx/SKILL.md revised (line 139), skills/xlsx/recalc.py removed, skills/xlsx/scripts/recalc.py added. <span class="ret">Used in: <a href="#cit-2-1">Demonstration</a> · Demonstration after the move: <a href="#cit-2-2" data-state="after">judgment</a>, <a href="#cit-2-3" data-state="after">reuse row</a>, <a href="#cit-2-4" data-state="after">read row</a>, <a href="#cit-2-5" data-state="after">check row</a> · <a href="#cit-2-6">Era 5</a> · Stack: <a href="#cit-2-7">system record</a>, <a href="#cit-2-8">caption</a> · Exhibit B: <a href="#cit-2-9">repository change</a>, <a href="#cit-2-10">date of the change</a>, <a href="#cit-2-11">revised instruction at line 139</a></span></li>
     <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984, chapter 3: the MYCIN rule form. Pinpoint: page 56, on experts examining individual production rules. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf">Chapter PDF</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, "CYC: A Large-Scale Investment in Knowledge Infrastructure," <i>Communications of the ACM</i> 38(11), 1995, pages 33 to 38. <a href="https://doi.org/10.1145/219717.219745">doi:10.1145/219717.219745</a>. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, "WordNet: A Lexical Database for English," <i>Communications of the ACM</i> 38(11), 1995, pages 39 to 41. <a href="https://doi.org/10.1145/219717.219748">doi:10.1145/219717.219748</a>. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a></span></li>
@@ -765,6 +777,38 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   show(hashLink ? hashLink.getAttribute("data-state") : "before");
   lockHeights();
   if (hashLink) { var t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); } }
+})();
+</script>
+
+<script>
+(function(){
+  var head = document.getElementById("runhead"), out = document.getElementById("rh");
+  var gate = document.querySelector("nav.contents");
+  var secs = [].slice.call(document.querySelectorAll("section.major"));
+  var subs = [].slice.call(document.querySelectorAll("article.era, .exhibit"));
+  function name(e){ var h = e.querySelector("h2, h3"); return h ? h.textContent : ""; }
+  function last(list, y){ var hit = null; for (var i = 0; i < list.length; i++) { if (list[i].getBoundingClientRect().top <= y) { hit = list[i]; } } return hit; }
+  var queued = false;
+  function update(){
+    queued = false;
+    var on = gate.getBoundingClientRect().bottom < 0;
+    head.classList.toggle("on", on);
+    if (!on) { return; }
+    var sec = last(secs, 64), sub = last(subs, 64), t = sec ? name(sec) : "";
+    var wide = window.innerWidth >= 1200;
+    if (!wide) { t = t.split(":")[0]; }
+    if (sec && sub && sec.contains(sub)) {
+      var r = sub.querySelector(".range b"), n = name(sub);
+      if (wide) { t += " · " + (r ? r.textContent + ". " : "") + n; }
+      else { t += " · " + (r ? r.textContent + (window.innerWidth >= 360 ? ", " + r.nextSibling.textContent : "") : n.split(".")[0]); }
+    }
+    if (window.innerWidth < 360) { t = t.split(",")[0]; }
+    out.textContent = t;
+  }
+  function queue(){ if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", queue, {passive:true});
+  window.addEventListener("resize", queue);
+  update();
 })();
 </script>
 </body>
