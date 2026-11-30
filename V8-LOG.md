@@ -1079,3 +1079,30 @@ Section read: Era 2 introduction, diagrams and entries. "Different predictions a
 
 ### Twenty tests at b357f86
 Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
+
+## Overnight run, cycle 7 and stop
+
+### Performance: flat
+Candidate: cached element lookups and skipped unchanged DOM writes in the scroll update. Desktop 6 and 8 percent worse, phone 2.7 percent better; restored. Fresh medians on HEAD: 1.600 / 5.618 / 1.196 ms/frame. Second consecutive flat cycle.
+
+### Generated-copy sweep
+Section read: taxonomy. Each cell names a record and its locators, or says "No cited example"; no edits.
+
+### Twenty tests at 9061c27 (index.html unchanged since b357f86)
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
+
+### Stop conditions, all true at once
+- 20 of 20 on fresh captures (cycle 7).
+- Fact sweep: 158 of 158 sourced blocks checked in this run; 3 failures found, all rewritten; 0 unresolved.
+- Performance flat in cycles 6 and 7 (no profile improved more than 3 percent).
+- Decisions D1 to D4 and D6 resolved with basis above; D5 (research-file wording) asked once in the PR summary.
+
+### Run totals
+| | 0e66e54 (start) | 9061c27 (end) |
+|---|---|---|
+| Desktop CPU 1x, ms/frame | 1.395 | 1.600 |
+| Desktop CPU 4x, ms/frame | 5.266 | 5.618 |
+| Phone CPU 4x, ms/frame | 1.989 | 1.196 |
+| Frames over 33.4 ms, desktop 4x | 0 | 1 |
+| Fonts | Georgia and monospace | Arial |
+| Globe colours | five era hues | neutrals; amber only on compared evidence |
