@@ -7455,6 +7455,9 @@ function createMemoryGlobe(canvas, onUnavailable) {
     uniform sampler2D glyphs;
     uniform vec2 cellSize;
     uniform float fidelity;
+    uniform vec2 cellStep;
+    uniform sampler2D coarse;
+    uniform vec2 coarseSize;
     const float pi = 3.14159265359;
     float labelSeen = 0.0;
     float labelInk = 0.0;
@@ -7643,36 +7646,38 @@ function createMemoryGlobe(canvas, onUnavailable) {
 
     // Fidelity rises with the stage: typed characters, then coarse grey blocks,
     // then finer blocks, then the continuous surface, then color and record text.
+    // Below the continuous surface, one pass shades each cell once into a small
+    // buffer and a second pass sets the cells as characters or blocks.
     void main() {
-      if (fidelity >= 2.85) {
-        gl_FragColor = shade(gl_FragCoord.xy);
-        return;
-      }
-      float blocks = smoothstep(.35, .95, fidelity);
-      vec2 cs = mix(cellSize, vec2(cellSize.x * .9), blocks);
-      cs = max(floor(mix(cs, vec2(cellSize.x * .26), smoothstep(1.0, 2.85, fidelity)) + .5), vec2(1.0));
-      vec2 cell = floor(gl_FragCoord.xy / cs);
-      vec2 local = fract(gl_FragCoord.xy / cs);
+    #ifdef SAMPLE_CELLS
       labelSeen = 0.0;
       coarsePass = true;
-      vec4 sampled = shade((cell + .5) * cs);
-      coarsePass = false;
-      bool nearLabel = labelSeen > .5;
-      vec3 tone3 = sampled.a > .0 ? sampled.rgb / sampled.a : vec3(0.0);
-      float tone = dot(tone3, vec3(.3333));
+      vec4 s = shade((floor(gl_FragCoord.xy) + .5) * cellStep);
+      float tone = s.a > .0 ? dot(s.rgb / s.a, vec3(.3333)) : 0.0;
+      gl_FragColor = vec4(tone, s.a, labelSeen, 1.0);
+    #elif defined(SET_CELLS)
+      vec2 cell = floor(gl_FragCoord.xy / cellStep);
+      vec2 local = fract(gl_FragCoord.xy / cellStep);
+      vec4 sampled = texture2D(coarse, (cell + .5) / coarseSize);
+      float tone = sampled.r;
+      float alpha = sampled.g;
+      float blocks = smoothstep(.35, .95, fidelity);
       float steps = mix(4.0, 18.0, smoothstep(1.0, 2.6, fidelity));
-      vec4 block = color(vec3(floor(tone * steps + .5) / steps), sampled.a);
-      float level = floor(clamp(tone * min(1.0, sampled.a * 1.6) / .7, 0.0, .999) * 12.0);
+      vec4 block = color(vec3(floor(tone * steps + .5) / steps), alpha);
+      float level = floor(clamp(tone * min(1.0, alpha * 1.6) / .7, 0.0, .999) * 12.0);
       vec2 uv = vec2((level + local.x) * 32.0 / 512.0, 1.0 - (1.0 - local.y) * 48.0 / 64.0);
-      vec4 typed = color(vec3(.95), texture2D(glyphs, uv).a * clamp(sampled.a * 2.4, 0.0, 1.0));
-      vec4 coarse = mix(typed, block, blocks);
+      vec4 typed = color(vec3(.95), texture2D(glyphs, uv).a * clamp(alpha * 2.4, 0.0, 1.0));
+      vec4 result = mix(typed, block, blocks);
       // Record labels always print at full resolution over the coarse field.
-      if (nearLabel) {
+      if (sampled.b > .5) {
         labelInk = 0.0;
         vec4 fine = shade(gl_FragCoord.xy);
-        coarse = mix(coarse, fine, clamp(labelInk * 1.6, 0.0, 1.0));
+        result = mix(result, fine, clamp(labelInk * 1.6, 0.0, 1.0));
       }
-      gl_FragColor = coarse;
+      gl_FragColor = result;
+    #else
+      gl_FragColor = shade(gl_FragCoord.xy);
+    #endif
     }
   `;
 
@@ -7753,16 +7758,70 @@ function createMemoryGlobe(canvas, onUnavailable) {
       gl.uniform1i(gl.getUniformLocation(program, "labels"), 0);
       gl.uniform1i(gl.getUniformLocation(program, "microtext"), 1);
       gl.uniform1i(gl.getUniformLocation(program, "glyphs"), 2);
+      gl.uniform1i(gl.getUniformLocation(program, "coarse"), 3);
       const at = name => gl.getUniformLocation(program, name);
       return {
         program, size:at("size"), progress:at("progress"), inspectionYaw:at("inspectionYaw"),
-        engraving:at("engraving"), micro:at("micro"), cellSize:at("cellSize"), fidelity:at("fidelity")
+        engraving:at("engraving"), micro:at("micro"), fidelity:at("fidelity"),
+        cellStep:at("cellStep"), coarseSize:at("coarseSize")
       };
     }
 
     const surfaceProgram = link(fragmentSource);
+    const variant = name => fragmentSource.replace("precision highp float;", "precision highp float;\n#define " + name);
     if (surfaceProgram) {
-      const current = surfaceProgram;
+      let sampleProgram;
+      let setProgram;
+      let cellBuffer;
+      let cellTexture;
+      let cellWidth = 0;
+      let cellHeight = 0;
+      const ease = (from, to, x) => {
+        const t = Math.max(0, Math.min(1, (x - from) / (to - from)));
+        return t * t * (3 - 2 * t);
+      };
+      // Mirrors the cell size the stage asks for: tall character cells, then
+      // square blocks that shrink until the surface is continuous.
+      function cellSteps(position) {
+        const cellX = (compact ? 5 : 7) * pixelRatio;
+        const cellY = (compact ? 8 : 12) * pixelRatio;
+        const blocks = ease(.35, .95, position);
+        const fine = ease(1, 2.85, position);
+        let x = cellX + (cellX * .9 - cellX) * blocks;
+        let y = cellY + (cellX * .9 - cellY) * blocks;
+        x = Math.max(1, Math.floor(x + (cellX * .26 - x) * fine + .5));
+        y = Math.max(1, Math.floor(y + (cellX * .26 - y) * fine + .5));
+        return [x, y];
+      }
+      function cellTarget(width, height) {
+        if (cellBuffer === null) return false;
+        if (!cellBuffer) {
+          sampleProgram = link(variant("SAMPLE_CELLS"));
+          setProgram = link(variant("SET_CELLS"));
+          cellBuffer = sampleProgram && setProgram ? gl.createFramebuffer() : null;
+          if (!cellBuffer) return false;
+          cellTexture = gl.createTexture();
+        }
+        if (width > cellWidth || height > cellHeight) {
+          cellWidth = Math.max(width, cellWidth);
+          cellHeight = Math.max(height, cellHeight);
+          gl.activeTexture(gl.TEXTURE3);
+          gl.bindTexture(gl.TEXTURE_2D, cellTexture);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cellWidth, cellHeight, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
+            [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, cellBuffer);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, cellTexture, 0);
+          const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.activeTexture(gl.TEXTURE0);
+          if (!complete) {
+            cellBuffer = null;
+            return false;
+          }
+        }
+        return true;
+      }
       const geometry = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -7807,14 +7866,37 @@ function createMemoryGlobe(canvas, onUnavailable) {
           extraTexture(1, microCanvas);
           microReady = true;
         }
+        const common = program => {
+          gl.useProgram(program.program);
+          gl.uniform2f(program.size, width, height);
+          gl.uniform1f(program.progress, position);
+          gl.uniform1f(program.inspectionYaw, yaw);
+          gl.uniform1f(program.engraving, labelStrength);
+          gl.uniform1f(program.micro, engraved ? 1 : 0);
+          gl.uniform1f(program.fidelity, position);
+        };
+        const [stepX, stepY] = cellSteps(position);
+        const across = Math.ceil(width / stepX);
+        const down = Math.ceil(height / stepY);
+        if (position < 2.85 && cellTarget(across, down)) {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, cellBuffer);
+          gl.viewport(0, 0, across, down);
+          common(sampleProgram);
+          gl.uniform2f(sampleProgram.cellStep, stepX, stepY);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.viewport(0, 0, width, height);
+          common(setProgram);
+          gl.uniform2f(setProgram.cellStep, stepX, stepY);
+          gl.uniform2f(setProgram.coarseSize, cellWidth, cellHeight);
+          gl.activeTexture(gl.TEXTURE3);
+          gl.bindTexture(gl.TEXTURE_2D, cellTexture);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          return;
+        }
         gl.viewport(0, 0, width, height);
-        gl.uniform2f(current.size, width, height);
-        gl.uniform1f(current.progress, position);
-        gl.uniform1f(current.inspectionYaw, yaw);
-        gl.uniform1f(current.engraving, labelStrength);
-        gl.uniform1f(current.micro, engraved ? 1 : 0);
-        gl.uniform2f(current.cellSize, (compact ? 5 : 7) * pixelRatio, (compact ? 8 : 12) * pixelRatio);
-        gl.uniform1f(current.fidelity, position);
+        common(surfaceProgram);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
     }
