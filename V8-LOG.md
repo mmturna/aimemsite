@@ -1065,3 +1065,17 @@ Section read: Evidence Room exhibits A to C. Every sentence names an artifact, a
 
 ### Twenty tests at fc94383
 Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Test 2 (alignment) improves with the full-width panel rules. Score: 20 of 20.
+
+## Overnight run, cycle 6
+
+### Performance: flat
+Fresh medians on HEAD b357f86, TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x): 1.613 / 5.530 / 1.243, inside drift of cycle 5. Profile leaders at desktop CPU 4x: draw 70 ms self, fillText 26, showOpeningRecord 23, update 23, font 18. Tried: a cached surface-word layer redrawn only on a yaw step (9 to 10 percent cheaper on desktop, but script time rose and frames during scroll differed by up to 255 of 255 on 0.6 percent of pixels, so the motion visibly stepped; rejected under "reduce the motion, not the evidence", since it changes neither); a cached font string (under 3 percent, phone worse). No code change this cycle. First flat cycle under the 3 percent rule.
+
+### Fact sweep
+Coverage complete since cycle 5 (158 of 158). This cycle re-read the four corrected blocks against their sources (Dreaming chart, Era 1 2014 sentence, Voyager line 19, MYCIN panel link); all = Confirmed.
+
+### Generated-copy sweep
+Section read: Era 2 introduction, diagrams and entries. "Different predictions across the two indices for most questions" matches RAG v1 section 4.7 (only 21 percent the same). No edits.
+
+### Twenty tests at b357f86
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
