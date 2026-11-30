@@ -868,3 +868,13 @@ The printed record labels render at full resolution at every stage. The coarse p
 With the renderer name hidden, which forces the engraved path, the counts are 0, 2 and 2.
 
 **Checks at 77b7428.** Same suite as Pass 63: 91 of 91 citation round trips, 15 of 15 opening views, 40 of 40 routes, 18 folded records, 31 direct targets in three states at four viewports, 0 wrong-era stretches, 0 px overflow including 200 percent zoom, JavaScript off and reduced motion passing, 0 console errors or warnings. The 20-test scorecard from Pass 62 is unchanged.
+
+## Pass 65: the canvas tells the story
+
+Request: low fidelity should mean less on the canvas, not pixels; puzzle pieces add nothing; show text in the background, highlights, connections and cards rising from past chats; replace the ruled lines and square boxes; try other fonts.
+
+- The WebGL puzzle globe is replaced by a Canvas2D memory canvas. Every word on it is copied from the records already on the page. Stage 1 shows one case record with one highlighted line. Stage 2 lifts the three worked examples out of the faint background text into one prompt and highlights each. Stage 3 connects the description embedding to the library entry. Stage 4 raises saved details out of earlier conversations into Saved memories and connects them to a later reply. Stage 5 joins the saved details into the memory summary. The camera pans from region to region and pulls back at stage 5 to show the whole board. The motion is labeled editorial.
+- Copy: the counter reads "Stage N of 5"; the caption reads "Each stage adds the record its system kept, set in that record's own words. The motion between records is editorial." Globe labels now say canvas.
+- Type and surfaces: Georgia for headings, a system monospace for record text, faint panel lines, soft panels. Evidence marks are a thick translucent accent underline, still on the compared words only. This departs from the AGENTS.md "Arial or plain sans-serif only" rule at the owner's request.
+- Verification at 34c6473 (cd0eb894...): 91/91 citations, 38 sources, 15/15 opening, 40/40 routes, 16 disclosures and 18 related beats, 31 direct targets, 0 wrong-era stretches, 0 px overflow at every viewport including both 200 percent zooms, 0 console errors, warnings or page errors, JavaScript-disabled and reduced-motion checks passing.
+- Performance (software renderer): desktop CPU 1x 0 frames over 33.4 ms; desktop CPU 4x 4 frames at 33.4 ms, 0 long tasks; phone CPU 4x 0 frames, 0 long tasks.
