@@ -4269,7 +4269,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
           <h2 id="overlap-title">Five eras</h2>
           <a class="era-overlap-jump" href="#era-overlaps" aria-label="See where the survey eras overlap">Era overlaps</a>
         </header>
-        <p class="globe-method">Scroll to assemble the globe, one piece per era.</p>
+        <p class="globe-method">Scroll to build the record, one stage per era.</p>
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
           <div class="time-axis">
@@ -4402,18 +4402,18 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <p class="time-status" role="status"></p>
       </section>
     </div>
-    <figure class="globe-stage" aria-label="Memory globe" hidden>
+    <figure class="globe-stage" aria-label="Memory canvas" hidden>
       <div class="globe-stage-top">
         <p class="globe-position"><strong>Written rules</strong><a class="globe-source" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">MYCIN, p. 56</a></p>
         <div class="globe-mobile-actions">
           <a class="globe-rail-return" href="#memory-globe">Era rail</a>
-          <button class="globe-mobile-toggle" type="button" aria-expanded="false" aria-controls="memory-globe-canvas globe-era-navigation">Open globe</button>
+          <button class="globe-mobile-toggle" type="button" aria-expanded="false" aria-controls="memory-globe-canvas globe-era-navigation">Open canvas</button>
         </div>
       </div>
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
-        <p class="globe-piece-count">Stage 1 of 5 · 1 piece assembled</p>
-        <p class="globe-reason">Each stage adds one piece: the record its system kept. The picture gains resolution at every stage, from typed characters to color.</p>
+        <p class="globe-piece-count">Stage 1 of 5</p>
+        <p class="globe-reason">Each stage adds the record its system kept, set in that record's own words. The motion between records is editorial.</p>
         <dl class="globe-scope"></dl>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence Room</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
@@ -7545,8 +7545,8 @@ function createMemoryCanvas(canvas) {
   function showPieces(index) {
     if (shownPieces === index + 1) return;
     shownPieces = index + 1;
-    const count = shownPieces + " of " + steps.length + " pieces";
-    pieceCount.textContent = "Stage " + shownPieces + " of " + steps.length + " · " + shownPieces + (shownPieces === 1 ? " piece" : " pieces") + " assembled";
+    const count = shownPieces + " of " + steps.length + " stages";
+    pieceCount.textContent = "Stage " + shownPieces + " of " + steps.length;
     openingCount.textContent = count;
     for (const [piece, link] of links.entries()) {
       link.toggleAttribute("data-piece-assembled", piece <= index);
@@ -7719,7 +7719,7 @@ function createMemoryCanvas(canvas) {
     const before = scrollY;
     bench.toggleAttribute("data-opening-globe-expanded", open);
     openingToggle.setAttribute("aria-expanded", String(open));
-    openingAction.textContent = open ? "Shrink globe" : "Enlarge globe";
+    openingAction.textContent = open ? "Shrink canvas" : "Enlarge canvas";
     schedule();
     if (!keepSight || !host) return;
     history.replaceState({ ...history.state, openingGlobeExpanded: open }, "");
@@ -7766,7 +7766,7 @@ function createMemoryCanvas(canvas) {
     const offset = before ? inspected.getBoundingClientRect().top - before.bottom : 0;
     stage.toggleAttribute("data-mobile-open", open);
     mobileToggle.setAttribute("aria-expanded", String(open));
-    mobileToggle.textContent = open ? "Close globe" : "Open globe";
+    mobileToggle.textContent = open ? "Close canvas" : "Open canvas";
     if (before && before.top <= .5 && before.bottom > 0) {
       const bottom = stage.getBoundingClientRect().bottom;
       window.scrollBy({top: inspected.getBoundingClientRect().top - bottom - offset, behavior: "instant"});
