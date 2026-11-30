@@ -7670,6 +7670,7 @@ function createMemoryCanvas(canvas) {
   let active = 0;
   let inspected = steps[0];
   let frame = 0;
+  let geometry = null;
   let inscriptionKey = "";
   let openingPose = null;
   let openingTurn = null;
@@ -7793,7 +7794,7 @@ function createMemoryCanvas(canvas) {
     bench.toggleAttribute("data-opening-globe-expanded", open);
     openingToggle.setAttribute("aria-expanded", String(open));
     openingAction.textContent = open ? "Shrink canvas" : "Enlarge canvas";
-    schedule();
+    measure();
     if (!keepSight || !host) return;
     history.replaceState({ ...history.state, openingGlobeExpanded: open }, "");
     if (open) {
@@ -8109,13 +8110,29 @@ function createMemoryCanvas(canvas) {
     return {edition, caption, view, key:target.id + ":" + view};
   }
 
+  function refreshGeometry() {
+    const scroll = window.scrollY;
+    const bounds = story.getBoundingClientRect();
+    const detailTops = new Map();
+    for (const list of details) {
+      for (const beat of list) detailTops.set(beat, beat.getBoundingClientRect().top + scroll);
+    }
+    geometry = {
+      storyTop: bounds.top + scroll,
+      storyBottom: bounds.bottom + scroll,
+      stepTops: steps.map(step => step.getBoundingClientRect().top + scroll),
+      detailTops
+    };
+  }
+
   function update() {
     frame = 0;
     if (stage.hidden || showOpeningRecord()) return;
-    const bounds = story.getBoundingClientRect();
-    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
+    if (!geometry) refreshGeometry();
+    const scroll = window.scrollY;
+    if (geometry.storyBottom <= scroll || geometry.storyTop >= scroll + innerHeight) return;
 
-    const tops = steps.map(step => step.getBoundingClientRect().top);
+    const tops = geometry.stepTops.map(top => top - scroll);
     // On a stacked phone the era changes when its range reaches the reading center, not the header.
     const switchLine = stacked.matches ? Math.max(line, Math.round(Math.min(innerHeight * .4, innerHeight - 280))) : line;
     let index = 0;
@@ -8130,7 +8147,7 @@ function createMemoryCanvas(canvas) {
 
     showPieces(index);
     const visibleDetails = details[index].filter(beat => !beat.closest("details:not([open])"));
-    const detailTops = visibleDetails.map(beat => beat.getBoundingClientRect().top);
+    const detailTops = visibleDetails.map(beat => geometry.detailTops.get(beat) - scroll);
     let phase = 0;
     while (phase < detailTops.length && detailTops[phase] <= line + anchorTolerance) phase++;
     const target = phase ? visibleDetails[phase - 1] : steps[index];
@@ -8182,6 +8199,7 @@ function createMemoryCanvas(canvas) {
       line = readingLine;
       story.style.setProperty("--globe-reading-line", line + "px");
     }
+    refreshGeometry();
     schedule();
   }
 
@@ -8226,25 +8244,29 @@ function createMemoryCanvas(canvas) {
       const inscription = inscriptionFor(beat, edition, key);
       if (inscription) chosenInscriptions.set(index, inscription);
     }
-    schedule();
+    measure();
   });
   choices.addEventListener("change", event => {
     if (!reducedMotion.matches && openingPose && event.target.matches('input[name="workbench-era"]')) {
       openingTurn = {from:openingPose, to:null};
     }
-    schedule();
+    measure();
   });
-  bench.addEventListener("change", schedule);
-  story.addEventListener("toggle", schedule, true);
-  bench.addEventListener("memory-boundaries-ready", schedule);
-  stacked.addEventListener("change", schedule);
+  bench.addEventListener("change", measure);
+  story.addEventListener("toggle", measure, true);
+  bench.addEventListener("memory-boundaries-ready", measure);
+  stacked.addEventListener("change", measure);
   const cover = story.parentElement.querySelector(".cover-spread");
   const updateCoverSize = () => story.style.setProperty("--cover-block-size", cover.offsetHeight + "px");
   new ResizeObserver(updateCoverSize).observe(cover);
   updateCoverSize();
-  new ResizeObserver(measure).observe(stage);
-  window.addEventListener("hashchange", schedule);
-  window.addEventListener("pageshow", schedule);
+  const geometryObserver = new ResizeObserver(measure);
+  geometryObserver.observe(stage);
+  geometryObserver.observe(story);
+  geometryObserver.observe(bench);
+  for (const step of steps) geometryObserver.observe(step);
+  window.addEventListener("hashchange", measure);
+  window.addEventListener("pageshow", measure);
   window.addEventListener("scroll", schedule, {passive:true});
   window.addEventListener("resize", measure);
   reducedMotion.addEventListener("change", schedule);
