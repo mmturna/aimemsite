@@ -1007,3 +1007,32 @@ Section read: Era 3 introduction and entries. Cut "Other agents also kept record
 
 ### Twenty tests at e16df6e
 Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips. Test 1 (opening) rechecked on the first screen after D6. Score: 20 of 20.
+
+## Overnight run, cycle 4
+
+### Performance
+Profile at CPU 4x desktop: draw 56 ms self time, fillText 33 ms, getBoundingClientRect 29 ms, card 5 ms. Kept: words on the far side of the globe are rejected by a per-band threshold before projection and measureText (0 changed pixels at every stage). TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x) 1.606 / 5.612 / 1.298 to 1.587 / 5.519 / 1.226. Rejected: an offscreen cache of card text (desktop worse), lazy widths, precomputed longitude trig, two threshold variants. The scroll handler already draws once per animation frame.
+
+Stopping rule for performance, set here so later cycles are judged the same way: a cycle counts as flat when no profile's median TaskDuration improves by more than 3 percent, which is about twice the drift seen between back-to-back baseline runs (1.4 percent from the cycle 3 end to the cycle 4 start). Cycle 4 is not flat: the phone improved 5.5 percent.
+
+### Fact sweep
+Sources: Memory Networks v1, Neural Turing Machines v1, Zep v1, Mem0 v1, MINJA v1 (HTML), Memory-R1 v1, Lenat 1995, Miller 1995, Apple's iPhone 4S release, Google's Knowledge Graph post, Vrandečić and Krötzsch 2014.
+
+| Claim | Result |
+|---|---|
+| Memory Networks v1: Figure 1 story, expected answer "office"; text model stores input in the next available slot | = Confirmed |
+| Era 1 intro: "The system could learn what to write and what to read" [6] [7] | × Contradicted for [6]: the v1 text model writes to the next free slot by rule (section 3). Rewritten to say what each model learned. |
+| NTM v1: controller with read and write heads over a memory matrix, differentiable | = Confirmed |
+| Zep v1 section 2.2.3: t_valid and t_invalid; a contradicting edge is invalidated, history kept | = Confirmed |
+| Mem0 v1: add, update, delete, no-op; full context has a slight accuracy edge at higher latency | = Confirmed |
+| MINJA v1: 98.2 percent average injection success without direct memory manipulation | = Confirmed |
+| Memory-R1 v1: four memory operations, outcome reward from the Answer Agent's exact match | = Confirmed |
+| Cyc assertions true only in contexts; WordNet synonym sets for program control; Siri finds "Mom" in the address book and sets reminders; Knowledge Graph 500 million objects and 3.5 billion facts; Wikidata open editing, qualifiers and references | = Confirmed |
+
+Blocks covered: 112 of 158. Unresolved failures: 0.
+
+### Generated-copy sweep
+Section read: Era 1 introduction and entries. The one conclusion that outran its record is the 2014 sentence above; no generic sentences.
+
+### Twenty tests at 52e7662
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
