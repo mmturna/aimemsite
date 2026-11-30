@@ -4191,6 +4191,18 @@ table.decision-index{
   #survey-scope{margin-block:10px 0}
   .globe-story[data-globe-ready] .time-workbench{margin-block-start:6px;padding-block-start:10px}
 }
+/* Type and surfaces: a serif for headings, a monospace for record text,
+   soft panels instead of ruled boxes, quiet link lines. */
+:root{--serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h1,h2,h3,h4,.globe-position strong,:is(.opening-explanation,.globe-era-explanation,.related-records) > summary{font-family:var(--serif);letter-spacing:-.01em}
+.globe-step h2{letter-spacing:-.02em}
+code,kbd,samp,pre,[data-prompt-literal],.prompt-manuscript,.globe-table td strong,.globe-table th[scope=row]{font-family:var(--mono);letter-spacing:0}
+a{text-decoration-color:rgba(243,243,243,.32);text-decoration-thickness:1px;text-underline-offset:.3em}
+a:hover,a:focus-visible{text-decoration-color:currentColor}
+.globe-step,.globe-steps table,.globe-steps th,.globe-steps td,.globe-steps figure,.globe-steps fieldset,.globe-steps blockquote,.globe-steps section,.globe-steps details,.globe-stage figcaption,.globe-stage figcaption *,.globe-stage-top{border-color:transparent!important}
+.globe-proof{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px}
+u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(242,169,144,.5);text-decoration-thickness:.28em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.globe-steps :is(.globe-proof,.prompt-workspace,table) :is(*,*::before){border-color:rgba(255,255,255,.07)!important;border-style:solid!important}
 </style>
 </head>
 <body>
@@ -7114,1057 +7126,223 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 </script>
 <script>
 /* Memory globe renderer */
-function createMemoryGlobe(canvas, onUnavailable) {
-  const plateWidth = 400;
-  const plateHeight = 216;
-  const plateCount = 5;
-  const atlasCanvas = document.createElement("canvas");
-  atlasCanvas.width = plateWidth;
-  atlasCanvas.height = plateHeight * plateCount;
-  const engravingInk = atlasCanvas.getContext("2d");
-  if (!engravingInk) return null;
-  let compact = false;
-  let artVersion = 0;
-  const activeEngravings = Array(plateCount).fill(null);
-
-  // Each face carries a small source-derived form. The joins remain editorial.
-  function mark(text, x, y, fontSize, maxWidth, weight = 700) {
-    const size = compact ? fontSize * 1.27 : fontSize;
-    engravingInk.font = weight + " " + size + "px Arial, sans-serif";
-    engravingInk.fillText(text, x, y, maxWidth);
-  }
-
-  function line(x0, y0, x1, y1, width, opacity = 1) {
-    engravingInk.globalAlpha = opacity;
-    engravingInk.lineWidth = compact ? width * 1.6 : width;
-    engravingInk.beginPath();
-    engravingInk.moveTo(x0, y0);
-    engravingInk.lineTo(x1, y1);
-    engravingInk.stroke();
-    engravingInk.globalAlpha = 1;
-  }
-
-  function plate(index, drawMarks) {
-    engravingInk.save();
-    engravingInk.translate(0, index * plateHeight);
-    engravingInk.clearRect(0, 0, plateWidth, plateHeight);
-    engravingInk.textBaseline = "middle";
-    drawMarks();
-    engravingInk.restore();
-  }
-
-  // OpenAI's June 2026 release: the printed Factual recall results.
-  function recallPlate() {
-    mark("Recall results", 14, 31, 42, 367);
-    for (const [index, value] of [41.5, 67.9, 82.8].entries()) {
-      const y = 85 + index * 41;
-      const year = String(2024 + index);
-      mark(year, 14, y, 33, 72, 400);
-      line(96, y, 284, y, 5, .36);
-      line(96, y, 96 + 1.88 * value, y, 10);
-      mark(value + "%", 291, y, 32, 100);
-    }
-  }
-
-  const defaultPlates = [
-    {form:"ledger", rows:["Case table","Trace"], small:["Case","Trace"]},
-    {form:"prompt", count:1, rows:["Example","=>"], small:["Example","=>"]},
-    {form:"skill", rows:["combatZombie","Library"], small:["Program","Library"]},
-    {form:"chat", state:"saved", rows:["Saved entry","Later reply"], small:["Saved","Reply"]},
-    {form:"sheet", rows:["Summary","Review or edit"], small:["Memory","Summary"]}
+// The memory canvas. Each stage adds the record its system kept, set in that
+// record's literal words. Early stages carry little; later ones add highlights,
+// connections and cards. The motion is editorial.
+function createMemoryCanvas(canvas) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  const mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+  const serif = "Georgia, 'Times New Roman', serif";
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
+  const mix = (a, b, t) => a + (b - a) * t;
+  // Board regions in unit space: x, y, width, height.
+  const regions = [[.05,.05,.44,.27],[.53,.05,.43,.35],[.07,.43,.86,.15],[.05,.62,.42,.34],[.53,.62,.43,.32]];
+  const cameras = [[.27,.185,1.85],[.745,.225,1.6],[.5,.5,1.1],[.26,.79,1.6],[.5,.5,.98]];
+  const archive = [
+    "Patient Data Table", "Translate English to French:", "HERSTORY List",
+    "sea otter => loutre de mer", "Rules the monitor invoked", "peppermint => menthe poivrée",
+    "async function combatZombie(bot) {", "plush girafe => girafe peluche", "Library entry",
+    "Embedding of the description", "Saved memories", "Details collected in earlier conversations",
+    "A later reply", "Can draw on the saved detail", "Memory summary", "Updated 2h ago",
+    "Summary header", "Selected detail", "Update field", "Starting conditions for the case"
   ];
-  function textPlate(rows) {
-    const spacing = rows.length > 2 ? 45 : 76;
-    const fontSize = rows.length > 2 ? 38 : 52;
-    engravingInk.textAlign = "center";
-    for (const [i, text] of rows.entries()) {
-      const y = plateHeight / 2 + (i - (rows.length - 1) / 2) * spacing;
-      mark(text, plateWidth / 2, y, fontSize, 364, i === 0 ? 700 : 400);
-    }
-    if (rows.length === 2) line(34, plateHeight / 2, 366, plateHeight / 2, 4, .55);
-  }
-
-  function outline(x, y, width, height, radius = 5, opacity = .52) {
-    engravingInk.globalAlpha = opacity;
-    engravingInk.lineWidth = compact ? 7 : 4;
-    engravingInk.beginPath();
-    if (typeof engravingInk.roundRect === "function") engravingInk.roundRect(x, y, width, height, radius);
-    else engravingInk.rect(x, y, width, height);
-    engravingInk.stroke();
-    engravingInk.globalAlpha = 1;
-  }
-
-  function arrow(x0, y0, x1, y1, width = 4) {
-    line(x0,y0,x1,y1,width,.68);
-    const angle = Math.atan2(y1-y0,x1-x0);
-    for (const offset of [-.58,.58]) {
-      line(x1,y1,x1-13*Math.cos(angle+offset),y1-13*Math.sin(angle+offset),width,.68);
-    }
-  }
-
-  function indexMarks(y, height) {
-    outline(28,y,344,height,8,.28);
-    line(55,y+2,55,y+height-2,3,.38);
-    for (const offset of [13,height-13]) line(39,y+offset,46,y+offset,4,.64);
-  }
-
-  function printedPrompt(rows, count) {
-    engravingInk.textAlign = "center";
-    line(50,25,50,187,6,.76);
-    line(50,25,75,25,5,.64);
-    line(50,187,75,187,5,.64);
-    mark(rows[0],208,61,47,298);
-    for (let row = 0; row < count; row++) {
-      const y = 92 + row * 11;
-      line(105,y,295,y,4,.6);
-    }
-    line(70,134,355,134,3,.56);
-    mark(rows[1],208,163,39,287,400);
-  }
-
-  function printedChat(rows, state) {
-    engravingInk.textAlign = "center";
-    if (state === "temporary") {
-      mark(rows[0],200,57,53,282);
-      line(127,103,270,103,4,.4);
-      line(185,86,216,120,5,.7);
-      mark(rows[1],200,156,45,266,400);
-      return;
-    }
-
-    if (state === "storage") {
-      outline(82,30,236,66,8,.68);
-      outline(82,118,236,66,8,.68);
-      mark(rows[0],200,63,compact ? 52 : 41,210);
-      mark(rows[1],200,151,compact ? 52 : 41,210);
-      return;
-    }
-
-    if (state === "history") {
-      engravingInk.save();
-      engravingInk.translate(22, 0);
-      engravingInk.scale(.89, 1);
-      outline(29,33,167,72,24,.64);
-      outline(202,33,168,72,24,.64);
-      mark(rows[0],112,68,35,148);
-      mark(rows[1],286,68,35,149);
-      line(112,105,112,127,4,.7);
-      line(286,105,286,127,4,.7);
-      line(112,128,286,128,4,.7);
-      arrow(200,129,200,153);
-      mark(compact ? "Later reply" : "Can inform a reply",200,179,36,300,400);
-      engravingInk.restore();
-      return;
-    }
-
-    outline(55,24,290,78,29,.64);
-    line(102,102,85,119,4,.64);
-    mark(rows[0],200,63,43,263);
-    arrow(200,105,200,135);
-    mark(rows[1],200,166,42,254,400);
-  }
-
-  function printedPaging(rows, arrived) {
-    engravingInk.save();
-    engravingInk.translate(48, 0);
-    engravingInk.scale(.76, 1);
-    engravingInk.textAlign = "center";
-    outline(23,34,146,139,8,.53);
-    outline(232,25,145,157,8,.7);
-    mark("Recall",96,58,39,128);
-    mark("Context",304,58,39,130);
-    mark(rows[0],96,133,36,130,400);
-    mark(rows[1],304,133,36,132,400);
-    if (arrived) arrow(173,135,226,135);
-    else line(176,135,220,135,3,.26);
-    engravingInk.restore();
-  }
-
-  function longerSheet(rows) {
-    engravingInk.textAlign = "center";
-    outline(62,22,294,147,13,.32);
-    outline(42,41,294,147,13,.68);
-    line(310,41,336,68,4,.75);
-    line(310,41,310,68,4,.75);
-    line(310,68,336,68,4,.75);
-    mark(rows[0],188,83,45,254);
-    line(65,113,310,113,4,.52);
-    mark(rows[1],188,149,43,250,400);
-  }
-
-  function printedReply(rows) {
-    engravingInk.textAlign = "center";
-    outline(84,23,232,61,7,.62);
-    mark(rows[0],200,54,compact ? 53 : 43,209);
-    arrow(200,91,200,125,compact ? 7 : 4);
-    outline(84,132,232,61,7,.62);
-    mark(rows[1],200,162,compact ? 53 : 42,209);
-  }
-
-  function printedSkill(rows, retrieving) {
-    engravingInk.textAlign = "center";
-    if (retrieving) {
-      outline(27,34,346,58,7,.53);
-      mark(rows[0],200,62,40,310);
-      arrow(200,95,200,124);
-      outline(44,130,312,54,7,.48);
-      mark(rows[1],200,155,37,288,400);
-      return;
-    }
-    mark("{",47,108,129,51,400);
-    mark("}",353,108,129,51,400);
-    mark(rows[0],200,75,44,242);
-    line(86,110,314,110,4,.55);
-    mark(rows[1],200,147,41,235,400);
-  }
-
-  function printedIndex(rows, onDemand) {
-    engravingInk.textAlign = "center";
-    const y = onDemand ? 110 : 24;
-    const height = onDemand ? 77 : 165;
-    outline(32,24,336,165,7,.35);
-    outline(42,y,316,height,5,.63);
-    if (onDemand) {
-      mark(rows[0],200,66,45,290);
-      arrow(200,85,200,105);
-      mark(rows[1],200,151,39,282,400);
-      return;
-    }
-    mark(rows[0],200,62,49,278);
-    line(56,99,345,99,3,.43);
-    mark(rows[1],200,136,39,283,400);
-  }
-
-  function printedComparison(rows) {
-    engravingInk.textAlign = "center";
-    for (const [index, row] of rows.entries()) {
-      const y = 27 + index * 79;
-      indexMarks(y,66);
-      mark(row,213,y + 32,42,278,index ? 700 : 400);
-    }
-  }
-
-  function drawnRecord(current, rows) {
-    switch (current.form) {
-      case "prompt":
-        printedPrompt(rows,current.count);
-        return;
-      case "chat":
-        printedChat(rows,current.state);
-        return;
-      case "reply":
-        printedReply(rows);
-        return;
-      case "paging":
-        printedPaging(rows,current.arrived);
-        return;
-      case "skill":
-        printedSkill(rows, current.retrieving);
-        return;
-      case "index":
-        printedIndex(rows, current.onDemand);
-        return;
-      case "ledger":
-      case "comparison":
-        printedComparison(rows);
-        return;
-      case "sheet":
-        longerSheet(rows);
-        return;
-    }
-    textPlate(rows);
-  }
-
-  function paintPlate(index) {
-    const current = activeEngravings[index] ?? defaultPlates[index];
-    const rows = compact ? current.small ?? current.rows : current.rows;
-    plate(index, () => {
-      if (current.key === "recall-chart" && !compact) recallPlate();
-      else drawnRecord(current, rows);
-    });
-  }
-
-  function inscribe(index, view = null) {
-    if (activeEngravings[index]?.key === view?.key) return;
-    activeEngravings[index] = view;
-    paintPlate(index);
-    artVersion++;
-  }
-
-  for (let i = 0; i < plateCount; i++) paintPlate(i);
-
-  // Each piece also carries its era's literal record text, engraved small around the label.
-  const microWidth = 512;
-  const microBand = 400;
-  const microCanvas = document.createElement("canvas");
-  microCanvas.width = microWidth;
-  microCanvas.height = 2048;
-  const microInk = microCanvas.getContext("2d");
-  const microRecords = [
-    ["Patient Data Table", "Starting conditions for the case", "HERSTORY List", "Rules the monitor invoked"],
-    ["Translate English to French:", "sea otter => loutre de mer", "peppermint => menthe poivrée", "plush girafe => girafe peluche", "cheese =>"],
-    ["async function combatZombie(bot) {", "Library entry", "Embedding of the description"],
-    ["Saved memories", "Details collected in earlier conversations", "A later reply", "Can draw on the saved detail"],
-    ["Memory summary", "Updated 2h ago", "Summary header", "Selected detail", "Update field"]
-  ];
-  if (microInk) {
-    microInk.fillStyle = "#fff";
-    microInk.textBaseline = "middle";
-    microInk.font = "400 13px Arial, sans-serif";
-    for (const [band, phrases] of microRecords.entries()) {
-      for (let row = 0; row < 21; row++) {
-        const y = band * microBand + 10 + row * 19;
-        let x = -((row * 97) % 160);
-        for (let k = row; x < microWidth; k++) {
-          const text = phrases[k % phrases.length] + "  ·  ";
-          microInk.fillText(text, x, y);
-          x += microInk.measureText(text).width;
-        }
-      }
-    }
-  }
-
-  // The character view draws the same shading with a ramp of Arial glyphs.
-  const glyphRamp = " .:-=+*xo#%@";
-  const glyphCanvas = document.createElement("canvas");
-  glyphCanvas.width = 512;
-  glyphCanvas.height = 64;
-  const glyphInk = glyphCanvas.getContext("2d");
-  if (glyphInk) {
-    glyphInk.fillStyle = "#fff";
-    glyphInk.textAlign = "center";
-    glyphInk.textBaseline = "middle";
-    glyphInk.font = "700 30px Arial, sans-serif";
-    for (let i = 0; i < glyphRamp.length; i++) glyphInk.fillText(glyphRamp[i], i * 32 + 16, 24);
-  }
-  let pixelRatio = 1;
-
-  const vertexSource = `
-    attribute vec2 point;
-    void main() { gl_Position = vec4(point, 0.0, 1.0); }
-  `;
-  const fragmentSource = `
-    precision highp float;
-    uniform vec2 size;
-    uniform float progress;
-    uniform float inspectionYaw;
-    uniform sampler2D labels;
-    uniform float engraving;
-    uniform sampler2D microtext;
-    uniform float micro;
-    uniform sampler2D glyphs;
-    uniform vec2 cellSize;
-    uniform float fidelity;
-    uniform vec2 cellStep;
-    uniform sampler2D coarse;
-    uniform vec2 coarseSize;
-    const float pi = 3.14159265359;
-    float labelSeen = 0.0;
-    float labelInk = 0.0;
-    bool coarsePass = false;
-    const float sector = 1.25663706144;
-
-    vec4 over(vec4 top, vec4 bottom) {
-      return top + bottom * (1.0 - top.a);
-    }
-
-    vec4 color(vec3 rgb, float alpha) {
-      return vec4(rgb * alpha, alpha);
-    }
-
-    float softMin(float a, float b, float softness) {
-      float h = max(softness - abs(a - b), 0.0) / softness;
-      return min(a, b) - h * h * softness * .25;
-    }
-
-    float boxDistance(vec2 pos, vec2 extents) {
-      vec2 d = abs(pos) - extents;
-      return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
-    }
-
-    float seam(float x, float latitude, float index) {
-      index = mod(index, 5.0);
-      float direction = mod(index, 2.0) < .5 ? -1.0 : 1.0;
-      float center = index < .5 ? -.25 : (index < 1.5 ? .32 : (index < 2.5 ? -.31 : (index < 3.5 ? .15 : -.07)));
-      float y = latitude - center;
-      x *= direction;
-      float neck = boxDistance(vec2(x - .048, y), vec2(.078, .071));
-      float head = length(vec2(x - .18, y)) - .137;
-      return softMin(softMin(x, neck, .022), head, .047) * direction;
-    }
-
-    vec3 localNormal(vec3 n, float angle, float tilt) {
-      float c = cos(tilt), s = sin(tilt);
-      n = vec3(n.x, c * n.y + s * n.z, c * n.z - s * n.y);
-      c = cos(angle);
-      s = sin(angle);
-      return vec3(c * n.x + s * n.z, n.y, c * n.z - s * n.x);
-    }
-
-    vec4 surface(vec3 n, float angle, float tilt) {
-      vec3 local = localNormal(n, angle, tilt);
-      float latitude = asin(clamp(local.y, -1.0, 1.0));
-      float longitude = atan(local.x, local.z);
-      float x = (longitude + pi) / sector;
-      float index = floor(x);
-      float t = fract(x) * sector;
-      float scale = sqrt(max(0.0, 1.0 - local.y * local.y));
-      float left = seam(t * scale, latitude, index);
-      float right = seam((t - sector) * scale, latitude, index + 1.0);
-      float piece = left < 0.0 ? index - 1.0 : (right >= 0.0 ? index + 1.0 : index);
-      return vec4(mod(piece, 5.0), min(abs(left), abs(right)), longitude, latitude);
-    }
-
-    vec3 material(float piece) {
-      if (piece < .5) return vec3(.40);
-      if (piece < 1.5) return vec3(.47);
-      if (piece < 2.5) return vec3(.34);
-      if (piece < 3.5) return vec3(.50);
-      return vec3(.425);
-    }
-
-    // Muted era hues. They enter only in the last two stages, as the picture gains fidelity.
-    vec3 hue(float piece) {
-      if (piece < .5) return vec3(.78, .63, .38);
-      if (piece < 1.5) return vec3(.42, .58, .84);
-      if (piece < 2.5) return vec3(.45, .72, .48);
-      if (piece < 3.5) return vec3(.34, .70, .72);
-      return vec3(.66, .54, .86);
-    }
-
-    float labelMask(vec4 info) {
-      if (engraving <= 0.0) return 0.0;
-      float center = -pi + (info.x + .5) * sector;
-      float heading = mod(info.z - center + pi, 2.0 * pi) - pi;
-      float inset = info.x > 3.5 ? .155 : (info.x > 2.5 ? .29 : .0);
-      vec2 uv = vec2(heading / .925 + .5, (info.w - inset) / .52 + .5);
-      if (uv.x <= .0 || uv.x >= 1.0 || uv.y <= .0 || uv.y >= 1.0) return 0.0;
-      labelSeen = 1.0;
-      if (coarsePass) return 0.0;
-      return texture2D(labels, vec2(uv.x, (4.0 - info.x + uv.y) / 5.0)).a * engraving;
-    }
-
-    float microMask(vec4 info) {
-      if (micro <= 0.0 || fidelity < 2.6) return 0.0;
-      float center = -pi + (info.x + .5) * sector;
-      float heading = mod(info.z - center + pi, 2.0 * pi) - pi;
-      // About 167 texels per radian in both directions, so the record text keeps its proportions.
-      float v = (info.w + 1.2) / 2.4;
-      if (v <= .0 || v >= 1.0) return 0.0;
-      float u = heading * cos(info.w) * .326 + .5;
-      float tv = 1.0 - (info.x * 400.0 + (1.0 - v) * 400.0) / 2048.0;
-      return texture2D(microtext, vec2(u, tv)).a * micro * smoothstep(2.6, 3.6, fidelity);
-    }
-
-    vec3 ivory(vec3 n, vec4 info, float aa) {
-      vec3 lamp = normalize(vec3(-.52,.77,.48));
-      float diffuse = pow(max(dot(n,lamp),0.0),1.15);
-      float rimLight = pow(max(dot(n,vec3(.75,-.22,.62)),0.0),14.0);
-      float grazing = pow(1.0 - n.z,5.0);
-      float highlight = pow(max(dot(n,vec3(-.33,.67,.66)),0.0),15.0);
-      float edge = 1.0 - smoothstep(.010,.028,info.y);
-      float seam = 1.0 - smoothstep(.004,.008 + aa,info.y);
-      float focus = clamp(1.0 - abs(info.x - progress), 0.0, 1.0);
-      vec3 alloy = mix(vec3(.42), material(info.x), .32);
-      alloy = mix(alloy, hue(info.x) * .6, clamp((fidelity - 2.7) / 1.3, 0.0, 1.0) * .62);
-      vec3 shaded = alloy * (.45 + .76 * diffuse) * mix(.84, 1.14, focus)
-        + .28 * rimLight + .13 * grazing + .089 * highlight;
-      float label = labelMask(info);
-      labelInk = max(labelInk, label);
-      float grooves = microMask(info) * (1.0 - labelSeen * .55) * (1.0 - smoothstep(.0, .3, label)) * smoothstep(.02, .05, info.y);
-      shaded = mix(shaded, shaded * .8, grooves * mix(.35, .85, focus) * smoothstep(.12, .45, n.z));
-      shaded = mix(shaded,vec3(.96),label * mix(.70, .93, focus));
-      float activeEdge = 1.0 - smoothstep(.006 + aa, .017 + aa, info.y);
-      shaded += edge * (.12 + .16 * diffuse + .09 * focus) + .28 * focus * activeEdge;
-      return mix(shaded,vec3(.111),seam * .84);
-    }
-
-    vec4 ghost(vec3 n, vec4 info, float aa) {
-      float seamLine = 1.0 - smoothstep(.002, .006 + aa, info.y);
-      float rim = .25 * pow(1.0 - n.z, 8.0);
-      return color(vec3(.73), .23 * seamLine + rim);
-    }
-
-    vec4 shade(vec2 frag) {
-      float stage = floor(progress);
-      float phase = fract(progress);
-      // The arriving piece eases in, presses slightly past its seat and settles.
-      float travelT = clamp((phase - .12) / .86, 0.0, 1.0);
-      float arrival = 1.0 - pow(1.0 - travelT, 3.0) + .07 * sin(pi * travelT) * travelT * travelT;
-      // Frame the arriving face with the installed ones. At rest the framing is unchanged.
-      float framing = max(0.0, 1.0 - arrival) * smoothstep(0.0, .15, phase);
-      float span = min(size.x, size.y);
-      float squeeze = clamp(3.0 / span, .04, .10);
-      float radius = span * .407 * (1.0 - squeeze * framing);
-      vec2 center = vec2(size.x * .5, size.y * .535) - radius * framing * vec2(.23, .1175);
-      vec2 q = (frag - center) / radius;
-      float aa = 1.1 / radius;
-      float angle = -pi + (progress + .5) * sector + .11 + inspectionYaw;
-      float tilt = .185 + .032 * cos(progress * 1.7);
-      vec3 offset = vec3(.46, .235, .36) * (1.0 - arrival);
-      vec2 shade = (q - vec2(.08, -1.105)) / vec2(.68, .147);
-      float reflection = exp(-dot(shade, shade) * 2.6) * .074;
-      vec4 pixel = color(vec3(.54), reflection);
-
-      float baseZ = -2.0;
-      float disk = dot(q, q);
-      if (disk < 1.0 + 2.0 * aa) {
-        vec3 n = vec3(q, sqrt(max(0.0, 1.0 - disk)));
-        vec4 info = surface(n, angle, tilt);
-        float coverage = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, disk);
-        vec4 sampleColor;
-        if (info.x <= stage) {
-          baseZ = n.z;
-          sampleColor = color(ivory(n, info, aa), coverage);
-        } else {
-          sampleColor = ghost(n, info, aa) * coverage;
-        }
-        pixel = over(sampleColor, pixel);
-      }
-
-      if (stage < 4.0 && phase > .12) {
-        vec2 flight = q - offset.xy;
-        float flightDisk = dot(flight, flight);
-        if (flightDisk < 1.0 + 2.0 * aa) {
-          vec3 n = vec3(flight, sqrt(max(0.0, 1.0 - flightDisk)));
-          vec4 info = surface(n, angle - .24 * (1.0 - arrival), tilt + .17 * (1.0 - arrival));
-          if (abs(info.x - stage - 1.0) < .1 && n.z + offset.z > baseZ) {
-            float coverage = 1.0 - smoothstep(1.0 - aa, 1.0 + aa, flightDisk);
-            vec3 flightColor = ivory(n, info, aa);
-            // A highlight runs along the tab edge as the piece seats.
-            float rimGlow = 1.0 - smoothstep(.003 + aa, .03 + aa, info.y);
-            float sweep = mix(-1.7, 1.7, smoothstep(.45, .98, phase));
-            float along = (info.w - sweep) / .22;
-            float glint = exp(-along * along) * smoothstep(.45, .6, phase);
-            flightColor = min(flightColor + vec3(.5) * rimGlow * glint, vec3(1.0));
-            pixel = over(color(flightColor, coverage * smoothstep(.12, .34, phase)), pixel);
-          }
-        }
-      }
-      return pixel;
-    }
-
-    // Fidelity rises with the stage: typed characters, then coarse grey blocks,
-    // then finer blocks, then the continuous surface, then color and record text.
-    // Below the continuous surface, one pass shades each cell once into a small
-    // buffer and a second pass sets the cells as characters or blocks.
-    void main() {
-    #ifdef SAMPLE_CELLS
-      labelSeen = 0.0;
-      coarsePass = true;
-      vec4 s = shade((floor(gl_FragCoord.xy) + .5) * cellStep);
-      float tone = s.a > .0 ? dot(s.rgb / s.a, vec3(.3333)) : 0.0;
-      gl_FragColor = vec4(tone, s.a, labelSeen, 1.0);
-    #elif defined(SET_CELLS)
-      vec2 cell = floor(gl_FragCoord.xy / cellStep);
-      vec2 local = fract(gl_FragCoord.xy / cellStep);
-      vec4 sampled = texture2D(coarse, (cell + .5) / coarseSize);
-      float tone = sampled.r;
-      float alpha = sampled.g;
-      float blocks = smoothstep(.35, .95, fidelity);
-      float steps = mix(4.0, 18.0, smoothstep(1.0, 2.6, fidelity));
-      vec4 block = color(vec3(floor(tone * steps + .5) / steps), alpha);
-      float level = floor(clamp(tone * min(1.0, alpha * 1.6) / .7, 0.0, .999) * 12.0);
-      vec2 uv = vec2((level + local.x) * 32.0 / 512.0, 1.0 - (1.0 - local.y) * 48.0 / 64.0);
-      vec4 typed = color(vec3(.95), texture2D(glyphs, uv).a * clamp(alpha * 2.4, 0.0, 1.0));
-      vec4 result = mix(typed, block, blocks);
-      // Record labels always print at full resolution over the coarse field.
-      if (sampled.b > .5) {
-        labelInk = 0.0;
-        vec4 fine = shade(gl_FragCoord.xy);
-        result = mix(result, fine, clamp(labelInk * 1.6, 0.0, 1.0));
-      }
-      gl_FragColor = result;
-    #else
-      gl_FragColor = shade(gl_FragCoord.xy);
-    #endif
-    }
-  `;
-
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    antialias: false,
-    depth: false,
-    premultipliedAlpha: true
-  });
-  let paint;
-
-  const sector = Math.PI * .4;
-  const segmentCenters = [-.25, .32, -.31, .15, -.07];
-  function softMin(a, b, softness) {
-    const weight = Math.max(softness - Math.abs(a - b), 0) / softness;
-    return Math.min(a, b) - weight * weight * softness * .25;
-  }
-
-  function seam(x, lat, index) {
-    index %= 5;
-    const direction = index % 2 === 0 ? -1 : 1;
-    const y = lat - segmentCenters[index];
-    x *= direction;
-    const boxX = Math.abs(x - .048) - .078;
-    const boxY = Math.abs(y) - .071;
-    const outsideX = Math.max(boxX, 0);
-    const outsideY = Math.max(boxY, 0);
-    const neck = Math.min(Math.max(boxX, boxY), 0) + Math.sqrt(outsideX * outsideX + outsideY * outsideY);
-    const headX = x - .18;
-    const head = Math.sqrt(headX * headX + y * y) - .137;
-    return softMin(softMin(x, neck, .022), head, .047) * direction;
-  }
-
-  let edgeDistance;
-  let surfaceLat;
-  let surfaceLon;
-
-  function surfacePiece(x, y, z, cosYaw, sinYaw, cosTilt, sinTilt) {
-    const py = cosTilt * y + sinTilt * z;
-    const pz = cosTilt * z - sinTilt * y;
-    surfaceLat = Math.asin(Math.max(-1, Math.min(1, py)));
-    surfaceLon = Math.atan2(cosYaw * x + sinYaw * pz, cosYaw * pz - sinYaw * x);
-    const band = (surfaceLon + Math.PI) / sector;
-    const index = Math.floor(band);
-    const span = (band - index) * sector;
-    const parallel = Math.sqrt(Math.max(0, 1 - py * py));
-    const left = seam(span * parallel, surfaceLat, index);
-    const right = seam((span - sector) * parallel, surfaceLat, index + 1);
-    edgeDistance = Math.min(Math.abs(left), Math.abs(right));
-    return (5 + index + (left < 0 ? -1 : right >= 0 ? 1 : 0)) % 5;
-  }
-
-  if (gl) {
-    function compile(type, source) {
-      const shader = gl.createShader(type);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-        return null;
-      }
-      return shader;
-    }
-
-    const vertex = compile(gl.VERTEX_SHADER, vertexSource);
-    const supportsHighp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT)?.precision;
-    const precise = source => supportsHighp ? source : source.replace("precision highp float", "precision mediump float");
-
-    function link(source) {
-      const fragment = compile(gl.FRAGMENT_SHADER, precise(source));
-      if (!vertex || !fragment) return null;
-      const program = gl.createProgram();
-      gl.attachShader(program, vertex);
-      gl.attachShader(program, fragment);
-      gl.bindAttribLocation(program, 0, "point");
-      gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-      gl.useProgram(program);
-      gl.uniform1i(gl.getUniformLocation(program, "labels"), 0);
-      gl.uniform1i(gl.getUniformLocation(program, "microtext"), 1);
-      gl.uniform1i(gl.getUniformLocation(program, "glyphs"), 2);
-      gl.uniform1i(gl.getUniformLocation(program, "coarse"), 3);
-      const at = name => gl.getUniformLocation(program, name);
-      return {
-        program, size:at("size"), progress:at("progress"), inspectionYaw:at("inspectionYaw"),
-        engraving:at("engraving"), micro:at("micro"), fidelity:at("fidelity"),
-        cellStep:at("cellStep"), coarseSize:at("coarseSize")
-      };
-    }
-
-    const surfaceProgram = link(fragmentSource);
-    const variant = name => fragmentSource.replace("precision highp float;", "precision highp float;\n#define " + name);
-    if (surfaceProgram) {
-      let sampleProgram;
-      let setProgram;
-      let cellBuffer;
-      let cellTexture;
-      let cellWidth = 0;
-      let cellHeight = 0;
-      const ease = (from, to, x) => {
-        const t = Math.max(0, Math.min(1, (x - from) / (to - from)));
-        return t * t * (3 - 2 * t);
-      };
-      // Mirrors the cell size the stage asks for: tall character cells, then
-      // square blocks that shrink until the surface is continuous.
-      function cellSteps(position) {
-        const cellX = (compact ? 5 : 7) * pixelRatio;
-        const cellY = (compact ? 8 : 12) * pixelRatio;
-        const blocks = ease(.35, .95, position);
-        const fine = ease(1, 2.85, position);
-        let x = cellX + (cellX * .9 - cellX) * blocks;
-        let y = cellY + (cellX * .9 - cellY) * blocks;
-        x = Math.max(1, Math.floor(x + (cellX * .26 - x) * fine + .5));
-        y = Math.max(1, Math.floor(y + (cellX * .26 - y) * fine + .5));
-        return [x, y];
-      }
-      function cellTarget(width, height) {
-        if (cellBuffer === null) return false;
-        if (!cellBuffer) {
-          sampleProgram = link(variant("SAMPLE_CELLS"));
-          setProgram = link(variant("SET_CELLS"));
-          cellBuffer = sampleProgram && setProgram ? gl.createFramebuffer() : null;
-          if (!cellBuffer) return false;
-          cellTexture = gl.createTexture();
-        }
-        if (width > cellWidth || height > cellHeight) {
-          cellWidth = Math.max(width, cellWidth);
-          cellHeight = Math.max(height, cellHeight);
-          gl.activeTexture(gl.TEXTURE3);
-          gl.bindTexture(gl.TEXTURE_2D, cellTexture);
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cellWidth, cellHeight, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-          for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
-            [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
-          gl.bindFramebuffer(gl.FRAMEBUFFER, cellBuffer);
-          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, cellTexture, 0);
-          const complete = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          gl.activeTexture(gl.TEXTURE0);
-          if (!complete) {
-            cellBuffer = null;
-            return false;
-          }
-        }
-        return true;
-      }
-      const geometry = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0);
-      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-
-      const atlas = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, atlas);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      function extraTexture(unit, source) {
-        gl.activeTexture(gl.TEXTURE0 + unit);
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.generateMipmap(gl.TEXTURE_2D);
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, atlas);
-      }
-      // Software rasterizers keep the baseline surface; the record text needs a GPU.
-      const rendererInfo = gl.getExtension("WEBGL_debug_renderer_info");
-      const renderer = rendererInfo ? String(gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL)) : "";
-      const softwareRenderer = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
-      extraTexture(2, glyphCanvas);
-      let microReady = false;
-      let textureVersion = artVersion;
-
-      paint = (width, height, position, labelStrength, yaw) => {
-        if (textureVersion !== artVersion) {
-          gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
-          textureVersion = artVersion;
-        }
-        const engraved = !compact && !softwareRenderer;
-        if (engraved && !microReady) {
-          extraTexture(1, microCanvas);
-          microReady = true;
-        }
-        const common = program => {
-          gl.useProgram(program.program);
-          gl.uniform2f(program.size, width, height);
-          gl.uniform1f(program.progress, position);
-          gl.uniform1f(program.inspectionYaw, yaw);
-          gl.uniform1f(program.engraving, labelStrength);
-          gl.uniform1f(program.micro, engraved ? 1 : 0);
-          gl.uniform1f(program.fidelity, position);
-        };
-        const [stepX, stepY] = cellSteps(position);
-        const across = Math.ceil(width / stepX);
-        const down = Math.ceil(height / stepY);
-        if (position < 2.85 && cellTarget(across, down)) {
-          gl.bindFramebuffer(gl.FRAMEBUFFER, cellBuffer);
-          gl.viewport(0, 0, across, down);
-          common(sampleProgram);
-          gl.uniform2f(sampleProgram.cellStep, stepX, stepY);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-          gl.viewport(0, 0, width, height);
-          common(setProgram);
-          gl.uniform2f(setProgram.cellStep, stepX, stepY);
-          gl.uniform2f(setProgram.coarseSize, cellWidth, cellHeight);
-          gl.activeTexture(gl.TEXTURE3);
-          gl.bindTexture(gl.TEXTURE_2D, cellTexture);
-          gl.activeTexture(gl.TEXTURE0);
-          gl.drawArrays(gl.TRIANGLES, 0, 3);
-          return;
-        }
-        gl.viewport(0, 0, width, height);
-        common(surfaceProgram);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      };
-    }
-  }
-
-  function createRasterPainter(target) {
-    // Both startup and recovery share this projection, including the arriving piece.
-    const context = target.getContext("2d");
-    const raster = document.createElement("canvas");
-    const pixels = raster.getContext("2d");
-    if (!context || !pixels) return null;
-    const materials = [107, 126, 93, 135, 113];
-    let mask;
-    let maskVersion = -1;
-    let filteredAlpha;
-    let filteredWidth;
-    let filteredHeight;
-    let filterFactor = 0;
-    let image;
-
-    function prefilter(factor) {
-      filteredWidth = plateWidth / factor;
-      filteredHeight = plateHeight / factor;
-      const atlasHeight = filteredHeight * plateCount;
-      filteredAlpha = new Uint8Array(filteredWidth * atlasHeight);
-      const area = factor * factor;
-      for (let y = 0; y < atlasHeight; y++) {
-        for (let x = 0; x < filteredWidth; x++) {
-          let alpha = 0;
-          for (let row = 0; row < factor; row++) {
-            let sample = ((y * factor + row) * plateWidth + x * factor) * 4 + 3;
-            for (let column = 0; column < factor; column++, sample += 4) alpha += mask[sample];
-          }
-          filteredAlpha[y * filteredWidth + x] = Math.round(alpha / area);
-        }
-      }
-    }
-
-    function coverageAt(piece, u, v, raw) {
-      // Preserve the original coverage where a record touches the edge of its piece.
-      if (edgeDistance <= .05) return raw;
-      const x = Math.max(0, Math.min(filteredWidth - 1, u * filteredWidth - .5));
-      const y = Math.max(0, Math.min(filteredHeight - 1, v * filteredHeight - .5));
-      const x0 = Math.floor(x);
-      const y0 = Math.floor(y);
-      const x1 = Math.min(x0 + 1, filteredWidth - 1);
-      const y1 = Math.min(y0 + 1, filteredHeight - 1);
-      const first = (piece * filteredHeight + y0) * filteredWidth;
-      const second = (piece * filteredHeight + y1) * filteredWidth;
-      const tx = x - x0;
-      const ty = y - y0;
-      const top = filteredAlpha[first + x0] * (1 - tx) + filteredAlpha[first + x1] * tx;
-      const bottom = filteredAlpha[second + x0] * (1 - tx) + filteredAlpha[second + x1] * tx;
-      const alpha = top * (1 - ty) + bottom * ty;
-      if (edgeDistance >= .085) return alpha;
-      return raw + (alpha - raw) * ease(.05, .085, edgeDistance);
-    }
-
-    function engravedTone(piece, light, strength, position, radius) {
-      const focus = Math.max(0, 1 - Math.abs(piece - position));
-      const bevel = Math.max(0, 1 - edgeDistance / .028);
-      const alloy = 107 + .32 * (materials[piece] - 107);
-      const aa = 1.1 / radius;
-      const activeEdge = 1 - ease(.006 + aa, .017 + aa, edgeDistance);
-      const base = alloy * light * (.84 + .30 * focus) + bevel * (28 + 19 * focus) + 71 * focus * activeEdge;
-      const seam = .84 * (1 - ease(.004, .008 + aa, edgeDistance));
-      const surface = base + (28 - base) * seam;
-      const offset = surfaceLon + Math.PI - (piece + .5) * sector;
-      const angle = Math.abs(offset) <= Math.PI ? offset : offset - Math.sign(offset) * Math.PI * 2;
-      const u = angle / .925 + .5;
-      const inset = piece === 4 ? .155 : (piece === 3 ? .29 : 0);
-      const v = .5 - (surfaceLat - inset) / .52;
-      if (u <= 0 || u >= 1 || v <= 0 || v >= 1) return surface;
-      const x = Math.floor(u * plateWidth);
-      const y = piece * plateHeight + Math.floor(v * plateHeight);
-      const raw = mask[(y * plateWidth + x) * 4 + 3];
-      const depth = coverageAt(piece, u, v, raw) / 255 * strength * (.70 + .23 * focus);
-      return surface + (245 - surface) * depth;
-    }
-
-    function ease(min, max, value) {
-      const t = Math.max(0, Math.min(1, (value - min) / (max - min)));
-      return t * t * (3 - 2 * t);
-    }
-
-    return (width, height, position, labelStrength, yaw) => {
-      const changed = maskVersion !== artVersion;
-      if (changed) {
-        mask = engravingInk.getImageData(0, 0, plateWidth, plateHeight * plateCount).data;
-        maskVersion = artVersion;
-      }
-      const scale = Math.min(1, 260 / Math.max(width, height));
-      const w = Math.max(1, Math.round(width * scale));
-      const h = Math.max(1, Math.round(height * scale));
-      const factor = w <= 168 ? 4 : 2;
-      if (changed || factor !== filterFactor) {
-        prefilter(factor);
-        filterFactor = factor;
-      }
-      if (!image || image.width !== w || image.height !== h) {
-        raster.width = w;
-        raster.height = h;
-        image = pixels.createImageData(w, h);
-      }
-      const stage = Math.floor(position);
-      const phase = position - stage;
-      const phaseVisible = stage < 4 && phase > .12;
-      const distance = 1 - ease(.12, .98, phase);
-      const framing = distance * ease(0, .15, phase);
-      const span = Math.min(w, h);
-      const squeeze = Math.max(.04, Math.min(.10, 3 / span));
-      const radius = span * .407 * (1 - squeeze * framing);
-      const centerX = w * .5 - radius * framing * .23;
-      const centerY = h * .465 + radius * framing * .1175;
-      const angle = -Math.PI + (position + .5) * sector + .11 + yaw;
-      const tilt = .185 + .032 * Math.cos(position * 1.7);
-      const ax = Math.cos(angle);
-      const az = Math.sin(angle);
-      const c = Math.cos(tilt);
-      const s = Math.sin(tilt);
-      const arrivalOpacity = ease(.12, .34, phase);
-      const flyX = .46 * distance;
-      const flyY = .235 * distance;
-      const flyZ = .36 * distance;
-      const bx = Math.cos(angle - .24 * distance);
-      const bz = Math.sin(angle - .24 * distance);
-      const cc = Math.cos(tilt + .17 * distance);
-      const ss = Math.sin(tilt + .17 * distance);
-      const data = image.data;
-
-      for (let y = 0; y < h; y++) {
-        const sy = (centerY - y - .5) / radius;
-        for (let x = 0; x < w; x++) {
-          const sx = (x + .5 - centerX) / radius;
-          const d2 = sx * sx + sy * sy;
-          const pixel = (y * w + x) * 4;
-          let z = -2;
-          if (d2 >= 1) {
-            const shadowX = (sx - .08) / .68;
-            const shadowY = (sy + 1.105) / .147;
-            data[pixel] = 138;
-            data[pixel + 1] = 138;
-            data[pixel + 2] = 138;
-            data[pixel + 3] = Math.floor(Math.exp(-2.4 * (shadowX * shadowX + shadowY * shadowY)) * 19);
-          } else {
-            const nz = Math.sqrt(1 - d2);
-            const piece = surfacePiece(sx, sy, nz, ax, az, c, s);
-            if (piece <= stage) {
-              z = nz;
-              const tone = .60 + .47 * Math.max(0, sx * -.485 + sy * .62 + nz * .615) + .19 * Math.pow(1 - nz, 3);
-              const shade = engravedTone(piece, tone, labelStrength, position, radius);
-              data[pixel] = shade;
-              data[pixel + 1] = shade;
-              data[pixel + 2] = shade;
-              data[pixel + 3] = Math.min(255, Math.round((1 - d2) * radius * 150));
-            } else {
-              const line = 1 - Math.min(edgeDistance / .012, 1);
-              data[pixel] = 194;
-              data[pixel + 1] = 194;
-              data[pixel + 2] = 194;
-              data[pixel + 3] = Math.round(59 * line + 64 * Math.pow(1 - nz, 8));
-            }
-          }
-
-          if (!phaseVisible) continue;
-          const fx = sx - flyX;
-          const fy = sy - flyY;
-          const flightDisk = fx * fx + fy * fy;
-          if (flightDisk >= 1) continue;
-          const fz = Math.sqrt(1 - flightDisk);
-          if (fz + flyZ <= z || surfacePiece(fx, fy, fz, bx, bz, cc, ss) !== stage + 1) continue;
-
-          const tone = .60 + .47 * Math.max(0, fx * -.485 + fy * .62 + fz * .615) + .19 * Math.pow(1 - fz, 3);
-          const shade = engravedTone(stage + 1, tone, labelStrength, position, radius);
-          const top = Math.min(1, (1 - flightDisk) * radius * .59) * arrivalOpacity;
-          const bottom = data[pixel + 3] / 255 * (1 - top);
-          const opacity = top + bottom;
-          if (opacity <= 0) continue;
-          data[pixel] = (shade * top + data[pixel] * bottom) / opacity;
-          data[pixel + 1] = (shade * top + data[pixel + 1] * bottom) / opacity;
-          data[pixel + 2] = (shade * top + data[pixel + 2] * bottom) / opacity;
-          data[pixel + 3] = opacity * 255;
-        }
-      }
-      pixels.putImageData(image, 0, 0);
-      context.clearRect(0, 0, width, height);
-      context.drawImage(raster, 0, 0, width, height);
-    };
-  }
-
-  function useRaster() {
-    // A canvas that had a WebGL context cannot acquire a 2D context.
-    const target = gl ? canvas.cloneNode(false) : canvas;
-    const raster = createRasterPainter(target);
-    if (!raster) return false;
-    if (target !== canvas) {
-      canvas.replaceWith(target);
-      canvas = target;
-    }
-    paint = raster;
-    return true;
-  }
-
+  let rects = [];
+  let last = "";
   let lastPosition = -1;
-  let lastYaw = 0;
-  let lastArtVersion = -1;
-  let lastLabelStrength = -1;
-  if (!paint) {
-    if (!useRaster()) return null;
-  } else {
-    canvas.addEventListener("webglcontextlost", () => {
-      const position = lastPosition;
-      lastPosition = -1;
-      if (!useRaster()) {
-        paint = null;
-        onUnavailable?.();
-        return;
+  let unit = 1;
+
+  function text(value, x, y, size, family, alpha, weight = 400) {
+    ctx.font = weight + " " + size * unit + "px " + family;
+    ctx.fillStyle = "rgba(243,243,243," + alpha + ")";
+    ctx.fillText(value, x * unit, y * unit);
+    return ctx.measureText(value).width / unit;
+  }
+  function mark(x, y, width, size, amount, alpha) {
+    if (amount <= 0) return;
+    ctx.fillStyle = "rgba(242,169,144," + .36 * alpha * alpha + ")";
+    ctx.fillRect((x - .004) * unit, (y - size * .86) * unit, (width + .008) * amount * unit, size * 1.18 * unit);
+  }
+  function card(x, y, width, height, alpha, tint = "255,255,255", strength = .07) {
+    const r = .012 * unit;
+    ctx.beginPath();
+    ctx.roundRect(x * unit, y * unit, width * unit, height * unit, r);
+    ctx.fillStyle = "rgba(38,38,38," + Math.min(1, alpha * 1.5) + ")";
+    ctx.fill();
+    ctx.fillStyle = "rgba(" + tint + "," + strength * alpha + ")";
+    ctx.fill();
+  }
+  function thread(points, amount, alpha) {
+    if (amount <= 0) return;
+    const [x0, y0, x1, y1] = points;
+    const mx = (x0 + x1) / 2;
+    ctx.strokeStyle = "rgba(243,243,243," + .55 * alpha + ")";
+    ctx.lineWidth = Math.max(1, .0028 * unit);
+    ctx.beginPath();
+    const steps = 28;
+    for (let i = 0; i <= steps * amount; i++) {
+      const t = i / steps;
+      const u = 1 - t;
+      const x = u * u * u * x0 + 3 * u * u * t * mx + 3 * u * t * t * mx + t * t * t * x1;
+      const y = u * u * u * y0 + 3 * u * u * t * y0 + 3 * u * t * t * y1 + t * t * t * y1;
+      i ? ctx.lineTo(x * unit, y * unit) : ctx.moveTo(x * unit, y * unit);
+    }
+    ctx.stroke();
+    if (amount >= 1) {
+      ctx.fillStyle = "rgba(243,243,243," + .8 * alpha + ")";
+      ctx.beginPath();
+      ctx.arc(x1 * unit, y1 * unit, .005 * unit, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function scene(p) {
+    const seen = k => k === 0 ? 1 : ease((p - k + 1) / .85);
+    const recede = k => 1 - .5 * ease(p - k - .35);
+    const s = .021;
+    // Background: the records of every era, faint, as one page.
+    for (let i = 0; i < archive.length; i++) {
+      const y = .04 + i * .049;
+      const x = (i * 37 % 11) / 22 + .02;
+      text(archive[i], x, y, s * .8, mono, .028 + .012 * ease(p / 4));
+    }
+
+    // Stage 1: written case records, one line highlighted.
+    let a = seen(0) * recede(0);
+    let [x, y] = regions[0];
+    card(x, y, .44, .27, a);
+    text("Patient Data Table", x + .025, y + .055, s * 1.2, serif, a);
+    const w0 = text("Starting conditions for the case", x + .025, y + .1, s, mono, .9 * a);
+    mark(x + .025, y + .1, w0, s, 1, a);
+    text("HERSTORY List", x + .025, y + .165, s * 1.2, serif, a * mix(.55, 1, ease(p - .2)));
+    const w1 = text("Rules the monitor invoked", x + .025, y + .21, s, mono, .9 * a * mix(.55, 1, ease(p - .2)));
+    mark(x + .025, y + .21, w1, s, ease((p - .1) / .5), a);
+
+    // Stage 2: worked examples are lifted from the page into one prompt.
+    a = seen(1) * recede(1);
+    [x, y] = regions[1];
+    if (a > 0) {
+      card(x, y, .43, .35, a);
+      text("Translate English to French:", x + .025, y + .055, s, mono, a);
+      const examples = ["sea otter => loutre de mer", "peppermint => menthe poivrée", "plush girafe => girafe peluche"];
+      for (let i = 0; i < examples.length; i++) {
+        const t = ease((p - .25 - .17 * i) / .4);
+        const fromY = .04 + archive.indexOf(examples[i]) * .049;
+        const fromX = (archive.indexOf(examples[i]) * 37 % 11) / 22 + .02;
+        const ex = mix(fromX, x + .045, t);
+        const ey = mix(fromY, y + .11 + i * .05, t);
+        const w = text(examples[i], ex, ey, s, mono, mix(.25, .95, t) * Math.min(1, a * 1.4));
+        mark(ex, ey, w, s, ease((p - .45 - .14 * i) / .25), a);
       }
-      if (position >= 0) draw(position, lastYaw);
-    }, {once:true});
+      const cheese = ease((p - .8) / .25);
+      text("cheese =>", x + .025, y + .29, s, mono, cheese * a, 700);
+    }
+
+    // Stage 3: a program enters a library and is found again by its description.
+    a = seen(2) * recede(2);
+    [x, y] = regions[2];
+    if (a > 0) {
+      card(x, y + .02, .3, .1, a);
+      text("Embedding of the description", x + .02, y + .08, s * .9, mono, a);
+      card(x + .42, y, .44, .15, a);
+      text("Library entry", x + .44, y + .045, s * 1.1, serif, a);
+      const w = text("async function combatZombie(bot) {", x + .44, y + .1, s * .95, mono, a);
+      mark(x + .44, y + .1, w, s * .95, ease((p - 1.75) / .25), a);
+      thread([x + .3, y + .07, x + .42, y + .075], ease((p - 1.5) / .3), a);
+    }
+
+    // Stage 4: saved details rise out of earlier conversations.
+    a = seen(3) * recede(3);
+    [x, y] = regions[3];
+    const savedSlots = [];
+    if (a > 0) {
+      text("Details collected in earlier conversations", x, y + .32, s * .8, mono, .7 * a);
+      for (let i = 0; i < 3; i++) {
+        const cx = x + .01 + i * .14;
+        card(cx, y + .25, .12, .04, a * .9);
+        const rise = ease((p - 2.3 - .14 * i) / .35);
+        const cy = mix(y + .25, y + .07, rise);
+        card(cx, cy, .12, .05, a * rise, "242,169,144", .3);
+        if (rise > .02) text("Saved detail", cx + .012, cy + .032, s * .62, mono, a * rise);
+        savedSlots.push([cx + .06, cy, rise]);
+      }
+      text("Saved memories", x, y + .04, s * 1.15, serif, a);
+      const reply = ease((p - 2.8) / .2);
+      text("A later reply", x + .27, y + .19, s * .95, serif, a * reply);
+      text("Can draw on the saved detail", x + .2, y + .225, s * .7, mono, .8 * a * reply);
+      thread([x + .2, y + .12, x + .3, y + .17], reply, a);
+    }
+
+    // Stage 5: the saved details are joined into one summary the user can edit.
+    a = seen(4);
+    [x, y] = regions[4];
+    if (a > 0) {
+      card(x, y, .43, .3, a, "186,170,230", .12);
+      text("Memory summary", x + .025, y + .06, s * 1.35, serif, a);
+      text("Updated 2h ago", x + .27, y + .06, s * .75, mono, .8 * a);
+      const rows = ["Summary header", "Selected detail", "Update field"];
+      for (let i = 0; i < rows.length; i++) {
+        const t = ease((p - 3.45 - .15 * i) / .3);
+        const w = text(rows[i], x + .025, y + .13 + i * .05, s, mono, a * t);
+        if (i === 1) mark(x + .025, y + .13 + i * .05, w, s, ease((p - 3.85) / .15), a);
+      }
+      savedSlots.forEach(([sx, sy], i) => thread([sx + .06, sy + .025, x, y + .12 + i * .05], ease((p - 3.15 - .1 * i) / .35), a));
+    }
   }
 
   function draw(position, yaw) {
-    if (!paint) return;
-    const cssWidth = canvas.clientWidth;
-    const cssHeight = canvas.clientHeight;
-    if (!cssWidth || !cssHeight) return;
-    if (compact !== (cssWidth < 258)) {
-      compact = cssWidth < 258;
-      for (let i = 0; i < plateCount; i++) paintPlate(i);
-      artVersion++;
-    }
-
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (!width || !height) return;
+    const p = Math.max(0, Math.min(4, Number(position) || 0));
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    pixelRatio = dpr;
-    const width = Math.max(1, Math.round(cssWidth * dpr));
-    const height = Math.max(1, Math.round(cssHeight * dpr));
-    const nextPosition = Math.max(0, Math.min(4, Number(position) || 0));
-    const labelStrength = Math.min(1, .68 + Math.min(cssWidth, cssHeight) / 900);
-    if (canvas.width === width && canvas.height === height &&
-        nextPosition === lastPosition && yaw === lastYaw &&
-        artVersion === lastArtVersion && labelStrength === lastLabelStrength) return;
-    if (canvas.width !== width) canvas.width = width;
-    if (canvas.height !== height) canvas.height = height;
-    paint(width, height, nextPosition, labelStrength, yaw);
-    lastPosition = nextPosition;
-    lastYaw = yaw;
-    lastArtVersion = artVersion;
-    lastLabelStrength = labelStrength;
+    const key = width + "x" + height + "@" + dpr + ":" + p;
+    if (key === last) return;
+    last = key;
+    lastPosition = p;
+    const pw = Math.round(width * dpr);
+    const ph = Math.round(height * dpr);
+    if (canvas.width !== pw) canvas.width = pw;
+    if (canvas.height !== ph) canvas.height = ph;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, pw, ph);
+    const k = Math.min(3, Math.floor(p));
+    const t = ease(p - k);
+    const cam = cameras[k].map((v, i) => mix(v, cameras[k + 1][i], t));
+    const side = Math.min(pw, ph);
+    unit = side * cam[2];
+    ctx.setTransform(1, 0, 0, 1, pw / 2 - cam[0] * unit, ph / 2 - cam[1] * unit);
+    ctx.textBaseline = "alphabetic";
+    if (width < 160) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      for (let i = 0; i < 5; i++) {
+        ctx.fillStyle = i <= p + .01 ? "rgba(243,243,243,.9)" : "rgba(243,243,243,.2)";
+        ctx.beginPath();
+        ctx.arc(pw * (.18 + i * .16), ph / 2, Math.max(2, pw * .05), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      scene(p);
+    }
+    rects = regions.map(([rx, ry, rw, rh]) => [
+      (pw / 2 + (rx - cam[0]) * unit) / dpr, (ph / 2 + (ry - cam[1]) * unit) / dpr, rw * unit / dpr, rh * unit / dpr
+    ]);
   }
 
   function pick(clientX, clientY) {
-    // The arriving piece is in a different projection. Pick once it has settled.
     if (lastPosition < 0 || !Number.isInteger(lastPosition)) return null;
     const bounds = canvas.getBoundingClientRect();
-    const radius = Math.min(bounds.width, bounds.height) * .407;
-    if (!radius) return null;
-    const x = (clientX - bounds.left - bounds.width * .5) / radius;
-    const y = (bounds.top + bounds.height * .465 - clientY) / radius;
-    const disk = x * x + y * y;
-    if (disk >= 1) return null;
-    const yaw = -Math.PI + (lastPosition + .5) * sector + .11 + lastYaw;
-    const tilt = .185 + .032 * Math.cos(lastPosition * 1.7);
-    const piece = surfacePiece(x, y, Math.sqrt(1 - disk), Math.cos(yaw), Math.sin(yaw), Math.cos(tilt), Math.sin(tilt));
-    return piece <= lastPosition ? piece : null;
+    const x = clientX - bounds.left;
+    const y = clientY - bounds.top;
+    for (let i = 0; i <= lastPosition; i++) {
+      const [rx, ry, rw, rh] = rects[i];
+      if (x >= rx && x <= rx + rw && y >= ry && y <= ry + rh) return i;
+    }
+    return null;
   }
 
-  return {draw, pick, inscribe};
+  return {draw, pick, inscribe() {}};
 }
 </script>
 <script>
@@ -8406,7 +7584,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     history.replaceState({...history.state, expandedRecords}, "");
   }, true);
 
-  const globe = createMemoryGlobe(canvas, showStaticStory);
+  const globe = createMemoryCanvas(canvas);
   if (!globe) {
     revealStoryTarget(location.hash)?.scrollIntoView();
     return;
