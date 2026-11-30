@@ -977,3 +977,33 @@ Section read: Era 4 entries and stage 4 beats. No generic sentences found; no ed
 
 ### Twenty tests at 1071fc7
 Fresh captures (8 full-page stills plus 320x640 and 844x390): 0 px overflow, 0 console errors, 91 citation round trips, 31 direct targets per viewport, 0 wrong-era stretches. No test row changed from cycle 1. Score: 20 of 20.
+
+## Overnight run, cycle 3
+
+### Decision D6 implemented
+Overlap measured for all five opening panels against each era's first scene block. Only MYCIN's specimen shared the viewport with its scene (117 to 1117 against 549 to 1872 at 1440x900; 86 to 1076 against 635 to 1994 at 390x844). The other four specimens leave view before their scenes arrive (gaps of 278 to 3129 px), so they stay. The MYCIN panel keeps type, date, name and the "MYCIN chapter, p. 65" link; the Patient Data Table and HERSTORY List now appear once, in the scene. No harness assertion changed; 91 citation round trips pass.
+
+### Performance
+TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x), post-D6 start 1.654 / 7.070 / 1.324, end 1.629 / 5.641 / 1.253. Desktop 4x slow frames 5 to 0, long tasks 1 to 0. Kept: ctx.font set only when it changes (kept in step with save and restore) and surface words drawn in alpha batches (1/64 steps; 0.14 to 0.51 percent of stage pixels change, by at most 2 of 255). Rejected: "Arial" without the sans-serif fallback (phone 6.6 percent worse) and skipping words under 4 px wide (desktop 4x and phone worse).
+
+Against the 0e66e54 baseline (1.395 / 5.266 / 1.989): phone 37 percent cheaper; desktop 1x 17 percent dearer and desktop 4x 7 percent dearer, the remaining cost of drawing the globe text in Arial.
+
+### Fact sweep
+Sources: REALM v1, RAG v1, DPR v1, Generative Agents v1, LoCoMo v1, LongMemEval v1 and its released cleaned data file.
+
+| Claim | Result |
+|---|---|
+| RAG v1 section 4.7: 2016 and 2018 indices, only 21 percent of predictions the same | = Confirmed |
+| REALM v1 Figure 1: retriever trained through masked language modeling; open-domain QA retrieves and extracts | = Confirmed |
+| DPR v1 abstract: top-20 retrieval 9 to 19 points absolute over BM25 | = Confirmed |
+| Generative Agents v1: memory stream retrieved by relevance, recency and importance; 25 agents | = Confirmed |
+| LoCoMo v1: up to 35 sessions; systems lag humans on long-range temporal and causal questions | = Confirmed |
+| LongMemEval: 500 questions, five abilities; released file has 78 knowledge-update questions, 72 answerable and 6 abstention | = Confirmed |
+
+Blocks covered: 95 of 158. Unresolved failures: 0.
+
+### Generated-copy sweep
+Section read: Era 3 introduction and entries. Cut "Other agents also kept records for later use.", a bridge that would fit any list; the next sentence names the three agents and what each kept.
+
+### Twenty tests at e16df6e
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips. Test 1 (opening) rechecked on the first screen after D6. Score: 20 of 20.
