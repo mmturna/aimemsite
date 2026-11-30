@@ -714,6 +714,7 @@ header.site-header{padding-top:17px}
   font-size:14px;line-height:20px;margin:0 0 5px;color:var(--secondary);
   font-variant-numeric:tabular-nums;
 }
+.globe-stage-number{color:var(--ink);letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .globe-step h2{
   font-size:clamp(31px,3.22vw,47px);line-height:1.02;letter-spacing:-.043em;
   font-weight:400;margin:0 0 8px;
@@ -4161,13 +4162,6 @@ table.decision-index{
 }
 
 /* Pass 63. The character view is a desktop option under the globe. */
-.globe-render-toggle{
-  font:inherit;font-size:13px;line-height:18px;color:var(--secondary);background:none;border:0;padding:0;
-  min-height:34px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;
-}
-.globe-render-toggle[aria-pressed="true"]{color:var(--ink);text-decoration-thickness:2px}
-.globe-render-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(width < 900px){.globe-render-toggle{display:none}}
 /* Pass 62. At 200 percent zoom on a phone (under 240 CSS px) nothing widens the page. */
 @media(max-width:239px){
   .room-nav{display:block}
@@ -4406,9 +4400,8 @@ table.decision-index{
       </div>
       <canvas id="memory-globe-canvas" width="560" height="560" aria-hidden="true"></canvas>
       <figcaption>
-        <p class="globe-piece-count">1 of 5 pieces assembled</p>
-        <p class="globe-reason">Each era adds one piece: the record its system kept.</p>
-        <button class="globe-render-toggle" type="button" aria-pressed="false" hidden>Character view</button>
+        <p class="globe-piece-count">Stage 1 of 5 · 1 piece assembled</p>
+        <p class="globe-reason">Each stage adds one piece: the record its system kept. The picture gains resolution at every stage, from typed characters to color.</p>
         <dl class="globe-scope"></dl>
         <p class="globe-focus"><span>In view</span><a href="#globe-rules">Production rule</a><a class="globe-room-jump" href="#evidence-room">Evidence Room</a></p>
         <nav class="globe-index" id="globe-era-navigation" aria-label="Jump to an example">
@@ -4423,7 +4416,7 @@ table.decision-index{
     <ol class="globe-steps" aria-label="Five examples of agent memory">
       <li class="globe-step" id="globe-rules" data-globe-focus="Case and consultation records">
         <div class="scene-frame">
-        <p class="globe-era-range">Through 2019</p>
+        <p class="globe-era-range"><span class="globe-stage-number">Stage 1 of 5</span> · Through 2019</p>
         <h2>MYCIN</h2>
         <p>The case table supports reevaluation. The trace explains which rules MYCIN tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
         <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Case reevaluation">
@@ -4615,7 +4608,7 @@ table.decision-index{
       </li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
         <div class="scene-frame">
-        <p class="globe-era-range">2020 to 2022</p>
+        <p class="globe-era-range"><span class="globe-stage-number">Stage 2 of 5</span> · 2020 to 2022</p>
         <h2>GPT-3</h2>
         <p>GPT-3 reads worked examples with the unfinished translation in one prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
@@ -4739,7 +4732,7 @@ table.decision-index{
       </li>
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
         <div class="scene-frame">
-        <p class="globe-era-range">2023</p>
+        <p class="globe-era-range"><span class="globe-stage-number">Stage 3 of 5</span> · 2023</p>
         <h2>GPT-4 in Voyager</h2>
         <p>Voyager saves code when GPT-4’s check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. Later tasks can retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="How Voyager indexes programs">
@@ -4996,7 +4989,7 @@ table.decision-index{
       </li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
         <div class="scene-frame">
-        <p class="globe-era-range">2023 to 2025</p>
+        <p class="globe-era-range"><span class="globe-stage-number">Stage 4 of 5</span> · 2023 to 2025</p>
         <h2>ChatGPT memory</h2>
         <p>The February 2024 test used saved memories. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February controls</a>. The April 2025 rollout added past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April update</a>.</p>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
@@ -5151,7 +5144,7 @@ table.decision-index{
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
         <div class="scene-frame">
-        <p class="globe-era-range">2025 to 26 November 2026</p>
+        <p class="globe-era-range"><span class="globe-stage-number">Stage 5 of 5</span> · 2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
         <p>The June 2026 rollout let users review and correct synthesized memory. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">June rollout</a>.</p>
         <section class="globe-beat" id="globe-summaries-controls" data-globe-focus="Published memory summary">
@@ -7444,7 +7437,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
     glyphInk.font = "700 30px Arial, sans-serif";
     for (let i = 0; i < glyphRamp.length; i++) glyphInk.fillText(glyphRamp[i], i * 32 + 16, 24);
   }
-  let textMode = false;
   let pixelRatio = 1;
 
   const vertexSource = `
@@ -7462,8 +7454,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
     uniform float micro;
     uniform sampler2D glyphs;
     uniform vec2 cellSize;
+    uniform float fidelity;
     const float pi = 3.14159265359;
     float labelSeen = 0.0;
+    float labelInk = 0.0;
+    bool coarsePass = false;
     const float sector = 1.25663706144;
 
     vec4 over(vec4 top, vec4 bottom) {
@@ -7525,6 +7520,15 @@ function createMemoryGlobe(canvas, onUnavailable) {
       return vec3(.425);
     }
 
+    // Muted era hues. They enter only in the last two stages, as the picture gains fidelity.
+    vec3 hue(float piece) {
+      if (piece < .5) return vec3(.78, .63, .38);
+      if (piece < 1.5) return vec3(.42, .58, .84);
+      if (piece < 2.5) return vec3(.45, .72, .48);
+      if (piece < 3.5) return vec3(.34, .70, .72);
+      return vec3(.66, .54, .86);
+    }
+
     float labelMask(vec4 info) {
       if (engraving <= 0.0) return 0.0;
       float center = -pi + (info.x + .5) * sector;
@@ -7533,11 +7537,12 @@ function createMemoryGlobe(canvas, onUnavailable) {
       vec2 uv = vec2(heading / .925 + .5, (info.w - inset) / .52 + .5);
       if (uv.x <= .0 || uv.x >= 1.0 || uv.y <= .0 || uv.y >= 1.0) return 0.0;
       labelSeen = 1.0;
+      if (coarsePass) return 0.0;
       return texture2D(labels, vec2(uv.x, (4.0 - info.x + uv.y) / 5.0)).a * engraving;
     }
 
     float microMask(vec4 info) {
-      if (micro <= 0.0) return 0.0;
+      if (micro <= 0.0 || fidelity < 2.6) return 0.0;
       float center = -pi + (info.x + .5) * sector;
       float heading = mod(info.z - center + pi, 2.0 * pi) - pi;
       // About 167 texels per radian in both directions, so the record text keeps its proportions.
@@ -7545,7 +7550,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       if (v <= .0 || v >= 1.0) return 0.0;
       float u = heading * cos(info.w) * .326 + .5;
       float tv = 1.0 - (info.x * 400.0 + (1.0 - v) * 400.0) / 2048.0;
-      return texture2D(microtext, vec2(u, tv)).a * micro;
+      return texture2D(microtext, vec2(u, tv)).a * micro * smoothstep(2.6, 3.6, fidelity);
     }
 
     vec3 ivory(vec3 n, vec4 info, float aa) {
@@ -7558,9 +7563,11 @@ function createMemoryGlobe(canvas, onUnavailable) {
       float seam = 1.0 - smoothstep(.004,.008 + aa,info.y);
       float focus = clamp(1.0 - abs(info.x - progress), 0.0, 1.0);
       vec3 alloy = mix(vec3(.42), material(info.x), .32);
+      alloy = mix(alloy, hue(info.x) * .6, clamp((fidelity - 2.7) / 1.3, 0.0, 1.0) * .62);
       vec3 shaded = alloy * (.45 + .76 * diffuse) * mix(.84, 1.14, focus)
         + .28 * rimLight + .13 * grazing + .089 * highlight;
       float label = labelMask(info);
+      labelInk = max(labelInk, label);
       float grooves = microMask(info) * (1.0 - labelSeen * .55) * (1.0 - smoothstep(.0, .3, label)) * smoothstep(.02, .05, info.y);
       shaded = mix(shaded, shaded * .8, grooves * mix(.35, .85, focus) * smoothstep(.12, .45, n.z));
       shaded = mix(shaded,vec3(.96),label * mix(.70, .93, focus));
@@ -7634,21 +7641,38 @@ function createMemoryGlobe(canvas, onUnavailable) {
       return pixel;
     }
 
+    // Fidelity rises with the stage: typed characters, then coarse grey blocks,
+    // then finer blocks, then the continuous surface, then color and record text.
     void main() {
-      vec2 cell = floor(gl_FragCoord.xy / cellSize);
-      vec2 local = fract(gl_FragCoord.xy / cellSize);
-      labelSeen = 0.0;
-      vec4 sampled = shade((cell + .5) * cellSize);
-      // The record window keeps its printed label; the rest of the globe is set in characters.
-      if (labelSeen > .5) {
+      if (fidelity >= 2.85) {
         gl_FragColor = shade(gl_FragCoord.xy);
         return;
       }
-      float tone = dot(sampled.rgb, vec3(.3333));
-      float level = floor(clamp(tone / .82, 0.0, .999) * 12.0);
+      float blocks = smoothstep(.35, .95, fidelity);
+      vec2 cs = mix(cellSize, vec2(cellSize.x * .9), blocks);
+      cs = max(floor(mix(cs, vec2(cellSize.x * .26), smoothstep(1.0, 2.85, fidelity)) + .5), vec2(1.0));
+      vec2 cell = floor(gl_FragCoord.xy / cs);
+      vec2 local = fract(gl_FragCoord.xy / cs);
+      labelSeen = 0.0;
+      coarsePass = true;
+      vec4 sampled = shade((cell + .5) * cs);
+      coarsePass = false;
+      bool nearLabel = labelSeen > .5;
+      vec3 tone3 = sampled.a > .0 ? sampled.rgb / sampled.a : vec3(0.0);
+      float tone = dot(tone3, vec3(.3333));
+      float steps = mix(4.0, 18.0, smoothstep(1.0, 2.6, fidelity));
+      vec4 block = color(vec3(floor(tone * steps + .5) / steps), sampled.a);
+      float level = floor(clamp(tone * min(1.0, sampled.a * 1.6) / .7, 0.0, .999) * 12.0);
       vec2 uv = vec2((level + local.x) * 32.0 / 512.0, 1.0 - (1.0 - local.y) * 48.0 / 64.0);
-      float ink = texture2D(glyphs, uv).a;
-      gl_FragColor = color(vec3(.92), ink * clamp(sampled.a * 1.6, 0.0, 1.0));
+      vec4 typed = color(vec3(.95), texture2D(glyphs, uv).a * clamp(sampled.a * 2.4, 0.0, 1.0));
+      vec4 coarse = mix(typed, block, blocks);
+      // Record labels always print at full resolution over the coarse field.
+      if (nearLabel) {
+        labelInk = 0.0;
+        vec4 fine = shade(gl_FragCoord.xy);
+        coarse = mix(coarse, fine, clamp(labelInk * 1.6, 0.0, 1.0));
+      }
+      gl_FragColor = coarse;
     }
   `;
 
@@ -7715,9 +7739,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const vertex = compile(gl.VERTEX_SHADER, vertexSource);
     const supportsHighp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT)?.precision;
     const precise = source => supportsHighp ? source : source.replace("precision highp float", "precision mediump float");
-    // The character view is a separate program, so the default surface pays nothing for it.
-    const mainAt = fragmentSource.lastIndexOf("void main()");
-    const surfaceSource = fragmentSource.slice(0, mainAt) + "void main() { gl_FragColor = shade(gl_FragCoord.xy); }\n";
 
     function link(source) {
       const fragment = compile(gl.FRAGMENT_SHADER, precise(source));
@@ -7735,14 +7756,13 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const at = name => gl.getUniformLocation(program, name);
       return {
         program, size:at("size"), progress:at("progress"), inspectionYaw:at("inspectionYaw"),
-        engraving:at("engraving"), micro:at("micro"), cellSize:at("cellSize")
+        engraving:at("engraving"), micro:at("micro"), cellSize:at("cellSize"), fidelity:at("fidelity")
       };
     }
 
-    const surfaceProgram = link(surfaceSource);
+    const surfaceProgram = link(fragmentSource);
     if (surfaceProgram) {
-      let characterProgram;
-      let current = surfaceProgram;
+      const current = surfaceProgram;
       const geometry = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, geometry);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -7773,6 +7793,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
       const rendererInfo = gl.getExtension("WEBGL_debug_renderer_info");
       const renderer = rendererInfo ? String(gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL)) : "";
       const softwareRenderer = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
+      extraTexture(2, glyphCanvas);
       let microReady = false;
       let textureVersion = artVersion;
 
@@ -7780,19 +7801,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
         if (textureVersion !== artVersion) {
           gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, atlasCanvas);
           textureVersion = artVersion;
-        }
-        let wanted = surfaceProgram;
-        if (textMode) {
-          if (characterProgram === undefined) {
-            characterProgram = link(fragmentSource);
-            current = null;
-            if (characterProgram) extraTexture(2, glyphCanvas);
-          }
-          if (characterProgram) wanted = characterProgram;
-        }
-        if (wanted !== current) {
-          gl.useProgram(wanted.program);
-          current = wanted;
         }
         const engraved = !compact && !softwareRenderer;
         if (engraved && !microReady) {
@@ -7805,10 +7813,10 @@ function createMemoryGlobe(canvas, onUnavailable) {
         gl.uniform1f(current.inspectionYaw, yaw);
         gl.uniform1f(current.engraving, labelStrength);
         gl.uniform1f(current.micro, engraved ? 1 : 0);
-        if (current.cellSize) gl.uniform2f(current.cellSize, 7 * pixelRatio, 12 * pixelRatio);
+        gl.uniform2f(current.cellSize, (compact ? 5 : 7) * pixelRatio, (compact ? 8 : 12) * pixelRatio);
+        gl.uniform1f(current.fidelity, position);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-      paint.characters = true;
     }
   }
 
@@ -8014,7 +8022,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
   let lastYaw = 0;
   let lastArtVersion = -1;
   let lastLabelStrength = -1;
-  let lastTextMode = false;
   if (!paint) {
     if (!useRaster()) return null;
   } else {
@@ -8049,8 +8056,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     const labelStrength = Math.min(1, .68 + Math.min(cssWidth, cssHeight) / 900);
     if (canvas.width === width && canvas.height === height &&
         nextPosition === lastPosition && yaw === lastYaw &&
-        artVersion === lastArtVersion && labelStrength === lastLabelStrength &&
-        textMode === lastTextMode) return;
+        artVersion === lastArtVersion && labelStrength === lastLabelStrength) return;
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     paint(width, height, nextPosition, labelStrength, yaw);
@@ -8058,14 +8064,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
     lastYaw = yaw;
     lastArtVersion = artVersion;
     lastLabelStrength = labelStrength;
-    lastTextMode = textMode;
-  }
-
-  function setTextMode(on) {
-    if (!paint?.characters) return false;
-    textMode = Boolean(on);
-    if (lastPosition >= 0) draw(lastPosition, lastYaw);
-    return true;
   }
 
   function pick(clientX, clientY) {
@@ -8084,7 +8082,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     return piece <= lastPosition ? piece : null;
   }
 
-  return {draw, pick, inscribe, setTextMode};
+  return {draw, pick, inscribe};
 }
 </script>
 <script>
@@ -8288,7 +8286,7 @@ function createMemoryGlobe(canvas, onUnavailable) {
     if (shownPieces === index + 1) return;
     shownPieces = index + 1;
     const count = shownPieces + " of " + steps.length + " pieces";
-    pieceCount.textContent = count + " assembled";
+    pieceCount.textContent = "Stage " + shownPieces + " of " + steps.length + " · " + shownPieces + (shownPieces === 1 ? " piece" : " pieces") + " assembled";
     openingCount.textContent = count;
     for (const [piece, link] of links.entries()) {
       link.toggleAttribute("data-piece-assembled", piece <= index);
@@ -8332,14 +8330,6 @@ function createMemoryGlobe(canvas, onUnavailable) {
     return;
   }
   const {draw, pick, inscribe} = globe;
-  const renderToggle = stage.querySelector(".globe-render-toggle");
-  if (renderToggle && globe.setTextMode(false)) {
-    renderToggle.hidden = false;
-    renderToggle.addEventListener("click", () => {
-      const on = renderToggle.getAttribute("aria-pressed") !== "true";
-      if (globe.setTextMode(on)) renderToggle.setAttribute("aria-pressed", String(on));
-    });
-  }
 
   // Fragment scrolling rounds to whole CSS pixels.
   const anchorTolerance = 1;
