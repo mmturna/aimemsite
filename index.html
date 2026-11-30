@@ -7134,10 +7134,10 @@ function createMemoryCanvas(canvas) {
   if (!ctx) return null;
   const mono = "Arial, sans-serif";
   const serif = "Arial, sans-serif";
-  const ink = "238,240,243";
-  const mark = "233,196,106";
-  const paper = "16,21,29";
-  const hues = ["214,170,120", "128,166,224", "132,196,150", "112,196,200", "186,160,232"];
+  const ink = "238,238,238";
+  const highlightInk = "204,204,204";
+  const paper = "16,16,16";
+  const stageInk = ["238,238,238", "216,216,216", "194,194,194", "172,172,172", "226,226,226"];
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const ease = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
   const mix = (a, b, t) => a + (b - a) * t;
@@ -7209,7 +7209,7 @@ function createMemoryCanvas(canvas) {
   }
   function highlight(x, y, width, size, amount, alpha) {
     if (amount <= 0) return;
-    ctx.fillStyle = "rgba(" + mark + "," + .34 * alpha + ")";
+    ctx.fillStyle = "rgba(" + highlightInk + "," + .34 * alpha + ")";
     ctx.beginPath();
     ctx.roundRect((x - .006) * unit, (y - size * .82) * unit, (width + .012) * amount * unit, size * 1.08 * unit, size * .25 * unit);
     ctx.fill();
@@ -7248,14 +7248,14 @@ function createMemoryCanvas(canvas) {
   function globe(p) {
     const [cx, cy] = center;
     const body = ctx.createRadialGradient((cx - radius * .35) * unit, (cy - radius * .45) * unit, radius * .1 * unit, cx * unit, cy * unit, radius * unit);
-    body.addColorStop(0, "rgba(58,72,96,1)");
-    body.addColorStop(.7, "rgba(28,36,50,1)");
-    body.addColorStop(1, "rgba(18,24,34,1)");
+    body.addColorStop(0, "rgba(72,72,72,1)");
+    body.addColorStop(.7, "rgba(36,36,36,1)");
+    body.addColorStop(1, "rgba(18,18,18,1)");
     ctx.fillStyle = body;
     ctx.beginPath();
     ctx.arc(cx * unit, cy * unit, radius * unit, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(150,180,230," + (.18 + .1 * ease(p / 4)) + ")";
+    ctx.strokeStyle = "rgba(190,190,190," + (.18 + .1 * ease(p / 4)) + ")";
     ctx.lineWidth = Math.max(1, .004 * unit);
     ctx.stroke();
     // Fewer lines of record text at the start; the surface fills in as stages pass.
@@ -7297,7 +7297,7 @@ function createMemoryCanvas(canvas) {
     const x = mix(anchor[0], tx, life);
     const y = mix(anchor[1], ty, life);
     const s = mix(.15, 1, life);
-    curve(anchor[0], anchor[1], x + .03 * s, y + height * s, life, .35 * life, hues[k], -.02);
+    curve(anchor[0], anchor[1], x + .03 * s, y + height * s, life, .35 * life, stageInk[k], -.02);
     ctx.save();
     ctx.translate(x * unit, y * unit);
     ctx.scale(s, s);
@@ -7306,7 +7306,7 @@ function createMemoryCanvas(canvas) {
     ctx.roundRect(x * unit, y * unit, width * unit, height * unit, .022 * unit);
     ctx.fillStyle = "rgba(" + paper + "," + .94 * life + ")";
     ctx.fill();
-    ctx.fillStyle = "rgba(" + hues[k] + "," + .1 * life + ")";
+    ctx.fillStyle = "rgba(" + stageInk[k] + "," + .1 * life + ")";
     ctx.fill();
     write(spec.title, x + .03, y + .062, spec.mono ? .023 : .03, spec.mono ? mono : serif, life, spec.mono ? 400 : 400);
     if (spec.aside) write(spec.aside, x + .37, y + .062, .016, mono, .75 * life);
@@ -7323,7 +7323,7 @@ function createMemoryCanvas(canvas) {
         if (k === 3) {
           ctx.beginPath();
           ctx.roundRect((rx - .014) * unit, (fy - .034) * unit, .2 * unit, .048 * unit, .012 * unit);
-          ctx.fillStyle = "rgba(" + hues[3] + "," + .35 * alpha + ")";
+          ctx.fillStyle = "rgba(" + stageInk[3] + "," + .35 * alpha + ")";
           ctx.fill();
         }
         const w = write(text, rx, fy, .023, mono, Math.max(.2, alpha));
@@ -7333,7 +7333,7 @@ function createMemoryCanvas(canvas) {
       const family = kind === "serif" ? serif : mono;
       const w = write(text, rx, ry, kind === "serif" ? .026 : .023, family, alpha, kind === "bold" ? 700 : 400);
       if (kind === "mark") highlight(rx, ry, w, .023, k === 0 && j === 0 ? 1 : ease((local - .4 - .08 * j) / .2), alpha);
-      if (kind === "link") curve(x + .03, ry - .075, x + .03, ry - .01, ease((local - .45) / .25), .6 * alpha, hues[k], .0);
+      if (kind === "link") curve(x + .03, ry - .075, x + .03, ry - .01, ease((local - .45) / .25), .6 * alpha, stageInk[k], .0);
     });
     ctx.restore();
     rects[k] = [x, y, width * s, height * s];
@@ -7344,7 +7344,7 @@ function createMemoryCanvas(canvas) {
       const pin = pins[k];
       if (!pin || pin.placed <= .01 || pin.z <= 0) continue;
       const a = pin.placed * Math.min(1, pin.z * 2.5);
-      ctx.fillStyle = "rgba(" + hues[k] + "," + a + ")";
+      ctx.fillStyle = "rgba(" + stageInk[k] + "," + a + ")";
       ctx.beginPath();
       ctx.arc(pin.x * unit, pin.y * unit, .009 * unit, 0, Math.PI * 2);
       ctx.fill();
@@ -7352,9 +7352,9 @@ function createMemoryCanvas(canvas) {
       rects[k] = [pin.x - .02, pin.y - .02, .2, .04];
     }
     // Earlier conversations rise into saved memory; then every saved place joins the summary.
-    if (p > 2.2) for (let j = 0; j < 3; j++) arc(sources[3][j], anchors[3], ease((p - 2.25 - .1 * j) / .4), .5 * ease(4 - p + .4), hues[3]);
-    if (p > 1.4) arc([anchors[2][0] - .2, anchors[2][1] - .25], anchors[2], ease((p - 1.45) / .4), .55, hues[2]);
-    if (p > 3.1) for (let k = 0; k < 4; k++) arc(anchors[k], anchors[4], ease((p - 3.15 - .1 * k) / .45), .6, hues[k]);
+    if (p > 2.2) for (let j = 0; j < 3; j++) arc(sources[3][j], anchors[3], ease((p - 2.25 - .1 * j) / .4), .5 * ease(4 - p + .4), stageInk[3]);
+    if (p > 1.4) arc([anchors[2][0] - .2, anchors[2][1] - .25], anchors[2], ease((p - 1.45) / .4), .55, stageInk[2]);
+    if (p > 3.1) for (let k = 0; k < 4; k++) arc(anchors[k], anchors[4], ease((p - 3.15 - .1 * k) / .45), .6, stageInk[k]);
   }
 
   function draw(position, extraYaw) {
@@ -7376,7 +7376,7 @@ function createMemoryCanvas(canvas) {
     ctx.clearRect(0, 0, pw, ph);
     if (width < 160) {
       for (let i = 0; i < 5; i++) {
-        ctx.fillStyle = i <= p + .01 ? "rgba(" + hues[i] + ",1)" : "rgba(" + ink + ",.2)";
+        ctx.fillStyle = i <= p + .01 ? "rgba(" + ink + ",1)" : "rgba(" + ink + ",.2)";
         ctx.beginPath();
         ctx.arc(pw * (.18 + i * .16), ph / 2, Math.max(2, pw * .05), 0, Math.PI * 2);
         ctx.fill();
