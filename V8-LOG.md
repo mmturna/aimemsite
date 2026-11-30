@@ -878,3 +878,12 @@ Request: low fidelity should mean less on the canvas, not pixels; puzzle pieces 
 - Type and surfaces: Georgia for headings, a system monospace for record text, faint panel lines, soft panels. Evidence marks are a thick translucent accent underline, still on the compared words only. This departs from the AGENTS.md "Arial or plain sans-serif only" rule at the owner's request.
 - Verification at 34c6473 (cd0eb894...): 91/91 citations, 38 sources, 15/15 opening, 40/40 routes, 16 disclosures and 18 related beats, 31 direct targets, 0 wrong-era stretches, 0 px overflow at every viewport including both 200 percent zooms, 0 console errors, warnings or page errors, JavaScript-disabled and reduced-motion checks passing.
 - Performance (software renderer): desktop CPU 1x 0 frames over 33.4 ms; desktop CPU 4x 4 frames at 33.4 ms, 0 long tasks; phone CPU 4x 0 frames, 0 long tasks.
+
+## Pass 66: the globe returns as the canvas
+
+Request: change the color scheme, bring the globe back, remove the nested blocks, more flow.
+
+- Bug fixed: the Pass 65 rule that softened panel lines set a solid border on every descendant, so each element drew its own box. It is now a plain faint border color on existing borders only.
+- The canvas is a globe again, drawn in Canvas2D. Record text from all five eras is set in bands around the surface; fewer bands show at stage 1 and the surface fills in as stages pass. Each stage's record lifts off its place on the globe as a card in its literal words, then sets back down as a colored, labeled place when the next stage begins. The worked examples and saved details fly up from the surface into their cards. At stage 5, arcs join every earlier place to the summary. The globe turns from place to place as you scroll. The motion is editorial.
+- Palette: navy paper #10151D, ink #EEF0F3, amber #E9C46A as the single evidence accent. Era hues are used only on the globe and the phone stage dots.
+- Verification at 95b5f92: 91/91 citations, 38 sources, 15/15 opening, 40/40 routes, 16 disclosures and 18 related beats, 31 direct targets, 124 Back checks, 0 wrong-era stretches, 0 px overflow at every viewport including both 200 percent zooms, 0 console errors, warnings or page errors, JavaScript-disabled and reduced-motion checks passing.
