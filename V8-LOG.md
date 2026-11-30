@@ -950,3 +950,30 @@ Captures: 1440x900 and 390x844, both demo states, colour and grayscale (8 full-p
 | 18 Open questions, 19 Citation tracing, 20 Edges | Pass |
 
 Score: 20 of 20.
+
+## Overnight run, cycle 2
+
+### Performance
+Bisection (drawcost.py, TaskDuration ms/frame, desktop 1x / desktop 4x / phone 4x): page CSS font alone 1.595 / 5.282 / 1.874 (near the 0e66e54 baseline 1.395 / 5.266 / 1.989); canvas font alone 2.801 / 6.772 / 1.823. The desktop regression comes from the canvas text drawn in Arial, which raises the commit and composite interval; the neutral palette shows no separate cost. Kept: words facing the viewer (face > 0.98) are drawn without a per-word transform. Result 1.948 / 6.157 / 1.591 (from 2.211 / 7.543 / 2.114 at cycle start); desktop 4x slow frames 9 to 3, long tasks 2 to 0. Changed pixels per stage 0.03 to 0.05 percent, glyph edges only. Rejected: skipping words under alpha 0.01 (desktop 4x worse, 7 long tasks) and a 0.995 threshold (phone worse).
+
+### Decision D6, opening chooser repeats the MYCIN records
+Measured: the opening MYCIN panel and the scene's "Two records from one case" are both in view between scroll 549 and 1183 at 1440x900 and between 635 and 1162 at 390x844. The same two records appear twice in one screen. Resolution: the opening panel keeps date, type, name and its source link and drops the record specimen; the record lives in the scene. Basis: the cinematic mission's "Each of the five eras should offer one source-linked record and its controls up front" (one, in the scene) and brief rule 9 rhythm (an era break larger than an entry break cannot hold when one record repeats across the break). Implemented in cycle 3.
+
+### Fact sweep
+Sources: MemGPT v1, ReAct v1, Reflexion v1 and v2, Anthropic's Claude memory article, Anthropic's "The components of agent memory" (6 November 2026).
+
+| Claim | Result |
+|---|---|
+| Reflexion v1 abstract: 97 percent ALFWorld, 51 percent HotPotQA; lamp on desk 1 retry (Fig. 4) | = Confirmed |
+| Reflexion v2 abstract: 91 percent pass@1 HumanEval, GPT-4 80 percent | = Confirmed |
+| MemGPT v1 "virtual context management"; function calls move data between main context and storage (Fig. 1) | = Confirmed |
+| Claude memory: Team and Enterprise first, Pro and Max on 23 October 2025, project-scoped, view and edit, incognito not saved | = Confirmed |
+| Anthropic Figure 3: Opus 5.5 0.655 stateless, 0.838 with memory; Mt Moon note corrected against the transcript, Cerulean City reached (Figs. 7, 8) | = Confirmed |
+
+Blocks covered: 83 of 158. Unresolved failures: 0.
+
+### Generated-copy sweep
+Section read: Era 4 entries and stage 4 beats. No generic sentences found; no edits.
+
+### Twenty tests at 1071fc7
+Fresh captures (8 full-page stills plus 320x640 and 844x390): 0 px overflow, 0 console errors, 91 citation round trips, 31 direct targets per viewport, 0 wrong-era stretches. No test row changed from cycle 1. Score: 20 of 20.
