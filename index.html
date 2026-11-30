@@ -7,14 +7,14 @@
 <style>
 :root{
   color-scheme:dark;
-  --paper:#262626;
-  --ink:#F3F3F3;
-  --secondary:#CCCCCC;
-  --rule:#737373;
-  --accent:#F2A990;
-  --proof-paper:#2E2E2E;
-  --lifted-proof:#383838;
-  --proof-edge:#A0A0A0;
+  --paper:#10151D;
+  --ink:#EEF0F3;
+  --secondary:#B7BFCB;
+  --rule:#4B5566;
+  --accent:#E9C46A;
+  --proof-paper:#161C26;
+  --lifted-proof:#1E2632;
+  --proof-edge:#8994A6;
 }
 *{box-sizing:border-box; transition:none !important; animation:none !important}
 html{scroll-behavior:auto}
@@ -4203,8 +4203,8 @@ a:hover,a:focus-visible{text-decoration-color:currentColor}
 .globe-proof{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px}
 .globe-steps :is([data-prompt-literal],.globe-table td strong,.globe-table th[scope=row]){overflow-wrap:anywhere}
 @media (max-width:300px){.globe-proof{padding:0;background:none}}
-u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(242,169,144,.5);text-decoration-thickness:.28em;text-underline-offset:.06em;text-decoration-skip-ink:none}
-.globe-steps :is(.globe-proof,.prompt-workspace,table) :is(*,*::before){border-color:rgba(255,255,255,.07)!important;border-style:solid!important}
+u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(233,196,106,.5);text-decoration-thickness:.28em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.globe-steps :is(.globe-proof,.prompt-workspace,table) *{border-color:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -7128,178 +7128,241 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 </script>
 <script>
 /* Memory globe renderer */
-// The memory canvas. Each stage adds the record its system kept, set in that
-// record's literal words. Early stages carry little; later ones add highlights,
-// connections and cards. The motion is editorial.
+// The memory globe. Record text from every era is set around the surface. Each
+// stage lifts one record off the globe in its literal words, then sets it back
+// as a marked place; later stages connect those places. The motion is editorial.
 function createMemoryCanvas(canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
   const mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
   const serif = "Georgia, 'Times New Roman', serif";
+  const ink = "238,240,243";
+  const mark = "233,196,106";
+  const paper = "16,21,29";
+  const hues = ["214,170,120", "128,166,224", "132,196,150", "112,196,200", "186,160,232"];
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const ease = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
   const mix = (a, b, t) => a + (b - a) * t;
-  // Board regions in unit space: x, y, width, height.
-  const regions = [[.05,.05,.44,.27],[.53,.05,.43,.35],[.07,.43,.86,.15],[.05,.62,.42,.34],[.53,.62,.43,.32]];
-  const cameras = [[.27,.185,1.85],[.745,.225,1.6],[.5,.5,1.1],[.26,.79,1.6],[.5,.5,.98]];
-  const archive = [
-    "Patient Data Table", "Translate English to French:", "HERSTORY List",
-    "sea otter => loutre de mer", "Rules the monitor invoked", "peppermint => menthe poivrée",
-    "async function combatZombie(bot) {", "plush girafe => girafe peluche", "Library entry",
-    "Embedding of the description", "Saved memories", "Details collected in earlier conversations",
-    "A later reply", "Can draw on the saved detail", "Memory summary", "Updated 2h ago",
-    "Summary header", "Selected detail", "Update field", "Starting conditions for the case"
+  const tilt = .32;
+  const center = [-.13, .13];
+  const radius = .31;
+  const anchors = [[.42, -1.2], [-.18, -.6], [.3, 0], [-.34, .6], [.12, 1.2]];
+  const yawKeys = [1.2, .6, 0, -.6, 0];
+  const labels = ["Case and consultation records", "Worked example", "Executable program", "Saved detail", "Synthesis over time"];
+  const cards = [
+    {title:"Patient Data Table", rows:[["Starting conditions for the case", "mark"], ["HERSTORY List", "serif"], ["Rules the monitor invoked", "mark"]]},
+    {title:"Translate English to French:", mono:true, rows:[["sea otter => loutre de mer", "fly"], ["peppermint => menthe poivrée", "fly"], ["plush girafe => girafe peluche", "fly"], ["cheese =>", "bold"]]},
+    {title:"Library entry", rows:[["async function combatZombie(bot) {", "mark"], ["Embedding of the description", "link"]]},
+    {title:"Saved memories", rows:[["Saved detail", "fly"], ["Saved detail", "fly"], ["Saved detail", "fly"], ["A later reply", "serif"], ["Can draw on the saved detail", "link"]]},
+    {title:"Memory summary", aside:"Updated 2h ago", rows:[["Summary header", ""], ["Selected detail", "mark"], ["Update field", ""]]}
   ];
+  // Surface places the flying rows come from, near each stage's anchor.
+  const sources = {
+    1: [[-.02, -.78, "sea otter => loutre de mer"], [-.3, -.5, "peppermint => menthe poivrée"], [-.42, -.74, "plush girafe => girafe peluche"]],
+    3: [[.05, .25, "Details collected in earlier conversations"], [-.08, .95, "Details collected in earlier conversations"], [-.6, .55, "Details collected in earlier conversations"]]
+  };
+  const archive = [
+    "Patient Data Table", "Translate English to French:", "HERSTORY List", "sea otter => loutre de mer",
+    "Rules the monitor invoked", "peppermint => menthe poivrée", "async function combatZombie(bot) {",
+    "plush girafe => girafe peluche", "Library entry", "Embedding of the description", "Saved memories",
+    "Details collected in earlier conversations", "A later reply", "Can draw on the saved detail",
+    "Memory summary", "Updated 2h ago", "Summary header", "Selected detail", "Update field",
+    "Starting conditions for the case", "cheese =>"
+  ];
+  const bands = [];
+  for (let i = 0; i < 15; i++) {
+    const lat = -1.08 + i * .155;
+    const words = [];
+    let lon = (i * 1.7) % 6.28;
+    let n = i * 7;
+    while (lon < (i * 1.7) % 6.28 + 6.1) {
+      const text = archive[n++ % archive.length];
+      words.push([text, lon]);
+      lon += (text.length * .0105 + .05) / (radius * Math.cos(lat));
+    }
+    bands.push({lat, words, rank:(i * 7 % 15) / 15});
+  }
+
+  let unit = 1;
+  let yaw = 0;
   let rects = [];
+  let pins = [];
   let last = "";
   let lastPosition = -1;
-  let unit = 1;
 
-  function text(value, x, y, size, family, alpha, weight = 400) {
+  function project(lat, lon, lift = 1) {
+    const l = lon + yaw;
+    const vx = Math.cos(lat) * Math.sin(l);
+    const vy = Math.sin(lat);
+    const vz = Math.cos(lat) * Math.cos(l);
+    const y = vy * Math.cos(tilt) - vz * Math.sin(tilt);
+    const z = vy * Math.sin(tilt) + vz * Math.cos(tilt);
+    return [center[0] + radius * lift * vx, center[1] - radius * lift * y, z, Math.cos(l)];
+  }
+  function font(size, family, weight = 400) {
     ctx.font = weight + " " + size * unit + "px " + family;
-    ctx.fillStyle = "rgba(243,243,243," + alpha + ")";
+  }
+  function write(value, x, y, size, family, alpha, weight = 400, color = ink) {
+    font(size, family, weight);
+    ctx.fillStyle = "rgba(" + color + "," + alpha + ")";
     ctx.fillText(value, x * unit, y * unit);
     return ctx.measureText(value).width / unit;
   }
-  function mark(x, y, width, size, amount, alpha) {
+  function highlight(x, y, width, size, amount, alpha) {
     if (amount <= 0) return;
-    ctx.fillStyle = "rgba(242,169,144," + .36 * alpha * alpha + ")";
-    ctx.fillRect((x - .004) * unit, (y - size * .86) * unit, (width + .008) * amount * unit, size * 1.18 * unit);
-  }
-  function card(x, y, width, height, alpha, tint = "255,255,255", strength = .07) {
-    const r = .012 * unit;
+    ctx.fillStyle = "rgba(" + mark + "," + .34 * alpha + ")";
     ctx.beginPath();
-    ctx.roundRect(x * unit, y * unit, width * unit, height * unit, r);
-    ctx.fillStyle = "rgba(38,38,38," + Math.min(1, alpha * 1.5) + ")";
-    ctx.fill();
-    ctx.fillStyle = "rgba(" + tint + "," + strength * alpha + ")";
+    ctx.roundRect((x - .006) * unit, (y - size * .82) * unit, (width + .012) * amount * unit, size * 1.08 * unit, size * .25 * unit);
     ctx.fill();
   }
-  function thread(points, amount, alpha) {
+  function curve(x0, y0, x1, y1, amount, alpha, color = ink, bend = .08) {
     if (amount <= 0) return;
-    const [x0, y0, x1, y1] = points;
-    const mx = (x0 + x1) / 2;
-    ctx.strokeStyle = "rgba(243,243,243," + .55 * alpha + ")";
-    ctx.lineWidth = Math.max(1, .0028 * unit);
+    const cx = (x0 + x1) / 2;
+    const cy = Math.min(y0, y1) - bend;
+    ctx.strokeStyle = "rgba(" + color + "," + alpha + ")";
+    ctx.lineWidth = Math.max(1, .0026 * unit);
     ctx.beginPath();
-    const steps = 28;
-    for (let i = 0; i <= steps * amount; i++) {
-      const t = i / steps;
-      const u = 1 - t;
-      const x = u * u * u * x0 + 3 * u * u * t * mx + 3 * u * t * t * mx + t * t * t * x1;
-      const y = u * u * u * y0 + 3 * u * u * t * y0 + 3 * u * t * t * y1 + t * t * t * y1;
+    for (let i = 0; i <= 30 * amount; i++) {
+      const t = i / 30;
+      const x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1;
+      const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1;
       i ? ctx.lineTo(x * unit, y * unit) : ctx.moveTo(x * unit, y * unit);
     }
     ctx.stroke();
-    if (amount >= 1) {
-      ctx.fillStyle = "rgba(243,243,243," + .8 * alpha + ")";
+  }
+  function arc(a, b, amount, alpha, color) {
+    if (amount <= 0) return;
+    ctx.strokeStyle = "rgba(" + color + "," + alpha + ")";
+    ctx.lineWidth = Math.max(1, .003 * unit);
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= 32 * amount; i++) {
+      const t = i / 32;
+      const [x, y, z] = project(mix(a[0], b[0], t), mix(a[1], b[1], t), 1 + .22 * Math.sin(Math.PI * t));
+      if (z < -.15) { pen = false; continue; }
+      pen ? ctx.lineTo(x * unit, y * unit) : ctx.moveTo(x * unit, y * unit);
+      pen = true;
+    }
+    ctx.stroke();
+  }
+
+  function globe(p) {
+    const [cx, cy] = center;
+    const body = ctx.createRadialGradient((cx - radius * .35) * unit, (cy - radius * .45) * unit, radius * .1 * unit, cx * unit, cy * unit, radius * unit);
+    body.addColorStop(0, "rgba(58,72,96,1)");
+    body.addColorStop(.7, "rgba(28,36,50,1)");
+    body.addColorStop(1, "rgba(18,24,34,1)");
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.arc(cx * unit, cy * unit, radius * unit, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(150,180,230," + (.18 + .1 * ease(p / 4)) + ")";
+    ctx.lineWidth = Math.max(1, .004 * unit);
+    ctx.stroke();
+    // Fewer lines of record text at the start; the surface fills in as stages pass.
+    const density = .28 + p * .18;
+    for (const band of bands) {
+      const shown = ease((density - band.rank) / .12);
+      if (shown <= 0) continue;
+      for (const [text, lon] of band.words) {
+        const [x, y, z, face] = project(band.lat, lon);
+        if (z <= .05) continue;
+        const size = .0125 * (.75 + .25 * z);
+        ctx.setTransform(Math.max(.2, face), 0, 0, 1, 0, 0);
+        font(size, mono);
+        const w = ctx.measureText(text).width / unit;
+        ctx.setTransform(Math.max(.2, face), 0, 0, 1, x * unit + ctx.__ox, y * unit + ctx.__oy);
+        ctx.fillStyle = "rgba(" + ink + "," + .3 * shown * z * z + ")";
+        ctx.fillText(text, -w * unit / 2, 0);
+        ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
+      }
+    }
+  }
+
+  function card(k, p) {
+    const spec = cards[k];
+    const rise = k === 0 ? 1 : ease((p - k + .75) / .6);
+    const sink = k < 4 ? ease((p - k - .3) / .5) : 0;
+    const life = rise * (1 - sink);
+    const anchor = project(anchors[k][0], anchors[k][1]);
+    pins[k] = {x:anchor[0], y:anchor[1], z:anchor[2], placed:rise > .5 ? 1 - life : 0};
+    if (life <= .01) return;
+    const local = p - k + .75;
+    const width = .56;
+    const height = .1 + spec.rows.length * .064;
+    const tx = -.075;
+    const ty = -.48;
+    const x = mix(anchor[0], tx, life);
+    const y = mix(anchor[1], ty, life);
+    const s = mix(.15, 1, life);
+    curve(anchor[0], anchor[1], x + .03 * s, y + height * s, life, .35 * life, hues[k], -.02);
+    ctx.save();
+    ctx.translate(x * unit, y * unit);
+    ctx.scale(s, s);
+    ctx.translate(-x * unit, -y * unit);
+    ctx.beginPath();
+    ctx.roundRect(x * unit, y * unit, width * unit, height * unit, .022 * unit);
+    ctx.fillStyle = "rgba(" + paper + "," + .94 * life + ")";
+    ctx.fill();
+    ctx.fillStyle = "rgba(" + hues[k] + "," + .1 * life + ")";
+    ctx.fill();
+    write(spec.title, x + .03, y + .062, spec.mono ? .023 : .03, spec.mono ? mono : serif, life, spec.mono ? 400 : 400);
+    if (spec.aside) write(spec.aside, x + .37, y + .062, .016, mono, .75 * life);
+    spec.rows.forEach(([text, kind], j) => {
+      const ry = y + .125 + j * .064;
+      const appear = k === 0 ? 1 : ease((local - .15 - .08 * j) / .25);
+      let rx = x + .045;
+      let alpha = appear * life;
+      if (kind === "fly" && sources[k]) {
+        const [slat, slon] = sources[k][j];
+        const from = project(slat, slon);
+        rx = mix(from[0] - x, rx - x, appear) + x;
+        const fy = mix(from[1], ry, appear);
+        if (k === 3) {
+          ctx.beginPath();
+          ctx.roundRect((rx - .014) * unit, (fy - .034) * unit, .2 * unit, .048 * unit, .012 * unit);
+          ctx.fillStyle = "rgba(" + hues[3] + "," + .35 * alpha + ")";
+          ctx.fill();
+        }
+        const w = write(text, rx, fy, .023, mono, Math.max(.2, alpha));
+        if (k === 1) highlight(rx, fy, w, .023, ease((local - .35 - .08 * j) / .2), alpha);
+        return;
+      }
+      const family = kind === "serif" ? serif : mono;
+      const w = write(text, rx, ry, kind === "serif" ? .026 : .023, family, alpha, kind === "bold" ? 700 : 400);
+      if (kind === "mark") highlight(rx, ry, w, .023, k === 0 && j === 0 ? 1 : ease((local - .4 - .08 * j) / .2), alpha);
+      if (kind === "link") curve(x + .03, ry - .075, x + .03, ry - .01, ease((local - .45) / .25), .6 * alpha, hues[k], .0);
+    });
+    ctx.restore();
+    rects[k] = [x, y, width * s, height * s];
+  }
+
+  function places(p) {
+    for (let k = 0; k < 5; k++) {
+      const pin = pins[k];
+      if (!pin || pin.placed <= .01 || pin.z <= 0) continue;
+      const a = pin.placed * Math.min(1, pin.z * 2.5);
+      ctx.fillStyle = "rgba(" + hues[k] + "," + a + ")";
       ctx.beginPath();
-      ctx.arc(x1 * unit, y1 * unit, .005 * unit, 0, Math.PI * 2);
+      ctx.arc(pin.x * unit, pin.y * unit, .009 * unit, 0, Math.PI * 2);
       ctx.fill();
+      write(labels[k], pin.x + .016, pin.y + .005, .0135, mono, .8 * a);
+      rects[k] = [pin.x - .02, pin.y - .02, .2, .04];
     }
+    // Earlier conversations rise into saved memory; then every saved place joins the summary.
+    if (p > 2.2) for (let j = 0; j < 3; j++) arc(sources[3][j], anchors[3], ease((p - 2.25 - .1 * j) / .4), .5 * ease(4 - p + .4), hues[3]);
+    if (p > 1.4) arc([anchors[2][0] - .2, anchors[2][1] - .25], anchors[2], ease((p - 1.45) / .4), .55, hues[2]);
+    if (p > 3.1) for (let k = 0; k < 4; k++) arc(anchors[k], anchors[4], ease((p - 3.15 - .1 * k) / .45), .6, hues[k]);
   }
 
-  function scene(p) {
-    const seen = k => k === 0 ? 1 : ease((p - k + 1) / .85);
-    const recede = k => 1 - .5 * ease(p - k - .35);
-    const s = .021;
-    // Background: the records of every era, faint, as one page.
-    for (let i = 0; i < archive.length; i++) {
-      const y = .04 + i * .049;
-      const x = (i * 37 % 11) / 22 + .02;
-      text(archive[i], x, y, s * .8, mono, .028 + .012 * ease(p / 4));
-    }
-
-    // Stage 1: written case records, one line highlighted.
-    let a = seen(0) * recede(0);
-    let [x, y] = regions[0];
-    card(x, y, .44, .27, a);
-    text("Patient Data Table", x + .025, y + .055, s * 1.2, serif, a);
-    const w0 = text("Starting conditions for the case", x + .025, y + .1, s, mono, .9 * a);
-    mark(x + .025, y + .1, w0, s, 1, a);
-    text("HERSTORY List", x + .025, y + .165, s * 1.2, serif, a * mix(.55, 1, ease(p - .2)));
-    const w1 = text("Rules the monitor invoked", x + .025, y + .21, s, mono, .9 * a * mix(.55, 1, ease(p - .2)));
-    mark(x + .025, y + .21, w1, s, ease((p - .1) / .5), a);
-
-    // Stage 2: worked examples are lifted from the page into one prompt.
-    a = seen(1) * recede(1);
-    [x, y] = regions[1];
-    if (a > 0) {
-      card(x, y, .43, .35, a);
-      text("Translate English to French:", x + .025, y + .055, s, mono, a);
-      const examples = ["sea otter => loutre de mer", "peppermint => menthe poivrée", "plush girafe => girafe peluche"];
-      for (let i = 0; i < examples.length; i++) {
-        const t = ease((p - .25 - .17 * i) / .4);
-        const fromY = .04 + archive.indexOf(examples[i]) * .049;
-        const fromX = (archive.indexOf(examples[i]) * 37 % 11) / 22 + .02;
-        const ex = mix(fromX, x + .045, t);
-        const ey = mix(fromY, y + .11 + i * .05, t);
-        const w = text(examples[i], ex, ey, s, mono, mix(.25, .95, t) * Math.min(1, a * 1.4));
-        mark(ex, ey, w, s, ease((p - .45 - .14 * i) / .25), a);
-      }
-      const cheese = ease((p - .8) / .25);
-      text("cheese =>", x + .025, y + .29, s, mono, cheese * a, 700);
-    }
-
-    // Stage 3: a program enters a library and is found again by its description.
-    a = seen(2) * recede(2);
-    [x, y] = regions[2];
-    if (a > 0) {
-      card(x, y + .02, .3, .1, a);
-      text("Embedding of the description", x + .02, y + .08, s * .9, mono, a);
-      card(x + .42, y, .44, .15, a);
-      text("Library entry", x + .44, y + .045, s * 1.1, serif, a);
-      const w = text("async function combatZombie(bot) {", x + .44, y + .1, s * .95, mono, a);
-      mark(x + .44, y + .1, w, s * .95, ease((p - 1.75) / .25), a);
-      thread([x + .3, y + .07, x + .42, y + .075], ease((p - 1.5) / .3), a);
-    }
-
-    // Stage 4: saved details rise out of earlier conversations.
-    a = seen(3) * recede(3);
-    [x, y] = regions[3];
-    const savedSlots = [];
-    if (a > 0) {
-      text("Details collected in earlier conversations", x, y + .32, s * .8, mono, .7 * a);
-      for (let i = 0; i < 3; i++) {
-        const cx = x + .01 + i * .14;
-        card(cx, y + .25, .12, .04, a * .9);
-        const rise = ease((p - 2.3 - .14 * i) / .35);
-        const cy = mix(y + .25, y + .07, rise);
-        card(cx, cy, .12, .05, a * rise, "242,169,144", .3);
-        if (rise > .02) text("Saved detail", cx + .012, cy + .032, s * .62, mono, a * rise);
-        savedSlots.push([cx + .06, cy, rise]);
-      }
-      text("Saved memories", x, y + .04, s * 1.15, serif, a);
-      const reply = ease((p - 2.8) / .2);
-      text("A later reply", x + .27, y + .19, s * .95, serif, a * reply);
-      text("Can draw on the saved detail", x + .2, y + .225, s * .7, mono, .8 * a * reply);
-      thread([x + .2, y + .12, x + .3, y + .17], reply, a);
-    }
-
-    // Stage 5: the saved details are joined into one summary the user can edit.
-    a = seen(4);
-    [x, y] = regions[4];
-    if (a > 0) {
-      card(x, y, .43, .3, a, "186,170,230", .12);
-      text("Memory summary", x + .025, y + .06, s * 1.35, serif, a);
-      text("Updated 2h ago", x + .27, y + .06, s * .75, mono, .8 * a);
-      const rows = ["Summary header", "Selected detail", "Update field"];
-      for (let i = 0; i < rows.length; i++) {
-        const t = ease((p - 3.45 - .15 * i) / .3);
-        const w = text(rows[i], x + .025, y + .13 + i * .05, s, mono, a * t);
-        if (i === 1) mark(x + .025, y + .13 + i * .05, w, s, ease((p - 3.85) / .15), a);
-      }
-      savedSlots.forEach(([sx, sy], i) => thread([sx + .06, sy + .025, x, y + .12 + i * .05], ease((p - 3.15 - .1 * i) / .35), a));
-    }
-  }
-
-  function draw(position, yaw) {
+  function draw(position, extraYaw) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
     const p = Math.max(0, Math.min(4, Number(position) || 0));
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const key = width + "x" + height + "@" + dpr + ":" + p;
+    const turn = Number(extraYaw) || 0;
+    const key = width + "x" + height + "@" + dpr + ":" + p + ":" + turn.toFixed(3);
     if (key === last) return;
     last = key;
     lastPosition = p;
@@ -7309,37 +7372,43 @@ function createMemoryCanvas(canvas) {
     if (canvas.height !== ph) canvas.height = ph;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, pw, ph);
-    const k = Math.min(3, Math.floor(p));
-    const t = ease(p - k);
-    const cam = cameras[k].map((v, i) => mix(v, cameras[k + 1][i], t));
-    const side = Math.min(pw, ph);
-    unit = side * cam[2];
-    ctx.setTransform(1, 0, 0, 1, pw / 2 - cam[0] * unit, ph / 2 - cam[1] * unit);
-    ctx.textBaseline = "alphabetic";
     if (width < 160) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
       for (let i = 0; i < 5; i++) {
-        ctx.fillStyle = i <= p + .01 ? "rgba(243,243,243,.9)" : "rgba(243,243,243,.2)";
+        ctx.fillStyle = i <= p + .01 ? "rgba(" + hues[i] + ",1)" : "rgba(" + ink + ",.2)";
         ctx.beginPath();
         ctx.arc(pw * (.18 + i * .16), ph / 2, Math.max(2, pw * .05), 0, Math.PI * 2);
         ctx.fill();
       }
-    } else {
-      scene(p);
+      return;
     }
-    rects = regions.map(([rx, ry, rw, rh]) => [
-      (pw / 2 + (rx - cam[0]) * unit) / dpr, (ph / 2 + (ry - cam[1]) * unit) / dpr, rw * unit / dpr, rh * unit / dpr
-    ]);
+    const k = Math.min(3, Math.floor(p));
+    yaw = mix(yawKeys[k], yawKeys[k + 1], ease(p - k)) + turn * .3;
+    unit = Math.min(pw, ph);
+    ctx.__ox = pw / 2;
+    ctx.__oy = ph / 2;
+    ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
+    ctx.textBaseline = "alphabetic";
+    rects = [];
+    pins = [];
+    globe(p);
+    for (let i = 0; i < 5; i++) {
+      const anchor = project(anchors[i][0], anchors[i][1]);
+      pins[i] = {x:anchor[0], y:anchor[1], z:anchor[2], placed:0};
+    }
+    const order = [0, 1, 2, 3, 4];
+    for (const i of order) if (i <= Math.ceil(p + .75)) card(i, p);
+    places(p);
+    rects = rects.map(r => r && [(pw / 2 + r[0] * unit) / dpr, (ph / 2 + r[1] * unit) / dpr, r[2] * unit / dpr, r[3] * unit / dpr]);
   }
 
   function pick(clientX, clientY) {
-    if (lastPosition < 0 || !Number.isInteger(lastPosition)) return null;
+    if (lastPosition < 0) return null;
     const bounds = canvas.getBoundingClientRect();
     const x = clientX - bounds.left;
     const y = clientY - bounds.top;
-    for (let i = 0; i <= lastPosition; i++) {
-      const [rx, ry, rw, rh] = rects[i];
-      if (x >= rx && x <= rx + rw && y >= ry && y <= ry + rh) return i;
+    for (let i = rects.length - 1; i >= 0; i--) {
+      const r = rects[i];
+      if (r && x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) return i;
     }
     return null;
   }
