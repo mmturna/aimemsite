@@ -7145,6 +7145,8 @@ function createMemoryCanvas(canvas) {
   const ease = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
   const mix = (a, b, t) => a + (b - a) * t;
   const tilt = .32;
+  const tiltSin = Math.sin(tilt);
+  const tiltCos = Math.cos(tilt);
   const center = [-.13, .13];
   const radius = .31;
   const anchors = [[.42, -1.2], [-.18, -.6], [.3, 0], [-.34, .6], [.12, 1.2]];
@@ -7174,6 +7176,9 @@ function createMemoryCanvas(canvas) {
   for (let i = 0; i < 15; i++) {
     const lat = -1.08 + i * .155;
     const words = [];
+    const sinLat = Math.sin(lat);
+    const cosLat = Math.cos(lat);
+    const backFaceLimit = (.05 - sinLat * tiltSin) / (cosLat * tiltCos);
     let lon = (i * 1.7) % 6.28;
     let n = i * 7;
     while (lon < (i * 1.7) % 6.28 + 6.1) {
@@ -7181,7 +7186,7 @@ function createMemoryCanvas(canvas) {
       words.push([text, lon]);
       lon += (text.length * .0105 + .05) / (radius * Math.cos(lat));
     }
-    bands.push({lat, words, rank:(i * 7 % 15) / 15});
+    bands.push({lat, sinLat, cosLat, backFaceLimit, words, rank:(i * 7 % 15) / 15});
   }
 
   let unit = 1;
@@ -7193,14 +7198,15 @@ function createMemoryCanvas(canvas) {
   let widthUnit = 0;
   let activeFont = "";
 
-  function project(lat, lon, lift = 1) {
+  function project(lat, lon, lift = 1, face = null) {
     const l = lon + yaw;
     const vx = Math.cos(lat) * Math.sin(l);
     const vy = Math.sin(lat);
-    const vz = Math.cos(lat) * Math.cos(l);
+    const cosLon = face ?? Math.cos(l);
+    const vz = Math.cos(lat) * cosLon;
     const y = vy * Math.cos(tilt) - vz * Math.sin(tilt);
     const z = vy * Math.sin(tilt) + vz * Math.cos(tilt);
-    return [center[0] + radius * lift * vx, center[1] - radius * lift * y, z, Math.cos(l)];
+    return [center[0] + radius * lift * vx, center[1] - radius * lift * y, z, cosLon];
   }
   function font(size, family, weight = 400) {
     const value = weight + " " + size * unit + "px " + family;
@@ -7271,7 +7277,7 @@ function createMemoryCanvas(canvas) {
     font(.0125, mono);
     ctx.fillStyle = "rgb(" + ink + ")";
     if (widthUnit !== unit) {
-      for (const band of bands) for (const word of band.words) word[2] = ctx.measureText(word[0]).width;
+      for (const band of bands) for (const word of band.words) word[2] = undefined;
       widthUnit = unit;
     }
     let transformed = false;
@@ -7279,13 +7285,21 @@ function createMemoryCanvas(canvas) {
       const shown = ease((density - band.rank) / .12);
       if (shown <= 0) continue;
       const batches = new Map();
-      for (const [text, lon, w] of band.words) {
-        const [x, y, z, face] = project(band.lat, lon);
+      for (const word of band.words) {
+        const [text, lon, w] = word;
+        const face = Math.cos(lon + yaw);
+        if (face <= band.backFaceLimit) continue;
+        const [x, y, z] = project(band.lat, lon, 1, face);
         if (z <= .05) continue;
+        let width = w;
+        if (width === undefined) {
+          width = ctx.measureText(text).width;
+          word[2] = width;
+        }
         const alpha = .3 * shown * z * z;
         const level = Math.round(alpha * 64) / 64 || alpha;
         if (!batches.has(level)) batches.set(level, []);
-        batches.get(level).push([text, x, y, w, face]);
+        batches.get(level).push([text, x, y, width, face]);
       }
       for (const [alpha, words] of batches) {
         ctx.globalAlpha = alpha;
