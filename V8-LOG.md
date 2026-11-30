@@ -804,3 +804,38 @@ Full page height is 15,024 px at 1440, from 15,100. At 390 it is unchanged at 19
 | 18. Open questions | All three questions name their exhibit and the missing observation. | Pass |
 | 19. Citation tracing | 91 of 91 round trips, including citations in the folded abstract and in the hidden replay state. | Pass |
 | 20. Edges | 0 px overflow at every viewport, including 200 percent zoom. Incoming pieces stay inside the globe frame in the joins recording. | Pass |
+
+## Pass 63. More detail on the globe, at the same frame cost
+
+**Engraved record text.** Each piece now carries its era's literal record text, engraved small around the printed label. Every phrase appears verbatim in that era's records on the page:
+- MYCIN: Patient Data Table · Starting conditions for the case · HERSTORY List · Rules the monitor invoked
+- GPT-3: Translate English to French: · sea otter => loutre de mer · peppermint => menthe poivrée · plush girafe => girafe peluche · cheese =>
+- Voyager: async function combatZombie(bot) { · Library entry · Embedding of the description
+- ChatGPT: Saved memories · Details collected in earlier conversations · A later reply · Can draw on the saved detail
+- Dreaming: Memory summary · Updated 2h ago · Summary header · Selected detail · Update field
+
+Details of the engraving:
+- The text sits in a 512 × 2048 mipmapped atlas at about 167 texels per radian in both directions, so it keeps its proportions on the sphere.
+- It fades toward the limb and under the label, and it is strongest on the piece in focus.
+- It is skipped on the compact phone globe and on software rasterizers.
+- Its texture is created only when first needed.
+
+**Arrival.** The arriving piece eases out on a cubic curve, presses about 2 percent past its seat, then settles exactly at rest. While it seats, a highlight runs along its tab edge. A cast shadow was tried and dropped, because it needed a third surface evaluation per pixel.
+
+**Phone arrival.** On stacked layouts the arrival now runs against the same switch line as the era label, so the piece finishes seating as the era changes.
+
+**Character view (experiment).** A desktop button under the globe, "Character view", redraws the same shading as a ramp of Arial glyphs. The record windows keep their printed labels. It is a separate WebGL program compiled on first use, so the default view pays nothing for it. Keyboard focus shows a ring. The button stays hidden when only the 2D fallback is available.
+
+**Cost.** Measured in headless Chromium 159 with SwiftShader. A frame is counted as slow if it took more than 33 ms. Each run scrolls the five scenes in 12 px steps.
+
+| Profile | 82d871e | First Pass 63 build | e12f3a8 |
+| --- | --- | --- | --- |
+| 1440 × 900, CPU 1× | 0 slow frames | 59 slow frames, 1,328 ms long tasks | 1 slow frame, 0 long tasks |
+| 1440 × 900, CPU 4× | 0 to 1 slow frames | 72 slow frames | 5 slow frames, 108 ms long tasks |
+| 390 × 844, CPU 4× | 1 slow frame, 101 ms | 1 slow frame, 257 ms | 1 slow frame, 119 ms |
+
+Variant builds isolated the first build's cost:
+- An unused character branch in the main shader cost the most, even when that branch was off. Moving it to its own program removed that cost.
+- The shadow and the text fetch caused the rest.
+
+This machine has no GPU, so the engraved path itself was captured but not timed.
