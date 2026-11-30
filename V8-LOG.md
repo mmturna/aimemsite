@@ -839,3 +839,32 @@ Variant builds isolated the first build's cost:
 - The shadow and the text fetch caused the rest.
 
 This machine has no GPU, so the engraved path itself was captured but not timed.
+
+## Pass 64. Five stages, and the picture sharpens at each one
+
+Request: treat the scroll as a video essay in stages, with the globe as the screen that shows each shift; simplify; let color or fidelity rise to show the progression.
+
+**Fidelity by stage.** The globe's rendering now depends on the stage, and blends between them during each join:
+1. MYCIN: the surface is set in Arial characters from a 12 step ramp, 7 × 12 px cells.
+2. GPT-3: square grey blocks posterized to about 4 tones.
+3. Voyager: smaller blocks with about 18 tones.
+4. ChatGPT memory: the continuous shaded surface, with era hues beginning to enter.
+5. Dreaming: muted per-piece hues and the engraved record text from Pass 63.
+
+The printed record labels render at full resolution at every stage. The coarse pass skips label ink, so blocks under a label never pick up label brightness. The progression is an editorial device for the scroll, not a claim about any system; the caption says what it is: "The picture gains resolution at every stage, from typed characters to color."
+
+**Color.** The hues sit on the globe only, at about 60 percent of a muted palette, and never on the page's compared evidence. The underline accent stays reserved for compared words.
+
+**Stages on the page.** Each scene opens with "Stage N of 5" before its dates, and the globe caption reads "Stage N of 5 · N pieces assembled". The separate Character view button is removed; characters are now stage 1.
+
+**Cost.** The first build sampled the surface once per screen pixel even at the coarse stages: 13 slow frames at 1440 × 900, CPU 1×, and 32 at CPU 4×. The coarse stages now shade each cell once into a small framebuffer, then a second pass sets the cells as characters or blocks. One WebGL program serves stages 4 and 5. Measured in headless Chromium 159 with SwiftShader, frames over 33.4 ms:
+
+| Profile | e12f3a8 | 56eac13 | 77b7428 |
+| --- | --- | --- | --- |
+| 1440 × 900, CPU 1× | 1 | 13 | 0 |
+| 1440 × 900, CPU 4× | 5 | 32 | 2, 84 ms long tasks |
+| 390 × 844, CPU 4× | 1 | 1 | 2, 279 ms long tasks |
+
+With the renderer name hidden, which forces the engraved path, the counts are 0, 2 and 2.
+
+**Checks at 77b7428.** Same suite as Pass 63: 91 of 91 citation round trips, 15 of 15 opening views, 40 of 40 routes, 18 folded records, 31 direct targets in three states at four viewports, 0 wrong-era stretches, 0 px overflow including 200 percent zoom, JavaScript off and reduced motion passing, 0 console errors or warnings. The 20-test scorecard from Pass 62 is unchanged.
