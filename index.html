@@ -2193,6 +2193,9 @@ table.decision-index{
   letter-spacing:-.06em;
 }
 .time-panel > header p{margin:0;font-size:14px;line-height:20px;color:var(--secondary)}
+.time-panel > header .time-record-source{
+  display:inline-block;margin-block-start:6px;color:var(--secondary);font-size:13px;line-height:18px;
+}
 .time-reading{grid-area:reading;min-width:0;align-self:start}
 .time-route{
   margin:0;
@@ -3105,6 +3108,7 @@ table.decision-index{
   border-block-start:1px solid var(--rule);
   font-size:14px;line-height:20px;color:var(--ink);max-width:52ch;
 }
+[data-boundary-workbench] .time-panel > .boundary-readout{grid-area:specimen}
 #memory-globe [data-boundary-mounted] figcaption{margin-top:4px}
 .boundary-diagram [data-cue]{
   position:relative;
@@ -4282,12 +4286,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         </fieldset>
         <div class="time-panels">
           <article class="time-panel" data-time-panel="mycin" aria-labelledby="workbench-mycin">
-            <header><p>Book chapter · 1984</p><h3 id="workbench-mycin">MYCIN</h3></header>
-            <figure class="time-specimen time-case">
-              <div><b>Patient Data Table</b><span>Starting conditions</span></div>
-              <div><b>HERSTORY List</b><span>Rules tried, outcomes and reasons</span></div>
-              <figcaption>The data table supports reevaluation and the trace supports explanation. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a></figcaption>
-            </figure>
+            <header>
+              <p>Book chapter · 1984</p>
+              <h3 id="workbench-mycin">MYCIN</h3>
+              <a class="time-record-source" data-record-source href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
+            </header>
             <div class="time-globe-preview" aria-hidden="true"></div>
             <details class="time-reading opening-explanation" id="opening-mycin-comparison">
               <summary>Compare the case and trace</summary>
@@ -7188,6 +7191,7 @@ function createMemoryCanvas(canvas) {
   let last = "";
   let lastPosition = -1;
   let widthUnit = 0;
+  let activeFont = "";
 
   function project(lat, lon, lift = 1) {
     const l = lon + yaw;
@@ -7199,7 +7203,11 @@ function createMemoryCanvas(canvas) {
     return [center[0] + radius * lift * vx, center[1] - radius * lift * y, z, Math.cos(l)];
   }
   function font(size, family, weight = 400) {
-    ctx.font = weight + " " + size * unit + "px " + family;
+    const value = weight + " " + size * unit + "px " + family;
+    if (value !== activeFont) {
+      ctx.font = value;
+      activeFont = value;
+    }
   }
   function write(value, x, y, size, family, alpha, weight = 400, color = ink) {
     font(size, family, weight);
@@ -7270,20 +7278,29 @@ function createMemoryCanvas(canvas) {
     for (const band of bands) {
       const shown = ease((density - band.rank) / .12);
       if (shown <= 0) continue;
+      const batches = new Map();
       for (const [text, lon, w] of band.words) {
         const [x, y, z, face] = project(band.lat, lon);
         if (z <= .05) continue;
-        ctx.globalAlpha = .3 * shown * z * z;
-        if (face > .98) {
-          if (transformed) {
-            ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
-            transformed = false;
+        const alpha = .3 * shown * z * z;
+        const level = Math.round(alpha * 64) / 64 || alpha;
+        if (!batches.has(level)) batches.set(level, []);
+        batches.get(level).push([text, x, y, w, face]);
+      }
+      for (const [alpha, words] of batches) {
+        ctx.globalAlpha = alpha;
+        for (const [text, x, y, w, face] of words) {
+          if (face > .98) {
+            if (transformed) {
+              ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
+              transformed = false;
+            }
+            ctx.fillText(text, x * unit - w / 2, y * unit);
+          } else {
+            ctx.setTransform(Math.max(.2, face), 0, 0, 1, x * unit + ctx.__ox, y * unit + ctx.__oy);
+            transformed = true;
+            ctx.fillText(text, -w / 2, 0);
           }
-          ctx.fillText(text, x * unit - w / 2, y * unit);
-        } else {
-          ctx.setTransform(Math.max(.2, face), 0, 0, 1, x * unit + ctx.__ox, y * unit + ctx.__oy);
-          transformed = true;
-          ctx.fillText(text, -w / 2, 0);
         }
       }
     }
@@ -7308,6 +7325,7 @@ function createMemoryCanvas(canvas) {
     const y = mix(anchor[1], ty, life);
     const s = mix(.15, 1, life);
     curve(anchor[0], anchor[1], x + .03 * s, y + height * s, life, .35 * life, stageInk[k], -.02);
+    const savedFont = activeFont;
     ctx.save();
     ctx.translate(x * unit, y * unit);
     ctx.scale(s, s);
@@ -7346,6 +7364,7 @@ function createMemoryCanvas(canvas) {
       if (kind === "link") curve(x + .03, ry - .075, x + .03, ry - .01, ease((local - .45) / .25), .6 * alpha, stageInk[k], .0);
     });
     ctx.restore();
+    activeFont = savedFont;
     rects[k] = [x, y, width * s, height * s];
   }
 
@@ -8552,7 +8571,7 @@ function createMemoryCanvas(canvas) {
 
   const references = {
     mycin: {
-      names:["MYCIN, p. 65"],
+      names:["MYCIN chapter, p. 65"],
       proof:["Read the case records", "reevaluate"],
       next:["Read the consultation trace", "explain"]
     },
@@ -8661,18 +8680,20 @@ function createMemoryCanvas(canvas) {
     bench.dataset.boundaryAxis = axis;
     for (const record of mounted) {
       const {controls, diagram, response, descriptions} = record;
-      diagram.dataset.boundaryAxis = axis;
+      if (diagram) diagram.dataset.boundaryAxis = axis;
       controls.querySelector(`input[value="${axis}"]`).checked = true;
       response.textContent = descriptions[index];
       for (const {link, text, address} of record.comparison) {
         link.textContent = link.dataset[axis] || text;
         if (link.dataset.readHref) link.href = axis === "read" ? link.dataset.readHref : address;
       }
-      for (const node of diagram.querySelectorAll("[data-cue]")) {
-        node.classList.toggle("boundary-current", node.dataset.cue === axis);
-      }
-      for (const node of diagram.querySelectorAll("[data-open-at]")) {
-        node.hidden = !node.dataset.openAt.split(" ").includes(axis);
+      if (diagram) {
+        for (const node of diagram.querySelectorAll("[data-cue]")) {
+          node.classList.toggle("boundary-current", node.dataset.cue === axis);
+        }
+        for (const node of diagram.querySelectorAll("[data-open-at]")) {
+          node.hidden = !node.dataset.openAt.split(" ").includes(axis);
+        }
       }
       showLinks(record, axis);
     }
@@ -8681,26 +8702,33 @@ function createMemoryCanvas(canvas) {
   for (const panel of bench.querySelectorAll("[data-time-panel]")) {
     const id = panel.dataset.timePanel;
     const figure = panel.querySelector(".time-specimen");
-    const diagram = painters[id](figure);
-    diagram.id = "boundary-diagram-" + id;
+    const diagram = figure ? painters[id](figure) : null;
+    if (diagram) diagram.id = "boundary-diagram-" + id;
     const response = make("p", "boundary-readout");
     response.setAttribute("role", "status");
-    const links = [...figure.querySelectorAll("a")];
-    const source = make("a", "boundary-pin");
-    source.dataset.recordSource = "";
+    const source = figure ? make("a", "boundary-pin") : panel.querySelector("[data-record-source]");
+    const links = figure ? [...figure.querySelectorAll("a")] : [source].filter(Boolean);
+    if (figure) source.dataset.recordSource = "";
     const action = panel.querySelector(".time-action a");
     const address = action.href;
-    const pins = group("nav", "boundary-pins", [source, action.closest(".time-action")]);
-    pins.setAttribute("aria-label", "Primary source and proof");
-    const caption = make("figcaption");
-    const captionNote = document.createTextNode(id === "voyager" ? "Figure 4 uses separate examples for saving and searching. " : "");
-    const extra = make("a", "boundary-alternate");
+    const pins = group("nav", "boundary-pins", [
+      ...(figure ? [source] : []),
+      action.closest(".time-action")
+    ]);
+    pins.setAttribute("aria-label", figure ? "Primary source and proof" : "Proof");
+    const caption = figure ? make("figcaption") : null;
+    const captionNote = figure ? document.createTextNode(id === "voyager" ? "Figure 4 uses separate examples for saving and searching. " : "") : null;
+    const extra = figure ? make("a", "boundary-alternate") : null;
     if (links.length > 1) caption.append(captionNote, extra);
-    const controls = makeSelectors(panel, diagram.id);
-    panel.querySelector("header").after(controls, pins);
-    figure.classList.remove("time-case", "time-manuscript", "time-skill", "time-setting", "time-recall");
-    figure.dataset.boundaryMounted = "";
-    figure.replaceChildren(diagram, response, caption);
+    const controls = makeSelectors(panel, diagram?.id ?? panel.querySelector(".time-reading").id);
+    if (figure) {
+      panel.querySelector("header").after(controls, pins);
+      figure.classList.remove("time-case", "time-manuscript", "time-skill", "time-setting", "time-recall");
+      figure.dataset.boundaryMounted = "";
+      figure.replaceChildren(diagram, response, caption);
+    } else {
+      panel.querySelector("header").after(controls, pins, response);
+    }
     mounted.push({
       panel, controls, diagram, response, source, action, address, captionNote, extra, references:links,
       descriptions:[...panel.querySelectorAll(".time-route dd")].map(field => field.dataset.note ?? field.textContent.trim()),
