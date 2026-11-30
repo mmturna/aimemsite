@@ -3049,7 +3049,11 @@ table.decision-index{
 }
 [data-boundary-workbench] .boundary-picks{
   grid-area:probe;min-width:0;margin:0;padding:0;
-  border:0;border-block-end:1px solid var(--rule);
+  border:0;
+}
+[data-boundary-workbench] .time-panel::after{
+  content:"";grid-column:1/-1;grid-row:probe-start/probe-end;
+  border-block-end:1px solid var(--rule);pointer-events:none;
 }
 .boundary-picks legend{
   position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);
@@ -3106,7 +3110,7 @@ table.decision-index{
 .boundary-readout{
   margin:10px 0 0;padding:6px 0 0;
   border-block-start:1px solid var(--rule);
-  font-size:14px;line-height:20px;color:var(--ink);max-width:52ch;
+  font-size:14px;line-height:20px;color:var(--ink);
 }
 [data-boundary-workbench] .time-panel > .boundary-readout{grid-area:specimen}
 #memory-globe [data-boundary-mounted] figcaption{margin-top:4px}
@@ -8074,8 +8078,9 @@ function createMemoryCanvas(canvas) {
 
   function showOpeningRecord() {
     const sculpture = story.querySelector("#memory-globe-canvas");
-    const entry = narrative.getBoundingClientRect().top;
-    const chapterVisible = entry <= innerHeight * .75 && bench.getBoundingClientRect().bottom <= 0;
+    const scroll = window.scrollY;
+    const entry = geometry.narrativeTop - scroll;
+    const chapterVisible = entry <= innerHeight * .75 && geometry.benchBottom - scroll <= 0;
     if (chapterVisible || entry <= line + anchorTolerance || stage.hasAttribute("data-mobile-open")) {
       if (sculpture.parentElement !== stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       if (stage.hasAttribute("data-top-record")) {
@@ -8094,6 +8099,7 @@ function createMemoryCanvas(canvas) {
     const index = inputs.findIndex(input => input.checked);
     const panel = bench.querySelector(".time-panel:not([hidden])");
     const host = stacked.matches ? panel.querySelector(".time-globe-preview") : stage;
+    let hostChanged = false;
     if (stacked.matches && openingToggle.parentElement !== host) {
       const previous = bench.querySelector("#opening-globe-preview");
       previous?.removeAttribute("id");
@@ -8101,11 +8107,14 @@ function createMemoryCanvas(canvas) {
       host.removeAttribute("aria-hidden");
       host.id = "opening-globe-preview";
       host.append(openingToggle);
+      hostChanged = true;
     }
     if (sculpture.parentElement !== host) {
       if (host === stage) stage.insertBefore(sculpture, stage.querySelector("figcaption"));
       else host.prepend(sculpture);
+      hostChanged = true;
     }
+    if (hostChanged || geometry.openingHost !== host) refreshGeometry();
     const title = panel.querySelector("h3").textContent;
     const source = panel.querySelector("[data-record-source]") ?? panel.querySelector(".time-specimen a");
     const target = panel.querySelector(".time-action a");
@@ -8135,10 +8144,11 @@ function createMemoryCanvas(canvas) {
     }
 
     if (stacked.matches) {
-      const bounds = host.getBoundingClientRect();
-      if (bounds.bottom < 0 || bounds.top > innerHeight) return true;
+      const hostTop = geometry.openingHostTop - scroll;
+      const hostBottom = geometry.openingHostBottom - scroll;
+      if (hostBottom < 0 || hostTop > innerHeight) return true;
     }
-    const progress = Math.min(1, Math.max(0, (line - bench.getBoundingClientRect().top) / 480));
+    const progress = Math.min(1, Math.max(0, (line - (geometry.benchTop - scroll)) / 480));
     const priorPieceTurn = index === 3 ? -.20 : 0;
     const focusYaw = index === 0 ? -.08 : {carry:-.38, where:-.33, read:-.28}[topAxis] + priorPieceTurn;
     drawOpening(index, focusYaw + (reducedMotion.matches ? 0 : progress * .07));
@@ -8156,6 +8166,13 @@ function createMemoryCanvas(canvas) {
   function refreshGeometry() {
     const scroll = window.scrollY;
     const bounds = story.getBoundingClientRect();
+    const narrativeTop = narrative.getBoundingClientRect().top + scroll;
+    const benchBounds = bench.getBoundingClientRect();
+    const panel = bench.querySelector(".time-panel:not([hidden])");
+    const openingHost = stacked.matches
+      ? panel?.querySelector(".time-globe-preview") ?? stage
+      : stage;
+    const openingHostBounds = openingHost.getBoundingClientRect();
     const detailTops = new Map();
     for (const list of details) {
       for (const beat of list) detailTops.set(beat, beat.getBoundingClientRect().top + scroll);
@@ -8163,6 +8180,12 @@ function createMemoryCanvas(canvas) {
     geometry = {
       storyTop: bounds.top + scroll,
       storyBottom: bounds.bottom + scroll,
+      narrativeTop,
+      benchTop: benchBounds.top + scroll,
+      benchBottom: benchBounds.bottom + scroll,
+      openingHost,
+      openingHostTop: openingHostBounds.top + scroll,
+      openingHostBottom: openingHostBounds.bottom + scroll,
       stepTops: steps.map(step => step.getBoundingClientRect().top + scroll),
       detailTops
     };
@@ -8170,8 +8193,9 @@ function createMemoryCanvas(canvas) {
 
   function update() {
     frame = 0;
-    if (stage.hidden || showOpeningRecord()) return;
+    if (stage.hidden) return;
     if (!geometry) refreshGeometry();
+    if (showOpeningRecord()) return;
     const scroll = window.scrollY;
     if (geometry.storyBottom <= scroll || geometry.storyTop >= scroll + innerHeight) return;
 
@@ -8300,13 +8324,18 @@ function createMemoryCanvas(canvas) {
   bench.addEventListener("memory-boundaries-ready", measure);
   stacked.addEventListener("change", measure);
   const cover = story.parentElement.querySelector(".cover-spread");
-  const updateCoverSize = () => story.style.setProperty("--cover-block-size", cover.offsetHeight + "px");
+  const updateCoverSize = () => {
+    story.style.setProperty("--cover-block-size", cover.offsetHeight + "px");
+    if (geometry) measure();
+  };
   new ResizeObserver(updateCoverSize).observe(cover);
   updateCoverSize();
   const geometryObserver = new ResizeObserver(measure);
   geometryObserver.observe(stage);
   geometryObserver.observe(story);
   geometryObserver.observe(bench);
+  geometryObserver.observe(narrative);
+  for (const preview of bench.querySelectorAll(".time-globe-preview")) geometryObserver.observe(preview);
   for (const step of steps) geometryObserver.observe(step);
   window.addEventListener("hashchange", measure);
   window.addEventListener("pageshow", measure);
