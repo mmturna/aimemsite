@@ -7189,6 +7189,7 @@ function createMemoryCanvas(canvas) {
   let pins = [];
   let last = "";
   let lastPosition = -1;
+  let widthUnit = 0;
 
   function project(lat, lon, lift = 1) {
     const l = lon + yaw;
@@ -7261,22 +7262,25 @@ function createMemoryCanvas(canvas) {
     ctx.stroke();
     // Fewer lines of record text at the start; the surface fills in as stages pass.
     const density = .28 + p * .18;
+    font(.0125, mono);
+    ctx.fillStyle = "rgb(" + ink + ")";
+    if (widthUnit !== unit) {
+      for (const band of bands) for (const word of band.words) word[2] = ctx.measureText(word[0]).width;
+      widthUnit = unit;
+    }
     for (const band of bands) {
       const shown = ease((density - band.rank) / .12);
       if (shown <= 0) continue;
-      for (const [text, lon] of band.words) {
+      for (const [text, lon, w] of band.words) {
         const [x, y, z, face] = project(band.lat, lon);
         if (z <= .05) continue;
-        const size = .0125 * (.75 + .25 * z);
-        ctx.setTransform(Math.max(.2, face), 0, 0, 1, 0, 0);
-        font(size, mono);
-        const w = ctx.measureText(text).width / unit;
         ctx.setTransform(Math.max(.2, face), 0, 0, 1, x * unit + ctx.__ox, y * unit + ctx.__oy);
-        ctx.fillStyle = "rgba(" + ink + "," + .3 * shown * z * z + ")";
-        ctx.fillText(text, -w * unit / 2, 0);
-        ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
+        ctx.globalAlpha = .3 * shown * z * z;
+        ctx.fillText(text, -w / 2, 0);
       }
     }
+    ctx.globalAlpha = 1;
+    ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
   }
 
   function card(k, p) {
