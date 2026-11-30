@@ -888,3 +888,65 @@ Request: change the color scheme, bring the globe back, remove the nested blocks
 - Palette: navy paper #10151D, ink #EEF0F3, amber #E9C46A as the single evidence accent. Era hues are used only on the globe and the phone stage dots.
 - Verification at 95b5f92: 91/91 citations, 38 sources, 15/15 opening, 40/40 routes, 16 disclosures and 18 related beats, 31 direct targets, 124 Back checks, 0 wrong-era stretches, 0 px overflow at every viewport including both 200 percent zooms, 0 console errors, warnings or page errors, JavaScript-disabled and reduced-motion checks passing.
 - Performance at 7835b70 (software renderer, surface text font set once, word widths cached): 0 frames over 33.4 ms and 0 long tasks in all three profiles (desktop CPU 1x and 4x, phone CPU 4x).
+
+## Overnight run, cycle 1 (30 November 2026)
+
+Run rules come from the owner's overnight message: push and update draft PR #2 every cycle; queue is performance, open decisions, 20 tests, fact sweep, generated-copy sweep; never pause to ask.
+
+### Decisions made for the owner
+
+| # | Decision | Resolution | Basis |
+|---|---|---|---|
+| D1 | Fonts (Pass 65 used Georgia headings and monospace records) | Resolved: Arial everywhere, page and canvas | AGENTS.md hard rule "Arial or plain sans-serif only"; brief section 2 rule 1 covers filenames, controls and transcripts and names "a gratuitous serif and monospace pairing" as the failure; the overnight message repeats the rule. The owner's earlier "mess around w different fonts" is superseded by the later, explicit hard rule. |
+| D2 | Push authorization for design/devin-cinematic | Resolved: pushed at 0e66e54, draft PR #2 opened against main | Overnight message, first action. |
+| D3 | Era hues on the globe and phone stage dots | Resolved: neutrals only; stages are told apart by label, number and lightness | Brief rule "Reserve one accent for compared evidence"; overnight hard rule "one accent reserved for compared evidence". The Pass 64 to 66 hues were a flagged bend of that rule. |
+| D4 | Accent value on the dark page | Resolved: keep one amber accent (#E9C46A) for compared evidence only | The brief's #863D28 is specified for paper #F8F6F0; the cinematic mission fixes a dark background and the owner asked for a new scheme in Pass 66. A rust mark on #10151D would not separate from the paper. One accent, still reserved, is the rule that carries over. |
+| D5 | Research-file wording (RESEARCH.md section 6.6, ERA-DETAIL.md item 5 still carry the old Jev-Mem and MINJA wording) | Open, asked once in the PR summary | AGENTS.md puts RESEARCH.md on research/ branches only and this run is scoped to design/devin-cinematic; whether to open that branch is the owner's call. |
+| D6 | Opening chooser repeats the MYCIN records shown by the first scene | Deferred to cycle 2 | Needs a measurement of whether both are visible in the same default view before deciding. |
+
+### Performance (queue item 1)
+
+New harness `drawcost.py` (outside Git): CDP Performance.getMetrics deltas divided by rendered frames over the fixed globe scroll, median of 3 runs. Values are main-thread TaskDuration ms per frame; frames over 33.4 ms in brackets. Software renderer, no GPU.
+
+| Build | Desktop CPU 1x | Desktop CPU 4x | Phone CPU 4x |
+|---|---|---|---|
+| 0e66e54 (Pass 66 end) | 1.395 [0] | 5.266 [0] | 1.989 [0] |
+| cd17e4b (Arial + neutral globe) | 2.257 [0] | 7.997 [8, 3 long tasks] | 2.142 [0] |
+| e66d758 (scroll geometry cached) | 1.806 [0] | 6.457 [3] | 1.566 [0] |
+
+Kept: caching story, step and detail positions (refreshed by a ResizeObserver and on toggles) instead of calling getBoundingClientRect every frame; 20 to 27 percent less work per frame, pixel-identical stages. Rejected: a word atlas (changed 0.3 to 1.3 percent of pixels, raised script time) and a cached sphere (worse at CPU 1x). The redraw skip and the DPR cap of 2 already existed. Net against 0e66e54 the phone is 21 percent cheaper but the desktop is 29 to 23 percent dearer; the style commit is the cause and is the first target of cycle 2.
+
+### Fact sweep (queue item 4)
+
+Inventory: 158 page blocks that carry a source link or numbered citation (91 numbered citations, 38 sources). Cycle 1 checked five primary sources, one per era, against the pinned versions: MYCIN chapter 3 (pp. 55, 56, 61, 63, 65), GPT-3 v1 (Figure 2.1, sections 2.4, 3.2, 3.7, Table 3.3), Voyager v1 (sections 2.2, 2.3, 3.3, Figures 4 to 6, Table 2, Appendix B.4.1), OpenAI's memory announcement (13 February 2024, 10 April 2025), OpenAI's Dreaming release (4 June 2026).
+
+| Claim | Result |
+|---|---|
+| MYCIN experts could examine and critique rules without difficulty (p. 56) | = Confirmed |
+| HERSTORY list and Patient Data Table, two reevaluation triggers (p. 65, items 20 and 21) | = Confirmed |
+| GPT-3 WebQuestions 14.4 zero-shot, 41.5 few-shot, closed book (Table 3.3) | = Confirmed |
+| Voyager transfer: library 3/3 on all four tasks, without it Diamond Pickaxe 2/3, 50-iteration cap (Table 2) | = Confirmed |
+| ChatGPT memory test for a small portion of Free and Plus users; deleting a chat leaves the memory | = Confirmed |
+| Dreaming chart: "task success was 41.5 percent ... 82.8 percent" | × Contradicted in part. The chart data under the factual recall section is 41.5, 67.9, 82.8 on a 0 to 100 axis; the field is "adherence", the printed title reads "Preference adherence", and no unit or "task success" appears. Rewritten in the Era 5 entry and the stage 5 beat; the % signs are removed from the three bars. |
+
+Blocks covered this cycle: 69 of 158 (per-claim list in the run notes outside Git). Unresolved failures: 0.
+
+### Generated-copy sweep (queue item 5)
+
+Section read: Era 5 related records (seven entries). No sentence would fit any page on any topic and no ancestry claim lacks a traced successor. One conclusion outran its record (the Dreaming "task success" wording), fixed above.
+
+### Twenty tests (queue item 3), fresh captures at e66d758
+
+Captures: 1440x900 and 390x844, both demo states, colour and grayscale (8 full-page stills), plus 320x640 and 844x390. Capture checks: 0 px overflow at every size, 0 console errors, 91 citation round trips, 31 direct targets per viewport, 0 wrong-era stretches.
+
+| Test | Result |
+|---|---|
+| 1 Opening, 2 Alignment, 3 Measure | Pass |
+| 4 Typeface | Pass (now true: headings, records and controls are all Arial; failed in Passes 65 and 66) |
+| 5 Cover furniture, 6 Contents, 7 Era boundaries, 8 Scholarly entries, 9 Rhythm | Pass |
+| 10 Controlled comparison, 11 Retained bytes, 12 Output provenance | Pass |
+| 13 Taxonomy, 14 Layer stack, 15 Exhibit provenance, 16 Annotation precision | Pass |
+| 17 Grayscale | Pass (globe now neutral, statuses keep = × ? and words) |
+| 18 Open questions, 19 Citation tracing, 20 Edges | Pass |
+
+Score: 20 of 20.
