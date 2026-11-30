@@ -4191,12 +4191,10 @@ table.decision-index{
   #survey-scope{margin-block:10px 0}
   .globe-story[data-globe-ready] .time-workbench{margin-block-start:6px;padding-block-start:10px}
 }
-/* Type and surfaces: a serif for headings, a monospace for record text,
-   soft panels instead of ruled boxes, quiet link lines. */
-:root{--serif:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-h1,h2,h3,h4,.globe-position strong,:is(.opening-explanation,.globe-era-explanation,.related-records) > summary{font-family:var(--serif);letter-spacing:-.01em}
+h1,h2,h3,h4,.globe-position strong,:is(.opening-explanation,.globe-era-explanation,.related-records) > summary{letter-spacing:-.01em}
 .globe-step h2{letter-spacing:-.02em}
-code,kbd,samp,pre,[data-prompt-literal],.prompt-manuscript,.globe-table td strong,.globe-table th[scope=row]{font-family:var(--mono);letter-spacing:0}
+button,input,select,textarea,code,kbd,samp,pre,[data-prompt-literal],.prompt-manuscript,.globe-table td strong,.globe-table th[scope=row]{font-family:Arial,sans-serif}
+code,kbd,samp,pre,[data-prompt-literal],.prompt-manuscript,.globe-table td strong,.globe-table th[scope=row]{letter-spacing:0}
 a{text-decoration-color:rgba(243,243,243,.32);text-decoration-thickness:1px;text-underline-offset:.3em}
 a:hover,a:focus-visible{text-decoration-color:currentColor}
 .globe-step,.globe-steps table,.globe-steps th,.globe-steps td,.globe-steps figure,.globe-steps fieldset,.globe-steps blockquote,.globe-steps section,.globe-steps details,.globe-stage figcaption,.globe-stage figcaption *,.globe-stage-top{border-color:transparent!important}
@@ -7134,8 +7132,8 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 function createMemoryCanvas(canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  const mono = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-  const serif = "Georgia, 'Times New Roman', serif";
+  const mono = "Arial, sans-serif";
+  const serif = "Arial, sans-serif";
   const ink = "238,240,243";
   const mark = "233,196,106";
   const paper = "16,21,29";
