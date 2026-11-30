@@ -1036,3 +1036,32 @@ Section read: Era 1 introduction and entries. The one conclusion that outran its
 
 ### Twenty tests at 52e7662
 Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
+
+## Overnight run, cycle 5
+
+### Performance
+The profile's remaining getBoundingClientRect time (24 ms sampled at desktop CPU 4x, 23 ms on the phone) came from the opening record readout on every scroll update. Its positions now come from the same cache as the globe, refreshed by ResizeObserver and toggles. TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x) 1.637 / 5.578 / 1.374 to 1.631 / 5.658 / 1.211: phone 11.9 percent cheaper, desktop flat (minus 0.4 and plus 1.4 percent, inside run drift). 0 changed pixels at every stage. Not a flat cycle under the 3 percent rule, because of the phone.
+
+### Layout
+The rules under the opening panel tab rows and readouts stopped short of the panel (716 and 789 px against 978 at 1440x900). Both now span the panel at both widths; checked on crops of all five panels.
+
+### Fact sweep
+Sources: anthropics/skills at 69c0b1a and 4e6907a (SKILL.md lines 136 and 139, commit file list), ReAct repository prompts at 6bdb3a1, generative_agents at fe05a71 (meta.json, node_912), LongMemEval oracle file at 98d7416 and the ICLR 2025 paper (pp. 5, 19), ReAct v3, Voyager repository at a9eb1a5, Claude Code memory documentation, OpenAI's Memory_summary.png, Mnemos changelog at 84a5211, Jev-Mem v1, Scaling Discovery Requires Forgetting v1, OpenAI's ChatGPT launch and custom instructions posts, the LangChain README at 18aeb72 and its repository record.
+
+| Claim | Result |
+|---|---|
+| Replay inputs: line 136 "python recalc.py output.xlsx", line 139 "python scripts/recalc.py output.xlsx"; commit of 4 February 2026 UTC removes skills/xlsx/recalc.py and adds skills/xlsx/scripts/recalc.py | = Confirmed |
+| Exhibit A: react_put_0 has "go to cabinet 2", "The cabinet 2 is closed.", "open cabinet 2" | = Confirmed |
+| Exhibit C: curr_time February 14, 2023, 00:02:30 at step 8655; node_912 plan opens Hobbs Cafe at 8:00 am | = Confirmed |
+| LongMemEval items 6a1eabeb and e66b632c: session times and reference answers; sessions simulated by language models and screened by hand | = Confirmed |
+| Voyager craftSpyglass.js: "await craftItem(bot, "spyglass", 1);" cited as line 18 | × Contradicted: it is line 19 at a9eb1a5. Label and link corrected. |
+| Claude Code: first 200 lines or 25KB of MEMORY.md at start; topic files read on demand with ordinary file tools | = Confirmed |
+| Mnemos 0.3.0, Jev-Mem, forgetting by restart from the best candidate, ChatGPT research preview, custom instructions beta (Plus, not yet UK and EU), LangChain created 17 October 2022 | = Confirmed |
+
+Blocks covered: 158 of 158 in this run. Failures found across the run: 3 (Dreaming chart unit, Memory Networks writing, spyglass line). Unresolved: 0.
+
+### Generated-copy sweep
+Section read: Evidence Room exhibits A to C. Every sentence names an artifact, a revision or a locator; no edits.
+
+### Twenty tests at fc94383
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Test 2 (alignment) improves with the full-width panel rules. Score: 20 of 20.
