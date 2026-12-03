@@ -4211,6 +4211,27 @@ a:hover,a:focus-visible{text-decoration-color:currentColor}
 @media (max-width:300px){.globe-proof{padding:0;background:none}}
 u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(232,180,64,.55);text-decoration-thickness:.32em;text-underline-offset:.06em;text-decoration-skip-ink:none}
 .globe-steps :is(.globe-proof,.prompt-workspace,table) *{border-color:rgba(29,31,35,.1)}
+/* Pass 67. Light page, one caption per stage, the globe carries the story. */
+.globe-story[data-globe-ready] :is(.time-panels,.time-status){display:none}
+.globe-story[data-globe-ready] .scene-frame > p:not(.globe-era-range){font-size:clamp(19px,1.55vw,23px);line-height:1.4;max-width:34ch;color:var(--ink)}
+.globe-story[data-globe-ready] .globe-step{border-top-color:transparent}
+.related-records > summary,.globe-era-explanation > summary{color:var(--secondary)}
+.related-records > summary .records-count{display:inline-block;min-width:1.6em;margin-inline-start:4px;padding:0 6px;border-radius:9px;background:var(--proof-paper);color:var(--ink);font-size:12px;line-height:18px;text-align:center}
+.globe-stage canvas{filter:drop-shadow(0 18px 28px rgba(60,52,40,.12))}
+@media(min-width:900px){
+  #memory-globe[data-globe-ready] .globe-step{min-block-size:92svh;padding-block:18svh 10svh}
+  #memory-globe[data-globe-ready] .globe-step:first-child{padding-block-start:8svh}
+}
+@media(width < 900px){
+  #memory-globe[data-globe-ready] .globe-step{min-block-size:62svh}
+  .globe-stage[data-mobile-open]:not([hidden]){
+    grid-template-areas:"heading" "canvas";grid-template-columns:minmax(0,1fr);
+    padding-bottom:0;background:var(--paper);
+  }
+  .globe-stage[data-mobile-open] canvas{width:min(64vw,30svh,300px);margin:0 auto 2px}
+  .globe-stage[data-mobile-open] figcaption{display:none}
+  .globe-stage[data-mobile-open] .globe-stage-top{min-height:0;padding-block:6px 0}
+}
 </style>
 </head>
 <body>
@@ -4438,6 +4459,23 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <p class="globe-era-range"><span class="globe-stage-number">Stage 1 of 5</span> · Through 2019</p>
         <h2>MYCIN</h2>
         <p>The case table supports reevaluation. The trace explains which rules MYCIN tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
+        </div>
+        <details class="globe-era-explanation" id="globe-rules-explanation">
+          <summary>When the saved case is read again</summary>
+          <p>The authors describe two triggers for reevaluation. New information can arrive about the case, or a change to the rule base can call for checking earlier cases. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Starting conditions</dd></div>
+            <div><dt>Where it sits</dt><dd>Case table</dd></div>
+            <div><dt>When used</dt><dd>Case reevaluation</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era1">Rule-base diagram</a>
+            <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-story">Memory Networks</a></nav>
+        </details>
+        <details class="related-records" data-related-records id="related-rules" open>
+          <summary>Show the records <span class="records-count">4</span></summary>
         <section class="globe-beat" id="globe-rules-trace" data-globe-focus="Case reevaluation">
           <h3>Two records from one case</h3>
           <figure class="globe-proof edition-reader mycin-retention" data-edition-reader>
@@ -4464,23 +4502,6 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
             <figcaption>Case table and history tree in the published chapter. <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65, items 20 and 21</a>.</figcaption>
           </figure>
         </section>
-        </div>
-        <details class="globe-era-explanation" id="globe-rules-explanation">
-          <summary>When the saved case is read again</summary>
-          <p>The authors describe two triggers for reevaluation. New information can arrive about the case, or a change to the rule base can call for checking earlier cases. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Starting conditions</dd></div>
-            <div><dt>Where it sits</dt><dd>Case table</dd></div>
-            <div><dt>When used</dt><dd>Case reevaluation</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era1">Rule-base diagram</a>
-            <a data-stage-source="MYCIN, p. 65" href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="MYCIN evidence"><a href="#globe-rules-encoding">Rule writing</a><a href="#globe-rules-execution">Rule execution</a><a href="#globe-rules-story">Memory Networks</a></nav>
-        </details>
-        <details class="related-records" data-related-records id="related-rules" open>
-          <summary>Rule writing, rule execution and Memory Networks</summary>
         <section class="globe-beat" id="globe-rules-encoding" data-globe-focus="Rule authoring">
           <h3>From a case discussion to a rule</h3>
           <figure class="globe-proof">
@@ -4630,6 +4651,24 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <p class="globe-era-range"><span class="globe-stage-number">Stage 2 of 5</span> · 2020 to 2022</p>
         <h2>GPT-3</h2>
         <p>GPT-3 reads worked examples with the unfinished translation in one prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
+        </div>
+        <details class="globe-era-explanation" id="globe-prompts-explanation">
+          <summary>What stays in one model call</summary>
+          <p>The paper keeps the translation task fixed across prompts with zero, one or several worked examples. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Worked translation</dd></div>
+            <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
+            <div><dt>When used</dt><dd>This call’s completion</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era2">Prompt and retrieval diagram</a>
+            <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
+          <p><a href="#globe-rules-trace">MYCIN could revisit a saved case.</a></p>
+        </details>
+        <details class="related-records" data-related-records id="related-prompts" open>
+          <summary>Show the records <span class="records-count">5</span></summary>
         <section class="globe-beat" id="globe-prompts-pattern" data-globe-focus="Prompt assembly">
           <h3>Examples enter one prompt</h3>
           <figure class="globe-proof edition-reader" data-edition-reader>
@@ -4662,24 +4701,6 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
             <figcaption>The task and unfinished translation stay fixed. <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a> · <a href="#globe-prompts-measurement">Read the separate WebQuestions evaluation</a>.</figcaption>
           </figure>
         </section>
-        </div>
-        <details class="globe-era-explanation" id="globe-prompts-explanation">
-          <summary>What stays in one model call</summary>
-          <p>The paper keeps the translation task fixed across prompts with zero, one or several worked examples. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Worked translation</dd></div>
-            <div><dt>Where it sits</dt><dd>Current prompt</dd></div>
-            <div><dt>When used</dt><dd>This call’s completion</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era2">Prompt and retrieval diagram</a>
-            <a data-stage-source="GPT-3, Fig. 2.1" href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="GPT-3 evidence"><a href="#globe-prompts-budget">Assemble an input</a><a href="#globe-prompts-measurement">WebQuestions results</a><a href="#globe-prompts-realm">REALM’s training input</a><a href="#globe-prompts-index-swap">RAG index swap</a></nav>
-          <p><a href="#globe-rules-trace">MYCIN could revisit a saved case.</a></p>
-        </details>
-        <details class="related-records" data-related-records id="related-prompts" open>
-          <summary>Prompt methods, WebQuestions, REALM and RAG</summary>
         <section class="globe-beat" id="globe-prompts-budget" data-globe-focus="Examples in the current input">
           <h3>How do worked examples reach the input?</h3>
           <figure class="globe-proof decision-proof">
@@ -4754,6 +4775,24 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <p class="globe-era-range"><span class="globe-stage-number">Stage 3 of 5</span> · 2023</p>
         <h2>GPT-4 in Voyager</h2>
         <p>Voyager saves code when GPT-4’s check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. Later tasks can retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
+        </div>
+        <details class="globe-era-explanation" id="globe-skills-explanation">
+          <summary>What can be reused on another task</summary>
+          <p>The library indexes each program by its description. In the separate search example, a suggested plan and observations supply the query. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Action program</dd></div>
+            <div><dt>Where it sits</dt><dd>Skill library</dd></div>
+            <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era3">Voyager’s skill-library diagram</a>
+            <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
+          <p><a href="#globe-prompts-pattern">GPT-3 received its example in the current prompt.</a></p>
+        </details>
+        <details class="related-records" data-related-records id="related-skills" open>
+          <summary>Show the records <span class="records-count">4</span></summary>
         <section class="globe-beat" id="globe-skills-store" data-globe-focus="How Voyager indexes programs">
           <p class="decision-kicker">Preprint · 25 May 2023 · Wang and colleagues</p>
           <h3>Save a program, search the library</h3>
@@ -4806,24 +4845,6 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
             <p>The appendix lists an amethyst shard and a spyglass among the items collected in trial 2. The released program, the trial item list and the <a href="?view=spyglass#globe-skills-run">published completion check</a> have separate locators. <a href="https://arxiv.org/pdf/2305.16291v1#page=39">Voyager v1, Appendix B.4.1</a>.</p>
           </details>
         </section>
-        </div>
-        <details class="globe-era-explanation" id="globe-skills-explanation">
-          <summary>What can be reused on another task</summary>
-          <p>The library indexes each program by its description. In the separate search example, a suggested plan and observations supply the query. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Action program</dd></div>
-            <div><dt>Where it sits</dt><dd>Skill library</dd></div>
-            <div><dt>When used</dt><dd>GPT-4 prompt for a new task</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era3">Voyager’s skill-library diagram</a>
-            <a data-stage-source="Voyager, §2.2" href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, section 2.2</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="Voyager evidence"><a href="#globe-skills-run">Run feedback</a><a href="#globe-skills-transfer">Minecraft transfer test</a><a href="#globe-skills-reflexion">Reflexion’s retry</a></nav>
-          <p><a href="#globe-prompts-pattern">GPT-3 received its example in the current prompt.</a></p>
-        </details>
-        <details class="related-records" data-related-records id="related-skills" open>
-          <summary>Voyager feedback, transfer tests and Reflexion</summary>
         <section class="globe-beat" id="globe-skills-run" data-globe-focus="Feedback after a run">
           <h3>What does Voyager read after a program runs?</h3>
           <p>Voyager executes the generated code, then feeds observations and interpreter errors back into the next GPT-4 prompt. Its completion check is a separate GPT-4 call. The paper prints different examples of each. <a href="https://arxiv.org/pdf/2305.16291v1#page=5">Voyager v1, section 2.3</a></p>
@@ -5011,6 +5032,24 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <p class="globe-era-range"><span class="globe-stage-number">Stage 4 of 5</span> · 2023 to 2025</p>
         <h2>ChatGPT memory</h2>
         <p>The February 2024 test used saved memories. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February controls</a>. The April 2025 rollout added past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April update</a>.</p>
+        </div>
+        <details class="globe-era-explanation" id="globe-chats-explanation">
+          <summary>What can reach another conversation</summary>
+          <p>Deleting the conversation that supplied a detail leaves the saved entry in place. The February 2024 announcement shows where to remove it. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Saved detail</dd></div>
+            <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
+            <div><dt>When used</dt><dd>A later chat</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era4">ChatGPT memory-flow diagram</a>
+            <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
+          <p><a href="#globe-skills-store">Voyager kept programs for later tasks.</a></p>
+        </details>
+        <details class="related-records" data-related-records id="related-chats" open>
+          <summary>Show the records <span class="records-count">4</span></summary>
         <section class="globe-beat" id="globe-chats-saved-entry" data-globe-focus="Saved entry">
           <h3>What reaches a later chat</h3>
           <figure class="globe-proof edition-reader chat-editions" data-edition-reader>
@@ -5062,24 +5101,6 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
             <figcaption>Choose a release, then a conversation type.</figcaption>
           </figure>
         </section>
-        </div>
-        <details class="globe-era-explanation" id="globe-chats-explanation">
-          <summary>What can reach another conversation</summary>
-          <p>Deleting the conversation that supplied a detail leaves the saved entry in place. The February 2024 announcement shows where to remove it. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February 2024 controls</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Saved detail</dd></div>
-            <div><dt>Where it sits</dt><dd>Saved memories</dd></div>
-            <div><dt>When used</dt><dd>A later chat</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era4">ChatGPT memory-flow diagram</a>
-            <a data-stage-source="OpenAI, Feb 2024" href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">OpenAI’s 2024 test</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="Cross-chat memory evidence"><a href="#globe-chats-history">ChatGPT past-chat access</a><a href="#globe-chats-paging">MemGPT paging</a><a href="#globe-chats-claude-app">Claude app projects</a></nav>
-          <p><a href="#globe-skills-store">Voyager kept programs for later tasks.</a></p>
-        </details>
-        <details class="related-records" data-related-records id="related-chats" open>
-          <summary>Past-chat reference, MemGPT and Claude projects</summary>
         <section class="globe-beat" id="globe-chats-history" data-globe-focus="Past-chat reference">
           <h3>What can a reply use beyond the saved list?</h3>
           <figure class="globe-proof">
@@ -5166,6 +5187,24 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <p class="globe-era-range"><span class="globe-stage-number">Stage 5 of 5</span> · 2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
         <p>The June 2026 rollout let users review and correct synthesized memory. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">June rollout</a>.</p>
+        </div>
+        <details class="globe-era-explanation" id="globe-summaries-explanation">
+          <summary>What the summary carries forward</summary>
+          <p>The published example shows a time since the last update, a correction menu and a field for supplying a detail. <a href="#globe-summaries-controls">Return to the screenshot crops</a>.</p>
+          <dl class="globe-scope">
+            <div><dt>Record</dt><dd>Synthesized memory</dd></div>
+            <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
+            <div><dt>When used</dt><dd>Later chats</dd></div>
+          </dl>
+          <div class="globe-step-links">
+            <a href="#system-era5">Memory maintenance diagram</a>
+            <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
+          </div>
+          <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
+          <p><a href="#globe-chats-history">The April 2025 update brought past chats into later replies.</a></p>
+        </details>
+        <details class="related-records" data-related-records id="related-summaries" open>
+          <summary>Show the records <span class="records-count">5</span></summary>
         <section class="globe-beat" id="globe-summaries-controls" data-globe-focus="Published memory summary">
           <p class="decision-kicker">Product rollout · June 2026</p>
           <h3>OpenAI’s published summary</h3>
@@ -5206,24 +5245,6 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
             <figcaption>Grayscale crops from <a data-stage-source="OpenAI screenshot" href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">OpenAI’s published screenshot</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Rollout description</a> · <a href="#dreaming-summary-controls">Synthesis diagram in chronology</a>.</figcaption>
           </figure>
         </section>
-        </div>
-        <details class="globe-era-explanation" id="globe-summaries-explanation">
-          <summary>What the summary carries forward</summary>
-          <p>The published example shows a time since the last update, a correction menu and a field for supplying a detail. <a href="#globe-summaries-controls">Return to the screenshot crops</a>.</p>
-          <dl class="globe-scope">
-            <div><dt>Record</dt><dd>Synthesized memory</dd></div>
-            <div><dt>How it is kept</dt><dd>Background synthesis</dd></div>
-            <div><dt>When used</dt><dd>Later chats</dd></div>
-          </dl>
-          <div class="globe-step-links">
-            <a href="#system-era5">Memory maintenance diagram</a>
-            <a data-stage-source="OpenAI, June 2026" href="https://openai.com/index/chatgpt-memory-dreaming/">OpenAI’s 2026 rollout</a>
-          </div>
-          <nav class="globe-proof-nav" aria-label="Memory maintenance evidence"><a href="#globe-summaries-reply">Camera replies</a><a href="#globe-summaries-dreaming">Dreaming V3 recall test</a><a href="#globe-summaries-updated-record">LongMemEval 5K questions</a><a href="#globe-summaries-index">Claude Code startup</a><a href="#globe-summaries-correction">Managed Agents note check</a></nav>
-          <p><a href="#globe-chats-history">The April 2025 update brought past chats into later replies.</a></p>
-        </details>
-        <details class="related-records" data-related-records id="related-summaries" open>
-          <summary>Camera replies, recall tests and related records</summary>
         <section class="globe-beat" id="globe-summaries-reply" data-globe-focus="What reached a later reply">
           <p class="decision-kicker">Published illustration · June 2026</p>
           <h3>What changes in a later camera question?</h3>
@@ -7897,6 +7918,7 @@ function createMemoryCanvas(canvas) {
   }
 
   mobileToggle.hidden = false;
+  if (stacked.matches) setMobileGlobe(true);
   const sourceVisit = history.state?.sourceVisit;
   if (stacked.matches && sourceVisit?.open && sourceVisit.width === innerWidth
     && performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
@@ -8202,7 +8224,7 @@ function createMemoryCanvas(canvas) {
 
     const tops = geometry.stepTops.map(top => top - scroll);
     // On a stacked phone the era changes when its range reaches the reading center, not the header.
-    const switchLine = stacked.matches ? Math.max(line, Math.round(Math.min(innerHeight * .4, innerHeight - 280))) : line;
+    const switchLine = stacked.matches ? Math.max(line, Math.round(Math.min(innerHeight * .45, innerHeight - 280))) : line;
     let index = 0;
     while (index < steps.length - 1 && tops[index + 1] <= switchLine + anchorTolerance) index++;
     if (index !== active) {
@@ -8245,7 +8267,7 @@ function createMemoryCanvas(canvas) {
 
     // Keep the current piece installed throughout the era and assemble at its boundary.
     const next = tops[index + 1];
-    const assembly = next === undefined ? 0 : Math.max(0, 1 - (next - switchLine) / 220);
+    const assembly = next === undefined || stacked.matches ? 0 : Math.max(0, 1 - (next - switchLine) / 220);
     const travel = phase ? Math.max(0, Math.min(1, (line - detailTops[phase - 1]) / 104)) : 0;
     const start = phase === 1 ? seamPose : inspectionAngles[phase - 1];
     const turn = phase ? start + (inspectionAngles[phase] - start) * travel : seamPose;
