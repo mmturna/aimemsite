@@ -6,19 +6,19 @@
 <title>A history of AI agent memory</title>
 <style>
 :root{
-  color-scheme:dark;
-  --paper:#10151D;
-  --ink:#EEF0F3;
-  --secondary:#B7BFCB;
-  --rule:#4B5566;
-  --accent:#E9C46A;
-  --proof-paper:#161C26;
-  --lifted-proof:#1E2632;
-  --proof-edge:#8994A6;
+  color-scheme:light;
+  --paper:#F6F4EF;
+  --ink:#1D1F23;
+  --secondary:#5B616B;
+  --rule:#D9D5CC;
+  --accent:#D99A1E;
+  --proof-paper:#EDEAE3;
+  --lifted-proof:#FFFFFF;
+  --proof-edge:#8A8F98;
 }
 *{box-sizing:border-box; transition:none !important; animation:none !important}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(235,235,235,.16);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(29,31,35,.1);-webkit-font-smoothing:antialiased}
 ::selection{background:#DEDEDE;color:#000}
 .frame{--gutter:24px;--rail:calc((100% + var(--gutter)) / 6);max-width:1200px;width:calc(100% - 96px);margin:0 auto;padding-bottom:80px}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
@@ -4203,14 +4203,14 @@ h1,h2,h3,h4,.globe-position strong,:is(.opening-explanation,.globe-era-explanati
 .globe-step h2{letter-spacing:-.02em}
 button,input,select,textarea,code,kbd,samp,pre,[data-prompt-literal],.prompt-manuscript,.globe-table td strong,.globe-table th[scope=row]{font-family:Arial,sans-serif}
 code,kbd,samp,pre,[data-prompt-literal],.prompt-manuscript,.globe-table td strong,.globe-table th[scope=row]{letter-spacing:0}
-a{text-decoration-color:rgba(243,243,243,.32);text-decoration-thickness:1px;text-underline-offset:.3em}
+a{text-decoration-color:rgba(29,31,35,.3);text-decoration-thickness:1px;text-underline-offset:.3em}
 a:hover,a:focus-visible{text-decoration-color:currentColor}
 .globe-step,.globe-steps table,.globe-steps th,.globe-steps td,.globe-steps figure,.globe-steps fieldset,.globe-steps blockquote,.globe-steps section,.globe-steps details,.globe-stage figcaption,.globe-stage figcaption *,.globe-stage-top{border-color:transparent!important}
-.globe-proof{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px}
+.globe-proof{background:rgba(255,255,255,.7);border-radius:14px;padding:12px 14px}
 .globe-steps :is([data-prompt-literal],.globe-table td strong,.globe-table th[scope=row]){overflow-wrap:anywhere}
 @media (max-width:300px){.globe-proof{padding:0;background:none}}
-u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(233,196,106,.5);text-decoration-thickness:.28em;text-underline-offset:.06em;text-decoration-skip-ink:none}
-.globe-steps :is(.globe-proof,.prompt-workspace,table) *{border-color:rgba(255,255,255,.08)}
+u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(232,180,64,.55);text-decoration-thickness:.32em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.globe-steps :is(.globe-proof,.prompt-workspace,table) *{border-color:rgba(29,31,35,.1)}
 </style>
 </head>
 <body>
@@ -7141,10 +7141,10 @@ function createMemoryCanvas(canvas) {
   if (!ctx) return null;
   const mono = "Arial, sans-serif";
   const serif = "Arial, sans-serif";
-  const ink = "238,238,238";
-  const highlightInk = "204,204,204";
-  const paper = "16,16,16";
-  const stageInk = ["238,238,238", "216,216,216", "194,194,194", "172,172,172", "226,226,226"];
+  const ink = "29,31,35";
+  const highlightInk = "176,168,152";
+  const paper = "255,255,255";
+  const stageInk = ["29,31,35", "52,56,62", "74,78,86", "96,100,108", "40,44,50"];
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const ease = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
   const mix = (a, b, t) => a + (b - a) * t;
@@ -7266,14 +7266,14 @@ function createMemoryCanvas(canvas) {
   function globe(p) {
     const [cx, cy] = center;
     const body = ctx.createRadialGradient((cx - radius * .35) * unit, (cy - radius * .45) * unit, radius * .1 * unit, cx * unit, cy * unit, radius * unit);
-    body.addColorStop(0, "rgba(72,72,72,1)");
-    body.addColorStop(.7, "rgba(36,36,36,1)");
-    body.addColorStop(1, "rgba(18,18,18,1)");
+    body.addColorStop(0, "rgba(255,255,255,1)");
+    body.addColorStop(.72, "rgba(238,235,228,1)");
+    body.addColorStop(1, "rgba(219,214,204,1)");
     ctx.fillStyle = body;
     ctx.beginPath();
     ctx.arc(cx * unit, cy * unit, radius * unit, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(190,190,190," + (.18 + .1 * ease(p / 4)) + ")";
+    ctx.strokeStyle = "rgba(29,31,35," + (.14 + .08 * ease(p / 4)) + ")";
     ctx.lineWidth = Math.max(1, .004 * unit);
     ctx.stroke();
     // Fewer lines of record text at the start; the surface fills in as stages pass.
@@ -7300,7 +7300,7 @@ function createMemoryCanvas(canvas) {
           width = ctx.measureText(text).width;
           word[2] = width;
         }
-        const alpha = .3 * shown * z * z;
+        const alpha = .34 * shown * z * z;
         const level = Math.round(alpha * 64) / 64 || alpha;
         if (!batches.has(level)) batches.set(level, []);
         batches.get(level).push([text, x, y, width, face]);
@@ -7350,10 +7350,11 @@ function createMemoryCanvas(canvas) {
     ctx.translate(-x * unit, -y * unit);
     ctx.beginPath();
     ctx.roundRect(x * unit, y * unit, width * unit, height * unit, .022 * unit);
-    ctx.fillStyle = "rgba(" + paper + "," + .94 * life + ")";
+    ctx.fillStyle = "rgba(" + paper + "," + .96 * life + ")";
     ctx.fill();
-    ctx.fillStyle = "rgba(" + stageInk[k] + "," + .1 * life + ")";
-    ctx.fill();
+    ctx.strokeStyle = "rgba(" + ink + "," + .14 * life + ")";
+    ctx.lineWidth = Math.max(1, .0022 * unit);
+    ctx.stroke();
     write(spec.title, x + .03, y + .062, spec.mono ? .023 : .03, spec.mono ? mono : serif, life, spec.mono ? 400 : 400);
     if (spec.aside) write(spec.aside, x + .37, y + .062, .016, mono, .75 * life);
     spec.rows.forEach(([text, kind], j) => {
@@ -7369,7 +7370,7 @@ function createMemoryCanvas(canvas) {
         if (k === 3) {
           ctx.beginPath();
           ctx.roundRect((rx - .014) * unit, (fy - .034) * unit, .2 * unit, .048 * unit, .012 * unit);
-          ctx.fillStyle = "rgba(" + stageInk[3] + "," + .35 * alpha + ")";
+          ctx.fillStyle = "rgba(" + highlightInk + "," + .3 * alpha + ")";
           ctx.fill();
         }
         const w = write(text, rx, fy, .023, mono, Math.max(.2, alpha));
