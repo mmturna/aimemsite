@@ -1118,3 +1118,13 @@ Decisions:
 - Reading list: six review sessions checked 91 items against primary sources. Nine were accepted after the lead re-read each cited passage; they enter RESEARCH.md 6.7 on research/longterm-memory-list first, then the page as Related records and two open-question notes, sources 39 to 47. The remaining 82 are architecture-internal, benchmark-only or not relevant.
 
 Checks: 0 overflow at 1440x900, 390x844, 320x640, 844x390; 0 console messages; 0 hard-rule matches; 0 duplicate ids and 0 focusable elements in the hero; citation, route, Back, no-JS, 200 percent zoom and reduced-motion checks pass. Frames over 33 ms: desktop 0 at 1x and 8 at 4x CPU; phone 0 at 1x and 1 at 4x. The 20 screenshot tests were not re-scored this pass.
+
+## Pass 70: sleeve treatment (Caretaker reference)
+
+- Request: simplify further, read less generated, take inspiration from The Caretaker (Leyland Kirby), Everywhere at the End of Time.
+- Reference taken: the album sleeves. One object on a plain field, a small caption under it, stages named plainly. No imagery, text or names from the albums were copied onto the page.
+- Desktop record frame: the record now sits on a plate with a thin inset frame, no drop shadow, no inner card fills or shadows. Source and the record, where, when notes moved under the plate as one small centred caption line.
+- Chapter bar: the five rules removed; it is now a plain centred track list, current stage in ink, the rest secondary.
+- Removed on desktop: the repeated grey caption under the globe; row slide and mark sweep entrance. The record now dissolves in over 1.1 s (skipped under reduced motion).
+- Globe backdrop opacity lowered to .32 outside the opening. Stage headings set to 30 to 40 px regular weight.
+- Phone layout unchanged. Hard-rule grep 0, dash grep 0, console errors none at 1440x900 and 390x844. 20 tests not re-scored this pass.
