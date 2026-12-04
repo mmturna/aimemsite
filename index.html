@@ -4234,6 +4234,77 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
   .globe-stage[data-mobile-open] figcaption{display:none}
   .globe-stage[data-mobile-open] .globe-stage-top{min-height:0;padding-block:6px 0}
 }
+
+/* Pass 69. A + D: a video frame with a chapter bar; the record itself is the picture. */
+.globe-hero{display:none}
+@media(min-width:900px){
+  #memory-globe[data-globe-ready]{--reading-width:calc((100% - var(--reading-gap)) * .4)}
+  #memory-globe[data-globe-ready] .globe-stage{
+    top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"chapters" "frame" "caption";
+    padding-block:20px 16px;background:var(--paper);
+  }
+  #memory-globe[data-globe-ready] .globe-stage figcaption{display:contents}
+  #memory-globe[data-globe-ready] .globe-stage :is(.globe-stage-top,.globe-piece-count,.globe-scope,.globe-focus){display:none}
+  #memory-globe[data-globe-ready] .globe-index{
+    grid-area:chapters;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border-top:0;
+  }
+  #memory-globe[data-globe-ready] .globe-index a{
+    align-items:flex-start;min-height:40px;padding-top:10px;box-shadow:inset 0 2px var(--rule);
+    font-size:13px;text-decoration:none;color:var(--secondary);
+  }
+  #memory-globe[data-globe-ready] .globe-index a[data-piece-assembled]{box-shadow:inset 0 2px var(--secondary);color:var(--ink)}
+  #memory-globe[data-globe-ready] .globe-index a[aria-current]{box-shadow:inset 0 2px var(--ink)}
+  #memory-globe[data-globe-ready] .globe-index a[aria-current]{font-weight:700;text-decoration:none}
+  #memory-globe[data-globe-ready] .globe-stage canvas{
+    grid-area:frame;align-self:center;justify-self:center;width:min(100%,76svh);margin:0;opacity:.72;
+    transform:scale(calc(1 + var(--assembly,0) * .18));
+  }
+  #memory-globe[data-globe-ready] .globe-reason{grid-area:caption;margin:0;font-size:12px;line-height:17px;color:var(--secondary);max-width:none}
+  #memory-globe[data-globe-ready] .globe-hero{
+    display:block;grid-area:frame;align-self:center;justify-self:center;z-index:1;
+    width:min(90%,560px);max-height:calc(100svh - 150px);overflow:hidden;
+    padding:22px 28px 18px;background:var(--lifted-proof);
+    box-shadow:0 1px 0 var(--rule),0 18px 40px -28px rgba(0,0,0,.35);
+    opacity:calc(1 - var(--assembly,0));
+    transform:translateY(calc(var(--assembly,0) * 28px));
+  }
+  #memory-globe[data-globe-ready] .globe-stage[data-opening] .globe-hero{display:none}
+  #memory-globe[data-globe-ready] .globe-stage[data-opening]{height:auto;background:transparent}
+  #memory-globe[data-globe-ready] .globe-stage[data-opening] .globe-index{visibility:hidden}
+  #memory-globe[data-globe-ready] .globe-stage[data-opening] canvas{width:min(100%,52svh,536px);transform:none;opacity:1}
+}
+.hero-source{margin:0 0 14px;font-size:13px;line-height:18px;color:var(--secondary)}
+.hero-source span{color:var(--ink)}
+.hero-title{margin:0 0 10px;font-size:24px;line-height:1.25}
+.hero-record{margin:0 0 16px;font-size:17px;line-height:1.45}
+.hero-record > *{margin:0!important;max-width:none!important;width:100%!important}
+.hero-record [data-edition]{display:revert!important}
+.globe-hero .prompt-manuscript{display:block;padding:0;border:0;background:none;font-size:19px;line-height:1.5}
+.globe-hero .prompt-manuscript > div{display:grid!important;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:7px 0;background:none;border:0}
+.globe-hero .prompt-manuscript > div::before,.globe-hero .prompt-manuscript > div::after{content:none!important}
+.globe-hero .prompt-manuscript .prompt-part{font-size:12px;line-height:28px;color:var(--secondary)}
+.globe-hero .summary-source h4{margin:0 0 10px;font-size:20px;font-weight:400}
+.globe-hero .summary-source img{max-width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+  .globe-hero.is-new .hero-record{animation:hero-row .55s cubic-bezier(.2,.7,.2,1) both .08s}
+}
+.hero-rows{list-style:none;margin:0 0 18px;padding:0}
+.hero-row{font-size:19px;line-height:1.5;padding:5px 0}
+.hero-row mark{color:inherit;padding:0 3px;background:linear-gradient(rgba(22,22,22,.1),rgba(22,22,22,.1)) no-repeat 0 0/100% 100%}
+.hero-link{color:var(--secondary);padding-inline-start:14px;border-inline-start:1px solid var(--secondary);margin-inline-start:4px}
+.hero-serif{font-size:20px}
+.hero-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding-top:12px;border-top:1px solid var(--rule)}
+.hero-notes dt{font-size:12px;line-height:17px;color:var(--secondary)}
+.hero-notes dd{margin:2px 0 0;font-size:15px;line-height:20px}
+@media(prefers-reduced-motion:no-preference){
+  .globe-hero.is-new .hero-row{animation:hero-row .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.12s + var(--i) * .09s)}
+  .globe-hero.is-new .hero-row mark{animation:hero-mark .6s ease-out both;animation-delay:calc(.45s + var(--i) * .09s)}
+  .globe-hero.is-new :is(.hero-title,.hero-notes){animation:hero-row .5s ease-out both}
+  .globe-hero.is-new .hero-notes{animation-delay:.5s}
+}
+@keyframes hero-row{from{opacity:0;transform:translateX(-16px)}}
+@keyframes hero-mark{from{background-size:0 100%}}
 </style>
 </head>
 <body>
@@ -7349,6 +7420,7 @@ function createMemoryCanvas(canvas) {
     if (transformed) ctx.setTransform(1, 0, 0, 1, ctx.__ox, ctx.__oy);
   }
 
+  let cardsOn = true;
   function card(k, p) {
     const spec = cards[k];
     const rise = k === 0 ? 1 : ease((p - k + .75) / .6);
@@ -7356,7 +7428,7 @@ function createMemoryCanvas(canvas) {
     const life = rise * (1 - sink);
     const anchor = project(anchors[k][0], anchors[k][1]);
     pins[k] = {x:anchor[0], y:anchor[1], z:anchor[2], placed:rise > .5 ? 1 - life : 0};
-    if (life <= .01) return;
+    if (life <= .01 || !cardsOn) return;
     const local = p - k + .75;
     const width = .56;
     const height = .1 + spec.rows.length * .064;
@@ -7435,7 +7507,7 @@ function createMemoryCanvas(canvas) {
     const p = Math.max(0, Math.min(4, Number(position) || 0));
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const turn = Number(extraYaw) || 0;
-    const key = width + "x" + height + "@" + dpr + ":" + p + ":" + turn.toFixed(3);
+    const key = width + "x" + height + "@" + dpr + ":" + p + ":" + turn.toFixed(3) + (cardsOn ? "" : "n");
     if (key === last) return;
     last = key;
     lastPosition = p;
@@ -7486,7 +7558,7 @@ function createMemoryCanvas(canvas) {
     return null;
   }
 
-  return {draw, pick, inscribe() {}};
+  return {draw, pick, inscribe() {}, cards, setCards(on) { cardsOn = on; }};
 }
 </script>
 <script>
@@ -7697,6 +7769,54 @@ function createMemoryCanvas(canvas) {
     }
   }
   const stepRoutes = steps.map(step => step.querySelector(".globe-scope"));
+  const hero = document.createElement("div");
+  hero.className = "globe-hero";
+  hero.setAttribute("aria-hidden", "true");
+  hero.inert = true;
+  let heroIndex = -1;
+  let heroAssembly = "";
+  function showHero(index, cards) {
+    if (heroIndex === index || !cards) return;
+    heroIndex = index;
+    const spec = cards[index];
+    const make = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    };
+    const head = make("p", "hero-source");
+    head.append(make("span", "", "Stage " + (index + 1) + " of " + steps.length), " · ", steps[index].querySelector("[data-stage-source]")?.dataset.stageSource ?? "");
+    const leadSelectors = [".mycin-ledger", ".prompt-manuscript", ".skill-envelope", ".chat-flow", ".summary-source"];
+    const lead = steps[index].querySelector(leadSelectors[index]);
+    const record = make("div", "hero-record");
+    if (lead) {
+      const copy = lead.cloneNode(true);
+      for (const node of [copy, ...copy.querySelectorAll("*")]) {
+        node.removeAttribute("id");
+        node.removeAttribute("for");
+        node.removeAttribute("name");
+        node.removeAttribute("aria-labelledby");
+        node.removeAttribute("aria-describedby");
+        node.removeAttribute("hidden");
+      }
+      copy.querySelectorAll("input,button,select,textarea,details > summary").forEach(node => node.remove());
+      record.append(copy);
+    } else {
+      record.append(make("p", "hero-title", spec.title));
+    }
+    const notes = make("dl", "hero-notes");
+    for (const pair of stepRoutes[index]?.children ?? []) {
+      const item = make("div");
+      item.append(make("dt", "", pair.querySelector("dt")?.textContent), make("dd", "", pair.querySelector("dd")?.textContent));
+      notes.append(item);
+    }
+    hero.replaceChildren(head, record, notes);
+    hero.dataset.heroStage = index;
+    hero.classList.remove("is-new");
+    void hero.offsetWidth;
+    hero.classList.add("is-new");
+  }
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(width < 900px)");
   function showStaticStory() {
@@ -7734,6 +7854,16 @@ function createMemoryCanvas(canvas) {
     return;
   }
   const {draw, pick, inscribe} = globe;
+  stage.insertBefore(hero, stage.querySelector("figcaption"));
+  const syncCards = () => {
+    globe.setCards(stacked.matches);
+    heroIndex = -1;
+  };
+  syncCards();
+  stacked.addEventListener("change", () => {
+    syncCards();
+    schedule();
+  });
 
   // Fragment scrolling rounds to whole CSS pixels.
   const anchorTolerance = 1;
@@ -8220,7 +8350,9 @@ function createMemoryCanvas(canvas) {
     frame = 0;
     if (stage.hidden) return;
     if (!geometry) refreshGeometry();
-    if (showOpeningRecord()) return;
+    const opening = showOpeningRecord();
+    stage.toggleAttribute("data-opening", opening);
+    if (opening) return;
     const scroll = window.scrollY;
     if (geometry.storyBottom <= scroll || geometry.storyTop >= scroll + innerHeight) return;
 
@@ -8238,6 +8370,7 @@ function createMemoryCanvas(canvas) {
     }
 
     showPieces(index);
+    if (!stacked.matches) showHero(index, globe.cards);
     const visibleDetails = details[index].filter(beat => !beat.closest("details:not([open])"));
     const detailTops = visibleDetails.map(beat => geometry.detailTops.get(beat) - scroll);
     let phase = 0;
@@ -8274,6 +8407,11 @@ function createMemoryCanvas(canvas) {
     const start = phase === 1 ? seamPose : inspectionAngles[phase - 1];
     const turn = phase ? start + (inspectionAngles[phase] - start) * travel : seamPose;
     const arrivalYaw = turn * (1 - assembly) - .59 * assembly;
+    const heroShift = assembly.toFixed(2);
+    if (heroShift !== heroAssembly) {
+      heroAssembly = heroShift;
+      stage.style.setProperty("--assembly", heroShift);
+    }
     draw(index + assembly, arrivalYaw);
   }
 

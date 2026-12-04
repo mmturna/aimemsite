@@ -1106,3 +1106,15 @@ Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console
 | Frames over 33.4 ms, desktop 4x | 0 | 1 |
 | Fonts | Georgia and monospace | Arial |
 | Globe colours | five era hues | neutrals; amber only on compared evidence |
+
+## Pass 69: A + D, the record is the picture inside a chaptered frame (3 December 2026)
+
+Request: "mix of A and d", then "go work"; and "make several subagents to look through these and integrate whichever ones are relevant" for the long-term memory reading list.
+
+Decisions:
+- Desktop (900 px and wider): the sticky globe stage becomes a full-height frame with a five-part chapter bar on top, the globe as a faint backdrop that scales during each transition, and the stage's lead record in front of it. The lead record is a clone of a record already on the page (MYCIN case table, GPT-3 prompt, Voyager library entry, ChatGPT saved-memory flow, Dreaming summary screenshot), with ids, form controls and hidden attributes removed. It is aria-hidden and inert because the original stays in "Show the records". Basis: AGENTS.md, every word on the canvas copied from page records.
+- The globe's own floating cards are turned off on desktop because the record now carries that role; the phone keeps the Pass 67 canvas unchanged.
+- In the opening state the frame layout is not applied, so the canvas keeps its Pass 68 size and does not cover the opening definition (verification found a 98 px overlap before this fix).
+- Reading list: six review sessions checked 91 items against primary sources. Nine were accepted after the lead re-read each cited passage; they enter RESEARCH.md 6.7 on research/longterm-memory-list first, then the page as Related records and two open-question notes, sources 39 to 47. The remaining 82 are architecture-internal, benchmark-only or not relevant.
+
+Checks: 0 overflow at 1440x900, 390x844, 320x640, 844x390; 0 console messages; 0 hard-rule matches; 0 duplicate ids and 0 focusable elements in the hero; citation, route, Back, no-JS, 200 percent zoom and reduced-motion checks pass. Frames over 33 ms: desktop 0 at 1x and 8 at 4x CPU; phone 0 at 1x and 1 at 4x. The 20 screenshot tests were not re-scored this pass.
