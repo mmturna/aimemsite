@@ -4391,7 +4391,10 @@ hr{display:none!important}
 .cover-conclusion{border:0!important;padding-block-start:0}
 .globe-steps .rule-witness{border-inline-start:0!important;padding-inline-start:0}
 .globe-index{border:0!important}
-.time-axis::after,.time-axis label::after{display:none}
+.time-workbench{border-block-start:0!important}
+.time-axis::after,.time-axis label::after,.time-axis label:has(:checked)::after{display:none!important}
+.globe-intro .cover-conclusion > div{border-block-start:0!important}
+.globe-steps > .globe-step{border-top:0!important;border-block-start:0!important}
 .time-axis label:has(:checked) > :is(time,.time-axis-date,b){color:var(--ink)}
 main table :is(tr,th,td){border-block-start:0!important;border-block-end:0!important}
 main table :is(th,td){padding-block:12px!important}
@@ -4420,6 +4423,8 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
   .globe-room-jump,details > summary):is(:hover,:focus-visible){
   text-decoration:underline!important;text-decoration-color:currentColor!important
 }
+.globe-mobile-toggle{text-decoration:none!important}
+.globe-mobile-toggle:is(:hover,:focus-visible){text-decoration:underline!important;text-decoration-color:currentColor!important}
 @media(max-width:899px){
   #memory-globe .step-card sup.cit:target{scroll-margin-block-start:calc(25svh + 120px)}
 }
@@ -4444,12 +4449,26 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
   clip:rect(0,0,0,0);white-space:nowrap;border:0
 }
 @media(min-width:900px){
+  header.site-header,.opening .cover-spread{
+    position:relative;isolation:isolate;background:transparent;box-shadow:none!important;clip-path:none
+  }
+  header.site-header::before,.opening .cover-spread::before{
+    content:"";position:absolute;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);
+    z-index:-1;background:#141414;pointer-events:none
+  }
+  .hero-caption{margin-top:0}
+  .hero-caption .hero-notes{display:none!important}
   .hero-source{
     position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
     clip:rect(0,0,0,0);white-space:nowrap;border:0
   }
 }
-
+:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible)),
+:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible))::before,
+:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible))::after{
+  border-color:transparent!important;box-shadow:none!important
+}
+main table thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12)!important}
 </style>
 </head>
 <body>
@@ -4482,11 +4501,11 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
       <h2 id="opening-proof-title">One instruction, two revisions</h2>
       <div class="cover-witnesses">
         <div class="cover-witness">
-          <p class="cover-pin"><strong>Archived instruction</strong> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
+          <p class="cover-pin"><strong>Archived instruction</strong><sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
           <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
         </div>
         <div class="cover-witness">
-          <p class="cover-pin"><strong>Revised instruction</strong> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
+          <p class="cover-pin"><strong>Revised instruction</strong><sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
           <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
         </div>
       </div>
@@ -4674,7 +4693,7 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 1 of 5</span> · Through 2019</p>
         <h2>MYCIN</h2>
-      <p>The case table supports reevaluation. The trace explains which rules MYCIN tried <sup class="cit" id="cit-3-4"><a href="#src-3" title="MYCIN chapter, p. 65">[3]</a></sup>.</p>
+      <p>The case table supports reevaluation. The trace explains which rules MYCIN tried<sup class="cit" id="cit-3-4"><a href="#src-3" title="MYCIN chapter, p. 65">[3]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-rules-explanation">
           <summary>When the saved case is read again</summary>
@@ -4866,7 +4885,7 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 2 of 5</span> · 2020 to 2022</p>
         <h2>GPT-3</h2>
-        <p>GPT-3 reads worked examples with the unfinished translation in one prompt <sup class="cit" id="cit-13-4"><a href="#src-13" title="GPT-3 v1, Figure 2.1">[13]</a></sup>.</p>
+        <p>GPT-3 reads worked examples with the unfinished translation in one prompt<sup class="cit" id="cit-13-4"><a href="#src-13" title="GPT-3 v1, Figure 2.1">[13]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-prompts-explanation">
           <summary>What stays in one model call</summary>
@@ -4990,7 +5009,7 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 3 of 5</span> · 2023</p>
         <h2>GPT-4 in Voyager</h2>
-        <p>Voyager saves code when GPT-4’s check reports success <sup class="cit" id="cit-20-4"><a href="#src-20" title="Voyager v1, §2.3">[20]</a></sup>. Later tasks can retrieve related programs <sup class="cit" id="cit-20-5"><a href="#src-20" title="Figure 4">[20]</a></sup>.</p>
+        <p>Voyager saves code when GPT-4’s check reports success. Later tasks can retrieve related programs<sup class="cit" id="cit-20-4"><a href="#src-20" title="Voyager v1, §2.3 and Figure 4">[20]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-skills-explanation">
           <summary>What can be reused on another task</summary>
@@ -5247,7 +5266,7 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 4 of 5</span> · 2023 to 2025</p>
         <h2>ChatGPT memory</h2>
-        <p>The February 2024 test used saved memories <sup class="cit" id="cit-23-5"><a href="#src-23" title="February controls">[23]</a></sup>. The April 2025 rollout added past chats <sup class="cit" id="cit-23-6"><a href="#src-23" title="April update">[23]</a></sup>.</p>
+        <p>The February 2024 test used saved memories. The April 2025 rollout added past chats<sup class="cit" id="cit-23-5"><a href="#src-23" title="February controls; April update">[23]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-chats-explanation">
           <summary>What can reach another conversation</summary>
@@ -5402,7 +5421,7 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 5 of 5</span> · 2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
-        <p>The June 2026 rollout let users review and correct synthesized memory <sup class="cit" id="cit-31-2"><a href="#src-31" title="June rollout">[31]</a></sup>.</p>
+        <p>The June 2026 rollout let users review and correct synthesized memory<sup class="cit" id="cit-31-2"><a href="#src-31" title="June rollout">[31]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-summaries-explanation">
           <summary>What the summary carries forward</summary>
@@ -6934,10 +6953,10 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
     <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, “ReAct: Synergizing Reasoning and Acting in Language Models,” <a href="https://arxiv.org/abs/2210.03629v1">preprint, version 1</a>, 6 October 2022, section 2 and Figure 1. <a href="https://arxiv.org/pdf/2210.03629v3">ICLR 2023 conference paper</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a> · <a href="#cit-17-2">Era 3 introduction</a></span></li>
     <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, “Reflexion.” <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, “Reflexion: an autonomous agent with dynamic memory and self-reflection,” abstract and section 2. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, “Reflexion: Language Agents with Verbal Reinforcement Learning,” HumanEval result in the abstract. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a> · <a href="#cit-18-3">Era 3 introduction</a></span></li>
     <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, “Generative Agents: Interactive Simulacra of Human Behavior,” <a href="https://arxiv.org/abs/2304.03442v1">preprint, version 1</a>, 7 April 2023. Abstract and section 4.1, memory and retrieval. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a> · <a href="#cit-19-2">Era 3 introduction</a></span></li>
-    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Section 2.2 and Figure 4, skill library. Section 3.3 and Table 2, transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a> · <a href="#cit-20-3">Era 3, Voyager diagram</a> · <a href="#cit-20-4">Voyager stage sentence, code save</a> · <a href="#cit-20-5">Voyager stage sentence, retrieval</a></span></li>
+    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Section 2.2 and Figure 4, skill library. Section 3.3 and Table 2, transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a> · <a href="#cit-20-3">Era 3, Voyager diagram</a> · <a href="#cit-20-4">Voyager stage sentence</a></span></li>
     <li id="src-21"><span class="num">21.</span>OpenAI, "Custom instructions for ChatGPT," 20 July 2023: opt-in beta for Plus users, initially not available in the UK or EU. <a href="https://openai.com/index/custom-instructions-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-21-1">Era 3</a></span></li>
     <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, “MemGPT: Towards LLMs as Operating Systems,” <a href="https://arxiv.org/abs/2310.08560v1">preprint, version 1</a>, 12 October 2023. Figure 1 and sections 2.1 to 2.3. <span class="ret">Used in: <a href="#cit-22-1">Era 4, preprint</a> · <a href="#cit-22-2">Era 4 introduction</a></span></li>
-    <li id="src-23"><span class="num">23.</span>OpenAI, <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">“Memory and new controls for ChatGPT.”</a> Original test, 13 February 2024, for a small portion of Free and Plus users. Update of 10 April 2025, past-chat reference beginning with Plus and Pro. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a> · <a href="#cit-23-3">Era 4 introduction</a> · <a href="#cit-23-4">Era 4, ChatGPT memory diagram</a> · <a href="#cit-23-5">ChatGPT stage sentence, February controls</a> · <a href="#cit-23-6">ChatGPT stage sentence, April update</a></span></li>
+    <li id="src-23"><span class="num">23.</span>OpenAI, <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">“Memory and new controls for ChatGPT.”</a> Original test, 13 February 2024, for a small portion of Free and Plus users. Update of 10 April 2025, past-chat reference beginning with Plus and Pro. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a> · <a href="#cit-23-3">Era 4 introduction</a> · <a href="#cit-23-4">Era 4, ChatGPT memory diagram</a> · <a href="#cit-23-5">ChatGPT stage sentence</a></span></li>
     <li id="src-24"><span class="num">24.</span>Adyasha Maharana and colleagues, “Evaluating Very Long-Term Conversational Memory of LLM Agents” (LoCoMo), <a href="https://arxiv.org/abs/2402.17753v1">preprint, version 1</a>, 27 February 2024. Abstract, session counts and comparison with human performance. <span class="ret">Used in: <a href="#cit-24-1">Era 4</a></span></li>
     <li id="src-25"><span class="num">25.</span>Di Wu and colleagues, “LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,” <a href="https://arxiv.org/abs/2410.10813v1">preprint, version 1</a>, 14 October 2024, and <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf">ICLR 2025 proceedings</a>. In <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json">the pinned oracle dataset</a>, 78 items have a question_type of knowledge-update, including six with the _abs suffix. <span class="ret">Used in: <a href="#cit-25-1">Era 4, preprint</a> · <a href="#cit-25-2">Era 5 introduction, proceedings</a></span></li>
     <li id="src-26"><span class="num">26.</span>Preston Rasmussen and colleagues, Zep, “A Temporal Knowledge Graph Architecture for Agent Memory,” <a href="https://arxiv.org/abs/2501.13956v1">vendor preprint, version 1</a>, 20 January 2025. Section 2.2.3, edge invalidation. <span class="ret">Used in: <a href="#cit-26-1">Era 4</a> · <a href="#cit-26-2">Era 5 introduction</a></span></li>
