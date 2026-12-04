@@ -5950,8 +5950,8 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
 <section class="major" id="questions">
   <h2 class="sec off">Open questions</h2>
   <div class="qs off">
-    <p>When does an observation expire?<span class="qp"><a href="#exhibit-a">Exhibit A</a> supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point.</span></p>
-    <p>Which tool changes invalidate a procedure?<span class="qp"><a href="#b-s2">Exhibit B</a> establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result.</span></p>
+    <p>When does an observation expire?<span class="qp"><a href="#exhibit-a">Exhibit A</a> supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point. Embodied VideoAgent updates an object's entry, including its state, when it perceives an action on that object, and keeps separate history buffers <sup class="cit" id="cit-46-1"><a href="#src-46">[46]</a></sup>.</span></p>
+    <p>Which tool changes invalidate a procedure?<span class="qp"><a href="#b-s2">Exhibit B</a> establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result. Agent KB does not reuse retrieved experience unchanged. Its Refine step aligns abstract action patterns with the tools and APIs available at the time <sup class="cit" id="cit-47-1"><a href="#src-47">[47]</a></sup>.</span></p>
     <p>What turns a remembered plan into evidence of an event?<span class="qp"><a href="#exhibit-c">Exhibit C</a> contains an intention and a clock. A later timestamped action or observation of the café opening would address the missing claim.</span></p>
   </div>
 </section>
@@ -6334,6 +6334,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
       <p>Tom B. Brown and colleagues test a 175 billion parameter model on tasks demonstrated in its input prompt. The few-shot setting presents examples for that task without changing the model’s weights <sup class="cit" id="cit-13-1"><a href="#src-13">[13]</a></sup>.</p></div>
     </div>
     <div class="entry">
+      <p class="edate">16 March 2022<span class="etype">Preprint</span></p>
+      <div><h4>Memorizing Transformers</h4>
+      <p>Yuhuai Wu and colleagues store key and value vectors from earlier text in an external memory. Because training keeps changing the parameters that produce queries, the paper notes that older stored keys may become stale <sup class="cit" id="cit-39-1"><a href="#src-39">[39]</a></sup>.</p></div>
+    </div>
+    <div class="entry">
       <p class="edate">17 October 2022<span class="etype">Repository creation</span></p>
       <div><h4>LangChain</h4>
       <p>GitHub dates the creation of Harrison Chase’s LangChain repository to 17 October. The initial README describes a library for composing language-model applications with other sources of computation <sup class="cit" id="cit-15-1"><a href="#src-15">[15]</a></sup>.</p></div>
@@ -6474,6 +6479,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
       <div><h4>Custom instructions for ChatGPT</h4>
       <p>OpenAI announced an opt-in beta for Plus users, initially excluding the UK and EU. Users could enter preferences that ChatGPT would consider in new conversations <sup class="cit" id="cit-21-1"><a href="#src-21">[21]</a></sup>.</p></div>
     </div>
+    <div class="entry">
+      <p class="edate">11 September 2024<span class="etype">Preprint · later comparator</span></p>
+      <div><h4>Agent Workflow Memory</h4>
+      <p>Zora Zhiruo Wang and colleagues induce reusable workflows from past web tasks. In the online setting, only runs an evaluator judges correct are used, and the workflows join the agent's memory for later tasks <sup class="cit" id="cit-40-1"><a href="#src-40">[40]</a></sup>.</p></div>
+    </div>
   </article>
 
   <article class="era" id="era4">
@@ -6570,6 +6580,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
     </aside>
     <h4 class="era-records-title off">Related records</h4>
     <div class="entry">
+      <p class="edate">17 May 2023<span class="etype">Preprint</span></p>
+      <div><h4>MemoryBank: Enhancing Large Language Models with Long-Term Memory</h4>
+      <p>Wanjun Zhong and colleagues model forgetting as decay with elapsed time and memory strength. Recalling an item raises its strength and resets its elapsed time. The authors call the model highly simplified <sup class="cit" id="cit-41-1"><a href="#src-41">[41]</a></sup>.</p></div>
+    </div>
+    <div class="entry">
       <p class="edate">12 October 2023<span class="etype">Preprint</span></p>
       <div><h4>MemGPT: Towards LLMs as Operating Systems</h4>
       <p>Charles Packer and colleagues describe “virtual context management,” with the model’s working context as one memory tier. MemGPT uses function calls to move information between that context and external storage <sup class="cit" id="cit-22-1"><a href="#src-22">[22]</a></sup>.</p></div>
@@ -6588,6 +6603,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
       <p class="edate">14 October 2024<span class="etype">Preprint</span></p>
       <div><h4>LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory</h4>
       <p>Di Wu and colleagues present 500 questions across five memory abilities, including knowledge updates. The released data contain 72 answerable knowledge-update questions and six abstention variants <sup class="cit" id="cit-25-1"><a href="#src-25">[25]</a></sup>.</p></div>
+    </div>
+    <div class="entry">
+      <p class="edate">16 January 2025<span class="etype">Preprint</span></p>
+      <div><h4>CarMem: Enhancing Long-Term Memory in LLM Voice Assistants through Category-Bounding</h4>
+      <p>Johannes Kirmayr and colleagues bind stored preferences to categories. When an incoming preference updates an existing one, the new preference is inserted and the old entry is deleted <sup class="cit" id="cit-42-1"><a href="#src-42">[42]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">20 January 2025<span class="etype">Preprint</span></p>
@@ -6700,9 +6720,24 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
       <p>Shen Dong and colleagues report that interactions could alter an agent’s stored records without direct access to its memory bank. Across the evaluated agents, the reported average record-injection success rate was 98.2 percent <sup class="cit" id="cit-29-1"><a href="#src-29">[29]</a></sup>.</p></div>
     </div>
     <div class="entry">
+      <p class="edate">11 March 2025<span class="etype">Preprint, version 4 pinned</span></p>
+      <div><h4>Training Plug-n-Play Knowledge Modules with Deep Context Distillation</h4>
+      <p>Lucas Caccia and colleagues train one knowledge module per document on a frozen base model. Removing a document's information means deleting its module, without retraining the others <sup class="cit" id="cit-43-1"><a href="#src-43">[43]</a></sup>.</p></div>
+    </div>
+    <div class="entry">
+      <p class="edate">17 April 2025<span class="etype">Preprint</span></p>
+      <div><h4>Sleep-time Compute: Beyond Inference Scaling at Test-time</h4>
+      <p>Kevin Lin and colleagues prompt a model to write inferences about a context before any question arrives. The rewritten context is supplied at test time and shared across questions about it <sup class="cit" id="cit-44-1"><a href="#src-44">[44]</a></sup>.</p></div>
+    </div>
+    <div class="entry">
       <p class="edate">27 August 2025<span class="etype">Preprint</span></p>
       <div><h4>Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning</h4>
       <p>Sikuan Yan and colleagues train a memory manager to add, update, delete or leave an entry alone. Its training signal comes from how well a separate component answers questions using the resulting memory <sup class="cit" id="cit-30-1"><a href="#src-30">[30]</a></sup>.</p></div>
+    </div>
+    <div class="entry">
+      <p class="edate">12 February 2026<span class="etype">Product documentation</span></p>
+      <div><h4>Context Repositories in Letta Code</h4>
+      <p>Letta projects agent memory into a git-backed directory, where past changes can be inspected or reverted. The pinned agent prompt says a memory edit applies only on a later recompile <sup class="cit" id="cit-45-1"><a href="#src-45">[45]</a></sup>.</p></div>
     </div>
     <div class="entry">
       <p class="edate">June 2026<span class="etype">Rollout</span></p>
@@ -6775,6 +6810,15 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
     <li id="src-36"><span class="num">36.</span>Yao and colleagues, ReAct repository. File: prompts/alfworld_3prompts.json at commit <a href="https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json">6bdb3a1</a>, key react_put_0: the cabinet 2 observations. <span class="ret">Used in: <a href="#cit-36-1">Exhibit A</a> · <a href="#cit-36-30">Evidence Room, cabinet observations</a></span></li>
     <li id="src-37"><span class="num">37.</span>Park and colleagues, generative_agents repository. File: saved simulation storage, July1 run, personas/Isabella Rodriguez/bootstrap_memory/associative_memory/nodes.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json">fe05a71</a>, key node_912, field description. <span class="ret">Used in: <a href="#cit-37-1">Exhibit C</a> · <a href="#cit-37-30">Evidence Room, stored plan</a></span></li>
     <li id="src-38"><span class="num">38.</span>Park and colleagues, generative_agents repository. File: same saved run, meta.json at commit <a href="https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12">fe05a71</a>, fields step and curr_time. <span class="ret">Used in: <a href="#cit-38-1">Exhibit C</a> · <a href="#cit-38-30">Evidence Room, saved clock</a></span></li>
+    <li id="src-39"><span class="num">39.</span>Wu and colleagues, Memorizing Transformers. <a href="https://arxiv.org/abs/2203.08913v1">arXiv version 1</a>, §3.2, Distributional Shift, p. 4. <span class="ret">Used in: <a href="#cit-39-1">Era 2</a></span></li>
+    <li id="src-40"><span class="num">40.</span>Wang and colleagues, Agent Workflow Memory. <a href="https://arxiv.org/abs/2409.07429v1">arXiv version 1</a>, §2.3, online scenario. <span class="ret">Used in: <a href="#cit-40-1">Era 3</a></span></li>
+    <li id="src-41"><span class="num">41.</span>Zhong and colleagues, MemoryBank: Enhancing Large Language Models with Long-Term Memory. <a href="https://arxiv.org/abs/2305.10250v3">arXiv version 3</a>, §2.3. <span class="ret">Used in: <a href="#cit-41-1">Era 4</a></span></li>
+    <li id="src-42"><span class="num">42.</span>Kirmayr and colleagues, CarMem. <a href="https://arxiv.org/abs/2501.09645v1">arXiv version 1</a>, §3.2, Preference Maintenance. <span class="ret">Used in: <a href="#cit-42-1">Era 4</a></span></li>
+    <li id="src-43"><span class="num">43.</span>Caccia and colleagues, Training Plug-n-Play Knowledge Modules with Deep Context Distillation. <a href="https://arxiv.org/abs/2503.08727v4">arXiv version 4</a>, §1. <span class="ret">Used in: <a href="#cit-43-1">Era 5</a></span></li>
+    <li id="src-44"><span class="num">44.</span>Lin and colleagues, Sleep-time Compute: Beyond Inference Scaling at Test-time. <a href="https://arxiv.org/abs/2504.13171v1">arXiv version 1</a>, §3. <span class="ret">Used in: <a href="#cit-44-1">Era 5</a></span></li>
+    <li id="src-45"><span class="num">45.</span>Letta, <a href="https://www.letta.com/blog/context-repositories/">Context Repositories</a>, 12 February 2026; <a href="https://github.com/letta-ai/letta-code/blob/e35409434544abc2c46f953b084e632e3e511c87/src/agent/prompts/letta.md#L44-L64">Letta Code agent prompt at commit e354094</a>, lines 44 to 64. <span class="ret">Used in: <a href="#cit-45-1">Era 5</a></span></li>
+    <li id="src-46"><span class="num">46.</span>Fan and colleagues, Embodied VideoAgent. <a href="https://arxiv.org/abs/2501.00358v2">arXiv version 2</a>, §2.2. <span class="ret">Used in: <a href="#cit-46-1">Open questions</a></span></li>
+    <li id="src-47"><span class="num">47.</span>Tang and colleagues, Agent KB. <a href="https://arxiv.org/abs/2507.06229v5">arXiv version 5</a>, §3.3, Refine step. <span class="ret">Used in: <a href="#cit-47-1">Open questions</a></span></li>
   </ol>
 </section>
 </main>
