@@ -379,6 +379,22 @@ The full comparison, the access verdict (the Jev classifier is not in the public
 
 Source: https://arxiv.org/abs/2609.23986 ; code at https://github.com/libingzheren/Jev-Mem
 
+### 6.7 From the long-term memory reading list (checked 3 December 2026)
+
+Source of the list: Di Wu, awesome-long-term-memory (no longer maintained). 91 items were reviewed against their primary sources; 9 bear on what happens to a retained record after a change and are recorded here. The rest are architecture-internal or benchmark-only and are not used. Status for every row: VERIFIED against the pinned version named.
+
+| # | Item | Pinned source | Locator | What the source supports |
+|---|---|---|---|---|
+| 1 | Wu and colleagues, Memorizing Transformers (2022) | https://arxiv.org/abs/2203.08913v1 | §3.2, Distributional Shift, p. 4 | Keys and values from earlier text are stored in an external memory. Because training changes the parameters that produce queries, older stored keys may become stale; normalization reduces but does not remove this. |
+| 2 | Wang and colleagues, Agent Workflow Memory (2024) | https://arxiv.org/abs/2409.07429v1 | §2.3, Inducing and Using Workflows, online scenario | Workflows are induced from past web tasks. Online, only predictions an evaluator module judges correct are used, and the workflows are added to the agent's memory for later tasks. |
+| 3 | Zhong and colleagues, MemoryBank (2023) | https://arxiv.org/abs/2305.10250v3 | §2.3, memory updating mechanism | Forgetting is modeled as exponential decay with elapsed time t and strength S. Recalling an item increases S by 1 and resets t to 0. The authors call this an exploratory and highly simplified model. |
+| 4 | Kirmayr and colleagues, CarMem (2025) | https://arxiv.org/abs/2501.09645v1 | §3.2, Preference Maintenance | Preferences are bound to categories. On an update, the new preference is inserted and the corresponding existing preference is deleted. |
+| 5 | Caccia and colleagues, Training Plug-n-Play Knowledge Modules with Deep Context Distillation (2025) | https://arxiv.org/abs/2503.08727v4 | §1 and Appendix B.3 | One knowledge module per document is trained on a frozen base model. Information is removed by deleting the module concerned, without retraining or affecting other documents. |
+| 6 | Lin and colleagues, Sleep-time Compute (2025) | https://arxiv.org/abs/2504.13171v1 | §3, sleep-time compute paragraph | Before any query, the model is prompted to produce a re-represented context of inferences about the existing context. It is supplied at test time and can be shared across several queries on the same context. |
+| 7 | Letta, Context Repositories for Letta Code (blog, 12 February 2026) | https://www.letta.com/blog/context-repositories/ ; prompt pinned at https://github.com/letta-ai/letta-code/blob/e35409434544abc2c46f953b084e632e3e511c87/src/agent/prompts/letta.md#L44-L64 | prompt lines 44 to 64 | Memory is projected to a git-backed directory. Past changes can be inspected or reverted. A memory edit applies only on a later recompile, not in the current turn. |
+| 8 | Fan and colleagues, Embodied VideoAgent (2024, version 2 January 2025) | https://arxiv.org/abs/2501.00358v2 | §2.2, persistent object memory and history buffers; Appendix D | A persistent object memory keeps one entry per perceived object, including a state field. Entries are updated when actions on objects are perceived; two separate history buffers are kept. |
+| 9 | Tang and colleagues, Agent KB (2025, version 5 October 2025) | https://arxiv.org/abs/2507.06229v5 | §3.3, Reason, Retrieve, Refine; Refine step | Retrieved experiences are not reused directly. The Refine step aligns abstract action patterns with currently available tools and APIs. |
+
 ## 7. Open questions
 
 1. Verification cadence. Anthropic leaves dreaming's cadence open (focus on information likely to change; tune by access frequency). Nobody has a principled schedule for re-validating retained text against a changing system of record. Paper 2's re-grounding result (periodic re-grounding made corruption worse) warns that the obvious schedules can backfire; why, and under what conditions, is open.
