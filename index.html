@@ -747,7 +747,7 @@ header.site-header{padding-top:17px}
   padding-top:4px;border-top:1px solid var(--rule);
 }
 .globe-proof-nav a{display:inline-flex;align-items:center;min-height:34px}
-.globe-step > a{display:table}
+.globe-step > a,.step-card > a{display:table}
 .globe-step .globe-evidence-link{margin-top:16px}
 .globe-beat{
   scroll-margin-top:var(--globe-reading-line,20px);
@@ -4135,7 +4135,7 @@ table.decision-index{
 }
 .scene-frame .globe-beat h3{font-size:clamp(21px,2.05vw,29px)}
 .scene-frame .globe-proof{margin-block:10px 8px}
-.globe-step > :is(.globe-era-explanation,.related-records){margin-block:7px 0}
+.globe-step > :is(.globe-era-explanation,.related-records),.step-card > :is(.globe-era-explanation,.related-records){margin-block:7px 0}
 .globe-stage .globe-focus > span{display:none}
 
 @media(min-width:900px){
@@ -4312,11 +4312,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
   #memory-globe[data-globe-ready] .globe-index a,
   #memory-globe[data-globe-ready] .globe-index a[data-piece-assembled],
   #memory-globe[data-globe-ready] .globe-index a[aria-current]{box-shadow:none;padding-top:0;min-height:32px;font-weight:400;color:var(--secondary);opacity:.7}
-  #memory-globe[data-globe-ready] .globe-index a[aria-current]{color:var(--ink);opacity:1}
+  #memory-globe[data-globe-ready] .globe-index a[aria-current]{color:var(--ink);opacity:1;box-shadow:inset 0 -2px var(--ink)}
   #memory-globe[data-globe-ready] .globe-reason{display:none}
   #memory-globe[data-globe-ready] .globe-stage:not([data-opening]) canvas{opacity:.32}
   #memory-globe[data-globe-ready] .globe-hero{background:none;box-shadow:none;padding:0;width:min(92%,540px);overflow:visible}
-  .hero-plate{display:grid;align-content:center;min-height:min(340px,48svh);background:var(--lifted-proof);padding:44px 48px;outline:1px solid var(--rule);outline-offset:-12px}
+  .hero-plate{display:grid;align-content:center;background:#F2F1EE;padding:48px 56px}
   .hero-plate :is(div,section,article,figure,table,tr,td,th,dl,ol,ul,li,p,pre,code){background-color:transparent!important;box-shadow:none!important;border-radius:0!important}
   .hero-plate :is(div,figure,pre,dl){border-color:transparent!important}
   .hero-caption{margin-top:18px;text-align:center}
@@ -4330,9 +4330,51 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
 }
 @media(prefers-reduced-motion:no-preference){
   .globe-hero.is-new :is(.hero-row,.hero-row mark,.hero-title,.hero-notes,.hero-record){animation:none}
-  .globe-hero.is-new{animation:hero-dissolve 1.1s ease-out both}
+  .globe-hero.is-new{animation:hero-cut 140ms ease-out both}
 }
-@keyframes hero-dissolve{from{opacity:0;filter:blur(3px)}}
+@keyframes hero-cut{from{opacity:.85}}
+
+/* Pass 71: one frame per stage. Cold open, the record centred, a title card in the lower third. */
+.step-card{display:contents}
+@media(min-width:900px){
+  header.site-header,.opening .cover-spread{background:#141414;box-shadow:0 0 0 100vmax #141414;clip-path:inset(0 -100vmax)}
+  header.site-header a{color:#d9d9d6;text-decoration-color:rgba(217,217,214,.35)}
+  .opening .cover-spread{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none;place-items:center;min-height:calc(100svh - 92px);margin:0!important;width:auto!important;max-width:none!important;padding:0 0 8svh;color:#ececea}
+  .opening .cover-spread .cover-head{grid-area:auto;width:100%;max-width:760px;margin:0 auto;padding:0;text-align:center}
+  .opening .cover-spread .room-title{display:block;margin:0 auto}
+  .opening .cover-spread .room-title h1{font-size:clamp(44px,4.6vw,68px);line-height:1.04;font-weight:400;letter-spacing:-.01em;color:#f2f2ef;margin:0 0 34px}
+  .opening .cover-spread .room-intro{max-width:52ch;margin:0 auto}
+  .opening .cover-spread .room-intro .definition{color:#c9c9c5;font-size:17px;line-height:27px}
+  .opening .cover-spread .room-intro .coverage{color:#8d8d89;font-size:13px;margin-top:22px}
+  #memory-globe[data-globe-ready]{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "scene";column-gap:0}
+  #memory-globe[data-globe-ready] .globe-intro{width:100%;max-width:var(--reading-width);margin:96px auto 120px}
+  #memory-globe[data-globe-ready] .globe-stage{grid-area:scene;align-self:start;margin:0!important;padding-bottom:34svh}
+  #memory-globe[data-globe-ready] .globe-stage[data-opening]{height:100svh;padding-bottom:34svh;display:grid}
+  #memory-globe[data-globe-ready] .globe-stage[data-opening] canvas{width:min(100%,56svh,560px);opacity:.9}
+  #memory-globe[data-globe-ready] .globe-stage:not([data-opening]) canvas{width:min(100%,64svh)}
+  #memory-globe[data-globe-ready] .globe-hero{max-height:calc(66svh - 70px)}
+  #memory-globe[data-globe-ready] .globe-steps{grid-area:scene;position:relative;z-index:2;pointer-events:none;max-width:none}
+  #memory-globe[data-globe-ready] .globe-step,
+  #memory-globe[data-globe-ready] .globe-step:first-child{min-block-size:150svh;padding:0;margin:0;border:0;max-width:none}
+  #memory-globe[data-globe-ready] .globe-step:first-child{padding-top:64svh}
+  #memory-globe[data-globe-ready] .step-card{
+    display:flex;flex-direction:column;align-items:center;position:sticky;top:64svh;
+    width:min(100% - 48px,680px);margin-inline:auto;text-align:center;pointer-events:auto;opacity:0;
+  }
+  #memory-globe[data-globe-ready] .step-card .scene-frame{display:flex;flex-direction:column;align-items:center}
+  #memory-globe[data-globe-ready] .step-card .globe-era-range{margin:0 0 10px;font-size:13px;color:var(--secondary);font-variant-numeric:tabular-nums}
+  #memory-globe[data-globe-ready] .step-card h2{margin:0 0 10px}
+  #memory-globe[data-globe-ready] .step-card .scene-frame > p:not(.globe-era-range){max-width:44ch;margin:0 auto 6px;font-size:clamp(17px,1.35vw,20px);line-height:1.45}
+  #memory-globe[data-globe-ready] .step-card > details:not([open]){margin:0}
+  #memory-globe[data-globe-ready] .step-card > details > summary{justify-content:center}
+  #memory-globe[data-globe-ready] .step-card[data-reading]{
+    position:relative;top:auto;opacity:1!important;align-items:stretch;text-align:left;
+    width:min(100% - 48px,760px);padding:32px 40px 40px;background:var(--paper);
+    box-shadow:0 0 0 1px var(--rule);
+  }
+  #memory-globe[data-globe-ready] .step-card[data-reading] .scene-frame{align-items:flex-start}
+  #memory-globe[data-globe-ready] .step-card[data-reading] .scene-frame > p:not(.globe-era-range){margin-inline:0}
+}
 </style>
 </head>
 <body>
@@ -7820,6 +7862,46 @@ function createMemoryCanvas(canvas) {
   const choices = bench.querySelector(".time-choices");
   const systemInputs = [...choices.querySelectorAll("input")];
   const steps = [...story.querySelectorAll(".globe-step")];
+  const stepCards = steps.map(step => {
+    const card = document.createElement("div");
+    card.className = "step-card";
+    card.append(...step.childNodes);
+    step.append(card);
+    return card;
+  });
+  const cardOpacity = stepCards.map(() => "");
+  const cardStick = () => innerHeight * .64;
+  function fadeCards(scroll) {
+    const stick = cardStick();
+    stepCards.forEach((card, i) => {
+      let o = 1;
+      if (!stacked.matches && !card.hasAttribute("data-reading")) {
+        const top = geometry.stepTops[i] - scroll;
+        const bottom = top + steps[i].offsetHeight;
+        o = top <= stick + 1 && bottom - card.offsetHeight >= stick - 1 ? 1 : 0;
+      }
+      const value = stacked.matches ? "" : o.toFixed(2);
+      if (value !== cardOpacity[i]) {
+        cardOpacity[i] = value;
+        card.style.opacity = value;
+      }
+    });
+  }
+  story.addEventListener("toggle", event => {
+    const card = event.target.closest?.(".step-card");
+    if (card) card.toggleAttribute("data-reading", !!card.querySelector(":scope > details[open]"));
+  }, true);
+  story.addEventListener("click", event => {
+    const summary = event.target.closest?.(".step-card > details > summary");
+    if (!summary || stacked.matches) return;
+    const card = summary.closest(".step-card");
+    const before = summary.getBoundingClientRect().top;
+    requestAnimationFrame(() => {
+      card.toggleAttribute("data-reading", !!card.querySelector(":scope > details[open]"));
+      const shift = summary.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+    });
+  });
   const details = steps.map(step => [...step.querySelectorAll(".globe-beat")]);
   const links = [...stage.querySelectorAll(".globe-index a")];
   const label = stage.querySelector(".globe-position strong");
@@ -7858,7 +7940,7 @@ function createMemoryCanvas(canvas) {
       return node;
     };
     const head = make("p", "hero-source");
-    head.append(make("span", "", "Stage " + (index + 1) + " of " + steps.length), " · ", steps[index].querySelector("[data-stage-source]")?.dataset.stageSource ?? "");
+    head.append(steps[index].querySelector("[data-stage-source]")?.dataset.stageSource ?? "");
     const leadSelectors = [".mycin-ledger", ".prompt-manuscript", ".skill-envelope", ".chat-flow", ".summary-source"];
     const lead = steps[index].querySelector(leadSelectors[index]);
     const record = make("div", "hero-record");
@@ -8031,7 +8113,7 @@ function createMemoryCanvas(canvas) {
 
   function showSource(target, edition, view) {
     const source = (view === "test:temporary" ? target.querySelector("[data-mode-source=temporary]") : null)
-      ?? target.querySelector(":scope > .globe-era-explanation .globe-step-links [data-stage-source]")
+      ?? target.querySelector(":scope > .globe-era-explanation .globe-step-links [data-stage-source], :scope > .step-card > .globe-era-explanation .globe-step-links [data-stage-source]")
       ?? target.querySelector(`[data-stage-source][data-stage-for="${edition}"]`)
       ?? target.querySelector("[data-stage-source]:not([data-stage-for])");
     stageSource.hidden = !source;
@@ -8428,13 +8510,14 @@ function createMemoryCanvas(canvas) {
     if (!geometry) refreshGeometry();
     const opening = showOpeningRecord();
     stage.toggleAttribute("data-opening", opening);
+    fadeCards(window.scrollY);
     if (opening) return;
     const scroll = window.scrollY;
     if (geometry.storyBottom <= scroll || geometry.storyTop >= scroll + innerHeight) return;
 
     const tops = geometry.stepTops.map(top => top - scroll);
     // On a stacked phone the era changes when its range reaches the reading center, not the header.
-    const switchLine = stacked.matches ? Math.max(line, Math.round(Math.min(innerHeight * .45, innerHeight - 280))) : line;
+    const switchLine = stacked.matches ? Math.max(line, Math.round(Math.min(innerHeight * .45, innerHeight - 280))) : Math.round(cardStick());
     let index = 0;
     while (index < steps.length - 1 && tops[index + 1] <= switchLine + anchorTolerance) index++;
     if (index !== active) {
