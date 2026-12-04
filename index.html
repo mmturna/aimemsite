@@ -4375,6 +4375,81 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
   #memory-globe[data-globe-ready] .step-card[data-reading] .scene-frame{align-items:flex-start}
   #memory-globe[data-globe-ready] .step-card[data-reading] .scene-frame > p:not(.globe-era-range){margin-inline:0}
 }
+/* Pass 72: quiet */
+hr{display:none!important}
+.abstract,.contents,section.major,.era,.exhibit,.era-demo,.stackrows,.witbox,.judge,
+.cover-proof,.cover-conclusion,.cover-trees,.room-follow,.room-folio:not([hidden]) ~ .room-folio,
+.chronology-case,.chronology-witness,.globe-scope > div,.hero-notes,
+.room-witness + .room-witness,#evidence-room .room-witness + .room-witness{
+  border-top:0!important;border-block-start:0!important
+}
+.cover-witness + .cover-witness,#opening-proof .cover-witness + .cover-witness{
+  border:0!important;padding-inline-start:0
+}
+.globe-intro .cover-proof{border-inline-start:0!important;padding-inline-start:0}
+.room-witness + .room-witness::before{display:none}
+.cover-conclusion{border:0!important;padding-block-start:0}
+.globe-steps .rule-witness{border-inline-start:0!important;padding-inline-start:0}
+.globe-index{border:0!important}
+.time-axis::after,.time-axis label::after{display:none}
+.time-axis label:has(:checked) > :is(time,.time-axis-date,b){color:var(--ink)}
+main table :is(tr,th,td){border-block-start:0!important;border-block-end:0!important}
+main table :is(th,td){padding-block:12px!important}
+main table thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12)!important}
+.stackrow{border-block-end:0!important;padding-block:12px}
+.skill-envelope{border:0!important}
+.skill-envelope dl > div{border-block-end:0!important;padding-block:12px}
+.prompt-manuscript > div:first-child,
+.prompt-manuscript:has(> [data-edition]:not([hidden])) > div:last-child,
+.chat-flow-inputs > div:last-child,.boundary-prompt-line,.boundary-search-kernel{
+  border-block-end:0!important
+}
+.boundary-search-kernel{padding-block:12px}
+a{
+  border-bottom:0!important;
+  text-decoration-thickness:1px!important;
+  text-decoration-color:rgba(20,20,20,.28)!important;
+  text-underline-offset:3px!important
+}
+a:hover,a:focus-visible{text-decoration-color:currentColor!important}
+:where(.room-nav a,.globe-index a,.era-overlap-jump,a[href="#demo"],.globe-rail-return,
+  .globe-room-jump,details > summary){
+  text-decoration:none!important
+}
+:where(.room-nav a,.globe-index a,.era-overlap-jump,a[href="#demo"],.globe-rail-return,
+  .globe-room-jump,details > summary):is(:hover,:focus-visible){
+  text-decoration:underline!important;text-decoration-color:currentColor!important
+}
+@media(max-width:899px){
+  #memory-globe .step-card sup.cit:target{scroll-margin-block-start:calc(25svh + 120px)}
+}
+#memory-globe[data-globe-ready] .globe-index a,
+#memory-globe[data-globe-ready] .globe-index a[data-piece-assembled],
+#memory-globe[data-globe-ready] .globe-index a[aria-current]{
+  box-shadow:none!important
+}
+#memory-globe[data-globe-ready] .globe-index a[aria-current]{
+  color:var(--ink)!important;font-weight:700!important;opacity:1
+}
+.globe-position .globe-source,
+.time-axis-context{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+.globe-position .globe-source:focus-visible{
+  position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:normal
+}
+#survey-scope-title{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+@media(min-width:900px){
+  .hero-source{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4404,15 +4479,14 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
   <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
     <div class="globe-intro">
     <section class="cover-proof" id="opening-proof" aria-labelledby="opening-proof-title">
-      <p>anthropics/skills · <span class="cover-date">4 February 2026 UTC</span></p>
       <h2 id="opening-proof-title">One instruction, two revisions</h2>
       <div class="cover-witnesses">
         <div class="cover-witness">
-          <p class="cover-pin"><strong>Archived instruction</strong> 69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">Line 136</a> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
+          <p class="cover-pin"><strong>Archived instruction</strong> <sup class="cit" id="cit-1-32"><a href="#src-1">[1]</a></sup></p>
           <blockquote class="cover-command">python recalc.py output.xlsx</blockquote>
         </div>
         <div class="cover-witness">
-          <p class="cover-pin"><strong>Revised instruction</strong> 4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">Line 139</a> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
+          <p class="cover-pin"><strong>Revised instruction</strong> <sup class="cit" id="cit-2-32"><a href="#src-2">[2]</a></sup></p>
           <blockquote class="cover-command">python <u class="evm">scripts/</u>recalc.py output.xlsx</blockquote>
         </div>
       </div>
@@ -4441,7 +4515,6 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
           <h2 id="overlap-title">Five eras</h2>
           <a class="era-overlap-jump" href="#era-overlaps" aria-label="See where the survey eras overlap">Era overlaps</a>
         </header>
-        <p class="globe-method">Scroll to build the record, one stage per era.</p>
         <fieldset class="time-choices" hidden>
           <legend>Choose a dated system</legend>
           <div class="time-axis">
@@ -4601,7 +4674,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 1 of 5</span> · Through 2019</p>
         <h2>MYCIN</h2>
-        <p>The case table supports reevaluation. The trace explains which rules MYCIN tried. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12">MYCIN chapter, p. 65</a>.</p>
+      <p>The case table supports reevaluation. The trace explains which rules MYCIN tried <sup class="cit" id="cit-3-4"><a href="#src-3" title="MYCIN chapter, p. 65">[3]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-rules-explanation">
           <summary>When the saved case is read again</summary>
@@ -4793,7 +4866,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 2 of 5</span> · 2020 to 2022</p>
         <h2>GPT-3</h2>
-        <p>GPT-3 reads worked examples with the unfinished translation in one prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a>.</p>
+        <p>GPT-3 reads worked examples with the unfinished translation in one prompt <sup class="cit" id="cit-13-4"><a href="#src-13" title="GPT-3 v1, Figure 2.1">[13]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-prompts-explanation">
           <summary>What stays in one model call</summary>
@@ -4917,7 +4990,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 3 of 5</span> · 2023</p>
         <h2>GPT-4 in Voyager</h2>
-        <p>Voyager saves code when GPT-4’s check reports success. <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, §2.3</a>. Later tasks can retrieve related programs. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Figure 4</a>.</p>
+        <p>Voyager saves code when GPT-4’s check reports success <sup class="cit" id="cit-20-4"><a href="#src-20" title="Voyager v1, §2.3">[20]</a></sup>. Later tasks can retrieve related programs <sup class="cit" id="cit-20-5"><a href="#src-20" title="Figure 4">[20]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-skills-explanation">
           <summary>What can be reused on another task</summary>
@@ -5174,7 +5247,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 4 of 5</span> · 2023 to 2025</p>
         <h2>ChatGPT memory</h2>
-        <p>The February 2024 test used saved memories. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">February controls</a>. The April 2025 rollout added past chats. <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update">April update</a>.</p>
+        <p>The February 2024 test used saved memories <sup class="cit" id="cit-23-5"><a href="#src-23" title="February controls">[23]</a></sup>. The April 2025 rollout added past chats <sup class="cit" id="cit-23-6"><a href="#src-23" title="April update">[23]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-chats-explanation">
           <summary>What can reach another conversation</summary>
@@ -5329,7 +5402,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 5 of 5</span> · 2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
-        <p>The June 2026 rollout let users review and correct synthesized memory. <a href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">June rollout</a>.</p>
+        <p>The June 2026 rollout let users review and correct synthesized memory <sup class="cit" id="cit-31-2"><a href="#src-31" title="June rollout">[31]</a></sup>.</p>
         </div>
         <details class="globe-era-explanation" id="globe-summaries-explanation">
           <summary>What the summary carries forward</summary>
@@ -6844,7 +6917,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
   <ol class="sources off">
     <li id="src-1"><span class="num">1.</span>Anthropic, anthropics/skills, revision 69c0b1a. <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a> and the <a href="https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx">skill directory at that revision</a>. <span class="ret">Used in: <a href="#cit-1-1">Abstract, archived instruction</a> · <a href="#cit-1-2">Demonstration, saved instruction judgment</a> · <a href="#cit-1-3">Demonstration, policy evidence</a> · <a href="#cit-1-4">Demonstration, read evidence</a> · <a href="#cit-1-5">Demonstration, check evidence</a> · <a href="#cit-1-6">Stack, durable instruction</a> · <a href="#cit-1-7">Stack caption</a> · <a href="#cit-1-8">Exhibit B, earlier instruction</a> · <a href="#cit-1-9">Demonstration caption</a> · <a href="#cit-1-30">Evidence Room, archived instruction</a> · <a href="#cit-1-31">File tree comparison, earlier tree</a> · <a href="#cit-1-32">Opening proof, earlier instruction</a></span></li>
     <li id="src-2"><span class="num">2.</span>Anthropic, anthropics/skills. <a href="https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5">Commit 4e6907a</a>, 4 February 2026 UTC. <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a> and the <a href="https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx">revised skill directory</a>. The commit records the removal of skills/xlsx/recalc.py and the addition of skills/xlsx/scripts/recalc.py. <span class="ret">Used in: <a href="#cit-2-1">Abstract, repository change</a> · <a href="#cit-2-2">Demonstration, saved instruction judgment</a> · <a href="#cit-2-3">Demonstration, policy evidence</a> · <a href="#cit-2-4">Demonstration, read evidence</a> · <a href="#cit-2-5">Demonstration, check evidence</a> · <a href="#cit-2-6">Era 5</a> · <a href="#cit-2-7">Stack, system record</a> · <a href="#cit-2-8">Stack caption</a> · <a href="#cit-2-9">Exhibit B, file-change record</a> · <a href="#cit-2-10">Exhibit B, change date</a> · <a href="#cit-2-11">Exhibit B, revised instruction</a> · <a href="#cit-2-12">Demonstration caption</a> · <a href="#cit-2-30">Evidence Room, revised instruction</a> · <a href="#cit-2-31">File tree comparison, revised tree</a> · <a href="#cit-2-32">Opening proof, revised instruction</a></span></li>
-    <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a> · <a href="#cit-3-3">Era 1, MYCIN diagram</a></span></li>
+    <li id="src-3"><span class="num">3.</span>Bruce G. Buchanan and Edward H. Shortliffe, eds., <i>Rule-Based Expert Systems</i>, Addison-Wesley, 1984. <a href="https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3">Chapter 3, “The Evolution of MYCIN’s Rule Form,” p. 56</a>. <span class="ret">Used in: <a href="#cit-3-1">Era 1</a> · <a href="#cit-3-2">Era 1 introduction</a> · <a href="#cit-3-3">Era 1, MYCIN diagram</a> · <a href="#cit-3-4">MYCIN stage sentence</a></span></li>
     <li id="src-4"><span class="num">4.</span>Douglas B. Lenat, “CYC: A Large-Scale Investment in Knowledge Infrastructure,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://cse.buffalo.edu/~rapaport/563/lenat95.pdf#page=2">pp. 34 to 35</a>, assertions and contexts. <span class="ret">Used in: <a href="#cit-4-1">Era 1</a> · <a href="#cit-4-2">Era 1 introduction</a></span></li>
     <li id="src-5"><span class="num">5.</span>George A. Miller, “WordNet: A Lexical Database for English,” <i>Communications of the ACM</i> 38(11), 1995. <a href="https://www1.cs.columbia.edu/~vh/courses/LexicalSemantics/Ontologies/miller-wordnet95.pdf#page=1">p. 39</a>, synsets and semantic relations. <span class="ret">Used in: <a href="#cit-5-1">Era 1</a> · <a href="#cit-5-2">Era 1 introduction</a></span></li>
     <li id="src-6"><span class="num">6.</span>Jason Weston, Sumit Chopra and Antoine Bordes, "Memory Networks," arXiv preprint, October 2014. <a href="https://arxiv.org/abs/1410.3916v1">arXiv:1410.3916</a>. <span class="ret">Used in: <a href="#cit-6-1">Era 1</a> · <a href="#cit-6-2">Era 1 introduction</a> · <a href="#cit-6-3">Era 1, Memory Networks diagram</a></span></li>
@@ -6854,17 +6927,17 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
     <li id="src-10"><span class="num">10.</span>Denny Vrandečić and Markus Krötzsch, “Wikidata: A Free Collaborative Knowledgebase,” <i>Communications of the ACM</i> 57(10), 2014. <a href="https://iccl.inf.tu-dresden.de/w/images/8/89/Wikidata-CACM-2014.pdf">Authors’ copy</a>, “Keys, Values, and Qualifiers” and “References.” <span class="ret">Used in: <a href="#cit-10-1">Era 1</a></span></li>
     <li id="src-11"><span class="num">11.</span>Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat and Ming-Wei Chang, “REALM: Retrieval-Augmented Language Model Pre-Training,” <a href="https://arxiv.org/abs/2002.08909v1">preprint, version 1</a>, 10 February 2020. <a href="https://arxiv.org/pdf/2002.08909v1#page=3">Sections 3.1 and 3.2</a>, training and open-domain question answering. <span class="ret">Used in: <a href="#cit-11-1">Era 2</a> · <a href="#cit-11-2">Era 2 introduction</a></span></li>
     <li id="src-12"><span class="num">12.</span>Patrick Lewis and colleagues, “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” <a href="https://arxiv.org/abs/2005.11401v1">preprint, version 1</a>, 22 May 2020. Figure 1 and section 4.7, “Hot-swapping indices.” <span class="ret">Used in: <a href="#cit-12-1">Era 2</a> · <a href="#cit-12-2">Era 2 introduction</a> · <a href="#cit-12-3">Era 2 introduction, replaceable index</a> · <a href="#cit-12-4">Era 2, retrieval diagram</a></span></li>
-    <li id="src-13"><span class="num">13.</span>Tom B. Brown and colleagues, “Language Models are Few-Shot Learners,” <a href="https://arxiv.org/abs/2005.14165v1">preprint, version 1</a>, 28 May 2020. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>, the same translation task under four learning settings. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a> · <a href="#cit-13-2">Era 2 introduction</a> · <a href="#cit-13-3">Era 2, prompt diagram</a></span></li>
+    <li id="src-13"><span class="num">13.</span>Tom B. Brown and colleagues, “Language Models are Few-Shot Learners,” <a href="https://arxiv.org/abs/2005.14165v1">preprint, version 1</a>, 28 May 2020. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">Figure 2.1</a>, the same translation task under four learning settings. <span class="ret">Used in: <a href="#cit-13-1">Era 2</a> · <a href="#cit-13-2">Era 2 introduction</a> · <a href="#cit-13-3">Era 2, prompt diagram</a> · <a href="#cit-13-4">GPT-3 stage sentence</a></span></li>
     <li id="src-14"><span class="num">14.</span>Vladimir Karpukhin and colleagues, "Dense Passage Retrieval for Open-Domain Question Answering," arXiv preprint, 10 April 2020; EMNLP 2020. <a href="https://arxiv.org/abs/2004.04906v1">arXiv:2004.04906</a>. Pinpoint: the 9 to 19 point gain over Lucene BM25 is reported in the abstract. <span class="ret">Used in: <a href="#cit-14-1">Era 2</a></span></li>
     <li id="src-15"><span class="num">15.</span>Harrison Chase, LangChain, <a href="https://api.github.com/repos/langchain-ai/langchain">repository creation record</a>, 17 October 2022 UTC. <a href="https://github.com/langchain-ai/langchain/blob/18aeb720126a68201c7e3b5a617139c27c779496/README.md#what-can-i-do-with-this">README, self-ask with search</a>. <span class="ret">Used in: <a href="#cit-15-1">Era 2</a></span></li>
     <li id="src-16"><span class="num">16.</span>OpenAI, <a href="https://openai.com/index/chatgpt/">“Introducing ChatGPT,”</a> 30 November 2022. Free research preview, dialogue format and follow-up questions. <span class="ret">Used in: <a href="#cit-16-1">Era 2</a></span></li>
     <li id="src-17"><span class="num">17.</span>Shunyu Yao and colleagues, “ReAct: Synergizing Reasoning and Acting in Language Models,” <a href="https://arxiv.org/abs/2210.03629v1">preprint, version 1</a>, 6 October 2022, section 2 and Figure 1. <a href="https://arxiv.org/pdf/2210.03629v3">ICLR 2023 conference paper</a>. <span class="ret">Used in: <a href="#cit-17-1">Era 3</a> · <a href="#cit-17-2">Era 3 introduction</a></span></li>
     <li id="src-18"><span class="num">18.</span>Noah Shinn and colleagues, “Reflexion.” <a href="https://arxiv.org/abs/2303.11366v1">Version 1</a>, 20 March 2023, “Reflexion: an autonomous agent with dynamic memory and self-reflection,” abstract and section 2. <a href="https://arxiv.org/abs/2303.11366v2">Version 2</a>, 21 May 2023, “Reflexion: Language Agents with Verbal Reinforcement Learning,” HumanEval result in the abstract. <span class="ret">Used in: <a href="#cit-18-1">Era 3, March record</a> · <a href="#cit-18-2">Era 3, May revision</a> · <a href="#cit-18-3">Era 3 introduction</a></span></li>
     <li id="src-19"><span class="num">19.</span>Joon Sung Park and colleagues, “Generative Agents: Interactive Simulacra of Human Behavior,” <a href="https://arxiv.org/abs/2304.03442v1">preprint, version 1</a>, 7 April 2023. Abstract and section 4.1, memory and retrieval. <span class="ret">Used in: <a href="#cit-19-1">Era 3</a> · <a href="#cit-19-2">Era 3 introduction</a></span></li>
-    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Section 2.2 and Figure 4, skill library. Section 3.3 and Table 2, transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a> · <a href="#cit-20-3">Era 3, Voyager diagram</a></span></li>
+    <li id="src-20"><span class="num">20.</span>Guanzhi Wang and colleagues, “Voyager: An Open-Ended Embodied Agent with Large Language Models,” <a href="https://arxiv.org/abs/2305.16291v1">preprint, version 1</a>, 25 May 2023. Section 2.2 and Figure 4, skill library. Section 3.3 and Table 2, transfer. <span class="ret">Used in: <a href="#cit-20-1">Era 3</a> · <a href="#cit-20-2">Era 3 introduction</a> · <a href="#cit-20-3">Era 3, Voyager diagram</a> · <a href="#cit-20-4">Voyager stage sentence, code save</a> · <a href="#cit-20-5">Voyager stage sentence, retrieval</a></span></li>
     <li id="src-21"><span class="num">21.</span>OpenAI, "Custom instructions for ChatGPT," 20 July 2023: opt-in beta for Plus users, initially not available in the UK or EU. <a href="https://openai.com/index/custom-instructions-for-chatgpt/">openai.com</a>. <span class="ret">Used in: <a href="#cit-21-1">Era 3</a></span></li>
     <li id="src-22"><span class="num">22.</span>Charles Packer and colleagues, “MemGPT: Towards LLMs as Operating Systems,” <a href="https://arxiv.org/abs/2310.08560v1">preprint, version 1</a>, 12 October 2023. Figure 1 and sections 2.1 to 2.3. <span class="ret">Used in: <a href="#cit-22-1">Era 4, preprint</a> · <a href="#cit-22-2">Era 4 introduction</a></span></li>
-    <li id="src-23"><span class="num">23.</span>OpenAI, <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">“Memory and new controls for ChatGPT.”</a> Original test, 13 February 2024, for a small portion of Free and Plus users. Update of 10 April 2025, past-chat reference beginning with Plus and Pro. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a> · <a href="#cit-23-3">Era 4 introduction</a> · <a href="#cit-23-4">Era 4, ChatGPT memory diagram</a></span></li>
+    <li id="src-23"><span class="num">23.</span>OpenAI, <a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/">“Memory and new controls for ChatGPT.”</a> Original test, 13 February 2024, for a small portion of Free and Plus users. Update of 10 April 2025, past-chat reference beginning with Plus and Pro. <span class="ret">Used in: <a href="#cit-23-1">Era 4, 2024 test</a> · <a href="#cit-23-2">Era 4, 2025 update</a> · <a href="#cit-23-3">Era 4 introduction</a> · <a href="#cit-23-4">Era 4, ChatGPT memory diagram</a> · <a href="#cit-23-5">ChatGPT stage sentence, February controls</a> · <a href="#cit-23-6">ChatGPT stage sentence, April update</a></span></li>
     <li id="src-24"><span class="num">24.</span>Adyasha Maharana and colleagues, “Evaluating Very Long-Term Conversational Memory of LLM Agents” (LoCoMo), <a href="https://arxiv.org/abs/2402.17753v1">preprint, version 1</a>, 27 February 2024. Abstract, session counts and comparison with human performance. <span class="ret">Used in: <a href="#cit-24-1">Era 4</a></span></li>
     <li id="src-25"><span class="num">25.</span>Di Wu and colleagues, “LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory,” <a href="https://arxiv.org/abs/2410.10813v1">preprint, version 1</a>, 14 October 2024, and <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf">ICLR 2025 proceedings</a>. In <a href="https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json">the pinned oracle dataset</a>, 78 items have a question_type of knowledge-update, including six with the _abs suffix. <span class="ret">Used in: <a href="#cit-25-1">Era 4, preprint</a> · <a href="#cit-25-2">Era 5 introduction, proceedings</a></span></li>
     <li id="src-26"><span class="num">26.</span>Preston Rasmussen and colleagues, Zep, “A Temporal Knowledge Graph Architecture for Agent Memory,” <a href="https://arxiv.org/abs/2501.13956v1">vendor preprint, version 1</a>, 20 January 2025. Section 2.2.3, edge invalidation. <span class="ret">Used in: <a href="#cit-26-1">Era 4</a> · <a href="#cit-26-2">Era 5 introduction</a></span></li>
@@ -6872,7 +6945,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
     <li id="src-28"><span class="num">28.</span>Anthropic, "Claude memory," product article: launched 11 September 2025 for Team and Enterprise; expanded to Pro and Max 23 October 2025. <a href="https://claude.com/resources/articles/memory">claude.com</a>. <span class="ret">Used in: <a href="#cit-28-1">Era 4</a></span></li>
     <li id="src-29"><span class="num">29.</span>Shen Dong and colleagues, “A Practical Memory Injection Attack against LLM Agents,” <a href="https://arxiv.org/html/2503.03704v1#S1.I1.i3">preprint, version 1</a>, 5 March 2025. Introduction, reported record-injection success rate. <span class="ret">Used in: <a href="#cit-29-1">Era 5</a></span></li>
     <li id="src-30"><span class="num">30.</span>Sikuan Yan and colleagues, “Memory-R1: Enhancing Large Language Model Agents to Manage and Utilize Memories via Reinforcement Learning,” <a href="https://arxiv.org/html/2508.19828v1#S3.SS2">preprint, version 1</a>, 27 August 2025. Section 3.2, Memory Manager operations and training. <span class="ret">Used in: <a href="#cit-30-1">Era 5</a></span></li>
-    <li id="src-31"><span class="num">31.</span>OpenAI, <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">“Dreaming: Better memory for a more helpful ChatGPT,”</a> June 2026. Dreaming V3 rollout beginning with US Plus and Pro, and the Factual recall chart comparing the 2024, 2025 and 2026 systems. <span class="ret">Used in: <a href="#cit-31-1">Era 5</a></span></li>
+    <li id="src-31"><span class="num">31.</span>OpenAI, <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">“Dreaming: Better memory for a more helpful ChatGPT,”</a> June 2026. Dreaming V3 rollout beginning with US Plus and Pro, and the Factual recall chart comparing the 2024, 2025 and 2026 systems. <span class="ret">Used in: <a href="#cit-31-1">Era 5</a> · <a href="#cit-31-2">Dreaming stage sentence</a></span></li>
     <li id="src-32"><span class="num">32.</span>Riley Coyote, Mnemos repository, <a href="https://github.com/Riley-Coyote/mnemos-mcp/blob/84a52110ca4f2360b09bf35c393742e561471381/CHANGELOG.md#L3-L12">changelog at 84a5211</a>, version 0.3.0, 1 August 2026. Private session handoffs. <span class="ret">Used in: <a href="#cit-32-1">Era 5</a></span></li>
     <li id="src-33"><span class="num">33.</span>Dongming Jiang, Yi Li and Bingzhe Li, “Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents,” <a href="https://arxiv.org/html/2609.23986v1#S3">preprint, version 1</a>, 21 September 2026. Section 3, typed memory control and answer synthesis. <span class="ret">Used in: <a href="#cit-33-1">Era 5</a></span></li>
     <li id="src-34"><span class="num">34.</span>Shangyin Tan and colleagues, “Scaling Discovery Requires Forgetting,” <a href="https://arxiv.org/abs/2610.20563v1">preprint, version 1</a>, 14 October 2026. Abstract and the FORGETTING procedure. <span class="ret">Used in: <a href="#cit-34-1">Era 5</a></span></li>
@@ -6907,7 +6980,7 @@ function replaceReadingFragment(state, hash) {
 
 function revealReadingTarget(target) {
   let revealed = false;
-  for (let parent = target?.parentElement; parent; parent = parent.parentElement) {
+  for (let parent = target; parent; parent = parent.parentElement) {
     if (parent.matches("details:not([open])")) {
       parent.open = true;
       revealed = true;
@@ -7988,18 +8061,65 @@ function createMemoryCanvas(canvas) {
   )];
   const expandedRecords = new Set(history.state?.expandedRecords);
   for (const disclosure of readingDisclosures) disclosure.open = expandedRecords.has(disclosure.id);
+  for (const card of stepCards) {
+    card.toggleAttribute("data-reading", !stacked.matches && !!card.querySelector(":scope > details[open]"));
+  }
 
+  let addressedStepCard = null;
   function revealStoryTarget(hash) {
-    const target = document.getElementById(hash.slice(1));
-    return story.contains(target) ? revealReadingTarget(target) : null;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (!target || !story.contains(target)) {
+      if (addressedStepCard && !addressedStepCard.querySelector(":scope > details[open]")) {
+        addressedStepCard.removeAttribute("data-reading");
+      }
+      addressedStepCard = null;
+      return null;
+    }
+    const revealed = revealReadingTarget(target);
+    const card = target.closest(".step-card");
+    if (!stacked.matches && card) {
+      if (addressedStepCard && addressedStepCard !== card &&
+          !addressedStepCard.querySelector(":scope > details[open]")) {
+        addressedStepCard.removeAttribute("data-reading");
+      }
+      addressedStepCard = card;
+      card.setAttribute("data-reading", "");
+    }
+    return {target, card: stacked.matches ? null : card, revealed};
+  }
+
+  function scrollStoryTarget(hash) {
+    const addressed = revealStoryTarget(hash);
+    if (!addressed) return;
+    const {target, card, revealed} = addressed;
+    const scrollTarget = target.matches("details")
+      ? target.querySelector(":scope > summary")
+      : target.matches(".globe-step, .globe-beat")
+        ? target.querySelector("h2, h3, h4") ?? target
+        : target;
+    if (card) {
+      requestAnimationFrame(() => {
+        measure();
+        requestAnimationFrame(() => {
+          scrollTarget.scrollIntoView({block:"center", inline:"nearest"});
+          requestAnimationFrame(measure);
+        });
+      });
+    } else if (revealed) {
+      requestAnimationFrame(() => scrollTarget.scrollIntoView());
+    }
   }
 
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#"]');
-    if (link) revealStoryTarget(link.hash);
+    if (link) {
+      const addressed = revealStoryTarget(link.hash);
+      if (addressed?.card) scrollStoryTarget(link.hash);
+    }
   }, true);
-  window.addEventListener("hashchange", () => revealStoryTarget(location.hash)?.scrollIntoView());
+  window.addEventListener("hashchange", () => scrollStoryTarget(location.hash));
+  window.addEventListener("pageshow", () => scrollStoryTarget(location.hash));
   story.addEventListener("toggle", event => {
     if (!readingDisclosures.includes(event.target)) return;
     const expandedRecords = readingDisclosures.filter(disclosure => disclosure.open).map(disclosure => disclosure.id);
@@ -8008,7 +8128,7 @@ function createMemoryCanvas(canvas) {
 
   const globe = createMemoryCanvas(canvas);
   if (!globe) {
-    revealStoryTarget(location.hash)?.scrollIntoView();
+    scrollStoryTarget(location.hash);
     return;
   }
   const {draw, pick, inscribe} = globe;
@@ -8593,11 +8713,7 @@ function createMemoryCanvas(canvas) {
   }
 
   function jumpToHash() {
-    const revealed = revealStoryTarget(location.hash);
-    const target = revealed ?? document.getElementById(location.hash.slice(1));
-    if (revealed || (target?.matches(".globe-step, .globe-beat") && story.contains(target))) {
-      target.scrollIntoView();
-    }
+    scrollStoryTarget(location.hash);
   }
 
   stage.addEventListener("pointermove", event => {
