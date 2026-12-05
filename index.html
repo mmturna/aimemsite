@@ -4380,9 +4380,13 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     pointer-events:none
   }
   #memory-globe[data-globe-ready] .globe-hero{
-    display:block;grid-area:frame;align-self:start;justify-self:start;z-index:1;
-    width:min(42vw,480px);max-height:calc(58svh - 70px);margin:10svh 0 0 54vw;
-    overflow:auto;padding:0;background:none;box-shadow:none;opacity:1;transform:none
+    display:block;position:absolute;top:calc(8svh - 56px);left:54vw;z-index:1;
+    width:min(42vw,480px);max-height:calc(48svh - 32px);margin:0;
+    overflow:hidden;padding:0;background:none;box-shadow:none;opacity:1;transform:none
+  }
+  #memory-globe[data-globe-ready] .globe-hero.hero-clipped::after{
+    content:"";position:absolute;z-index:4;inset:auto 0 0;height:32px;
+    background:linear-gradient(to bottom,rgba(242,241,238,0),#F2F1EE);pointer-events:none
   }
   #memory-globe[data-globe-ready] .globe-stage[data-opening] .globe-index{visibility:hidden}
   #memory-globe[data-globe-ready] .globe-stage[data-opening] .globe-hero{display:none}
@@ -4403,7 +4407,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   }
   #memory-globe[data-globe-ready] .globe-step:first-child{padding-top:64svh}
   #memory-globe[data-globe-ready] .step-card{
-    display:flex;flex-direction:column;align-items:flex-start;position:sticky;top:50svh;
+    display:flex;flex-direction:column;align-items:flex-start;position:sticky;top:56svh;
     width:min(42vw,480px);margin-left:calc(54vw - (50vw - 50%));text-align:left;pointer-events:auto;opacity:0
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame{
@@ -8225,6 +8229,28 @@ function createBrainCanvas(canvas) {
     hero.classList.remove("is-new");
     void hero.offsetWidth;
     hero.classList.add("is-new");
+    requestAnimationFrame(() => {
+      if (heroIndex === key) fitHero();
+    });
+  }
+  function fitHero() {
+    const plate = hero.querySelector(".hero-plate");
+    if (!plate || stacked.matches) return;
+    plate.style.transform = "none";
+    plate.style.transformOrigin = "top left";
+    plate.style.height = "";
+    plate.style.overflow = "";
+    hero.classList.remove("hero-clipped");
+    const available = hero.clientHeight;
+    const natural = plate.getBoundingClientRect().height;
+    if (!available || !natural || natural <= available) return;
+    const scale = Math.max(.7, available / natural);
+    plate.style.transform = `scale(${scale})`;
+    if (natural * scale > available + 1) {
+      plate.style.height = `${available / scale}px`;
+      plate.style.overflow = "hidden";
+      hero.classList.add("hero-clipped");
+    }
   }
   function updateExample(index, choice) {
     const ui = exampleSwitchers[index];
@@ -8265,6 +8291,7 @@ function createBrainCanvas(canvas) {
   }
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(width < 900px)");
+  window.addEventListener("resize", () => requestAnimationFrame(fitHero), {passive:true});
   function showStaticStory() {
     stage.hidden = true;
     delete story.dataset.globeReady;

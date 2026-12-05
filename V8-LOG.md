@@ -1215,3 +1215,27 @@ SCORECARD
 | Captures | 16 full-page colour/grayscale combinations, 2 opening screens, 12 story stills, 4 reduced-motion stills, 15 desktop and 7 phone scroll samples |
 
 SCORECARD
+
+## Pass 77b: desktop hero fit
+
+- Positioned the desktop hero at 8svh in the viewport with a 48svh minus 32px height cap, keeping its 54vw left edge. Moved the sticky stage card to 56svh.
+- Scaled oversized hero plates uniformly to fit, down to 0.7. If a plate remains too tall at that scale, it is clipped with a 32px fade to the plate paper; the source record remains reachable under Show the records.
+- The supplied mapping contains 15 stage and example combinations, although the brief calls it 13. All 15 were checked in normal and data-reading states at four desktop viewports, for 120 total checks.
+
+| Viewport | Checks | Minimum hero-to-card gap | Intersections |
+|---|---:|---:|---:|
+| 1440x900 | 30 | 24.86px | 0 |
+| 1280x800 | 30 | 25.06px | 0 |
+| 1024x768 | 30 | 24.15px | 0 |
+| 900x700 | 30 | 24.88px | 0 |
+
+| Check | Pass 77b result |
+|---|---|
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in 200 percent desktop and phone states |
+| Browser diagnostics | Zero console errors, warnings or page errors in captures, citation checks and performance |
+| Citations | 108 markers, 50 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| Performance at 4x CPU, GPU disabled | Desktop 1 of 486 frames over 33.4 ms; 0 long tasks; 10 rapid switches; zero idle redraws |
+| Captures | 15 stage and example stills at 1440x900, plus opening and reduced-motion stills; 16 full-page colour/grayscale combinations and 2 opening screens |
+
+SCORECARD
