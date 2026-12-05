@@ -4408,7 +4408,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   #memory-globe[data-globe-ready] .globe-step:first-child{padding-top:64svh}
   #memory-globe[data-globe-ready] .step-card{
     display:flex;flex-direction:column;align-items:flex-start;position:sticky;top:56svh;
-    width:min(42vw,480px);margin-left:calc(54vw - (50vw - 50%));text-align:left;pointer-events:auto;opacity:0
+    width:min(calc(46vw - 48px),480px);margin-left:calc(54vw - (50vw - 50%));text-align:left;pointer-events:auto;opacity:0
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame{
     display:flex;flex-direction:column;align-items:flex-start
@@ -4420,20 +4420,21 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     margin:0 0 7px;font-size:clamp(30px,2.6vw,40px);line-height:1.1;font-weight:400
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame > p:not(.globe-era-range){
-    max-width:44ch;margin:0 0 7px;font-size:clamp(17px,1.25vw,19px);line-height:1.4
+    max-width:54ch;margin:0 0 7px;font-size:12px;line-height:1.4
   }
+  #memory-globe[data-globe-ready] .step-card .example-use{max-width:54ch;font-size:12px}
   #memory-globe[data-globe-ready] .step-card > details:not([open]){margin:0}
   #memory-globe[data-globe-ready] .step-card > details > summary{justify-content:flex-start}
   #memory-globe[data-globe-ready] .step-card[data-reading]{
     position:relative;top:auto;opacity:1!important;align-items:stretch;
-    width:min(42vw,480px);margin-left:calc(54vw - (50vw - 50%));padding:0;background:none;box-shadow:none
+    width:min(calc(46vw - 48px),480px);margin-left:calc(54vw - (50vw - 50%));padding:0;background:none;box-shadow:none
   }
   #memory-globe[data-globe-ready] .step-card[data-reading] .scene-frame{align-items:flex-start}
 }
 @media(max-width:899px){
   #memory-globe[data-globe-ready]{display:block;grid-template-columns:none;grid-template-areas:none}
   #memory-globe[data-globe-ready] .globe-intro{
-        position:relative;z-index:1;width:auto;max-width:none;margin:0 16px 42px;background:transparent
+        position:relative;z-index:1;width:auto;max-width:none;margin:0 24px 42px;background:transparent
   }
   #memory-globe[data-globe-ready] .globe-stage{
     position:sticky;top:0;z-index:3;display:block;height:42svh;min-height:0;max-height:none;
@@ -4464,13 +4465,13 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     min-block-size:0;margin:0;padding:30px 0 54px;border:0
   }
   #memory-globe[data-globe-ready] .step-card{
-    display:flex;flex-direction:column;position:relative;top:auto;align-items:stretch;width:min(100% - 32px,680px);
+    display:flex;flex-direction:column;position:relative;top:auto;align-items:stretch;width:min(100% - 48px,680px);
     margin:0 auto;text-align:left;opacity:1!important;pointer-events:auto
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame{align-items:flex-start}
   #memory-globe[data-globe-ready] .step-card .scene-frame > p:not(.globe-era-range){margin-inline:0}
   #memory-globe[data-globe-ready] .step-card[data-reading]{
-    position:relative;top:auto;width:min(100% - 32px,680px);margin:0 auto;padding:0;
+    position:relative;top:auto;width:min(100% - 48px,680px);margin:0 auto;padding:0;
     background:none;box-shadow:none
   }
   html{scroll-padding-block-start:calc(42svh + 16px)}
@@ -4483,6 +4484,47 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .example-switch button[aria-pressed="true"]{color:var(--ink);font-weight:700}
 .example-switch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .example-use{margin:0 0 8px;color:var(--secondary);font-size:14px;line-height:20px}
+@media(min-width:900px){
+  .opening .cover-spread{
+    display:block;min-height:0!important;padding:0!important;
+    margin-inline-start:calc(54vw - (50vw - 50%))!important;place-items:start!important
+  }
+  .opening .cover-spread::before{display:none}
+  .opening .cover-spread .cover-head{
+    width:min(calc(46vw - 48px),480px);max-width:none;margin:0;
+    padding:0;text-align:left;justify-self:start
+  }
+  .opening .cover-spread .room-title{margin:0}
+  .opening .cover-spread .room-title h1{margin-inline:0;text-align:left}
+  .opening .cover-spread .room-intro{max-width:50ch;margin:0}
+  .opening .cover-spread .room-intro .definition{margin:0;text-align:left}
+  .opening > .coverage{
+    width:min(42vw,480px);margin:8px 0 20px calc(54vw - (50vw - 50%));padding:0;text-align:left
+  }
+  #survey-scope.abstract-lead{
+    width:min(42vw,480px);max-width:none;margin:0 0 20px calc(54vw - (50vw - 50%));
+    padding:0;text-align:left
+  }
+}
+@media(max-width:899px){
+  .opening .cover-spread{
+    width:calc(100% + 40px)!important;margin-inline-start:-20px!important;padding-inline:24px!important
+  }
+  .opening .cover-spread .cover-head{max-width:none;margin:0;padding-inline:0;text-align:left}
+  .opening .cover-spread .room-title{margin:0}
+  .opening .cover-spread .room-title h1{margin-inline:0;text-align:left}
+  .opening .cover-spread .room-intro{max-width:none;margin:0}
+  .opening .cover-spread .room-intro .definition{margin-inline:0;text-align:left}
+  .opening > .coverage{margin-inline:4px;padding:0;text-align:left}
+  #survey-scope.abstract-lead{margin-inline:4px;text-align:left}
+  #memory-globe[data-globe-ready] .globe-intro{margin-inline:4px}
+  #memory-globe[data-globe-ready] .globe-steps{width:calc(100% + 40px);margin-inline-start:-20px}
+  #memory-globe[data-globe-ready] .step-card .example-use{max-width:38ch}
+}
+@media(max-width:360px){
+  .opening .cover-spread{width:calc(100% + 32px)!important;margin-inline-start:-16px!important}
+  #memory-globe[data-globe-ready] .globe-steps{width:calc(100% + 32px);margin-inline-start:-16px}
+}
 .example-use span+span:not([hidden])::before{content:" · "}
 .example-plate{display:none}
 .reasoning-records{display:grid;gap:12px;margin:0;padding:0;list-style:none}
@@ -5966,6 +6008,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
             <div class="demo-views" id="demo-records"></div>
           </div>
           <div class="demo-views" id="demo-results"></div>
+          <p class="replay-note">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
         </div>
         <div id="demo-inputs">
           <details class="block-notes"><summary>Notes</summary>
@@ -5996,10 +6039,6 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
             </div>
           </div>
         </div>
-      <details class="block-notes">
-        <summary>Notes</summary>
-        <p class="replay-note">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
-      </details>
       </figure>
       <template id="demo-witness">
         <div class="witbox">

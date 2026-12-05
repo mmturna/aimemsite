@@ -1242,3 +1242,31 @@ SCORECARD (Pass 77b, lead-scored from /home/ubuntu/cineshots/p77b/captures, befo
 - Pass: 1 opening; 4 Arial throughout; 5 no stock image, badge or gradient (brain is procedural characters); 6 five eras row; 7 ranges and the 2023 and 2025 overlaps; 9 rhythm; 10 one revision, fixed question, three strategies; 15 exhibit revision and locator on both witnesses; 17 = x ? labels hold in grayscale, C shows its clock; 20 phone and desktop edges contained.
 - Fail: 2 centred title does not share the stage column's left edge; 3 desktop stage sentence about 44 characters per line (brief asks 55 to 75); 8, 12, 13, 14, 16, 18, 19 the entry metadata, replay caption, taxonomy, stack, exhibit notes, open questions and sources are behind folds by the Pass 74 brief, so they are not visible in a folds-closed still.
 - Unverified: 11 (after-state still not yet read by the lead).
+
+## Pass 78: align the opening and widen story lines
+
+- Aligned the desktop opening title, definition, coverage, abstract, Five eras heading and era row with the 54vw stage column. On phone, the opening block and stage headings share the 24px edge. The brain remains in place. Replay and exhibit section headings were not moved.
+- Desktop stage sentences use a 54ch maximum at 12px. Full-line counts at 1440, 1024 and 900 pixels are 58 to 62 for sentences and 59 to 61 for wrapped example-use lines. At 390 pixels they are 36 to 38 and 36 to 45 respectively. At 900 pixels the stage column retains a 48px right margin.
+- Moved the existing replay provenance caption directly after the strategy table, outside Notes. The caption is visible below the active table in both revision states while all Notes folds remain closed.
+
+| Viewport | Opening and stage heading left edge | Replay heading | Exhibit heading |
+|---|---:|---:|---:|
+| 1440x900 | 777.59px | 104px | 104px |
+| 390x844 | 24px | 20px | 20px |
+
+| Check | Pass 78 result |
+|---|---|
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in desktop and phone 200 percent states. The phone zoom heuristic reported 8 clipped elements in each state, the same count as Pass 77b |
+| Browser diagnostics | Zero console errors, warnings or page errors in captures, citation checks and no-JavaScript checks |
+| Citations | 108 markers, 50 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| No JavaScript | 5 of 5 stage headings, 50 of 50 sources and 23 of 23 folds reachable |
+| Hero fit | 120 of 120 checks; zero intersections. Minimum hero-to-card gaps: 25.22px at 1440x900, 25.06px at 1280x800, 24.15px at 1024x768 and 24.88px at 900x700 |
+| Captures | 32 story stills; 16 full-page colour/grayscale combinations for both revisions, both fold states and desktop/phone; 2 opening screens |
+| Static checks | Hard-rule token and dash scans returned zero matches; `git diff --check` clean |
+
+Lead fix after review: the coverage line kept a 12px inline padding from an older rule; set to 0 so h1, coverage and abstract share 777.6px at 1440 and 24px at 390 (overflow 0 at both).
+SCORECARD (Pass 78, lead-scored from /home/ubuntu/cineshots/p78, folds closed, both widths): 13 pass, 6 fail, 1 unverified.
+- Pass: 1, 2 (title, abstract, era and stage headings share one edge), 3 (62 characters desktop, 36 to 38 phone), 4, 5, 6, 7, 9, 10, 12 (replay caption under the table), 15, 17, 20.
+- Fail: 8, 13, 14, 16, 18, 19, all behind folds by the Pass 74 brief.
+- Unverified: 11.
