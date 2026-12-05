@@ -1201,6 +1201,7 @@ SCORECARD
 
 - "Open questions" now shows one card per exhibit, with the question, what the exhibit has (filled dot) and the record that would settle it (hollow dot). Each card links to its exhibit; B links to B.S2. The fold, renamed "The open questions in full", keeps the full text and sources [46] and [47].
 - The card wording only paraphrases the folded text. Nothing new is claimed.
+- Full suite on d490f9c: 0 px overflow at 7 sizes and at 200% zoom; 0 console errors, warnings or page errors; 111/111 citation round trips over 50 sources; 9/9 direct hashes; 15/15 grid, "Compared:" and question-card links land, and Tab reaches all 15; no-JS 24/24 records, 50/50 sources, 3/3 cards; lane edges 0 px spread; hero fit 144/144; 4x CPU 0 frames over 33.4 ms.
 - Lead checks: 0 overflow at 1440, 390 and 195 CSS px; 0 page errors; the B card lands on #b-s2 with its fold open; 0 forbidden tokens, 0 dashes. Scorecard unchanged: 19 pass, 1 fail (8).
 
 ## Pass 85: headings for the grid and the stack, aligned replay lanes
