@@ -1266,7 +1266,52 @@ SCORECARD (Pass 77b, lead-scored from /home/ubuntu/cineshots/p77b/captures, befo
 | Static checks | Hard-rule token and dash scans returned zero matches; `git diff --check` clean |
 
 Lead fix after review: the coverage line kept a 12px inline padding from an older rule; set to 0 so h1, coverage and abstract share 777.6px at 1440 and 24px at 390 (overflow 0 at both).
-SCORECARD (Pass 78, lead-scored from /home/ubuntu/cineshots/p78, folds closed, both widths): 13 pass, 6 fail, 1 unverified.
-- Pass: 1, 2 (title, abstract, era and stage headings share one edge), 3 (62 characters desktop, 36 to 38 phone), 4, 5, 6, 7, 9, 10, 12 (replay caption under the table), 15, 17, 20.
+SCORECARD (Pass 78, lead-scored from /home/ubuntu/cineshots/p78, folds closed, both widths): 14 pass, 6 fail, 0 unverified.
+- Pass: 1, 2 (title, abstract, era and stage headings share one edge), 3 (62 characters desktop, 36 to 38 phone), 4, 5, 6, 7, 9, 10, 11 (the replay stills show an identical frozen command with its system path changed to scripts/), 12 (replay caption under the table), 15, 17, 20.
 - Fail: 8, 13, 14, 16, 18, 19, all behind folds by the Pass 74 brief.
-- Unverified: 11.
+
+## Pass 79: show existing validity labels in the example switcher
+
+- Added an existing-label inventory to each example choice. Only a beat with an existing validity line gets a symbol; the button also has the label word in clipped screen-reader text. The selected example's existing sentence follows its heading in the example-use line. Cloned IDs are removed.
+- The 15-source inventory found one validity label:
+
+| Example | Mark | Source selector |
+|---|---|---|
+| MYCIN | None | `.mycin-ledger` |
+| MYCIN story | None | `#globe-rules-story` |
+| GPT-3 | None | `.prompt-manuscript` |
+| REALM | None | `#globe-prompts-realm` |
+| Index swap | None | `#globe-prompts-index-swap` |
+| Voyager | None | `.skill-envelope` |
+| Reflexion | None | `#globe-skills-reflexion` |
+| ChatGPT | None | `.chat-flow` |
+| MemGPT paging | None | `#globe-chats-paging` |
+| Claude app | None | `#globe-chats-claude-app` |
+| Dreaming | None | `.summary-source` |
+| Updated record | None | `#globe-summaries-updated-record` |
+| Claude Code index | None | `#globe-summaries-index` |
+| Managed Agents correction | None | `#globe-summaries-correction` |
+| Reasoning models | `? Unresolved` | `#globe-summaries-reasoning .reasoning-validity` |
+
+- Selecting an example emphasizes its era without aging; other visible eras use an age-based tone from `eraAge`. The desktop hero is hidden while expanded record text is open, avoiding overlap with the reading card.
+
+| Check | Pass 79 result |
+|---|---|
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in all 200 percent states. Phone zoom has 8 clipped-element heuristic flags per state |
+| Browser diagnostics | Zero console errors, warnings or page errors |
+| Citations | 108 markers / 50 sources in the page and round-trip suite, zero failures. Selecting Reasoning models renders 3 cited hero clones (111 markers / 50 sources), with no duplicate IDs |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| No JavaScript | 5 of 5 stage headings, 50 of 50 sources and 23 of 23 folds reachable |
+| Hero fit | 120 of 120 boxes, zero intersections, including 60 with the first disclosure open |
+| Keyboard | Tab, Enter and Space select examples; `aria-pressed` and history state update |
+| Performance at 4x CPU, GPU disabled | Desktop 1 of 470 frames over 33.4ms; zero long tasks; 10 rapid switches caused 10 redraws; zero idle redraws |
+| Grayscale | Existing `= Confirmed`, `× Contradicted` and switcher `? Unresolved` remain distinct; inspected captures in `/home/ubuntu/cineshots/p79/story/` |
+| Captures | 32 story stills at 1440x900 and 390x844, including defaults, all marked examples at desktop and all Stage 5 examples on phone |
+| Static checks | Hard-rule and dash scans returned zero matches; `git diff --check` clean |
+
+SCORECARD
+
+### Pass 79b (lead fix)
+- Pass 78 had met the measure test by setting the stage sentence to 12px. Restored `clamp(17px,1.25vw,18px)` with `max-width:min(62ch,100%)`, `.example-use` at 14px, and widened the desktop column caps from 480px to 580px. Full lines now hold 63 to 69 characters at 1440 (18px) and 32 to 39 on phone (19px). Test 3 stays a pass at 1440 and 390; at 1024 lines hold about 48 characters.
+- Re-verified: hero fit 120 of 120 (min gap 31.6px), overflow 0 at 4 sizes and 200%, console 0, 108 markers / 50 sources round-trip, hashes 15 of 15, alignment 0px difference at 1440, 1024, 900 and 390. Artifacts in /home/ubuntu/cineshots/p79b/.
+- SCORECARD: unchanged from Pass 78 after the test 11 correction, 14 pass, 6 fail (8, 13, 14, 16, 18, 19, folded by design).
