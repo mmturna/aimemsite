@@ -1197,6 +1197,14 @@ SCORECARD
 
 SCORECARD
 
+## Pass 81: exhibits, replay and taxonomy drawn as pictures
+
+- Exhibits A to C each open with a picture built from their own records: A draws cabinet 2 closed and then open, with "World" and "Record" read under each turn; B draws the two file trees at 69c0b1a and 4e6907a, then the saved and revised commands against them; C draws a 24 hour dial with the saved clock (00:02:30), the planned opening (8:00 am) and the 7 h 57 min 30 s between them shaded. Validity marks show as short lines under each picture.
+- Each exhibit's witness pairs, judgments and B.S2 sit behind one "The records" fold; figcaptions and their citations stay visible. Hash and citation targets inside the fold open it.
+- Replay: above the strategy table, three lanes, one per strategy, built by the existing panel code from the same `present`, `frozen` and `checkedCommand` values. Each lane ends on the path that strategy would run, marked "in the tree", "× removed" or "withheld". The lanes are `aria-hidden`; the table still carries the same values.
+- Taxonomy: a 3 by 3 grid of squares (retention form by validity) sits before the folded table. Dark squares link to the cited exhibit witness, and pale squares mark no cited example.
+- Lead checks: 0 overflow at 1440 and 390, 0 console errors, no duplicate IDs, 0 forbidden tokens, 0 dashes; #a-m1, #b-s2, #c-s1 and #cit-2-9 open their fold after load at both widths. Full suite pending.
+
 ## Pass 80: phone-story cards, sequences, and brain gaps
 
 - Used `origin/design/var-phone-story` as the file-level base. Kept its 18 named cards, phone scroll-snap decks and 44 px controls, desktop numbered strip, default card per stage, no-JavaScript reading path, and prebuilt glyph atlas with native-size canvas drawing.

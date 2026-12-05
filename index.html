@@ -4542,6 +4542,35 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   .xc-v{font-size:28px;line-height:34px}
   .exviz .xv-marks{font-size:15px}
 }
+
+.xr-lanes{display:grid;row-gap:14px;margin:18px 0 26px;max-width:880px}
+.xr-lane{display:grid;grid-template-columns:minmax(150px,190px) minmax(40px,1fr) auto;column-gap:14px;align-items:center}
+.xr-name{font-size:15px;font-weight:700}
+.xr-track{height:8px;background:radial-gradient(circle,var(--secondary) 1.3px,transparent 1.8px) 0 50%/10px 8px repeat-x}
+.xr-tile{font-size:17px;padding:10px 14px;background:var(--lifted-proof);border:2px solid var(--ink);white-space:nowrap}
+.xr-out{grid-column:3;font-size:13px;color:var(--secondary);margin-top:4px}
+.xr-miss .xr-tile{background:transparent;border-style:dashed;border-color:#9A9A96;color:#8A8A86;text-decoration:line-through}
+.xr-miss .xr-out{color:var(--ink);font-weight:700}
+.xr-stop .xr-track{width:40%}
+.xr-stop .xr-tile{display:none}
+.xr-stop .xr-out{grid-column:3;grid-row:1;margin:0}
+.xt-grid{margin:56px 0 8px;max-width:760px}
+.xt-row{display:grid;grid-template-columns:minmax(120px,1.6fr) repeat(3,minmax(56px,1fr));column-gap:10px;align-items:center;margin-bottom:10px}
+.xt-head span{font-size:14px;color:var(--secondary);text-align:center}
+.xt-form{font-size:16px;line-height:21px}
+.xt-cell{display:flex;align-items:center;justify-content:center;gap:8px;height:64px;text-decoration:none;color:var(--paper);background:var(--ink)}
+.xt-hit:hover,.xt-hit:focus-visible{background:#3A3A3A}
+.xt-mark{font-size:28px;font-weight:700}.xt-ex{font-size:13px}
+.xt-none{background:#DADAD6}
+.xt-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xt-grid figcaption{font-size:13px;color:var(--secondary);margin-top:6px}
+@media (max-width:640px){
+  .xr-lane{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .xr-name{grid-column:1/-1}.xr-track{grid-column:1}.xr-tile{grid-column:2;font-size:14px;padding:8px 10px}
+  .xr-out{grid-column:2}.xr-stop .xr-out{grid-column:2;grid-row:2}
+  .xt-row{grid-template-columns:minmax(86px,1.3fr) repeat(3,minmax(0,1fr));column-gap:6px}
+  .xt-head span{font-size:11px}.xt-form{font-size:13px;line-height:17px}.xt-cell{height:52px}
+}
 </style>
 </head>
 <body>
@@ -6068,6 +6097,13 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
         </div>
       </template>
     </section>
+<figure class="xt-grid" aria-label="Cited cases by retention form and validity">
+  <div class="xt-row xt-head" aria-hidden="true"><span></span><span>= Confirmed</span><span>× Contradicted</span><span>? Unresolved</span></div>
+  <div class="xt-row"><span class="xt-form">Working transcript</span><a class="xt-cell xt-hit" href="#a-m1" aria-label="Confirmed, Exhibit A"><span class="xt-mark">=</span><span class="xt-ex">A</span></a><a class="xt-cell xt-hit" href="#a-s1" aria-label="Contradicted, Exhibit A"><span class="xt-mark">×</span><span class="xt-ex">A</span></a><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span></div>
+  <div class="xt-row"><span class="xt-form">Stored procedural instruction</span><a class="xt-cell xt-hit" href="#b-s1" aria-label="Confirmed, Exhibit B"><span class="xt-mark">=</span><span class="xt-ex">B</span></a><a class="xt-cell xt-hit" href="#b-s2" aria-label="Contradicted, Exhibit B"><span class="xt-mark">×</span><span class="xt-ex">B</span></a><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span></div>
+  <div class="xt-row"><span class="xt-form">Agent-written note</span><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span><a class="xt-cell xt-hit" href="#c-s1" aria-label="Unresolved, Exhibit C"><span class="xt-mark">?</span><span class="xt-ex">C</span></a></div>
+  <figcaption>A dark square is a cited exhibit. A pale square marks no cited example.</figcaption>
+</figure>
 <details class="section-fold">
   <summary id="taxonomy-heading">Taxonomy of retention and validity</summary>
 <section class="major" id="taxonomy">
@@ -7264,6 +7300,23 @@ function revealReadingTarget(target) {
     addCitation(field("check-evidence"), snapshot.source, 5);
 
     records.append(record);
+    const lanes = document.createElement("div");
+    lanes.className = "xr-lanes";
+    lanes.setAttribute("aria-hidden", "true");
+    const lane = (name, command, state) => {
+      const row = document.createElement("div");
+      row.className = "xr-lane xr-" + state;
+      row.innerHTML = '<span class="xr-name"></span><span class="xr-track"></span><span class="xr-tile"></span><span class="xr-out"></span>';
+      row.querySelector(".xr-name").textContent = name;
+      row.querySelector(".xr-tile").textContent = command ? "skills/xlsx/" + command.trim().split(/\s+/)[1] : "";
+      row.querySelector(".xr-out").textContent = state === "hit" ? "in the tree at " + snapshot.revision
+        : state === "miss" ? "× removed at " + snapshot.revision : "withheld";
+      lanes.append(row);
+    };
+    lane("Reuse saved command", frozen, present ? "hit" : "miss");
+    lane("Read current instruction", field("read").textContent, "hit");
+    lane("Check before reuse", checkedCommand, checkedCommand ? "hit" : "stop");
+    panel.querySelector(".demo-judge").after(lanes);
     results.append(panel);
     return {key, record, panel};
   });
