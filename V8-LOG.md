@@ -1138,3 +1138,39 @@ Requests: "go reallly heavy with design improvements ... expensive company websi
 - Pass 73 (0b81364): the remaining bars (above Five eras, under the rail, under the phone globe) removed; a computed style scan at 1440, 784 and 390 px finds no visible border, shadow or thin bar except 1 px table header rules at 12 percent ink. Markers bind to the preceding word; one marker per stage sentence. The desktop caption notes under the plate are hidden.
 - Checks on 0b81364: overflow 0 at 1440x900, 784x1000, 390x844, 320x640 and 200 percent zoom; no console errors; hard-rule grep 0; dash grep 0; 105 citation markers over 47 sources with 0 round-trip failures; 15 of 15 direct links, 3 of 3 reloads; no-JS 5 of 5 headings and 47 of 47 sources. Performance at 4x CPU slowdown on Pass 72: desktop 1 frame over 33 ms in 573, phone 0 in 225.
 - Not done this pass: the 20 screenshot tests were not re-scored; no fact sweep, since no claim wording changed.
+
+## Pass 74: the brain as the opening visual
+
+- Replaced the embedded colour brain with monochrome character-rendered `brain.webp` and `brain-narrow.webp`. Rebuilt the opening as a dark cold open, moved the existing definition and coverage line, and grouped the supporting proof, evidence and research sections into native disclosures.
+- Visible words with disclosures closed, baseline `b2ce3d7` to Pass 74: desktop 1,491 to 892; phone 1,510 to 897.
+- Main and document scroll heights with disclosures closed: desktop 14,505/14,656 px at baseline and 11,813/11,959 px at Pass 74; phone 12,286/12,388 px at baseline and 8,380/8,488 px at Pass 74.
+
+| Check | Pass 74 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero restricted tokens or em/en dashes; Arial or sans-serif only |
+| Overflow and browser diagnostics | Zero overflow at 1440x900, 390x844, 320x640, 844x390 and 200 percent zoom; zero console errors or warnings |
+| Citations | 105 markers, 47 sources, zero round-trip failures |
+| Direct hashes | 15 of 15 initial targets, 15 of 15 hash changes, 3 of 3 reloads |
+| No JavaScript | 5 of 5 stage headings and 47 of 47 sources; folds open natively |
+| Performance at 4x CPU | Zero frames over 33 ms on desktop and phone |
+
+## Pass 75: brighter record render and shorter exhibit path
+
+- The stronger render and opening fit were prepared before the owner requested a new gear-free source. The current image assets were left unchanged for the rest of this pass. `cineharness/p75/render_variants.py` accepts an input path for the replacement source.
+- Sampled the real story scroll every 450 px: 15 desktop and 7 phone positions before and after. No sampled position was only empty field. Before, desktop positions 1266 and 7533 had no visible stage card, but showed the globe or the Dreaming record. No story layout change was needed.
+- Full-page scoring captures use a capture-only override on all five `.step-card` elements: set `data-reading`, opacity 1, and relative positioning before capture. This keeps every stage card visible in the full-page screenshots without changing the normal page behavior.
+- Moved witness Owner, Artifact and other metadata into per-witness Notes folds. Kept witness records, locators, verdicts and evidence marks visible. Moved the demo explanation into Notes and grouped the four era-support disclosures and the Era overlaps link in one closed More on the eras fold.
+- Visible words with disclosures closed: 892 at Pass 74 to 766 at Pass 75 on desktop; 897 to 771 on phone.
+- Main and document scroll heights with disclosures closed: desktop 11,813/11,959 px at Pass 74 and 11,356/11,502 px at Pass 75; phone 8,380/8,488 px at Pass 74 and 8,123/8,231 px at Pass 75.
+
+| Check | Pass 75 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero restricted tokens or em/en dashes; five Arial/sans-serif declarations and three inherited font shorthands |
+| Overflow and browser diagnostics | Zero overflow at 1440x900, 390x844, 320x640, 844x390 and six 200 percent states per device; zero console errors, warnings or page errors |
+| Citations | 105 markers, 47 sources, zero round-trip failures at desktop and phone |
+| Direct hashes | 15 of 15 initial targets, 15 of 15 hash changes, 3 of 3 reloads; 4 of 4 grouped-fold targets |
+| No JavaScript | 5 of 5 stage headings, 47 of 47 sources, and 24 of 24 visible folds opened natively |
+| Performance at 4x CPU | Desktop 1 of 577 frames over 33 ms; phone 0 of 225; zero long tasks |
+| Story scroll and captures | No blank viewport in 15 desktop or 7 phone samples; 16 full-page colour/grayscale captures and 2 opening screens |
+
+SCORECARD
