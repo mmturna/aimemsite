@@ -4590,6 +4590,24 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   .xt-row{grid-template-columns:minmax(56px,1fr) repeat(3,minmax(0,1fr));column-gap:4px}
   .xt-head span{font-size:9px;overflow-wrap:anywhere;min-width:0}.xt-form{font-size:11px;line-height:14px}
 }
+
+.xs-stack{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);column-gap:28px;align-items:start;margin:56px 0 8px;max-width:960px}
+.xs-head{font-size:14px;color:var(--secondary);margin:0 0 12px}
+.xs-slab{display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--lifted-proof)}
+.xs-mid{background:#E2E2DE}.xs-base{background:#D6D6D2}
+.xs-now{background:var(--paper);outline:2px solid var(--ink);outline-offset:-2px}
+.xs-name{font-size:13px;color:var(--secondary)}
+.xs-cmd{font-size:20px;line-height:26px;overflow-wrap:anywhere}
+.xs-rev{font-size:12px;color:var(--secondary)}
+.xs-carry{margin:2px 0;text-align:center;font-size:20px;line-height:22px;color:var(--secondary)}
+.xs-cmp{align-self:start;margin:52px 0 0;font-size:15px;font-weight:700;max-width:130px;line-height:20px}
+.xs-x{font-size:30px;display:block;line-height:34px}
+.xs-stack figcaption{grid-column:1/-1;font-size:13px;color:var(--secondary);margin-top:14px}
+@media (max-width:640px){
+  .xs-stack{grid-template-columns:minmax(0,1fr);row-gap:14px;margin-top:40px}
+  .xs-cmp{margin:0;max-width:none}.xs-x{display:inline;font-size:22px}
+  .xs-cmd{font-size:16px;line-height:21px}.xs-slab{padding:12px 14px}
+}
 </style>
 </head>
 <body>
@@ -6154,6 +6172,22 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   </table>
 </section>
 </details>
+<figure class="xs-stack" aria-label="One command through the stack">
+  <div class="xs-col">
+    <p class="xs-head">From the archived instruction</p>
+    <div class="xs-slab xs-top"><span class="xs-name">Returned answer</span><span class="xs-cmd">python recalc.py output.xlsx</span></div>
+    <p class="xs-carry" aria-hidden="true">↑</p>
+    <div class="xs-slab xs-mid"><span class="xs-name">Supplied context</span><span class="xs-cmd">python recalc.py output.xlsx</span></div>
+    <p class="xs-carry" aria-hidden="true">↑</p>
+    <div class="xs-slab xs-base"><span class="xs-name">Durable instruction</span><span class="xs-cmd">python recalc.py output.xlsx</span><span class="xs-rev">SKILL.md line 136 at 69c0b1a</span></div>
+  </div>
+  <p class="xs-cmp"><span class="xs-x">×</span> Contradicted: the script path</p>
+  <div class="xs-col xs-right">
+    <p class="xs-head">Independent path check</p>
+    <div class="xs-slab xs-now"><span class="xs-name">Current system record</span><span class="xs-cmd">skills/xlsx/<u class="evm">scripts/</u>recalc.py</span><span class="xs-rev">tree at 4e6907a</span></div>
+  </div>
+  <figcaption>The command passes through three layers unchanged. Only the path check reads the tree after the move. <a href="#b-s2">B.S2</a></figcaption>
+</figure>
 <details class="section-fold">
   <summary>The stack, traced on one command</summary>
 <section class="major" id="stack">

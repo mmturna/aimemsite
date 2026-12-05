@@ -1197,6 +1197,12 @@ SCORECARD
 
 SCORECARD
 
+## Pass 83: the layer stack drawn as one command through its layers
+
+- A `.xs-stack` figure now sits before the stack fold in the main flow. It shows three slabs (durable instruction, supplied context and returned answer), each carrying the same literal `python recalc.py output.xlsx`, with SKILL.md line 136 at 69c0b1a on the base slab. Beside them, an outlined slab holds the current system record `skills/xlsx/scripts/recalc.py` from the tree at 4e6907a, and between the two sits "× Contradicted: the script path". The caption links to B.S2. All values come from the existing stack rows.
+- Lead checks: 0 overflow at 1440, 390 and 195 CSS px; 0 page errors; 0 forbidden tokens, 0 dashes.
+- SCORECARD (Pass 83, folds closed): 17 pass, 3 fail (8, 13, 16), 0 unverified. Test 14 now passes from the default still: every level shows literal content, and the stored instruction (line 136 at 69c0b1a) and the current system record (tree at 4e6907a) are located separately.
+
 ## Pass 82b: 200% zoom fix on phone
 
 - Pass 81 verification found 23 px of document overflow at 390 px and 200% zoom. The new replay lanes, exhibit A and C readouts and the taxonomy grid header caused it; Pass 80 had none. Lanes now wrap the path tile, and a 340 px rule shrinks the exhibit readouts and grid labels. Rechecked: 0 px overflow at 195, 320 and 390 CSS px.
