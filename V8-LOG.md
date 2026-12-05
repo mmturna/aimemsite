@@ -1174,3 +1174,22 @@ Requests: "go reallly heavy with design improvements ... expensive company websi
 | Story scroll and captures | No blank viewport in 15 desktop or 7 phone samples; 16 full-page colour/grayscale captures and 2 opening screens |
 
 SCORECARD
+
+## Pass 76: scroll-built record-glyph brain
+
+- Replaced the globe renderer with the prototype's inline procedural SDF views. The map has no external mesh; each era's glyphs are derived at runtime from its existing page records, with citations and fold summaries excluded. Removed the rejected brain image assets and the opening toggle.
+- Desktop canvas: 1440x900 viewport, canvas at 0,56 with size 1440x844; the stage card and hero plate align at x=777.6, with the card below the plate. At p=1 the brain sits in the left half with a 48 px margin. Phone canvas: 390x844 viewport, sticky band 390x354.5, with the brain centered.
+- `index.html` size: 511,955 bytes at Pass 75 and 980,951 bytes at Pass 76.
+- Story captures include opening and stages 1 to 5 at desktop and phone, plus reduced-motion stages 1 and 5. Scroll captures sample 15 desktop and 7 phone positions. Full-page capture mode sets every stage card to reading state for capture only.
+
+| Check | Pass 76 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero restricted tokens and em/en dashes; five Arial/sans-serif font-family declarations |
+| Overflow and browser diagnostics | Zero overflow at 1440x900, 390x844, 320x640 and 844x390; zero overflow in six 200 percent states per device; zero console errors, warnings or page errors |
+| Citations | 105 markers, 47 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped-fold targets |
+| No JavaScript | 5 of 5 stage headings, 47 of 47 sources and 24 of 24 folds available |
+| Performance at 4x CPU, GPU disabled | Desktop 1 of 407 frames over 33.4 ms; phone 0 of 178; zero long tasks and zero idle redraws |
+| Captures | 16 full-page colour/grayscale combinations, 2 opening screens, 12 story stills, 4 reduced-motion stills, 15 desktop and 7 phone scroll samples |
+
+SCORECARD
