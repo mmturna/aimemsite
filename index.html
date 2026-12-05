@@ -4571,6 +4571,16 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   .xt-row{grid-template-columns:minmax(86px,1.3fr) repeat(3,minmax(0,1fr));column-gap:6px}
   .xt-head span{font-size:11px}.xt-form{font-size:13px;line-height:17px}.xt-cell{height:52px}
 }
+
+.card-chart{margin:2px 0 14px}
+.card-chart-svg{display:block;width:100%;max-width:440px;height:auto;overflow:visible}
+.cc-lab{font:11px Arial,sans-serif;fill:var(--secondary)}
+.cc-tick{font:10px Arial,sans-serif;fill:var(--secondary)}
+.cc-num{font:700 15px Arial,sans-serif;fill:var(--ink)}.cc-inv{fill:var(--paper)}
+.cc-cell,.cc-bar{fill:var(--ink)}.cc-mid{fill:#8C8C88}.cc-soft{fill:#B4B4B0}
+.cc-base{stroke:var(--secondary);stroke-width:1}
+.card-chart figcaption{font-size:12px;line-height:16px;color:var(--secondary);margin-top:6px}
+.card-chart figcaption a{color:inherit;font-size:inherit;line-height:inherit}
 </style>
 </head>
 <body>
@@ -8293,6 +8303,91 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
     group.setAttribute("role", "group");
     group.setAttribute("aria-label", step.querySelector("h2").textContent + " records");
     const deck = exampleNode("div", "example-deck");
+    const svgEl = (name, attrs, text) => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const key in attrs) node.setAttribute(key, attrs[key]);
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    const chartSources = {
+      "globe-prompts-pattern": "globe-prompts-measurement",
+      "globe-prompts-index-swap": "globe-prompts-index-swap",
+      "globe-skills-store": "globe-skills-transfer",
+      "globe-summaries-controls": "globe-summaries-dreaming"
+    };
+    const exampleChart = id => {
+      const sourceId = chartSources[id];
+      const beat = sourceId && document.getElementById(sourceId);
+      if (!beat) return null;
+      const value = meter => Number(meter.getAttribute("value"));
+      const svg = svgEl("svg", {class: "card-chart-svg", role: "img", focusable: "false"});
+      const summary = [];
+      if (sourceId === "globe-prompts-index-swap") {
+        const heads = Array.from(beat.querySelectorAll(".decision-index thead th"), th => th.textContent).slice(1);
+        svg.setAttribute("viewBox", "0 0 330 152");
+        heads.forEach((head, c) => svg.append(svgEl("text", {x: 192 + c * 86, y: 13, class: "cc-lab", "text-anchor": "middle"}, head)));
+        beat.querySelectorAll(".decision-index tbody tr").forEach((row, r) => {
+          const label = row.querySelector("th").textContent;
+          const y = 22 + r * 64;
+          svg.append(svgEl("text", {x: 140, y: y + 35, class: "cc-lab", "text-anchor": "end"}, label));
+          row.querySelectorAll("meter").forEach((meter, c) => {
+            const v = value(meter);
+            const x = 150 + c * 86;
+            svg.append(svgEl("rect", {x, y, width: 82, height: 60, class: "cc-cell", "fill-opacity": (0.1 + 0.9 * v / 100).toFixed(2)}));
+            svg.append(svgEl("text", {x: x + 41, y: y + 36, class: v > 40 ? "cc-num cc-inv" : "cc-num", "text-anchor": "middle"}, v + "%"));
+            summary.push(label + " index, " + heads[c] + ": " + v + "%");
+          });
+        });
+      } else if (sourceId === "globe-skills-transfer") {
+        const readings = Array.from(beat.querySelectorAll(".voyager-transfer-reading"));
+        const x0 = 112, scale = 180 / 50, foot = readings.length * 32 + 14;
+        svg.setAttribute("viewBox", "0 0 330 " + (foot + 22));
+        readings.forEach((reading, r) => {
+          const name = reading.querySelector("h4").textContent;
+          const [without, withLibrary] = Array.from(reading.querySelectorAll("meter"), value);
+          const y = r * 32 + 6;
+          svg.append(svgEl("text", {x: x0 - 8, y: y + 15, class: "cc-lab", "text-anchor": "end"}, name));
+          svg.append(svgEl("rect", {x: x0, y, width: without * scale, height: 9, class: "cc-bar cc-soft"}));
+          svg.append(svgEl("rect", {x: x0, y: y + 11, width: withLibrary * scale, height: 9, class: "cc-bar"}));
+          svg.append(svgEl("text", {x: x0 + without * scale + 5, y: y + 8, class: "cc-tick"}, without));
+          svg.append(svgEl("text", {x: x0 + withLibrary * scale + 5, y: y + 19, class: "cc-tick"}, withLibrary));
+          summary.push(name + ": " + without + " prompting iterations without the library, " + withLibrary + " with it");
+        });
+        svg.append(svgEl("rect", {x: x0, y: foot + 4, width: 12, height: 9, class: "cc-bar cc-soft"}));
+        svg.append(svgEl("text", {x: x0 + 17, y: foot + 12, class: "cc-lab"}, "Without the library"));
+        svg.append(svgEl("rect", {x: x0 + 128, y: foot + 4, width: 12, height: 9, class: "cc-bar"}));
+        svg.append(svgEl("text", {x: x0 + 145, y: foot + 12, class: "cc-lab"}, "With it"));
+        svg.append(svgEl("text", {x: x0 - 8, y: foot + 12, class: "cc-lab", "text-anchor": "end"}, "Iterations"));
+      } else {
+        const items = Array.from(beat.querySelectorAll("meter"), meter => {
+          const row = meter.closest("tr");
+          const label = row ? row.querySelector("th") : meter.closest("div").querySelector("dt");
+          return [label.textContent, value(meter)];
+        });
+        const base = 128, width = 64, step = 330 / items.length;
+        svg.setAttribute("viewBox", "0 0 330 166");
+        svg.append(svgEl("line", {x1: 0, y1: base, x2: 330, y2: base, class: "cc-base"}));
+        items.forEach(([label, v], i) => {
+          const x = step * i + (step - width) / 2;
+          const h = v / 100 * 104;
+          svg.append(svgEl("rect", {x, y: base - h, width, height: h, class: i === items.length - 1 ? "cc-bar" : "cc-bar cc-mid"}));
+          svg.append(svgEl("text", {x: x + width / 2, y: base - h - 6, class: "cc-num", "text-anchor": "middle"}, v + (sourceId === "globe-prompts-measurement" ? "%" : "")));
+          label.split(" · ").forEach((part, line) => svg.append(svgEl("text", {x: x + width / 2, y: base + 15 + line * 13, class: "cc-lab", "text-anchor": "middle"}, part)));
+          summary.push(label + ": " + v);
+        });
+      }
+      svg.setAttribute("aria-label", summary.join("; "));
+      const figure = exampleNode("figure", "card-chart");
+      const caption = exampleNode("figcaption");
+      const source = beat.querySelector("[data-stage-source]");
+      const heading = beat.querySelector("h3");
+      if (heading && sourceId !== id) caption.append(heading.textContent + (/[.?!]$/.test(heading.textContent) ? " " : ". "));
+      const link = exampleNode("a", "", source ? source.dataset.stageSource : "Source record");
+      link.href = "#" + sourceId;
+      caption.append(link);
+      figure.append(svg, caption);
+      return figure;
+    };
     const thumbnails = exampleNode("div", "example-thumbnails");
     const controls = exampleNode("div", "example-controls");
     const status = exampleNode("output");
@@ -8315,6 +8410,8 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
         card.append(exampleNode("p", "record-sequence-result", sequence[1].join(" / ")));
       }
       card.append(exampleNode("h3", "", title));
+      const chart = exampleChart(id);
+      if (chart) card.append(chart);
       const record = exampleNode("dl");
       rows.forEach(([key, value], row) => {
         const pair = exampleNode("div");

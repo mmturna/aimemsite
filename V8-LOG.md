@@ -1197,6 +1197,12 @@ SCORECARD
 
 SCORECARD
 
+## Pass 82: charts in the stage cards
+
+- Four example cards now carry a chart drawn at load from the meters already in their source record, so no number is typed twice: "Finish the translation" shows the WebQuestions zero, one and few-shot scores (GPT-3 v1, Table 3.3); "Swap the index" shows the RAG 2 by 2 accuracy grid, shaded by value (RAG, section 4.7); "Save a program" shows the four Voyager transfer tasks, without and with the library (Voyager, Table 2); "Review the summary" shows OpenAI's three factual recall values on the chart's own 0 to 100 axis.
+- Each chart is an SVG with `role="img"` and an `aria-label` listing every value. Its caption names the source record and links to it.
+- Lead checks: 0 overflow and 0 console errors at 1440 and 390; no card overflows at 390; 0 forbidden tokens and 0 dashes.
+
 ## Pass 81: exhibits, replay and taxonomy drawn as pictures
 
 - Exhibits A to C each open with a picture built from their own records: A draws cabinet 2 closed and then open, with "World" and "Record" read under each turn; B draws the two file trees at 69c0b1a and 4e6907a, then the saved and revised commands against them; C draws a 24 hour dial with the saved clock (00:02:30), the planned opening (8:00 am) and the 7 h 57 min 30 s between them shaded. Validity marks show as short lines under each picture.
