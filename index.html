@@ -4565,7 +4565,8 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xt-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .xt-grid figcaption{font-size:13px;color:var(--secondary);margin-top:6px}
 @media (max-width:640px){
-  .xr-lane{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+  .xr-lane{grid-template-columns:28px minmax(0,1fr);row-gap:6px}
+  .xr-tile{white-space:normal;overflow-wrap:anywhere;min-width:0}
   .xr-name{grid-column:1/-1}.xr-track{grid-column:1}.xr-tile{grid-column:2;font-size:14px;padding:8px 10px}
   .xr-out{grid-column:2}.xr-stop .xr-out{grid-column:2;grid-row:2}
   .xt-row{grid-template-columns:minmax(86px,1.3fr) repeat(3,minmax(0,1fr));column-gap:6px}
@@ -4581,6 +4582,14 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .cc-base{stroke:var(--secondary);stroke-width:1}
 .card-chart figcaption{font-size:12px;line-height:16px;color:var(--secondary);margin-top:6px}
 .card-chart figcaption a{color:inherit;font-size:inherit;line-height:inherit}
+@media (max-width:340px){
+  .exviz-a{column-gap:4px}.xa-step{font-size:18px}
+  .xa-read{font-size:15px;line-height:21px;column-gap:5px}.xa-read dt{font-size:11px}
+  .xc-v{font-size:22px;line-height:28px}
+  .xb-tree ul{font-size:14px}
+  .xt-row{grid-template-columns:minmax(56px,1fr) repeat(3,minmax(0,1fr));column-gap:4px}
+  .xt-head span{font-size:9px;overflow-wrap:anywhere;min-width:0}.xt-form{font-size:11px;line-height:14px}
+}
 </style>
 </head>
 <body>

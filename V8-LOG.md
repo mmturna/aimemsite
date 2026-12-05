@@ -1197,6 +1197,11 @@ SCORECARD
 
 SCORECARD
 
+## Pass 82b: 200% zoom fix on phone
+
+- Pass 81 verification found 23 px of document overflow at 390 px and 200% zoom. The new replay lanes, exhibit A and C readouts and the taxonomy grid header caused it; Pass 80 had none. Lanes now wrap the path tile, and a 340 px rule shrinks the exhibit readouts and grid labels. Rechecked: 0 px overflow at 195, 320 and 390 CSS px.
+- Full suite on f39ac25: 0 console errors; 111/111 citation round trips; 7/7 direct hashes; no-JavaScript reachability 24/24 records, 50/50 sources; lanes match tables in 6/6 states; 5/5 grid links land and take Tab; 144/144 hero/card fit; 4x CPU exhibit scroll 0 frames over 33.4 ms.
+
 ## Pass 82: charts in the stage cards
 
 - Four example cards now carry a chart drawn at load from the meters already in their source record, so no number is typed twice: "Finish the translation" shows the WebQuestions zero, one and few-shot scores (GPT-3 v1, Table 3.3); "Swap the index" shows the RAG 2 by 2 accuracy grid, shaded by value (RAG, section 4.7); "Save a program" shows the four Voyager transfer tasks, without and with the library (Voyager, Table 2); "Review the summary" shows OpenAI's three factual recall values on the chart's own 0 to 100 axis.
