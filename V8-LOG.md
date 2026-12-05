@@ -1197,6 +1197,37 @@ SCORECARD
 
 SCORECARD
 
+## Pass 80: phone-story cards, sequences, and brain gaps
+
+- Used `origin/design/var-phone-story` as the file-level base. Kept its 18 named cards, phone scroll-snap decks and 44 px controls, desktop numbered strip, default card per stage, no-JavaScript reading path, and prebuilt glyph atlas with native-size canvas drawing.
+- Ported the matching chain and result lines from `origin/design/var-story-sequences` to the top of each matching card. Left out the sequence content for `globe-skills-run`, `globe-chats-history`, and `globe-summaries-reply`; each has a card but no matching sequence.
+- Kept the p=0 glyph silhouette, folds, and stem, and ported selected-example gaps from `origin/design/var-brain-regions`. Left out its editorial region map, region gathering, worn traces, and caption.
+- Kept the reasoning card's Claude Messages API, OpenAI Responses API, and DeepSeek thinking mode witness text with sources [48], [49], and [50], plus the existing `? Unresolved` label.
+- Removed `inert` from offstage cards and added a guarded `focusin` scroll so Tab can reach switchers without moving focus. Enter, Space, and arrow-key selection update the selected example.
+
+| Check | Pass 80 result |
+|---|---|
+| Alignment | Opening and stage headings align at 777.59 px at 1440, 552.95 px at 1024, 486 px at 900, and 24 px at 390. Replay and exhibit headings remain at their separate edges: 104 px at 1440 and 20 px at 390 |
+| Stage sentence measure | Full-line character counts for stages 1 to 5: 1440, 68 / 66 / 66 / 66 / 62; 1024, 56 / 47 / 45 / 53 / 50; 900, 47 / 36 / 49 / 43 / 42; 390, 37 / 36 / 38 / 38 / 38. `.example-card` was measured as the equivalent of the absent `.example-use` |
+| Sequence inventory | 18 cards; all 15 sequences have matching cards. The three card-only IDs are listed above |
+| Reasoning card | All three API rows and sources [48], [49], and [50] are visible without opening the full record; `? Unresolved` remains |
+| Keyboard | Tab from `BODY` reached Stage 2 and Stage 5 switchers. After one animation frame each card had opacity 1 and its button was inside the viewport. Enter, Space, and ArrowRight changed selection, `aria-pressed`, and history state |
+| Hero and card fit | 144 of 144 checks, zero intersections. The expanded inventory is 18 cards x 4 desktop widths x 2 reading states |
+| Overflow and zoom | Zero overflow at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, and 844x390. At 200 percent, document overflow was zero in all six states; clipped-element heuristics reported 104 desktop and 137 phone elements |
+| Browser diagnostics | Zero console errors, warnings, or page errors |
+| Citations | 108 page markers and 50 sources; selecting the reasoning card adds 3 cited clones, for 111 markers and 50 sources. Round-trips passed with zero failures, duplicate IDs, or dangling return links |
+| Direct hashes | 15 of 15 initial and hash-change targets; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| No JavaScript | 24 of 24 records, 50 of 50 sources, and 23 of 23 folds reachable at desktop and phone |
+| Performance at 4x CPU, GPU disabled | Desktop: 0 of 281 scroll frames and 0 of 65 switch frames over 33.4 ms; phone: 0 of 211 scroll frames and 0 of 56 switch frames over 33.4 ms. Both had 0 long tasks, 10 redraws for 10 switches, and 0 idle redraws |
+| Captures | 34 story captures after the keyboard fix, including opening, stages 1 to 5, Stage 2 and Stage 5 switches, reduced motion, and 200 percent. Full-page captures cover both demo states, color and grayscale, folds closed and open, at desktop and phone |
+
+### Pass 80 scorecard
+
+SCORECARD (Pass 80, scored from default folds-closed stills, with open-fold captures as supporting evidence): 16 pass, 4 fail, 0 unverified.
+- Pass: 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 15, 17, 18, 19, 20.
+- Fail: 8, 13, 14, 16. The selected cards improve the default view, but full entry metadata, taxonomy, stack locators, and paired exact annotations remain in folded details.
+- Story captures: `/home/ubuntu/cineshots/p80/story-after-keyboard/`; full-page captures: `/home/ubuntu/cineshots/p80/captures/`; verification: `/home/ubuntu/cineshots/p80/verification/`; performance: `/home/ubuntu/cineshots/p80/perf/perf-metrics.json`.
+
 ## Pass 76: scroll-built record-glyph brain
 
 - Replaced the globe renderer with the prototype's inline procedural SDF views. The map has no external mesh; each era's glyphs are derived at runtime from its existing page records, with citations and fold summaries excluded. Removed the rejected brain image assets and the opening toggle.
