@@ -1175,6 +1175,28 @@ Requests: "go reallly heavy with design improvements ... expensive company websi
 
 SCORECARD
 
+## Pass 77: example-led memory stories
+
+- Added JavaScript-built example switchers to all five stages. Each selection changes the desktop hero or phone example plate and the matching brain record glyphs; selection state is retained per stage and in `history.state`. Labels, focus lines and example headings reuse existing page text.
+- Replaced the p=0 scatter with a deterministic, sparse outline from the brain silhouette and major fissure cells. At desktop and phone, the opening still reads as a two-lobed brain outline; stage 1 interior fades in from p=0.
+- Added the requested reasoning-model witness to Era 5 and three primary API documentation sources. The stage now has 108 citation markers and 50 sources.
+- Decision log: the switcher uses existing beat text only. The reasoning beat follows the supplied research PR #4 and RESEARCH.md 6.8 reference, with inline citations to the three vendor documents. RESEARCH.md was not changed, as requested.
+- Full-page captures use capture-only overrides to set all five stage cards to `data-reading`, opacity 1 and relative positioning. This leaves normal page behavior unchanged.
+
+| Check | Pass 77 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero matches for Turna, Paper 2, CORVUS, post-training, em dash or en dash; Arial or sans-serif only |
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in desktop and phone 200 percent states |
+| Browser diagnostics | Zero console errors, warnings or page errors in captures, citation checks, keyboard checks and performance runs |
+| Citations | 108 markers, 50 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes selected the expected example |
+| No JavaScript | 5 of 5 stage headings, 50 of 50 sources and 24 of 24 folds reachable |
+| Keyboard | Tab reached a switcher with a 2 px focus outline; Enter and Space selected examples and updated `aria-pressed` and `history.state` |
+| Performance at 4x CPU, GPU disabled | Desktop 3 of 525 frames over 33.4 ms and 1 long task (70 ms); phone 0 of 256 frames over 33.4 ms and 0 long tasks. Ten rapid switches produced ten redraws; idle redraws were zero on both |
+| Captures | 32 story stills, 16 full-page colour/grayscale combinations and 2 opening screens; the p=0 outline was visually inspected at desktop and phone |
+
+SCORECARD
+
 ## Pass 76: scroll-built record-glyph brain
 
 - Replaced the globe renderer with the prototype's inline procedural SDF views. The map has no external mesh; each era's glyphs are derived at runtime from its existing page records, with citations and fold summaries excluded. Removed the rejected brain image assets and the opening toggle.

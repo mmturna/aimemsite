@@ -4471,6 +4471,37 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   }
   html{scroll-padding-block-start:calc(42svh + 16px)}
 }
+.example-switch{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}
+.example-switch button{
+  min-height:44px;padding:0 2px;border:0;background:none;color:var(--secondary);
+  font:400 14px Arial,sans-serif;text-align:left;cursor:pointer
+}
+.example-switch button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.example-switch button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.example-use{margin:0 0 8px;color:var(--secondary);font-size:14px;line-height:20px}
+.example-use span+span:not([hidden])::before{content:" · "}
+.example-plate{display:none}
+.reasoning-records{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.reasoning-records li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6px 18px;align-items:start}
+.reasoning-records h4{grid-column:1/-1;margin:0;font-size:15px;font-weight:700}
+.reasoning-records code{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.reasoning-records p{margin:0;font-size:14px;line-height:20px}
+.reasoning-validity{margin:12px 0 0;font-size:14px;line-height:20px}
+.reasoning-models figcaption{max-width:none}
+@media(min-width:900px){
+  #memory-globe[data-globe-ready] .step-card .example-switch{justify-content:flex-start}
+}
+@media(max-width:899px){
+  .reasoning-records li{grid-template-columns:1fr;gap:5px}
+  #memory-globe[data-globe-ready] .step-card .example-switch{gap:0 10px}
+  #memory-globe[data-globe-ready] .step-card .example-plate:not(:empty){
+    display:block;width:100%;margin:8px 0 0
+  }
+  #memory-globe[data-globe-ready] .example-plate-record{
+    max-width:100%;margin:0;padding:10px;background:rgba(255,255,255,.45)
+  }
+  #memory-globe[data-globe-ready] .example-plate-record :is(table,pre,code){max-width:100%;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -5621,6 +5652,31 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
                 </section>
               </div>
               <figcaption>The routes follow the two reported runs that used different notes. The statements are excerpts from Figure 7. <a data-stage-source="Figs. 7 and 8" href="https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory">Managed Agents correction test, Figures 7 and 8</a>.</figcaption>
+            </figure>
+          </section>
+          <section class="globe-beat decision-witness" id="globe-summaries-reasoning" data-globe-focus="Reasoning kept between calls" data-globe-title="Reasoning models">
+            <p class="decision-kicker">Related witness · Reasoning model APIs, 2025 to 2026</p>
+            <h3>Earlier reasoning is dropped when what came before it changes</h3>
+            <figure class="globe-proof reasoning-models">
+              <ol class="reasoning-records">
+                <li>
+                  <h4>Claude Messages API</h4>
+                  <code>{"type": "thinking", "thinking": "...", "signature": "..."}</code>
+                  <p>Sent back unchanged with each tool call. If the system prompt, tools or earlier messages change, the block fails the prefix check: the API returns an error or drops it, as prefix_mismatch_behavior sets. <sup class="cit" id="cit-48-1"><a href="#src-48">[48]</a></sup></p>
+                </li>
+                <li>
+                  <h4>OpenAI Responses API</h4>
+                  <code>{"id": "rs_...", "type": "reasoning", "summary": [...]}</code>
+                  <p>Reused in a later turn only while the earlier input is unchanged. The response field input_transformations lists the reasoning items the API removed and why. <sup class="cit" id="cit-49-1"><a href="#src-49">[49]</a></sup></p>
+                </li>
+                <li>
+                  <h4>DeepSeek thinking mode</h4>
+                  <code>reasoning_content</code>
+                  <p>Ignored in plain multi-turn chat. Once a request carries tools, it must be passed back for every earlier turn or the API returns a 400 error. <sup class="cit" id="cit-50-1"><a href="#src-50">[50]</a></sup></p>
+                </li>
+              </ol>
+              <p class="reasoning-validity"><strong>? Unresolved</strong> · None of the three documents measures how often kept reasoning helps or misleads after a change.</p>
+              <figcaption>Field names and rules as written in each vendor's API documentation, read 5 December 2026.</figcaption>
             </figure>
           </section>
         </details>
@@ -7005,6 +7061,9 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     <li id="src-45"><span class="num">45.</span>Letta, <a href="https://www.letta.com/blog/context-repositories/">Context Repositories</a>, 12 February 2026; <a href="https://github.com/letta-ai/letta-code/blob/e35409434544abc2c46f953b084e632e3e511c87/src/agent/prompts/letta.md#L44-L64">Letta Code agent prompt at commit e354094</a>, lines 44 to 64. <span class="ret">Used in: <a href="#cit-45-1">Era 5</a></span></li>
     <li id="src-46"><span class="num">46.</span>Fan and colleagues, Embodied VideoAgent. <a href="https://arxiv.org/abs/2501.00358v2">arXiv version 2</a>, §2.2. <span class="ret">Used in: <a href="#cit-46-1">Open questions</a></span></li>
     <li id="src-47"><span class="num">47.</span>Tang and colleagues, Agent KB. <a href="https://arxiv.org/abs/2507.06229v5">arXiv version 5</a>, §3.3, Refine step. <span class="ret">Used in: <a href="#cit-47-1">Open questions</a></span></li>
+    <li id="src-48"><span class="num">48.</span>Anthropic, "Preserved thinking," Claude API documentation, read 5 December 2026. <a href="https://web.archive.org/web/20261129150051/https://platform.claude.com/docs/en/build-with-claude/preserved-thinking">Wayback snapshot</a> · <a href="https://platform.claude.com/docs/en/build-with-claude/preserved-thinking">live documentation</a>, "What a thinking block is tied to" and prefix checks. <span class="ret">Used in: <a href="#cit-48-1">Era 5</a></span></li>
+    <li id="src-49"><span class="num">49.</span>OpenAI, "Keep the prefix unchanged," API documentation, read 5 December 2026. <a href="https://web.archive.org/web/20261203190201/https://developers.openai.com/api/docs/guides/keep-prefix-unchanged">Wayback snapshot</a> · <a href="https://developers.openai.com/api/docs/guides/keep-prefix-unchanged">live documentation</a>, "What is a prefix change?" and input_transformations. <span class="ret">Used in: <a href="#cit-49-1">Era 5</a></span></li>
+    <li id="src-50"><span class="num">50.</span>DeepSeek, "Thinking Mode," API documentation, read 5 December 2026. <a href="https://web.archive.org/web/20261124165123/https://api-docs.deepseek.com/guides/thinking_mode/">Wayback snapshot</a> · <a href="https://api-docs.deepseek.com/guides/thinking_mode/">live documentation</a>, "Multi-turn Conversation" and "Tool Calls". <span class="ret">Used in: <a href="#cit-50-1">Era 5</a></span></li>
   </ol>
 </details>
 </main>
@@ -7453,16 +7512,16 @@ function createBrainCanvas(canvas) {
     ".chat-flow, .chat-flow-control p, .join-sources",
     ".summary-slip, .time-route dd, .dream-record, .dream-summary, .dream-reply, .dream-recall"
   ];
+  function cleanRecordText(node) {
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll("sup.cit, details > summary").forEach(part => part.remove());
+    return copy.textContent.replace(/\[\d+\]/g, " ").replace(/\s+/g, " ").trim();
+  }
   const recordText = [...document.querySelectorAll("#memory-globe .globe-step")].map((step, index) => {
     const nodes = [...step.querySelectorAll(recordSelectors[index] ?? "")];
-    const text = nodes.map(node => {
-      const copy = node.cloneNode(true);
-      copy.querySelectorAll("sup.cit, details > summary").forEach(part => part.remove());
-      return copy.textContent;
-    }).join(" ");
-    return text.replace(/\[\d+\]/g, " ").replace(/\s+/g, " ").trim();
+    return nodes.map(cleanRecordText).join(" ");
   });
-  const codePoints = [...new Set(recordText.flatMap(text => Array.from(text, char => char.codePointAt(0))))];
+  let codePoints = [...new Set(recordText.flatMap(text => Array.from(text, char => char.codePointAt(0))))];
   const codeSlots = new Map(codePoints.map((code, index) => [code, index]));
   const eraSlots = recordText.map(text => Array.from(text, char => {
     const code = char.codePointAt(0);
@@ -7511,10 +7570,12 @@ function createBrainCanvas(canvas) {
   let frameData = null;
   let frame32 = null;
   let sprites = null;
+  let spriteFontSize = 0;
   let scaledViews = null;
   let brainBounds = null;
   let cellHash = null;
   let currentP = -1;
+  let forceRedraw = false;
   let lastReduced = null;
   let lastWidth = 0;
   let lastHeight = 0;
@@ -7614,13 +7675,14 @@ function createBrainCanvas(canvas) {
     rows = mobile ? 68 : pack.srcH;
     cellW = mobile ? 3 : 4;
     cellH = mobile ? 5 : 7;
+    spriteFontSize = mobile ? 5.5 : 7.5;
     canvasW = cols * cellW;
     canvasH = rows * cellH;
     offscreen.width = canvasW;
     offscreen.height = canvasH;
     frameData = offscreenCtx.createImageData(canvasW, canvasH);
     frame32 = new Uint32Array(frameData.data.buffer);
-    sprites = bakeSprites(cellW, cellH, mobile ? 5.5 : 7.5);
+    sprites = bakeSprites(cellW, cellH, spriteFontSize);
     scaledViews = buildScaledViews(cols, rows);
     brainBounds = scaledViews.map(view => {
       let minCol = cols;
@@ -7693,7 +7755,11 @@ function createBrainCanvas(canvas) {
       const hash = cellHash[row * cols + col] / 255;
       const baseShade = shadeQ / 15;
       let intensity = 0;
-      if (layer === 0) {
+      if (p === 0) {
+        if (!((layer === 0 && edgeQ >= 2) || sulcusQ === 4 || sulcusQ === 5)) continue;
+        if (hash > .6) continue;
+        intensity = .56 + .24 * baseShade;
+      } else if (layer === 0) {
         if (hash > .55 + .45 * openingFade) continue;
         intensity = (.28 + .22 * baseShade) +
           (.80 + .20 * baseShade - (.28 + .22 * baseShade)) * openingFade;
@@ -7775,16 +7841,36 @@ function createBrainCanvas(canvas) {
     if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
     const reduced = reducedMotion.matches;
     const p = reduced ? Math.round(clamp(Number(position) || 0, 0, 5)) : clamp(Number(position) || 0, 0, 5);
-    if (!modeChanged && !sizeChanged && reduced === lastReduced && Math.abs(p - currentP) < 1e-4) return;
+    if (!forceRedraw && !modeChanged && !sizeChanged && reduced === lastReduced && Math.abs(p - currentP) < 1e-4) return;
     currentP = p;
     lastReduced = reduced;
     lastWidth = width;
     lastHeight = height;
     lastDpr = dpr;
     renderFrame(p, width, height, dpr, reduced);
+    forceRedraw = false;
   }
 
-  return {draw, pick() { return null; }, inscribe() {}, cards, setCards() {}};
+  function setEraText(eraIndex, text) {
+    if (eraIndex < 0 || eraIndex >= eraSlots.length) return;
+    let added = false;
+    for (const char of Array.from(text)) {
+      const code = char.codePointAt(0);
+      if (codeSlots.has(code)) continue;
+      codeSlots.set(code, codePoints.length);
+      codePoints.push(code);
+      added = true;
+    }
+    if (added && sprites) sprites = bakeSprites(cellW, cellH, spriteFontSize);
+    eraSlots[eraIndex] = Array.from(text, char => {
+      const code = char.codePointAt(0);
+      return /\s/.test(char) ? -1 : codeSlots.get(code);
+    });
+    forceRedraw = true;
+    draw(currentP);
+  }
+
+  return {draw, pick() { return null; }, inscribe() {}, cards, setCards() {}, setEraText};
 }
 </script>
 <script>
@@ -7974,6 +8060,12 @@ function createBrainCanvas(canvas) {
   const choices = bench.querySelector(".time-choices");
   const systemInputs = [...choices.querySelectorAll("input")];
   const steps = [...story.querySelectorAll(".globe-step")];
+  function cleanRecordText(node) {
+    if (!node) return "";
+    const copy = node.cloneNode(true);
+    copy.querySelectorAll("sup.cit, details > summary").forEach(part => part.remove());
+    return copy.textContent.replace(/\[\d+\]/g, " ").replace(/\s+/g, " ").trim();
+  }
   const stepCards = steps.map(step => {
     const card = document.createElement("div");
     card.className = "step-card";
@@ -8016,6 +8108,51 @@ function createBrainCanvas(canvas) {
   });
   const details = steps.map(step => [...step.querySelectorAll(".globe-beat")]);
   const links = [...stage.querySelectorAll(".globe-index a")];
+  const exampleDefinitions = [
+    [{lead:".mycin-ledger"}, {id:"globe-rules-story"}],
+    [{lead:".prompt-manuscript"}, {id:"globe-prompts-realm"}, {id:"globe-prompts-index-swap"}],
+    [{lead:".skill-envelope"}, {id:"globe-skills-reflexion"}],
+    [{lead:".chat-flow"}, {id:"globe-chats-paging"}, {id:"globe-chats-claude-app"}],
+    [{lead:".summary-source"}, {id:"globe-summaries-updated-record"}, {id:"globe-summaries-index"}, {id:"globe-summaries-correction"}, {id:"globe-summaries-reasoning"}]
+  ];
+  const selectedExamples = exampleDefinitions.map((entries, index) => {
+    const saved = Number(history.state?.selectedExamples?.[index]) || 0;
+    return Math.max(0, Math.min(entries.length - 1, saved));
+  });
+  const exampleSources = exampleDefinitions.map((entries, index) => entries.map(entry => {
+    if (entry.lead) return steps[index].querySelector(entry.lead);
+    const beat = document.getElementById(entry.id);
+    return beat?.querySelector(":scope > figure") ?? beat?.querySelector("figure") ?? null;
+  }));
+  const exampleSwitchers = steps.map((step, index) => {
+    const group = document.createElement("div");
+    group.className = "example-switch";
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Examples in this stage");
+    const use = document.createElement("p");
+    use.className = "example-use";
+    const focus = document.createElement("span");
+    const title = document.createElement("span");
+    use.append(focus, title);
+    const plate = document.createElement("div");
+    plate.className = "example-plate";
+    plate.setAttribute("aria-hidden", "true");
+    plate.inert = true;
+    const buttons = exampleDefinitions[index].map((entry, choice) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(choice === selectedExamples[index]));
+      button.textContent = entry.id
+        ? document.getElementById(entry.id)?.dataset.globeTitle ?? ""
+        : links[index]?.textContent.trim() ?? "";
+      button.addEventListener("click", () => selectExample(index, choice));
+      group.append(button);
+      return button;
+    });
+    const sentence = step.querySelector(":scope > .step-card > .scene-frame > p:not(.globe-era-range)");
+    sentence?.closest(".scene-frame")?.after(group, use, plate);
+    return {group, use, focus, title, plate, buttons};
+  });
   const label = stage.querySelector(".globe-position strong");
   const stageSource = stage.querySelector(".globe-source");
   const focusLink = stage.querySelector(".globe-focus a");
@@ -8036,10 +8173,27 @@ function createBrainCanvas(canvas) {
   hero.className = "globe-hero";
   hero.setAttribute("aria-hidden", "true");
   hero.inert = true;
-  let heroIndex = -1;
-  function showHero(index, cards) {
-    if (heroIndex === index || !cards) return;
-    heroIndex = index;
+  let globe = null;
+  let heroIndex = "";
+  function sanitizeRecord(source) {
+    if (!source) return null;
+    const copy = source.cloneNode(true);
+    for (const node of [copy, ...copy.querySelectorAll("*")]) {
+      node.removeAttribute("id");
+      node.removeAttribute("for");
+      node.removeAttribute("name");
+      node.removeAttribute("aria-labelledby");
+      node.removeAttribute("aria-describedby");
+      node.removeAttribute("hidden");
+    }
+    copy.querySelectorAll("input,button,select,textarea,details > summary").forEach(node => node.remove());
+    return copy;
+  }
+  function showHero(index, cards, example = null) {
+    const source = example ?? exampleSources[index][0];
+    const key = index + ":" + (source?.closest(".globe-beat")?.id || source?.id || source?.className || "empty");
+    if (heroIndex === key || !cards) return;
+    heroIndex = key;
     const spec = cards[index];
     const make = (tag, className, text) => {
       const node = document.createElement(tag);
@@ -8049,20 +8203,9 @@ function createBrainCanvas(canvas) {
     };
     const head = make("p", "hero-source");
     head.append(steps[index].querySelector("[data-stage-source]")?.dataset.stageSource ?? "");
-    const leadSelectors = [".mycin-ledger", ".prompt-manuscript", ".skill-envelope", ".chat-flow", ".summary-source"];
-    const lead = steps[index].querySelector(leadSelectors[index]);
     const record = make("div", "hero-record");
-    if (lead) {
-      const copy = lead.cloneNode(true);
-      for (const node of [copy, ...copy.querySelectorAll("*")]) {
-        node.removeAttribute("id");
-        node.removeAttribute("for");
-        node.removeAttribute("name");
-        node.removeAttribute("aria-labelledby");
-        node.removeAttribute("aria-describedby");
-        node.removeAttribute("hidden");
-      }
-      copy.querySelectorAll("input,button,select,textarea,details > summary").forEach(node => node.remove());
+    const copy = sanitizeRecord(source);
+    if (copy) {
       record.append(copy);
     } else {
       record.append(make("p", "hero-title", spec.title));
@@ -8082,6 +8225,43 @@ function createBrainCanvas(canvas) {
     hero.classList.remove("is-new");
     void hero.offsetWidth;
     hero.classList.add("is-new");
+  }
+  function updateExample(index, choice) {
+    const ui = exampleSwitchers[index];
+    const entry = exampleDefinitions[index][choice];
+    const beat = entry.id ? document.getElementById(entry.id) : null;
+    const source = exampleSources[index][choice];
+    selectedExamples[index] = choice;
+    ui.buttons.forEach((button, buttonIndex) => button.setAttribute("aria-pressed", String(buttonIndex === choice)));
+    ui.focus.textContent = beat?.dataset.globeFocus ?? steps[index].dataset.globeFocus ?? "";
+    ui.title.textContent = beat?.querySelector("h3")?.textContent.trim() ?? "";
+    ui.title.hidden = !ui.title.textContent;
+    if (stacked.matches) {
+      if (choice === 0) ui.plate.replaceChildren();
+      else {
+        const clone = sanitizeRecord(source);
+        if (clone) {
+          clone.classList.add("example-plate-record");
+          ui.plate.replaceChildren(clone);
+        }
+      }
+    }
+    if (globe) globe.setEraText(index, cleanRecordText(source ?? steps[index]));
+    if (!stacked.matches && active === index) showHero(index, globe?.cards, source);
+  }
+  function selectExample(index, choice, persist = true) {
+    if (selectedExamples[index] === choice) return;
+    updateExample(index, choice);
+    if (persist) history.replaceState({...history.state, selectedExamples:[...selectedExamples]}, "");
+  }
+  function selectExampleForTarget(target) {
+    for (let index = 0; index < exampleDefinitions.length; index++) {
+      const choice = exampleDefinitions[index].findIndex(entry => entry.id && target.closest("#" + CSS.escape(entry.id)));
+      if (choice > 0) {
+        selectExample(index, choice);
+        return;
+      }
+    }
   }
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = matchMedia("(width < 900px)");
@@ -8158,6 +8338,7 @@ function createBrainCanvas(canvas) {
       revealStoryTarget(hash);
       return;
     }
+    selectExampleForTarget(target);
     const insideDetails = openDetailAncestors(target);
     const addressed = revealStoryTarget(hash);
     if (!addressed) {
@@ -8208,7 +8389,7 @@ function createBrainCanvas(canvas) {
     history.replaceState({...history.state, expandedRecords}, "");
   }, true);
 
-  const globe = createBrainCanvas(canvas);
+  globe = createBrainCanvas(canvas);
   if (!globe) {
     scrollStoryTarget(location.hash);
     return;
@@ -8229,6 +8410,7 @@ function createBrainCanvas(canvas) {
   const anchorTolerance = 1;
   let line = 0;
   let active = 0;
+  exampleDefinitions.forEach((_, index) => updateExample(index, selectedExamples[index]));
   let inspected = steps[0];
   let frame = 0;
   let geometry = null;
@@ -8541,7 +8723,7 @@ function createBrainCanvas(canvas) {
     }
 
     showPieces(index);
-    if (!stacked.matches) showHero(index, globe.cards);
+    if (!stacked.matches) showHero(index, globe.cards, exampleSources[index][selectedExamples[index]]);
     const visibleDetails = details[index].filter(beat => !beat.closest("details:not([open])"));
     const detailTops = visibleDetails.map(beat => geometry.detailTops.get(beat) - scroll);
     let phase = 0;
