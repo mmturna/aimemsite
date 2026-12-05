@@ -1,0 +1,1317 @@
+# V8 design log
+
+27 November 2026. Branch `design/v8`. The available repository, `mmturna/aimemsite`, exposes the v7 import at `a52115212651c627486c27ce3c477f2092f6c6bb` on its remote `main`. The import commit, page and v7 log identify the same v7 snapshot. I set a local `design/v7` ref to that exact object and branched from it.
+
+The current draft uses the charcoal globe and the proof-led opening. The earlier screenshot scores belong to their own drafts. [Current checks and 20-test status](#pass-61-one-record-at-a-time) · [Earlier opening comparisons](/workspace/scratch/v8-clarity/delivery/index.html)
+
+## Iterations
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| v7 baseline | 18/20 | The phone taxonomy headers overlapped at 390 px (#20). In the before state, blank space between the last visible replay evidence and its caption reached 97 px on desktop and 121 px on the phone (#9). Browser testing also found that four source returns at a time pointed into the absent demo state. |
+| 1. Layout and replay | 19/20 | The phone taxonomy now groups judgments under each retention form. Both replay states use the same recorded inputs and reserve only the larger rendered state. Source returns switch states before navigating. The before-state caption still sat about 49 px below the last evidence on both widths (#9). |
+| 2. Sources and spacing | 20/20 | Both states put the replay caption 8 px below the results table at both widths. Source pinpoints and edition links support the revised claims. Exhibit captions and taxonomy locators link to their evidence. The phone abstract had a single-word final line, and Exhibit B's stacked file-change labels made each path harder to pair with its status. |
+| 3. Final proof | 20/20 | The title and abstract reflow cleanly. Exhibit B keeps each tracked path beside its status on the phone and cites the file-change record directly. The 164 × 44 px revision controls stay in place as selection changes. |
+
+Each pass used full-page Chromium captures at 1440 × 900 and 390 × 844 CSS px, before and after the move, in color and grayscale. Native-size crops supported the detailed review. The local preview relay failed to open its browser port. The captures and interaction checks used isolated Chromium with the self-contained page. Captures stayed outside Git.
+
+## Primary-source checks
+
+- The spreadsheet replay uses the instruction at line 136 and the revised line 139. The complete trees at both commits establish path presence and absence. The commit is dated 4 February 2026 UTC and records a removal and an addition. Source [2] now links to the commit, revised line and revised tree, with distinct returns for the change date, revised instruction and file-change record. [Earlier instruction](https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136) · [Revised instruction](https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139) · [Commit](https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5)
+- The early chronology uses the original chapter and papers for the inspection of MYCIN rules, Cyc contexts and WordNet synonym sets. REALM's question-answering stage uses extraction. The first RAG preprint documents index replacement in section 4.7. The LangChain record distinguishes its repository creation date from the scope described in its pinned initial README. [MYCIN, printed p. 56](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3) · [REALM v1](https://arxiv.org/abs/2002.08909v1) · [RAG v1](https://arxiv.org/abs/2005.11401v1) · [LangChain README](https://github.com/langchain-ai/langchain/blob/18aeb720126a68201c7e3b5a617139c27c779496/README.md#what-can-i-do-with-this)
+- ReAct's preprint and ICLR paper support separate publication events. The Reflexion entries cite the March and May revisions separately for their results. The brief places MemGPT in Era 4. The LongMemEval dataset at the cited revision contains 72 answerable knowledge-update items and six abstention variants. Mem0's Table 2 reports higher judged accuracy than its retrieval baselines and a higher score for full context. [ReAct v1](https://arxiv.org/abs/2210.03629v1) · [ICLR paper](https://arxiv.org/pdf/2210.03629v3) · [Reflexion v1](https://arxiv.org/abs/2303.11366v1) · [Reflexion v2](https://arxiv.org/abs/2303.11366v2) · [LongMemEval data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json) · [Mem0 v1](https://arxiv.org/abs/2504.19413v1)
+- The March memory-injection paper uses its version 1 title and scopes its reported figure to record injection. The Jev-Mem paragraph follows the paper's division between typed memory control and final answer synthesis. The later vendor figures were checked against OpenAI's Factual recall chart and Anthropic's Figure 3. The site keeps the Dreaming rollout at month precision per the research bench. [March preprint](https://arxiv.org/html/2503.03704v1#S1.I1.i3) · [Jev-Mem v1](https://arxiv.org/html/2609.23986v1#S3) · [Factual recall chart](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context) · [Anthropic Figure 3](https://assets.claude.com/bb0d44c78cc431fb5e84fbf2cb17c4303bc6bd65.png)
+- Exhibit A's observations match the published prompt under `react_put_0`. Exhibit C quotes the seven-word opening fragment from `node_912.description` and compares it with `curr_time` at step 8655 in the same saved run. The cutoff precedes the proposed event. The ReAct passages and both repository exhibits stay under the quote limit. [ReAct prompt](https://github.com/ysymyth/ReAct/blob/6bdb3a1fd38b8188fc7ba4102969fe483df8fdc9/prompts/alfworld_3prompts.json) · [Stored plan](https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/personas/Isabella%20Rodriguez/bootstrap_memory/associative_memory/nodes.json) · [Run clock](https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/environment/frontend_server/compressed_storage/July1_the_ville_isabella_maria_klaus-step-3-20/meta.json#L4-L12)
+
+## Final screenshot scorecard
+
+| # | Test | Verdict | Visible evidence at both widths |
+| --- | --- | --- | --- |
+| 1 | Opening | Pass | The first screen contains the title, definition, coverage date and the opening of the 77-word abstract. |
+| 2 | Alignment | Pass | The title, abstract and all five era headings share the reading edge at x=324 desktop and x=20 mobile. |
+| 3 | Measure | Pass | Full abstract lines measure 64 to 73 characters on desktop and 40 to 46 on the phone. |
+| 4 | Typeface | Pass | Headings, controls, commands, captions and source IDs use Arial with a sans-serif fallback. |
+| 5 | Cover furniture | Pass | The opening consists of title, definition, date, abstract and contents. |
+| 6 | Contents | Pass | All 15 links match their visible destination headings, including the five nested eras. |
+| 7 | Era boundaries | Pass | Each era shows its range and change in practice before the first record. The 2023 and 2025 overlaps remain visible. |
+| 8 | Scholarly entries | Pass | The Reflexion v1 and ChatGPT memory test entries each expose the date, event type, credited source and adjacent citation. |
+| 9 | Rhythm | Pass | Era gaps exceed entry gaps. The replay caption starts 8 px below the result table in both demo states at both widths. |
+| 10 | Controlled comparison | Pass | One selected revision changes. The question and the order of the three strategies remain fixed. |
+| 11 | Retained bytes | Pass | The saved command matches character for character between states. The active system command adds only `scripts/`. |
+| 12 | Output provenance | Pass | All three results are visible, the shown revision is explicit and the caption identifies the editorial replay's inputs and execution boundary. |
+| 13 | Taxonomy | Pass | Five populated cells print propositions and exhibit locators. Coverage gaps use italic “No cited example.” The phone repeats judgment labels under each retention form. |
+| 14 | Layer stack | Pass | Four rows display literal content and provenance. Line 136 and the revised tracked path are separately identified. |
+| 15 | Exhibit provenance | Pass | Each pair shows owner, artifact, revision and native locator. B.S2 carries a source at the file-change record. |
+| 16 | Annotation precision | Pass | Paired judgments name both locators. Underlines mark only `closed`, `open`, `scripts/` and the compared times. |
+| 17 | Grayscale | Pass | All three judgments retain their words and symbols. Exhibit C visibly shows 00:02:30. |
+| 18 | Open questions | Pass | Each question ties an existing exhibit to the additional observation or execution it would take to resolve it. |
+| 19 | Citation tracing | Pass | 38 numbered entries follow first citation order. The figures show linked sources. The replay's inactive source returns reveal the cited state before navigating. |
+| 20 | Edges | Pass | All text, paths, table labels and annotations stay inside the frame. The desktop exhibits use paired witnesses and ruled records. |
+
+## Final captures
+
+The full pages measure 1440 × 14719 and 390 × 23725 px in both states. Keyboard arrows switch the revision with a visible focus outline and stable scroll position. Source returns, direct citation URLs and browser Back open the expected revision. Chromium reported zero console errors, duplicate IDs, missing fragment targets or clipped text. A width sweep from 320 to 1440 px found zero horizontal overflow. Pre-commit searches found zero banned page terms, em dashes or en dashes.
+
+[Download the 14-image set](/workspace/scratch/aimemsite-v8/v8-screenshots.zip)
+
+| Viewport | Before the move | After the move |
+| --- | --- | --- |
+| 1440 × 900 | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-before.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-before-gray.png) | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-after.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/desktop-after-gray.png) |
+| 390 × 844 | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-before.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-before-gray.png) | [Color](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-after.png) · [Grayscale](/workspace/scratch/aimemsite-v8/captures/iteration-3/mobile-after-gray.png) |
+
+## Interactive chronology follow-up
+
+The overview now precedes the abstract. Its year bands show the overlapping ranges, and the controls compare two cases by what is kept, who writes it or how it can be checked. Readers can keep early systems as a fixed baseline while moving across later eras. The examples lead with capabilities: inspectable rules, examples in GPT-3's prompt, GPT-4 writing reusable skills in Voyager, ChatGPT's February 2024 cross-chat memory test and the 2026 memory summary in Dreaming V3.
+
+| Pass | Verdict | Changes and observations |
+| --- | --- | --- |
+| Overview and era comparisons | Refined | The five era controls and three lenses worked at both widths. The first phone capture placed the actual comparison below the controls. Tighter mobile rows and an aligned desktop evidence grid brought the comparison into view sooner. |
+| Model and product framing | Final | Capability names lead the era rail and chapter headings. The 2024 ChatGPT test anchors the GPT-4-era chapter. MemGPT and the other papers are available through the related comparisons and dated records. |
+| Evidence readers | Final | Each era has its own comparison. Era 2 reveals the 0, 1 or 3 examples shown in the published prompt panels. Era 3 scrubs between the two cabinet observations in the authored prompt. The spreadsheet replay now belongs to the maintenance era. |
+
+The new literals use the chapter's illustrated default rule, Figure 2.1 of GPT-3 v1 and Figure 4 of Voyager v1. The 2024 example quotes a setting from the February ChatGPT product test. The later ChatGPT example uses the three system labels from OpenAI's 2026 report. The original 38 source numbers and their return anchors stay consistent with the dated records. [MYCIN, p. 61](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8) · [GPT-3 v1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1](https://arxiv.org/pdf/2305.16291v1#page=4) · [ChatGPT test](https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control) · [Dreaming comparison](https://openai.com/index/chatgpt-memory-dreaming/#how-we-evaluate-memory)
+
+The revised phone opening prioritizes the chronology and its controls. The abstract remains directly below the comparison, so the original opening test's abstract placement passes on desktop and changes on the phone.
+
+Chromium passed all 30 combinations of era, lens and baseline setting and all 13 chapter alternatives at 1440 × 900 and 390 × 844. The overview links returned to the selected era. Keyboard checks covered the radio groups, baseline toggle, disclosures, cabinet slider and spreadsheet replay. The page retained all 38 reciprocal sources, the pinned replay outputs and the 8 px results-to-caption gap in both states. Full color and grayscale captures measured 1440 × 17436 and 390 × 28345 px. The 320 to 1440 px sweep found zero clipping or horizontal overflow. The 19 other screenshot criteria retain their earlier verdicts.
+
+[Desktop opening](/workspace/scratch/aimemsite-interactive/qa/model-led/desktop-opening-interactive.png) · [Phone opening](/workspace/scratch/aimemsite-interactive/qa/model-led/mobile-opening-interactive.png) · [26-image set](/workspace/scratch/aimemsite-interactive/model-led-screenshots.zip)
+
+## System graphics follow-up
+
+The overview now draws two memory routes as the era and baseline controls change. Each route links to a detailed figure in its chapter. This revision brings the graphic before the comparison lenses on phones and puts the abstract below the expanded overview at both widths.
+
+| Era | System diagrams |
+| --- | --- |
+| Early systems | MYCIN's explicit default rule beside the text Memory Network that selects supporting sentences. |
+| GPT-3 | A published translation prompt beside RAG's experiment with two dated indices and a fixed question. |
+| GPT-4 agents | Voyager's write, verify and store path beside its retrieval path, with the code and skill labels from Figure 4. |
+| Cross-chat memory | A fork from earlier chats through saved memories and past-chat reference, with separate control paths from the February 2024 test and April 2025 update. |
+| Memory maintenance | ChatGPT's background synthesis and reviewable summary beside Claude Code's bounded startup index. The transcript-checked location correction is labeled as a Managed Agents example. |
+
+The diagrams use text, borders and connectors in the page's existing Arial and ink palette. The accent still marks compared evidence. I checked the new descriptions against the pinned papers and dated product records. The five chapter diagrams contain 36 stages, and the opening uses the same evidence as the chapter figures. [MYCIN default rule](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8) · [Memory Networks v1](https://arxiv.org/pdf/1410.3916v1#page=3) · [RAG index swap](https://arxiv.org/pdf/2005.11401v1#page=10) · [Voyager v1](https://arxiv.org/pdf/2305.16291v1#page=4) · [ChatGPT memory](https://openai.com/index/memory-and-new-controls-for-chatgpt/) · [Dreaming V3](https://openai.com/index/chatgpt-memory-dreaming/) · [Claude Code and Managed Agents](https://www.anthropic.com/research/components-of-agent-memory)
+
+Chromium verified all ten era and baseline combinations for the overview routes, all five diagram links, 30 chronology states, 13 chapter comparisons, both source readers and both spreadsheet replay states. At 1440 × 900 and 390 × 844 the diagrams and all 38 reciprocal sources stayed readable. The phone opening shows a complete route before the first scroll. The 320 to 1440 px sweep found zero clipping or horizontal overflow. The full-page captures measure 1440 × 21199 and 390 × 35453 px in both replay states. The abstract's original first-screen placement remains the revised opening exception.
+
+[Desktop opening](/workspace/scratch/system-atlas/qa/graphics-final/desktop-opening.png) · [Phone opening](/workspace/scratch/system-atlas/qa/graphics-final/mobile-opening.png) · [System diagram and page captures](/workspace/scratch/system-atlas/system-diagram-screenshots.zip)
+
+## Evidence Room selection and refinement
+
+The selected Evidence Room is now the opening of `index.html`. The instruction, observation and plan each offer full excerpts and a view of the exact words compared. Each of the three pairs links to its exhibit and its existing pinned sources. The added reading controls reuse those records and add five reciprocal citation markers to the existing source list.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Selected prototype | Revise | The enclosing panel, nested control borders and paired boxes repeat edges around the same evidence. The opening uses the wide grid and puts the abstract below the room on phones. |
+| Open spread | Pass | The complete command pair and both findings fit on the opening screen at the two target widths. Witnesses use one divider. Borderless text controls retain visible selection and keyboard focus. |
+| Diagrams and final review | 18/20 against the original brief | Open paths replace the boxed components in the system graphics. All three record pairs and both replay states remain readable. The selected opening changes the placement criteria in tests 1 and 2. |
+
+### Evidence Room screenshot scorecard
+
+| # | Test | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | Opening | Exception | Title, definition and coverage appear on both first screens. The desktop also begins the abstract. On the phone the complete instruction exhibit comes first. |
+| 2 | Alignment | Exception | The mobile title, abstract and eras share x=20. The desktop title and witnesses use the wider grid at x=104, with the abstract and eras at x=314. |
+| 3 | Measure | Pass | Full unbroken abstract lines sample 59 to 64 characters on desktop and 37 to 46 on the phone. |
+| 4 | Typeface | Pass | Labels, headings, commands, captions and source IDs use Arial. |
+| 5 | Cover furniture | Pass | The opening has record controls, two excerpts and their findings. |
+| 6 | Contents | Pass | The full page shows the destination names, including all five eras. |
+| 7 | Era boundaries | Pass | Each era gives its range and what changed. The year bands show the overlaps. |
+| 8 | Scholarly entries | Pass | Reflexion v1 and the February 2024 ChatGPT test both show date, type, source and citation. |
+| 9 | Rhythm | Pass | Era gaps exceed entry gaps. The replay caption stays 8 px below the table at both widths in both states. |
+| 10 | Controlled comparison | Pass | The two replay states show the active revision, fixed question and same three strategies in order. |
+| 11 | Retained bytes | Pass | The frozen command remains identical. The active system command adds `scripts/`. |
+| 12 | Output provenance | Pass | The three responses are readable. The caption identifies the editorial replay and its limits. |
+| 13 | Taxonomy | Pass | Propositions and exhibit locators remain visible. Unillustrated cells read “No cited example.” |
+| 14 | Layer stack | Pass | All four levels show literal content. The archived instruction and revised system record have distinct locators. |
+| 15 | Exhibit provenance | Pass | Both witnesses in each exhibit retain source identity, revision or time and native locators. |
+| 16 | Annotation precision | Pass | The paired judgments identify both locators. The accent marks only compared evidence. |
+| 17 | Grayscale | Pass | The three printed judgment words and symbols remain distinct. The run clock still shows 00:02:30. |
+| 18 | Open questions | Pass | All three questions specify a record and the missing observation. |
+| 19 | Citation tracing | Pass | The 38 numbered sources match 87 reciprocal markers. Source returns reveal the referenced room or replay state before navigating. |
+| 20 | Edges | Pass | Commands, labels, locators and notes fit at both widths. The paired records and system paths stay readable without card outlines. |
+
+The exact final HTML was rendered at 1440 × 900 and 390 × 844. Full-page captures measure 1440 × 21218 and 390 × 35344 in both replay states, in color and grayscale. Chromium verified six room states, 30 chronology combinations, 13 chapter contrasts, the prompt and cabinet readers, both replay states and direct citation navigation. Ten widths from 320 to 1440 px showed zero horizontal overflow. No console errors, missing fragments or duplicate IDs appeared.
+
+[Desktop opening](/workspace/scratch/evidence-refine/qa/first/flow/desktop-opening.png) · [Phone opening](/workspace/scratch/evidence-refine/qa/first/flow/mobile-opening.png) · [24-image capture set](/workspace/scratch/evidence-refine/evidence-room-screenshots.zip)
+
+## Three-dimensional file-tree exhibit
+
+The Instruction view adds an editorial model of two repository paths. The model shows `skills/xlsx/recalc.py` at `69c0b1a` and `skills/xlsx/scripts/recalc.py` at `4e6907a`. The raised surface marks the added directory level. Both complete trees support the paths, and their different blob identifiers are why the figure presents separate snapshots. Sources [1] and [2] add a return to the figure from each entry. [Earlier tree](https://github.com/anthropics/skills/tree/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx) · [Revised tree](https://github.com/anthropics/skills/tree/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx)
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| First model | Revise | The raised layer covered part of the revised commit label. |
+| Layer spacing | Pass | Moving the labels below their paths and adjusting the height and separation kept them legible at every angle. |
+| Focus and full page | 18/20 against the original brief | The view control's focus outline clears its label and scale. The selected opening continues to use its wider title grid and to give the evidence priority over the abstract. |
+
+The angle control works with touch, pointer and keyboard. With scripts disabled, the figure still shows both paths and their sources at the default angle. The seven-width sweep checks all 51 angles from 320 to 1440 px. This addition preserves the six room views and both replay states. The source list now contains 38 entries and 89 reciprocal citation markers.
+
+The final 1440 × 900 and 390 × 844 Chromium captures include the flat and tilted views in color and grayscale. Both replay states render at 1440 × 21516 and 390 × 35756 in full-page captures. The replay caption stays 8 px from the result table at both widths. The abstract starts below the opening screen at both widths.
+
+[Desktop exhibit](/workspace/scratch/evidence-3d/qa/release/artifact/desktop-default-angle.png) · [Phone exhibit](/workspace/scratch/evidence-3d/qa/release/artifact/mobile-default-angle.png) · [Flat view](/workspace/scratch/evidence-3d/qa/release/artifact/desktop-flat.png) · [Full capture set](/workspace/scratch/evidence-3d/path-artifact-screenshots.zip)
+
+## The memory globe
+
+The opening globe follows five examples from overlapping eras. Scrolling rotates the globe and adds a piece for written rules, prompt examples, reusable skills, saved memories and reviewable summaries. The pieces represent forms of memory. The assembly is an editorial model, and its geometry carries no measurements. Each example links to the detailed chapter figure and a named primary source. Named links in the opening preserve the catalogue's first-citation order and all 38 source numbers.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Rotating shell | Revise | The five poses and the first arriving piece read clearly at desktop scale. The first phone globe was too small for the opening. Numeric markers also interrupted first-citation order and sometimes wrapped to their own line. |
+| Integrated opening | Pass | The larger phone globe keeps the first caption and era index in the opening. Named primary links sit beside each chapter link. The fitted pieces carry short engravings on desktop. |
+| Evidence handoff | 18/20 against the original brief | The fifth step leads into the Evidence Room and links to the file-tree artifact. The opening still gives evidence priority over the abstract, and the desktop title still starts outside the abstract's reading column. |
+
+Source checks covered the MYCIN authors' account of experts examining their rules, GPT-3's original prompt panels, Voyager's skill library in section 2.2, the February 2024 ChatGPT test and the 2026 Dreaming release's description of background synthesis and the memory summary. [MYCIN, p. 56](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3) · [GPT-3 v1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1](https://arxiv.org/pdf/2305.16291v1#page=4) · [February 2024 test](https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control) · [2026 rollout](https://openai.com/index/chatgpt-memory-dreaming/)
+
+The globe stays in view during the five steps and releases at the Evidence Room. The five index links use direct URLs and respond to the keyboard. Reduced motion uses the five still poses. Chromium also verified a Canvas 2D fallback with WebGL disabled and the five source-linked steps with scripts disabled.
+
+The final tests cover all five steps in both scroll directions at 1440 × 900 and 390 × 844, including continuous motion between steps, direct loads of the finale and the jump from the finale into the Instruction artifact. The six room views, 30 chronology states, 13 chapter comparisons and both replay states pass. The 38 entries and 89 reciprocal citation markers pass the fragment audit, with zero horizontal overflow from 320 to 1440 px. Full-page captures at both widths include both replay states in color and grayscale and measure 1440 × 23574 and 390 × 37478 px.
+
+[Desktop opening](/workspace/scratch/memory-globe/qa/release/globe/desktop-opening.png) · [Assembly at step three](/workspace/scratch/memory-globe/qa/release/globe/desktop-step-3.png) · [Phone finale](/workspace/scratch/memory-globe/qa/release/globe/mobile-step-5.png)
+
+## The records inside each globe era
+
+The opening now has fifteen evidence stops, three per era. Every era names what is kept and when the system uses it. Each stop pairs an original record or a sourced comparison with an explanation. The globe turns to face the record in view. The next piece joins near the end of the era, after the reader has passed the current era's intervening records.
+
+| Era | Three stops |
+| --- | --- |
+| MYCIN | Encoding an expert's explanation as a rule, establishing which rule runs next, and separating the reasoning trace from the initial conditions used to revisit a case. |
+| GPT-3 | Comparing the actual translation examples, assembling bounded prompts for individual evaluation items, and reading the WebQuestions results across the three prompt settings. |
+| GPT-4 in Voyager | Checking the spyglass goal against the game state, indexing programs by their descriptions, and comparing all four transfer tasks in a fresh world. |
+| ChatGPT cross-chat memory | Managing saved entries in the February 2024 test, adding past-chat reference in April 2025, and tracing the separate MemGPT research mechanism that calls external storage. |
+| Memory maintenance | Selecting the earlier or later value in two pinned LongMemEval items, reviewing the Dreaming factual recall series, and separating Claude Code's startup index from a transcript-backed correction in Managed Agents. |
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Fifteen evidence stops | Revise | The sticky caption followed each stop, and piece assembly stayed at the era boundaries. Some tables started near or below the bottom of the jump viewport because the explanation came first. |
+| Records first | 18/20 against the original brief | Each stop opens with its record or comparison. The two percentage series use neutral proportion bars, and underlines mark the changed prompt text or the time that answers each benchmark question. The title alignment and the opening abstract placement remain the selected design exceptions. |
+
+New numerical details were checked against the original WebQuestions and transfer tables, the two pinned benchmark items, and OpenAI's own factual recall chart. Named links beside the new material preserve all 38 catalogue numbers and 89 reciprocal markers in the survey. [GPT-3 v1, Table 3.3](https://arxiv.org/pdf/2005.14165v1#page=13) · [Voyager v1, Table 2](https://arxiv.org/pdf/2305.16291v1#page=8) · [LongMemEval oracle data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json) · [OpenAI factual recall chart](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context)
+
+Chromium passed all fifteen stops forward and backward at 1440 × 900 and 390 × 844, with normal and reduced motion. The four assembly transitions, keyboard and direct links, the finale's return to the file-tree figure, and the script-free narrative all pass. The existing chronology, exhibits and replay pass. The ten-width audit found no horizontal overflow or broken fragments. Full-page captures of both replay states measure 1440 × 31201 and 390 × 46093, in color and grayscale.
+
+[Voyager transfer on desktop](/workspace/scratch/globe-detail/qa/release/globe/desktop-globe-skills-transfer.png) · [GPT-3 prompt on the phone](/workspace/scratch/globe-detail/qa/release/globe/mobile-globe-prompts-pattern.png) · [63-image capture set](/workspace/scratch/globe-detail/globe-detail-screenshots.zip)
+
+## Interactive source readers
+
+Each globe era has an interactive reader for one of its records. The five readers expose fourteen choices through native radio groups. They show the original cases or reported results at each selection.
+
+| Reader | What the selection reveals |
+| --- | --- |
+| MYCIN | Three published interpreter paths. Preview rejects a rule with a known false condition, the unity path can make alternate rules unnecessary, and a written default is considered after the other relevant rules. |
+| GPT-3 | The exact zero-, one- and few-shot translation panels. The unchanged instruction and open last line stay visible. The separate WebQuestions comparison remains in its own stop. The chapter link now leads to this copy of the reader. |
+| Voyager | Four tasks in the published new-world transfer comparison. Common-scale marks show the printed central iteration counts. The exact figures, variation notation and successful trial counts stay visible. The full table is available below the selected task. |
+| ChatGPT | The February 2024 test and April 2025 update, with dated source links and the controls present in each record. |
+| LongMemEval | Two exact benchmark questions, time-stamped evidence links and the reference answer for each. The underline identifies whether the earlier or later record answers the chosen question. |
+
+Fitted puzzle pieces use the same projection as the rendered globe and lead back to their eras. The index remains available for keyboard navigation. Era leads link directly to their three proofs, and the sticky caption gains a direct Evidence Room link. Short phone viewports get the full reading width and a globe that scrolls away. On taller phones, focus moves a covered link or choice below the globe. All source records remain readable when scripts are disabled.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Source readers and navigation | Revise | The five readers, proof links and physical piece selection worked. The desktop framing left too little of the transfer chart caption on the same screen. The mobile audit also reproduced the pre-existing case of focus behind the sticky figure. |
+| Visible source and focus | 18/20 against the original brief | The earlier desktop reading line puts proofs higher in view. Short viewports release the globe, and focused controls stay visible on taller phones. The title grid and abstract placement retain the selected opening's two exceptions. |
+
+These selections draw on the existing numbered primary records. The named links preserve the survey's 38 source numbers and 89 reciprocal markers. [MYCIN interpreter, p. 63](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=10) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, Table 2](https://arxiv.org/pdf/2305.16291v1#page=8) · [ChatGPT's dated updates](https://openai.com/index/memory-and-new-controls-for-chatgpt/) · [Pinned LongMemEval oracle data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json)
+
+The final Chromium build passed all fourteen choices, fifteen proof jumps, the completed globe's links to earlier pieces, and the Evidence Room shortcut. The focus audit covers Tab navigation that starts behind the globe. Mouse, touch and keyboard checks include 1440 × 900, 390 × 844, short portrait and landscape. WebGL and Canvas 2D both select fitted pieces. The existing chronology, evidence comparisons and both replay states pass. Full-page captures at both replay revisions measure 1440 × 31967 and 390 × 47037 in color and grayscale.
+
+[Voyager on desktop](/workspace/scratch/memory-workbench/voyager-desktop.png) · [LongMemEval on the phone](/workspace/scratch/memory-workbench/longmemeval-phone.png) · [95-image capture set](/workspace/scratch/memory-workbench/memory-workbench-screenshots.zip)
+
+## White palette and approved reading changes
+
+The review approved the opening proof, overlapping era ranges, and a compact phone globe. The page uses a pure white background and near-black type. The globe, its fallback and the raised file-tree figure use neutral grayscale. The rust underline still marks only exact compared text.
+
+The first screen now compares the archived instruction at `69c0b1a`, line 136, with the revised instruction at `4e6907a`, line 139. Both commands are selectable and link to their native locators. The revised repository tree supports the old-path judgment, and the identical workbook argument supports the confirmation. The link opens the Instruction artifact from any Evidence Room selection. Two named back links under [1] and [2] bring the total to 91 markers for 38 numbered sources. [Archived instruction](https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136) · [Revised instruction](https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139) · [File change](https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5)
+
+The era rail shares a year scale from 2020 to 2026. It shows the 2023 and 2025 overlaps and marks the coverage cutoff on the final range. Its labels link into the five existing examples. On desktop a small globe links from the cover to the rail. The phone globe starts as a 64 px locator, compared with 319 px in the preceding draft. Readers can open the art and era links when needed. Choosing a link or pressing Escape folds the locator and leaves focus visible.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Proof and rail | Revise | Both source lines and their judgments fit above the fold at 1440 × 900 and 390 × 844. At 320 px the navigation wrapped a link onto a second row. The phone proof title left its last word on its own line. |
+| Narrow-screen proof | 18/20 against the original brief | The navigation stays on one row at 320 px and the title wraps across balanced lines. The abstract remains below the proof and the desktop title uses the wider cover edge. These are the two original opening exceptions. |
+
+The final Chromium captures show both commands and their pinned links at 1440 × 900 and 390 × 844. Both commands also fit at 320 × 568. The checks cover the 64 px locator, expansion, Escape focus restoration, all five rail links, the new citation returns and direct jumps into the Instruction figure. The existing chronology, fifteen detail stops, fourteen interactive reader states, Evidence Room and both replay revisions pass. The full-page captures of both replay states measure 1440 × 32612 and 390 × 47565 in color and grayscale.
+
+[Desktop opening](/workspace/scratch/white-proof/final-1440-opening.png) · [Phone opening](/workspace/scratch/white-proof/final-390-opening.png) · [Phone locator](/workspace/scratch/white-proof/final-390-collapsed.png) · [Full capture set](/workspace/scratch/white-proof/white-proof-screenshots.zip)
+
+## The record carries through the page
+
+The first desktop screen uses the existing file-tree model beside the field title. The raised layer marks the added `scripts/` directory. Its selected paths and source markers moved together. Both pinned instruction lines, native locators and judgments still fit on the same screen. On a phone the model opens on demand after the judgments. A source return opens that disclosure when it lands inside the figure. The five-era story retains the larger interactive globe.
+
+Each of the five source readers supplies a URL for the exact selected view. The reader applies a recognized choice to its own named stop. The globe's reading caption reflects that choice. The ChatGPT comparison uses one heading for its two dated records, and the LongMemEval control identifies its two benchmark items. The globe finale leads forward to the Instruction folio in the Evidence Room. The main landmark, skip link and distinct proof navigation names make the reading path available from the keyboard.
+
+If the graphics context is lost, the globe switches to the existing two-dimensional renderer in its current pose. When both renderers are unavailable the timeline and its source links are readable without the visual stage. The script-free replay shows the pinned instructions and their file records with working source returns. The normal replay still derives its output from the same snapshots. [Earlier instruction](https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136) · [Revised instruction](https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139) · [Pinned file change](https://github.com/anthropics/skills/commit/4e6907a33c3c0c9ce7c1836980546aaba78a34b5)
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Evidence in the cover | Refine | The original file-tree model can sit beside the title and leave space for the full command pair. On the phone the model follows the complete proof and stays closed until requested. |
+| Continuous source reading | Refine | Exact source views reopen and the script-free replay has a readable path through the evidence. Timeline testing found that a chapter lead could display an edition label belonging to a later proof. |
+| Exact reading captions | 18/20 against the original brief | The lead caption names its example. The proof caption follows its selected record. The chosen cover retains the two opening exceptions for abstract placement and desktop alignment. |
+
+The final Chromium pass covers 1440 × 900 and 390 × 844, fourteen exact reader URLs, all fifteen stops, both replay states, and all 91 numbered citation returns. All 51 view angles were checked at seven widths for clipping and overlap. Forced graphics loss exercises both the raster recovery and the readable timeline fallback. Script-blocked replay checks follow all eight links directly to their source facts. Color and grayscale full pages measure 1440 × 32410 and 390 × 47319 in both replay states.
+
+[Desktop opening](/workspace/scratch/proof-continuity/qa/final/cover/desktop-proof-first-fold.png) · [Phone opening](/workspace/scratch/proof-continuity/qa/final/cover/mobile-proof-first-fold.png) · [Script-free replay](/workspace/scratch/proof-continuity/final-390-static-replay.png) · [134-image capture set](/workspace/scratch/proof-continuity/proof-continuity-screenshots.zip)
+
+## From an era to its source and back
+
+The opening proof now leads directly to the five-era rail. Each dated bar opens its era, and each adjacent link starts at a primary record. The darker portions show the era ranges, including the overlaps in 2023 and 2025. The open end for written rules sits before the first dated column. The phone rail prints the full ranges beside shorter axis ticks.
+
+Selecting **How it is checked** in the chronology brings the relevant evidence into view. The comparison shows expert rule inspection, the GPT-3 prompt test conditions, Voyager’s transfer setup, the 2024 saved-memory settings or the reviewable Dreaming V3 summary, depending on the eras being compared. Each witness gives a pinpoint for the published record. [MYCIN, p. 56](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=3) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, §3.3](https://arxiv.org/pdf/2305.16291v1#page=8) · [ChatGPT product test](https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control) · [Dreaming release](https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved)
+
+A numbered citation opens its source with a named return to the passage that opened it. The return restores focus to that citation and reopens its exhibit, file-tree disclosure or replay revision when needed. All 91 named routes remain available in the catalogue, including when a reader opens a source directly or reads without scripts. Source [2] lists the Exhibit B file-change record and change date under different labels.
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Era rail | Revise | All ten era and record links worked at both widths. The record heading came after the MYCIN link. Moving the heading above the rows made the pre-2020 mark appear to enter 2020. |
+| Dates and return | Pass | The pre-2020 mark ends before the first dated column. The named return link fits before the list of uses at both widths. |
+| Comparison and full page | 18/20 against the original brief | Each comparison shows one witness for each visible era, with a source for the selected check. The approved proof-first cover still gives the abstract the following section and uses a wider title edge on desktop. |
+
+### Final screenshot scorecard
+
+| # | Test | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | Opening | Exception | The first screens show the title, definition, cutoff and file-move proof. The abstract follows the opening. |
+| 2 | Alignment | Exception | The phone title, abstract and era headings share x=20. The desktop title starts at x=104, and the abstract and history start at x=314. |
+| 3 | Measure | Pass | Sampled full abstract lines contain 59 to 64 characters on desktop and 37 to 46 on the phone. |
+| 4 | Typeface | Pass | The headings, controls, commands, captions and source IDs all use Arial. |
+| 5 | Cover furniture | Pass | The opening shows pinned excerpts, printed findings and a model of the two actual file paths. |
+| 6 | Contents | Pass | All five era names, printed date ranges and record links appear together in the rail. |
+| 7 | Era boundaries | Pass | Each era starts with its range and form of memory. The 2023 and 2025 overlaps are visible on the same axis. |
+| 8 | Scholarly entries | Pass | The survey prints the date, publication event, credit and citation for the Reflexion preprint and the February 2024 ChatGPT test. |
+| 9 | Rhythm | Pass | Era breaks are larger than entry breaks. The replay caption sits 8 px below the result table. |
+| 10 | Controlled comparison | Pass | Each replay still shows the fixed question, the active revision and all three strategies in the same order. |
+| 11 | Retained bytes | Pass | The saved command remains identical. The revised instruction adds `scripts/`. |
+| 12 | Output provenance | Pass | All three returns are readable and the caption identifies the editorial replay. |
+| 13 | Taxonomy | Pass | Occupied cells name the proposition and exhibit locator. The unillustrated cells read “No cited example.” |
+| 14 | Layer stack | Pass | All four rows have literal content. The saved instruction and current system record have separate locators. |
+| 15 | Exhibit provenance | Pass | Both witnesses in each exhibit give the source, revision or time, and a native locator. |
+| 16 | Annotation precision | Pass | Each note names both locators. The accent underlines only compared words. |
+| 17 | Grayscale | Pass | The three judgment words and symbols remain legible. The saved clock still reads 00:02:30. |
+| 18 | Open questions | Pass | All three questions name the record and the missing observation. |
+| 19 | Citation tracing | Pass | All 38 sources resolve. The 91 matching markers and return links include direct returns to both replay revisions and the file-tree figure. |
+| 20 | Edges | Pass | Commands, locators and notes fit at both target widths. The width sweep found zero horizontal overflow. |
+
+Chromium verified the five era bars and five record links at 1440 × 900 and 390 × 844. The source and comparison checks also ran at 320 × 568, including source returns after reload and history navigation, both replay revisions, and all 30 chronology combinations. The script-free checks followed a static citation return and a rail record link. The final full-page captures measure 1440 × 33144 and 390 × 48087 in both replay revisions. The browser compositor clipped an initial grayscale capture at approximately 16,384 px. The final grayscale files convert the complete color captures and preserve content through the last source at both widths.
+
+[Desktop era rail](/workspace/scratch/rail-reading/qa/release/rail/desktop-cover-to-rail.png) · [Phone era rail](/workspace/scratch/rail-reading/qa/release/rail/mobile-cover-to-rail.png) · [Phone source return](/workspace/scratch/rail-reading/qa/release/sources/mobile-source-context.png) · [Voyager check](/workspace/scratch/rail-reading/qa/release/lenses/desktop-timeline-3-check.png) · [Full capture set](/workspace/scratch/rail-reading/rail-reading-screenshots.zip)
+
+## The globe carries the record
+
+The stage follows how a record reaches its next use. A rule sits in a rule base before it informs a consultation. A translation example sits in the current prompt. A Voyager program waits in the skill library until a new task retrieves it. ChatGPT's saved details can inform later chats. The stage uses a different path when the proof concerns a benchmark, MemGPT or Claude Code. The dates on the rail still show overlapping eras.
+
+The five pieces carry source-based engravings. The same drawings appear in WebGL and Canvas 2D. As readers change a rule case, prompt, transfer task, release or benchmark question, the engraving reflects that selection. For example, the GPT-3 piece shows exactly the examples currently included before `cheese =>`. The phone uses shorter inscriptions, and the proof underneath keeps its full text and sources. [MYCIN chapter, pp. 61 to 63](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=8) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, Figure 4](https://arxiv.org/pdf/2305.16291v1#page=4) · [Voyager v1, Table 2](https://arxiv.org/pdf/2305.16291v1#page=8) · [ChatGPT's dated releases](https://openai.com/index/memory-and-new-controls-for-chatgpt/) · [LongMemEval oracle data](https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/blob/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_oracle.json)
+
+The proofs distinguish record structure from use. The MYCIN figures separate making a rule, rejecting or applying rules during consultation, and saving evidence to explain or rerun a case. The GPT-3 manuscript separates the fixed instruction, supplied examples and unfinished line. A Voyager entry shows a searchable description beside executable code. The ChatGPT diagram shows the two sources available to a later reply after the April 2025 release. The LongMemEval reader gives both dated values their own locators. The last stop gives Claude Code's startup index its own section, followed by the separate Managed Agents note, transcript check and two reported runs. [MYCIN chapter, pp. 55 to 65](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf) · [GPT-3 v1, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager v1, Figure 4](https://arxiv.org/pdf/2305.16291v1#page=4) · [OpenAI’s April 2025 update](https://openai.com/index/memory-and-new-controls-for-chatgpt/#:~:text=April%2010%2C%202025%20update) · [Anthropic’s startup index](https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-promote-notes-up-the-memory-hierarchy) · [Anthropic’s correction test](https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory)
+
+| Pass | Verdict | What the captures showed |
+| --- | --- | --- |
+| Baseline | Revise | A 576 px desktop canvas outweighed the first proofs. On the phone, the 341 px open panel covered the heading and record the reader had been reading. |
+| Record diagrams and smaller stage | Revise | The detailed proofs stayed in view. At 320 px, moving focus into an open reader could still switch the globe to the previous proof. Applying the same reading-position preservation used by the explicit close action resolved that handoff. |
+| Live engravings | Revise | The selected records and engravings matched. The audit found a cross-system mismatch between the Claude Code engraving and the Dreaming V3 path in the caption. A continuously scrolled open phone stage could also alternate between GPT-3 and Voyager at the era boundary. |
+| Source-specific captions and fixed reading space | Pass | Each independent proof keeps its own source context. The open phone caption reserves space for its longest labels, and the era links span the narrow stage. Opening, closing or reading through the stage preserves the active proof. |
+
+### Final transformation scorecard
+
+| # | Test | Verdict | Evidence |
+| --- | --- | --- | --- |
+| 1 | Opening | Exception | Both first screens include the title, definition and cutoff. The approved proof leads, with the abstract below it. |
+| 2 | Alignment | Exception | Title, abstract and era headings share the phone edge. The approved desktop title remains on the wider cover grid. |
+| 3 | Measure | Pass | Sampled full lines of abstract prose are within the target measures at both widths. |
+| 4 | Typeface | Pass | Records, controls, engraved text and captions use Arial. |
+| 5 | Cover furniture | Pass | The file tree is a model of the pinned paths. The cover provides the actual instruction pair and the printed findings. |
+| 6 | Contents | Pass | All five era names, range marks and separate record links are visible in the rail. |
+| 7 | Era boundaries | Pass | The 2023 and 2025 overlaps remain on one axis. Each era starts with its date and a change in practice. |
+| 8 | Scholarly entries | Pass | The Reflexion preprint and February 2024 ChatGPT test each have a date, type, credit and adjacent source. |
+| 9 | Rhythm | Pass | Era gaps exceed entry gaps. The replay caption sits 8 px below the table. |
+| 10 | Controlled comparison | Pass | Both demo captures contain the same question and three strategies in order, with one active revision each. |
+| 11 | Retained bytes | Pass | The saved command stays identical across both states. `scripts/` appears only in the revised path. |
+| 12 | Output provenance | Pass | The three responses and the editorial replay caption are visible in each state. |
+| 13 | Taxonomy | Pass | Every occupied cell shows the claim and its locator. Blank cells read “No cited example.” |
+| 14 | Layer stack | Pass | The four payloads remain readable. The instruction and system record have distinct locators. |
+| 15 | Exhibit provenance | Pass | Each exhibit has two identified witnesses with a version or time and native locators. |
+| 16 | Annotation precision | Pass | Compared excerpts carry precise marks and the exhibit notes name the locators on both sides. |
+| 17 | Grayscale | Pass | `=`, `×` and `?` remain legible with the verdict words. The saved clock shows 00:02:30. |
+| 18 | Open questions | Pass | Each question names its existing record and the missing evidence. |
+| 19 | Citation tracing | Pass | The 38 numbered sources and 91 reciprocal markers resolve. The proofs retain their pinned sources. |
+| 20 | Edges | Pass | Figure labels, commands and locators fit at both target widths. Expanded and folded phone states keep the recorded proof visible. |
+
+The final Chromium runs verified all 14 selected engravings at 1440 × 900 and 390 × 844 in both renderers. Opening the phone globe preserves the reading position. At 390 × 844 its expanded height is 175 px, and folding it restores the 64 px locator. Across 320, 390 and 720 px widths, all 45 open and close cycles and all 15 reader focus handoffs kept the proof in view. The final full pages measure 1440 × 33180 and 390 × 48599 in both replay states. The grayscale files come from the complete color captures.
+
+The revised page scores **18/20** against the original brief, with the approved exceptions for abstract placement and desktop title alignment. [Desktop GPT-3 prompt](/workspace/scratch/transformation/qa/final-source/review/1440-prompt.png) · [Phone GPT-3 prompt](/workspace/scratch/transformation/qa/final-source/review/390-prompt-open.png) · [Claude Code and Managed Agents](/workspace/scratch/transformation/qa/final-source/review/1440-correction.png) · [Full capture set](/workspace/scratch/transformation/transformation-screenshots.zip)
+
+## Extended design review
+
+### Baseline reading audit
+
+The era rail, globe, two-era comparator and detailed chronology offered four routes through the same periods. The cover menu made the distinction hard to see. In the 390 px capture, the globe story covered about fourteen viewports. A reader who reached a deep proof with the globe folded had to open it to reach another era. On the first desktop rail landing, the source label under the globe fell below the first screen. The replay changed revisions immediately, but its withheld result began at y=1019 on the anchored 844 px phone screen.
+
+The evidence audit also found scope problems where one proof followed another. GPT-3’s examples applied within a call, but the earliest comparison with a dated index swap sat deep in the chronology. Voyager’s separate save, retrieval and transfer records could read as one run. The final stage described Claude Code startup while readers were looking at the separate Managed Agents transcript check. [Baseline desktop and phone](/workspace/scratch/long-v8/baseline/reading-contact.jpg) · [Reading-path measurements](/workspace/scratch/long-v8/audit/390-paths.json) · [Baseline replay](/workspace/scratch/long-v8/baseline/replay-contact.jpg)
+
+### Iteration 1. Sources and reading routes
+
+The cover calls the starting route **Examples** and the archival route **Chronology**. The contents names the two-era comparison separately. Each of the five date bars retains its era link and its parallel proof link, and gains a short explanation of what the record does. The desktop globe moves the exact primary locator above the canvas. The collapsed phone globe shows the current locator and a route back to the date rail. Direct desktop proof jumps place the heading about 90 px higher.
+
+The first build exposed keyboard drift when focusing a rule reader at 320 px. Focusing a link by touch could also collapse the old expanded globe before the browser delivered the click. The correction handles keyboard-visible focus after the browser’s scroll and leaves the touch link under the finger. The 320 px follow-up keeps the longest collapsed headings within the compact band. Desktop and phone captures include both replay states and grayscale at 1440 × 33194 and 390 × 48625. The score is **18/20** with the two approved cover exceptions. [Desktop source on the rail landing](/workspace/scratch/long-v8/iteration-1-refined/locators/1440-rail-landing.png) · [Phone transfer proof](/workspace/scratch/long-v8/iteration-1-refined/locators/390-globe-skills-transfer.png) · [Touch handoff](/workspace/scratch/long-v8/iteration-1-keyboard/touch/390-landed.png)
+
+### Iteration 2. Give each proof a boundary
+
+MYCIN’s case table and consultation trace now have separate jobs. A related Memory Networks record makes episode-level retention visible. GPT-3’s evaluation assembles input for each item, while the separately labeled RAG study holds the trained model fixed and changes the date of its Wikipedia index. The latter figure shows the four reported accuracies. The example question is a source excerpt and the percentages cover the full experiment. [MYCIN, p. 65](https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-03.pdf#page=12) · [Memory Networks v1, Figure 1](https://arxiv.org/pdf/1410.3916v1#page=6) · [GPT-3 v1, §2.4](https://arxiv.org/pdf/2005.14165v1#page=10) · [RAG v1, §4.7](https://arxiv.org/pdf/2005.11401v1#page=10)
+
+Voyager’s printed save and retrieval examples have distinct headings, and the transfer test is identified as a separate experiment. MemGPT is marked as a research system. The LongMemEval caption now accurately describes screening the simulated evidence sessions. The last era separates OpenAI’s factual-recall chart, Claude Code’s startup index and Managed Agents’ transcript check. The handoff links the reported transcript check to a repository check that the reader can inspect directly. [Voyager v1, Figure 4](https://arxiv.org/pdf/2305.16291v1#page=4) · [LongMemEval, Appendix A.1](https://proceedings.iclr.cc/paper_files/paper/2025/file/d813d324dbf0598bbdc9c8e79740ed01-Paper-Conference.pdf#page=19) · [OpenAI factual recall chart](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context) · [Anthropic transcript check](https://www.anthropic.com/research/components-of-agent-memory#dreaming-can-correct-memory)
+
+All 18 stops, 14 reader choices, 26 stage locators and 91 reciprocal citations passed. The added stops name their own sources in the stage. The full captures grew to 1440 × 34351 and 390 × 49925. This pass trades added length for clearer proof boundaries. It scores **18/20** under the same cover exceptions. [New proof comparisons](/workspace/scratch/long-v8/iteration-2/seeded-proof-review.jpg) · [Browser checks](/workspace/scratch/long-v8/iteration-2/run.json)
+
+### Iteration 3. Make the change visible at the join
+
+I compared a flattened two-face display with a change to the existing sphere. The flattened display made small engravings easier to read, but added a second view and expanded the open phone stage to 228 px. It could also place a benchmark result beside a record from the previous era. The chosen version turns the two neighboring record forms into view at each era opening, then faces the current proof as reading continues. The four era leads link to the earlier evidence that explains their comparison. [Flattened prototype](/workspace/scratch/long-v8/stage-v3/1440-1.png) · [Rotation sequence](/workspace/scratch/long-v8/stage-v3/seam-turn-stills.png)
+
+The selected build preserves the original stage controls and uses fixed poses with reduced motion. The four joins passed forward and reverse scrolling. The largest sampled change in yaw at a join was 0.0098 radians across the 6 px check. The four earlier-proof links worked by keyboard and touch. Both replay revisions were captured at 1440 × 34448 and 390 × 50075 in color and grayscale. The original brief stays at **18/20**. [Desktop and phone views](/workspace/scratch/long-v8/iteration-3/reading-contact.jpg) · [Browser checks](/workspace/scratch/long-v8/iteration-3/run.json)
+
+### Final refinement. Inspect the boundary without losing the record
+
+The Memory Networks reader keeps one story excerpt in view as the reader switches between its two published questions. The terms needed for the selected answer and the globe inscription change together. The RAG reader selects one Wikipedia index and updates the engraved date and two reported accuracies. The original question and all four table values stay in place. Both readers have shareable views and show their complete evidence with scripts blocked. [Memory Networks v1, Figure 1](https://arxiv.org/pdf/1410.3916v1#page=6) · [RAG v1, §4.7](https://arxiv.org/pdf/2005.11401v1#page=10)
+
+The phone replay now places all three results in the 390 × 844 view after the same revision change. In matched screenshots, the withheld result moves from y=1019 to y=733. The desktop position, frozen command, active command, strategy order, pinned inputs and 8 px caption gap all pass. The three exhibit selections now have their own addresses. A final narrow-screen fix shortened the primary link beside the factual-recall chart. The 320 px open stage stays 186 px as the reading crosses into the Claude Code exhibit.
+
+The final full pages are 1440 × 34653 and 390 × 49962 in both replay states. The grayscale images convert the full verified color captures. Chromium passed 18 evidence stops, 18 reader states, 26 scoped stage locators, 91 reciprocal citation returns, and the fallback renderers. The comparison includes 24 matched viewport frames across six subjects. [Interactive design comparison](/workspace/scratch/long-v8/review/design-comparison.html) · [Final capture archive](/workspace/scratch/long-v8/iteration-4-refined/captures.zip) · [Final browser checks](/workspace/scratch/long-v8/iteration-4-refined/run.json) · [320 px threshold trace](/workspace/scratch/long-v8/iteration-4-refined/320-threshold.json)
+
+### Final 20-test scorecard
+
+| Test | Result | Final evidence |
+| --- | --- | --- |
+| 1. First screen | Approved exception | The title, definition, cutoff and instruction pair lead. The abstract follows the proof. |
+| 2. Alignment | Approved exception | The desktop title takes the wider opening grid. The phone uses the common reading edge. |
+| 3. Prose measure | Pass | The sampled full abstract lines fit the desktop and phone targets. |
+| 4. Typography | Pass | Text, controls, commands, engravings and captions use Arial. |
+| 5. Cover | Pass | The opening uses pinned records and the file-tree model. |
+| 6. Contents | Pass | Examples, comparison and chronology have distinct labels and destinations. |
+| 7. Era order | Pass | The date bands preserve overlaps and the four leads connect to the prior evidence. |
+| 8. Entries | Pass | The sampled dated publications and product records retain event type, credit and a primary locator. |
+| 9. Rhythm | Pass | Era gaps exceed entry gaps and the replay caption sits 8 px below its table. |
+| 10. Fixed replay | Pass | Both rendered states show one active revision, the same question and the same three strategies. |
+| 11. Frozen input | Pass | The saved command stays identical and `scripts/` appears in the revised command. |
+| 12. Output provenance | Pass | The three results and their sources remain visible. The caption identifies the editorial replay. |
+| 13. Taxonomy | Pass | Occupied cells pair a proposition with a locator. Unillustrated cells have the printed convention. |
+| 14. Stack | Pass | Each level has literal content, with separate locators for the stored and current records. |
+| 15. Exhibits | Pass | Each witness shows a system or owner, version or time, and native locator. |
+| 16. Exact marks | Pass | Evidence marks cover the specific compared words, paths and times. |
+| 17. Grayscale | Pass | Confirmed, Contradicted and Unresolved retain their words and symbols. The saved clock stays readable. |
+| 18. Open questions | Pass | Each names a record and the observation needed to resolve its question. |
+| 19. Citations | Pass | All 38 numbered sources and 91 reciprocal markers resolve. Exact source and return links work. |
+| 20. Fit | Pass | Commands, captions, stages and tables fit at both capture widths. The reflow sweep found no horizontal overflow. |
+
+**18/20 against the original brief.** Both exceptions follow the approved proof-first opening.
+
+## Rebuild after the second design review
+
+The first pass checked where a reader could identify two systems and say what each carried into a later decision. Five faults stood out.
+
+1. The first phone screen ended before it named a historical example. The file-path angle control rotated the same evidence without changing what a reader could inspect.
+2. Related tasks used different controls and different terms for storage, inputs and later use. In the 390 px baseline capture, GPT-3 began at y=3784 and the cross-chat example began at y=9127.
+3. The era rail grouped overlapping periods, while the tab labels risked making their ranges read as dates for individual products.
+4. The opening, globe, era comparator and detailed chronology each tried to be the default route into the same history.
+5. Browser Back from the April 2025 primary source could restore the February 2024 test. A valid source visit could remove the comparison the reader had just made.
+
+[Baseline reading audit](/workspace/scratch/rebuild-v8/audit/STRUCTURAL-AUDIT.md) · [Scripted reader routes](/workspace/scratch/rebuild-v8/comparison/routes.md)
+
+### Pass 1. Dated records and actions inside the eras
+
+I compared the Workbench, Record Atlas and Artifact Cabinet at the same viewport sizes. In the scripted first-fold route, the Workbench was the only draft that named all five systems and opened Voyager in one desktop click or phone tap. The Atlas put both ChatGPT release records side by side in its preview. The Cabinet had a physical form, but led the phone reader through another illustration of the file move. I used the Workbench reading order and kept the physical designs for the next pass. [First-fold comparisons](/workspace/scratch/rebuild-v8/opening-comparison-phone.jpg) · [Prototype interaction captures](/workspace/scratch/rebuild-v8/comparison/outcome.jpg)
+
+The revised opening shows dates of individual records. The era bands remain open below the selected record, with their overlaps intact. The 390 px first frame places the first era control at y=561. It shows the title, definition, both commands and a selected Voyager record with its source.
+
+Within the eras, the reader can choose a documented MYCIN action and inspect what it keeps for explanation or reevaluation. The GPT-3 proof moves between zero, one and three published examples while the request and unfinished line stay fixed. Voyager separates the program written to the skill library from a different retrieval example. The two dated ChatGPT releases each expose what Temporary Chat changes. The Managed Agents proof lets the reader select either reported note condition and follow its route. All five mechanisms keep direct primary links. [GPT-3, Figure 2.1](/workspace/scratch/rebuild-v8/gpt3-operation/captures/mobile-few-proof.png) · [Voyager retrieval](/workspace/scratch/rebuild-v8/operations/390-retrieve.png) · [April 2025 Temporary Chat](/workspace/scratch/rebuild-v8/chat-operation/390-update-temporary.png)
+
+The first browser pass exposed two additional return paths. Visiting a dated source from a direct opening-panel link could reset the scroll. Using that same link, then choosing a different system before visiting its source, could reset the panel. Both now preserve the selected evidence and the reading position. The controls also preserve their dates when reader views are linked directly. [Exact route and focus checks](/workspace/scratch/rebuild-v8/audit/a11y-pass1/rail-history.json)
+
+The source review distinguishes Voyager's displayed library entry from the description that produces its search key. It also keeps GPT-3's general sampling procedure separate from the two tasks that reused the same example sample. The Claude Code startup description specifies that auto memory is on. [Claim review](/workspace/scratch/rebuild-v8/audit/claim-pins/CLAIM-PIN-AUDIT.md)
+
+| Test | Pass 1 result | What is visible at both widths |
+| --- | --- | --- |
+| 1 | Approved exception | Title, definition and cutoff lead into both pinned instruction states. The abstract follows the opening. |
+| 2 | Approved exception | The phone uses one left edge. The desktop cover title uses the wider opening grid. |
+| 3 | Pass | The abstract and ordinary text retain separate desktop and phone prose measures. |
+| 4 | Pass | Headings, controls, commands and source numbers use Arial. |
+| 5 | Pass | The opening uses the repository instructions, findings and actual dated evidence. |
+| 6 | Pass | Both stills show the five system names, open era bands and named record links. |
+| 7 | Pass | The bands show the 2023 and 2025 overlaps, and era leads identify their first mechanism. |
+| 8 | Pass | Voyager and the ChatGPT test retain separate event labels and exact primary sources. |
+| 9 | Pass | Era breaks exceed the smaller proof and entry breaks. The replay caption remains 8 px below its table. |
+| 10 | Pass | The fixed replay question, selected revision and three strategy rows remain in both stills. |
+| 11 | Pass | The saved command stays identical. The revised path adds `scripts/`. |
+| 12 | Pass | All replay results fit in the corresponding frame with their editorial label. |
+| 13 | Pass | Taxonomy claims retain their exhibit locators and empty-cell text. |
+| 14 | Pass | All four layers retain literal content and separate stored and current locators. |
+| 15 | Pass | The exhibits retain distinct witnesses, real locators and dates or revisions. |
+| 16 | Pass | Evidence marks cover just the compared terms. Notes identify both locators. |
+| 17 | Pass | The complete grayscale renders retain all verdict words and symbols and the saved clock. |
+| 18 | Pass | The three open questions name the evidence that exists and the observation they lack. |
+| 19 | Pass | The document audit counts 38 numbered sources and 91 matching citation returns. |
+| 20 | Pass | Commands, proof captions, the matrix and notes fit. The document audit covered ten widths. |
+
+The local draft at `776af2a` scored **18/20** against the brief with the two previously approved cover exceptions. The exact full captures are 1440 × 35010 and 390 × 50070 in both revision states. A legacy prompt test had assumed the task label was part of the quoted input. Its replacement checks the quoted input and the worked lines outside it separately. [Desktop opening](/workspace/scratch/rebuild-v8/pass-1-verified/replay/desktop-opening.png) · [Phone opening](/workspace/scratch/rebuild-v8/pass-1-verified/replay/mobile-opening.png) · [Grayscale coverage report](/workspace/scratch/rebuild-v8/pass-1-verified/verified-lower-render/capture-verification.json)
+
+### Pass 2. One artifact and a shorter route to the records
+
+The globe now sits beside the dated choices and follows the evidence below them. The phone puts the same canvas next to the selected source excerpt. Scrolling into the first era moves it into the existing reader. The era headings name the systems, and the supporting chronology and cross-era comparator remain accessible from the record index. Both can open at a direct link or citation return. The abstract now shares the leading edge of the title and era headings.
+
+The paired witnesses in the Evidence Room use different surfaces. The instruction follows the actual directory branch. The observations stay on two transcript leaves. The plan and clock keep their distinct records and locators. The comparison control isolates the same exact words and times, and the records retain their named findings. [Desktop and phone Evidence Room](/workspace/scratch/rebuild-v8/evidence-object-room/choices-1440.jpg) · [Phone opening comparison](/workspace/scratch/rebuild-v8/pass-2-review/mobile-opening-comparison.jpg)
+
+At 200% browser zoom, the empty phone canvas dock initially reduced the reading column height when the canvas moved. I reserved the dock's square footprint and matched the half-pixel reading threshold for direct proof links. The follow-up kept the MYCIN heading at the same document position across 15 forward and reverse seam points. Direct opening, touch travel, Back from a primary source, and loss of WebGL with raster recovery passed at the tested widths. [Handoff checks](/workspace/scratch/rebuild-v8/audit/pass2-ad39d83b/canvas-handoff.json) · [200% zoom trace](/workspace/scratch/rebuild-v8/audit/pass2-ad39d83b/canvas-handoff-zoom.json)
+
+| Test group | Pass 2 verdict | Evidence |
+| --- | --- | --- |
+| First screen | Approved exception | The title, definition and cutoff lead into the two source commands. The abstract follows the era selector. |
+| Left edge and measure | Pass | At 1440 px the title, abstract and all five main era headings start at x=104. At 390 px they start at x=20. Full abstract lines have 64 to 73 characters on desktop and 37 to 46 on the phone. |
+| Timeline, records and rhythm | Pass | The five dated choices and the scoped source fit the phone opening. The expanded era ranges show the two overlaps. Main era breaks remain visibly larger than captions and entries. |
+| Replay, stack and exhibits | Pass | Both revisions have the same saved command and three strategies. The supporting records show their literal evidence, named locators and precise compared words. |
+| Grayscale, questions and sources | Pass | The verified grayscale files retain every verdict. Both widths completed all 91 citation round trips, including entries inside the reference volumes. |
+
+The second pass scored **19/20**. The proof-first opening retains the approved exception for abstract placement. The 1440 × 22735 and 390 × 29090 full pages include both replay revisions and the visible reference routes. [Exact browser results](/workspace/scratch/rebuild-v8/pass-2-review/run.json) · [Prose and alignment measurement](/workspace/scratch/rebuild-v8/pass-2-review/line-measure.json) · [Citation round trips](/workspace/scratch/rebuild-v8/pass-2-review/citations-all.json)
+
+### Pass 3. Compare the same operation across time
+
+The introduction now has three views that carry across all five dated systems. Record asks what can travel. Storage shows the place or boundary that holds it. Next use names what can read it. In the Voyager record, saving a program and searching for programs on a separate task have distinct headings and links. On a phone, the two source and proof links precede the illustration.
+
+I compared the globe with open curved sheets and typographic paths at the same widths. The paths made the mechanism easy to scan. The curved sheets made the source excerpt easier to see while moving. I kept the globe on the branch because it stays with the reader from the dated choices to the last exhibit. The folded phone reader keeps a small moving globe and reserves the larger view for a tap. [Three phone treatments](/workspace/scratch/rebuild-v8/pass-3-phone-study.jpg) · [Fifteen opening views on desktop](/workspace/scratch/rebuild-v8/mechanism-palettes/axes-1440.jpg)
+
+The date and regular or Temporary Chat mode now travel in the URL together. After a cold Back navigation from a primary source, the reader restores the selected evidence, scroll position and keyboard focus. Eight traced cases passed across 1440, 390 and 320 px. All 24 edition views survived address and reload checks, with a 1 px tolerance for scroll rounding. Both replay states were captured in color and exact luminance grayscale at 1440 × 22686 and 390 × 29087. Pass 3 scored **19/20**. The phone capture still puts the bottom of the opening globe just beyond the first screen. [Back navigation traces](/workspace/scratch/rebuild-v8/source-position/after.json) · [Exact browser results](/workspace/scratch/rebuild-v8/pass-3-verified/run.json) · [Phone opening](/workspace/scratch/rebuild-v8/pass-3-verified/replay/mobile-opening.png)
+
+### Pass 4. Expose what a system actually read
+
+Voyager now shows the interpreter’s original item error, the proposed program edit, and two separate completion checks. A separate repository link opens the released trial 2 spyglass program beside the paper’s trial item list. MemGPT’s published question stays fixed as a single returned page enters its bounded context. The Claude Code example lets the reader compare the startup index with a topic file read during a session. The two Claude Code views link to the corresponding primary descriptions.
+
+The related records now sit next to the system they clarify. REALM shows a passage fetched during training. Reflexion shows a written reflection and the first action in a separate retry. The Claude app shows a project memory boundary and an editable summary. I retained the 2024 and 2025 ChatGPT records as separate product evidence. [Voyager feedback](/workspace/scratch/rebuild-v8/pass-4-release/readers/mobile-globe-skills-run-error.png) · [MemGPT recall](/workspace/scratch/rebuild-v8/pass-4-release/readers/mobile-globe-chats-paging-returned.png)
+
+An independent audit exposed cumulative quotation overruns in repeated Voyager and ReAct displays. The later capture keeps full source excerpts in their exhibits and shortens repeated captions, the engravings and the cabinet reader. It also separates the date of the Generative Agents preprint from the saved-run pin and shows the LongMemEval elapsed times in a common numeric format. The resulting tests cover 21 stops, 31 selectable states, 38 numbered sources and 91 reciprocal links. Both full pages, both replay states and exact luminance grayscale were checked. This pass scores **19/20** with the approved abstract placement exception. [Exact capture and browser results](/workspace/scratch/rebuild-v8/pass-4-release/run.json) · [Quotation and source audit](/workspace/scratch/rebuild-v8/c4-evidence/independent-c4/AUDIT.md)
+
+### Pass 5. Make the artwork carry the evidence
+
+I compared a pale surface, the earlier gray globe and a graphite finish in the same composition. The graphite version makes the active engraving easier to see on white. The engraving now changes form with the proof. GPT-3 shows the number of examples inside its input, MemGPT shows a returned page entering context, and ChatGPT shows the available routes. As the reader advances, earlier pieces keep the last proof selected for that era during the visit. I retained native rendering resolution after testing two moving-resolution alternatives. [Surface comparison](/workspace/scratch/rebuild-v8/form-study/views/desktop-surfaces.jpg) · [Motion benchmark](/workspace/scratch/rebuild-v8/globe-motion-quality/FINDINGS.md)
+
+The shorter record index brings the archived instruction into the first viewport when opened at 390 px. The index offers all 14 destinations with targets of at least 44 px. The full pages measure 1440 × 23916 and 390 × 30037. Color and grayscale captures cover both replay states. The pass scores **19/20** with the same abstract exception. [Record index before and after](/workspace/scratch/rebuild-v8/readable-erasure/390-register-comparison.png) · [Exact captures and checks](/workspace/scratch/rebuild-v8/pass-5-retained-checked/run.json)
+
+### Pass 6. Move the sculpture into the first screen
+
+On desktop, the same globe sits beside the headline and the pinned instructions. On the phone, the entire canvas fits beside the Voyager record. The five choices use names and dated examples, with a single underline on the active choice. The era-range chart still shows the overlapping intervals below. When the opening controls initialize after the globe, the figure now updates its source label and proof address. A delayed startup test reproduced the stale address and verified the correction.
+
+The full pages measure 1440 × 24130 and 390 × 30037 in both replay states. All 22 capture and browser jobs passed on the recorded HTML after the rail fixture was updated to read the evidence column label in its new location. The brief score remains **19/20**. [Desktop first screen](/workspace/scratch/rebuild-v8/pass-6-verified/replay/desktop-opening.png) · [Phone first screen](/workspace/scratch/rebuild-v8/pass-6-verified/replay/mobile-opening.png) · [Startup reproduction](/workspace/scratch/rebuild-v8/chapter-turn/checked/results.json) · [Exact checks](/workspace/scratch/rebuild-v8/pass-6-verified/run.json)
+
+### Pass 7. Open the source record inside the era
+
+The dated choice now turns the globe through the intervening pieces. With reduced motion it goes directly to the chosen pose. Reflexion’s fixed task and published trials show where each attempt starts, the immediate observation and the reported outcome. The Dreaming proof shows four grayscale crops from the original image in three views, with the active screenshot and rollout sources available from the same region. [Reflexion, Figure 4](/workspace/scratch/rebuild-v8/reflexion-retry/390-retry.png) · [Dreaming screenshot and controls](/workspace/scratch/rebuild-v8/dreaming-source/captures/390-selection.png)
+
+The proof audit now covers 22 stops and 36 selectable views. The two new readers retain the original figure and all literal records with scripts blocked. The full captures measure 1440 × 24933 and 390 × 30875 in both replay states, with matching grayscale files. This pass scores **19/20**. [Exact captures and checks](/workspace/scratch/rebuild-v8/pass-7-evidence-upclose/run.json) · [Screenshot source checks](/workspace/scratch/rebuild-v8/dreaming-source/captures/verification.json)
+
+### Passes 8 to 11. Put the same evidence as close as possible to the dated choices
+
+Pass 8 moved the five desktop dates below the globe. The phone kept its existing order. Selecting Storage for ChatGPT now clearly identifies the April 2025 rollout and its dated primary link. The compact draft tests found two errors after that move. The desktop width for full year labels collapsed inside the split view, and the first phone shortcut briefly shared hit space with the date chooser. I kept the larger artifact and corrected the layout in separate steps. [Pass 8 comparison](/workspace/scratch/rebuild-v8/pass8-critique/NOTES.md) · [Independent Pass 11 audit](/workspace/scratch/rebuild-v8/c11-independent-review/AUDIT.md)
+
+Pass 9 put the actual old and revised directory branches in the file-tree view and paired the two dated records beneath the desktop globe. Pass 10 gave the range chart a direct link from the opening heading. Pass 11 separated its full 44 px target from the neighboring dates. The selected desktop specimen starts 53 px earlier than in Pass 8. At 390 px the whole selected globe, dates and both primary reading actions fit in the first screen. All 15 opening routes passed at four widths. Both widths completed all 91 citation round trips with the original focused marker restored. [Opening geometry and routes](/workspace/scratch/rebuild-v8/final-qa/opening/results.json) · [Source return audit](/workspace/scratch/rebuild-v8/final-qa/citation-checks) · [Exact Pass 11 captures](/workspace/scratch/rebuild-v8/pass-11-clear/run.json)
+
+The 22 automated jobs passed on Pass 11, including 36 within-era views and both replay revisions in color and grayscale. The independent image review catches the overlapping desktop year labels. It also records that chapter jumps use concept labels and that the opening uses shallow background gradients on the models of records. Those are failures against the stricter reading of the original image tests. The later passes address all three. [Independent 20-test scorecard](/workspace/scratch/rebuild-v8/c11-independent-review/AUDIT.md)
+
+### Pass 12. Make the top chronology legible
+
+The overlap chart now uses four labeled years with intervening ticks and names the same five systems as the chapter headings. The chart retains seven annual slots, both era overlaps and the November 2026 cutoff. At ten widths from 320 to 1440, no year glyphs collide and all ten links have targets of at least 44 px. The 74-word abstract adds a direct MYCIN link and lands the first chapter 99 px earlier on desktop and 120 px earlier on the phone. Solid neutral fills replaced the opening specimen backgrounds. The globe retains lighting derived from its rendered geometry. [Desktop overlap chart](/workspace/scratch/rebuild-v8/pass-12-path/review/new-1440-chart.png) · [Phone overlap chart](/workspace/scratch/rebuild-v8/pass-12-path/review/new-390-chart.png) · [All ten widths](/workspace/scratch/rebuild-v8/pass-12-path/review/geometry.json)
+
+The Voyager opener now describes GPT-4 reporting success as the admission condition, in line with the primary paper’s completion check. Paraphrasing duplicate system labels in the detailed chronology leaves the original Dreaming chart and image crops well within the cumulative limit. [Primary source audit](/workspace/scratch/rebuild-v8/release-audit-pass11/AUDIT.md) · [Pass 12 captures](/workspace/scratch/rebuild-v8/pass-12-verified/replay)
+
+### Pass 13. Join the opening and first chapter
+
+During ordinary scrolling in Pass 11, the globe could still show Voyager while MYCIN and its rule authorship proof entered the viewport. The first chronological source now appears as the MYCIN chapter comes into view. Six widths and three selected opening states confirmed the source change, the reverse transition and the stable position of the chapter. The desktop date controls now precede the record's comparison controls in keyboard order. The mobile figure has a concise label. [Old handoff measurements](/workspace/scratch/rebuild-v8/pass11-reader-audit/transition.json) · [Forward and reverse checks](/workspace/scratch/rebuild-v8/pass-13-arrival/checks/handoff.json) · [Keyboard and touch checks](/workspace/scratch/rebuild-v8/accessibility/c13-verified/interaction-report.json)
+
+### Pass 14. Distinguish a retained record from a later witness
+
+The taxonomy explains its empty-cell convention before the table. On the phone each empty cell names its column and convention on one line. The layer stack groups the answer, supplied context and archived instruction around the same retained bytes. A separate path check links to the exact two-file change at B.S2. Each open question links to the record it names. Both widths passed the evidence navigation and the citation return to the original marker. [Phone taxonomy](/workspace/scratch/rebuild-v8/pass-14-witness/captures/integrated-390-taxonomy.png) · [Desktop stack](/workspace/scratch/rebuild-v8/pass-14-witness/captures/integrated-1440-stack.png) · [Checked visits and geometry](/workspace/scratch/rebuild-v8/pass-14-witness/integrated-metrics.json)
+
+### Pass 15. Ask the same question of adjacent records
+
+Record, Storage and Next use now change the two dated comparisons beside the selected system. At GPT-4 in Voyager, Record opens the saved JavaScript function. Storage compares a prompt’s local example with the program index. Next use opens the paper’s separate retrieval example. The ChatGPT storage and reply views compare February 2024 with April 2025 and keep their matching release pins. An independent audit checked the five systems against their cited primary sections. [Dated comparisons](/workspace/scratch/rebuild-v8/current-views/pass18/trace.json) · [Primary comparison audit](/workspace/scratch/rebuild-v8/axis-pair-evidence-audit/AUDIT.md)
+
+### Pass 16. Widen long prose beside the desktop globe
+
+At 1440 px the median full line of main era prose moves from 49 to 65.5 characters. The median full line of within-era prose moves from 54.5 to 63. The phone medians remain 45 and 44. The proof width and annotation positions are independent of this adjustment. [Previous line lengths](/workspace/scratch/rebuild-v8/pass-16-prose/before.json) · [Revised line lengths](/workspace/scratch/rebuild-v8/pass-16-prose/after.json)
+
+### Pass 17. Inspect the opening globe on a phone
+
+At 390 px, Enlarge globe opens the same canvas at 350 px from its compact 148 px width. The dates, comparison controls, source and proof link stay visible. The compact treatment retains its previous height. The experimental combined build failed in a blank browser context when it parsed an unbased relative comparison link. The committed edition uses native relative addresses and passes the blank-context audit. Touch, Escape, Back and Forward, resizing, WebGL recovery and the script-free evidence route were checked. [Expanded globe](/workspace/scratch/rebuild-v8/pass-17-mobile/expanded-390.png) · [Interaction report](/workspace/scratch/rebuild-v8/pass-17-mobile/verification.json) · [Corrected full captures and checks](/workspace/scratch/rebuild-v8/pass-17-corrected-verified/run.json)
+
+### Pass 18. Follow an earlier record into a later reply
+
+The last era compares two illustrative replies from OpenAI's June 2026 announcement. The paraphrased question stays fixed. The reply that uses earlier context names the camera and exact trigger identifier. Its separate recall evaluation keeps its own heading and source. Dreaming's Next use view now opens the context section and the case. The revised excerpt audit gives 48 words for the source family when it also counts repeated references to the metric name. The seven pinned repository inputs for the replay and exhibits were retrieved again and checked against the displayed words, paths and clock. [OpenAI source audit and reading routes](/workspace/scratch/rebuild-v8/axis-pair-evidence-audit/AUDIT.md) · [Pinned repository byte checks](/workspace/scratch/rebuild-v8/final-primary/checks.json) · [Full captures](/workspace/scratch/rebuild-v8/pass-18-verified/replay)
+
+### Pass 19. Keep the source and engraving on the same question
+
+Dreaming's Next use view now engraves the earlier camera setup and later reply. The diagram and its attached source now describe the published camera example. The summary and correction controls still have their own evidence view. Keyboard, raw touch, two accessibility-tree states, real 200% browser reflow and source return were checked. The two alternatives use the same 23 proof stops and 38 selectable views. [Before and after](/workspace/scratch/rebuild-v8/accessibility/c18/next-use-comparison.png) · [Routed interaction and accessibility checks](/workspace/scratch/rebuild-v8/accessibility/c18/integrated/report.json) · [Alternate drafts](/workspace/scratch/rebuild-v8/alternates-c18/README.md)
+
+### Passes 20 to 22. Test the sculpture during sustained reading
+
+I compared the 468 px reading canvas with two steady desktop scales of 518 and 555 px. At 1440 × 900, the steady variants remove a backing resize during the first handoff and keep every source link visible. The 555 px variant slowed the later turns in repeated Chromium wheel tests. The 518 px variant also slowed later turns in both regular-rate wheel pairs. A third study kept the 468 px renderer and moved its center down. Its source label became visually detached from the sculpture. The release keeps the 555 px opening canvas and the 468 px reading canvas at the target desktop size. The compact phone and its optional enlargement keep their existing sizes. [Three desktop scales](/workspace/scratch/rebuild-v8/c20-steady-qa/reading-globe-three-sizes.png) · [Scroll performance and capture results](/workspace/scratch/rebuild-v8/c20-steady-qa/FINDINGS.md) · [Reader centering study](/workspace/scratch/rebuild-v8/release/center-studies/large-reply.png)
+
+The working comparison includes Graphite globe, Curved sheets and Typeset trace on the same proof corpus, plus a black color study. Its 48 paired visual treatments support approval, denial and a local Markdown export. The browser film plays the same sequence of real native selections through all three. [Review gallery](/workspace/scratch/rebuild-v8/review-bundle/index.html) · [Three-draft film](/workspace/scratch/rebuild-v8/review-bundle/three-draft-record-readers.mp4) · [Recorded era joins](/workspace/scratch/rebuild-v8/review-bundle/four-era-joins.mp4)
+
+### Pass 23. Restore the brief's full working definition
+
+The cover now uses the brief's definition verbatim, including text and structured context. Spacing changes keep the two commands and dated controls on the first screen. All 15 opening views passed at 1440, 1150, 390 and 320 px. The two alternate readings preserve their earlier proof and artwork positions while showing the same definition. The black study uses the same source material and supports the same phone enlargement and camera comparison. [Opening selection checks](/workspace/scratch/rebuild-v8/pass-23-definition/opening-checks/results.json) · [Alternative layout comparison](/workspace/scratch/rebuild-v8/alternates-c23/opening-pixel-diff.json) · [Black study captures](/workspace/scratch/rebuild-v8/c23-dark-review/NOTES.md)
+
+## Selected draft screenshot scorecard
+
+At 1440 × 900 and 390 × 844 I read the opening and the native sections, including both replay revisions. The complete captures preserve the entire scrollable page at each width. The grayscale copies have the same bounds and pixels as the luminance conversion of the matching color captures.
+
+| Test | Result | What the captures show |
+| --- | --- | --- |
+| 1. Opening | Approved exception | The title, full working definition and coverage date appear above the two pinned instructions. The abstract follows the dated evidence, as approved. |
+| 2. Alignment | Pass | The title, abstract and five main era headings share x=104 on desktop and x=20 on the phone. |
+| 3. Measure | Pass | The abstract's median full line is 67 characters on desktop and 42 on the phone. The sampled main era prose medians are 65.5 and 45. |
+| 4. Typeface | Pass | Arial is used for the visible headings, controls, commands, notes and source IDs. |
+| 5. Cover furniture | Pass | The opening has no stock imagery, badges, interface gradients or promotional controls. The shaded globe is the rendered comparison artifact. |
+| 6. Contents | Pass | The five exact chapter titles and their direct links are visible in the default open ranges. |
+| 7. Era boundaries | Pass | The chart separates the 2023 and 2025 overlaps. Every chapter opens with its editorial range and the practice it introduces. |
+| 8. Scholarly entries | Pass | The Voyager preprint and the two dated ChatGPT releases show their event type, date, source and the specific record beside the claim. |
+| 9. Rhythm | Pass | The main era gaps are larger than proof gaps. Figure captions sit next to their evidence. |
+| 10. Controlled comparison | Pass | Both replay states keep the same question and three policies in the same order, with one revision selected. |
+| 11. Retained bytes | Pass | The frozen command remains the same. The system instruction adds `scripts/` in the revised record. |
+| 12. Output provenance | Pass | All three responses are visible and described as a deterministic editorial replay using the pinned inputs. |
+| 13. Taxonomy | Pass | Each occupied cell states the proposition and its exhibit locator. “No cited example” is the printed convention for the four empty cells. |
+| 14. Layer stack | Pass | Three inherited layers show the exact command. The separate current file-tree witness links to B.S2. |
+| 15. Exhibit provenance | Pass | All three exhibits name both witnesses, their pinned versions or time, and the native location of each. |
+| 16. Annotation precision | Pass | Underlines isolate `closed`, `open`, the changed path segment and the two compared times. The comparison notes identify both sides. |
+| 17. Grayscale | Pass | The three judgments retain their words and symbols. The saved cutoff remains 00:02:30. |
+| 18. Open questions | Pass | Every question names the existing evidence and the additional observation that could resolve it. |
+| 19. Citation tracing | Pass | The 38 numbered sources have 91 reciprocal claim markers. Figures retain direct primary links beside their evidence. |
+| 20. Edges | Pass | The phone contains the compared commands, matrix labels, locators and notes. The wide layout keeps those objects and annotations inside the frame. |
+
+**19/20 against the original brief.** The approved abstract placement accounts for the exception.
+
+The Graphite deliverable is the HTML from commit `da8ab2e`, SHA-256 `675b1e31b7d07089a791ce949953c2d43ef9006f5f039ec910565e435cc1f30c`. Its full pages measure 1440 × 24754 and 390 × 31344 in both replay states. All 22 capture and browser jobs pass. At native 200 percent browser zoom, 18 evidence profiles passed with the globe folded or expanded. All 91 numbered citation returns restored focus at both target sizes. [Exact job results](/workspace/scratch/rebuild-v8/pass-23-verified/run.json) · [Opening layout audit](/workspace/scratch/rebuild-v8/release/Opening-audit.json) · [Zoom profiles](/workspace/scratch/rebuild-v8/pass-23-verified/zoom/results.json) · [Full native captures and grayscale](/workspace/scratch/rebuild-v8/release/design-v8-native-captures.zip)
+
+The original source files and trees were retrieved again at their pinned revisions. The change is dated 4 February 2026 UTC. The archived instruction is from the earlier 20 December 2025 snapshot. The record for the move lists the old file as removed and the new script path as added. [Pinned repository dates and changes](/workspace/scratch/rebuild-v8/final-primary/commit-witnesses.json)
+
+The exported review was extracted to a fresh directory. The archive manifest matched all 195 covered files. At both target sizes, Chromium opened each of the three drafts and the black study, followed the records to the camera comparison, retained an approval and denial through reload, and exported the choices. The tests blocked all offsite requests. The drafts and review use local assets. [Review archive](/workspace/scratch/rebuild-v8/release/design-v8-review.zip) · [Fresh archive checks](/workspace/scratch/rebuild-v8/release/Archive-checks.json)
+
+At each target size, 38 published views plus both Temporary Chat variants opened from a direct address with the right source record selected. Six direct Evidence Room routes opened the right object from its section or citation marker. The phone and desktop comparison sheets use unscaled browser crops of the three Compared words states. [Direct link checks](/workspace/scratch/rebuild-v8/release/Permalink-checks.json) · [Phone comparison](/workspace/scratch/rebuild-v8/review-bundle/evidence-room-phone.png) · [Desktop comparison](/workspace/scratch/rebuild-v8/review-bundle/evidence-room-desktop.png)
+
+The 15-view opening comparison uses the exact desktop browser captures from Pass 23. Each row keeps one control fixed across the five dates. The source label under each view follows the selected evidence. [All 15 globe views](/workspace/scratch/rebuild-v8/review-bundle/globe-comparison-modes.png) · [Original capture manifest](/workspace/scratch/rebuild-v8/current-views/pass23/trace.json)
+
+The selected draft retains the two underlined times and `? Unresolved` in Chromium's forced light and dark colors at both target sizes. The opening globe's pale empty pieces are harder to distinguish in forced dark colors. The separate black study uses a different lighting setup. Chromium is the verified browser for the release. Firefox stopped during compositor startup on this host, and WebKit requires unavailable runtime libraries. [Forced color checks](/workspace/scratch/rebuild-v8/release/forced-colors/results.json)
+
+## Pass 24. Move the globe left and start with a single record
+
+The wide layout gives the sticky figure about 43 percent of a 1440 px viewport. The title, selected evidence and chronology are to its right. Each of the five opening selections now has a disclosure for its paired records, and each era has a separate expandable explanation. The phone keeps the compact figure beside the selected record and offers its existing full-width inspection control.
+
+The opening starts with MYCIN. The first piece engraves starting conditions and the consultation trace. Later pieces assemble alongside older opaque pieces. The active piece is brighter, the empty sectors have a faint rim, and the inscriptions reflect the visible evidence or an earlier selection. The opening rotates ChatGPT's piece farther toward Voyager so both can be seen. The assembled piece count describes the illustration.
+
+The release HTML is from `600914f` with SHA-256 `d2b88b6f0ef7b80fc44879e172ffe1860cda47155f0531420f9aa5344fbd87f9`. The DOM integration check passed 15 opening views and all five eras at three simulated viewport widths, including fractional entry into the four later eras, reverse scroll, both replay revisions and all 91 citation pairs. It checked that the proof, source list and Evidence Room markup matched the previous draft. The Canvas2D sample shows the visible solid area increasing at each of the five opening poses. [DOM integration results](/workspace/scratch/v8-charcoal/dom-checks.json) · [Canvas and contrast checks](/workspace/scratch/v8-charcoal/render-checks.json)
+
+The managed Sites preview relay timed out and the browser's URL policy rejected the direct local file. Live screenshots and a new visual scorecard are pending for this pass. The previous scorecard applies to the earlier white draft.
+
+## Simpler charcoal reading layout
+
+### Pass 25. Put the date choices beside the record
+
+The five dates and the three comparison controls now live above the evidence they change at every width. The left column holds the globe and its piece count. The opening keeps the two commands, then reaches the selected record before the abstract. The file-tree comparison sits next to the Evidence Room and replay. The date-range chart remains open and has a direct link from the opening. MYCIN begins with the case and consultation records, and Voyager begins with the saved program and separate retrieval. [Reading-order studies](/workspace/scratch/charcoal-chronology-critique/FINDINGS.md) · [Interaction checks](/workspace/scratch/v8-clarity/pass-25-dom.json)
+
+### Pass 26. Give each piece a recognizable record form
+
+The five default engravings use a ledger, a prompt strip, a program entry, a conversation detail and a layered summary. The desktop and compact versions share the same forms. The recent scope controls retain their actual evidence, including the distinction between the February saved entry and the April history route. I chose the shapes after comparing them with seam-only labels and a separate flat inset. [Three globe studies](/workspace/scratch/rebuild-v8/charcoal-treatment-study/charcoal-plate-studies.png) · [Actual Canvas2D artwork before and after](/workspace/scratch/v8-clarity/plate-study/pass-26-vs-24.png)
+
+### Pass 27. Keep the main evidence in the reading path
+
+The primary records stay open and scroll in order. Nine related records move into five independent disclosures. A direct fragment opens its related record and a source return can reopen the disclosure that contained the link. The era explanation also holds the optional proof links. The GPT-3 opening shows its actual two translation lines. ChatGPT's February record shows the saved entry, while the April views show the additional history source. [Disclosure, source return and citation checks](/workspace/scratch/v8-clarity/pass-27-dom.json)
+
+### Pass 28. Fit the phone evidence and keep the dates synchronized
+
+The phone gives more width to the literal record. The enlargement button sits under the art, and the primary source and proof link keep their own row. Case records use equal inner tracks at 390 px and stack at the narrowest sizes. ChatGPT's year changes with the source edition. Starting at an explicit panel anchor and choosing another date updates that address, so returning from a source restores the last selection. Each chapter lead now identifies what its record adds to the preceding example. [Compact interaction and date checks](/workspace/scratch/v8-clarity/pass-28-dom.json)
+
+### Pass 29. Give the engraved words more height
+
+I compared narrow and wide projection settings at 148 and 460 px. A taller engraving reads more clearly with the original width. The GPT-3 bracket and the two wide ChatGPT-related forms move inside their joins. A linear fallback sampler gave little extra help at the compact size, so the change keeps the existing sampler. [Native artwork trials and clipping measurements](/workspace/scratch/v8-clarity/plate-study/uv-study/NOTES.md) · [Committed interaction profiles](/workspace/scratch/v8-clarity/pass-29-dom.json) · [Fallback pixel and contrast checks](/workspace/scratch/v8-clarity/pass-29-pixels.json)
+
+The managed preview relay timed out again after the environment became ready. These passes have exact-source DOM tests and standalone artwork renders. Current browser screenshots and screenshot scoring still need the managed preview.
+
+### Pass 30. Give the compact record its own source row
+
+The two opening source actions each keep a full-height target. At intermediate desktop widths they can use two rows. An enlarged phone globe uses the full navigation row. The smaller opening stacks the synthesis and later-reply labels. [Compact interaction checks](/workspace/scratch/v8-clarity/pass-30-dom.json)
+
+### Pass 31. Separate empty sockets from installed records
+
+The globe shows unfilled slots as fine outlines. A narrow edge highlight marks the installed piece in view. The shortest inscriptions keep the case, prompt, program, saved detail or summary recognizable. The camera proof passes its exact trigger identifier into the engraving. [Four material treatments](/workspace/scratch/v8-clarity/material-study/material-compact.png) · [Scoped proof and artwork poses](/workspace/scratch/v8-clarity/permalink-review/artwork/artwork.json)
+
+### Pass 32. Keep chat engravings inside the joins
+
+Three words or phrases in the saved and Temporary Chat states lost part of their weight at the edges. The revision narrows their text areas within the same form. Across 285 samples at three artwork sizes, no engraving loses more than one percent of its strong pixels at a join. [Edge measurements](/workspace/scratch/v8-clarity/engraving-audit/chat-fit.json)
+
+### Passes 33 and 34. Enlarge comparison controls and keep the years fixed
+
+The opening modes use 15 px type and primary actions use 14 px. The paired source links have 18.43 px of estimated space at the tightest 320 px width. ChatGPT's timeline label stays at 2024/25 while its selected record gives the exact February or April date. Its comparison disclosure now names the pair in view. All 15 opening views passed at six simulated widths, including the year rail, source and disclosure changes. [Font width audit](/workspace/scratch/v8-clarity/fit-audit/fit-da30d31-phone.json) · [Interaction results](/workspace/scratch/v8-clarity/pass-34-dom.json)
+
+### Pass 35. Draw storage and later use as different operations
+
+MYCIN’s Record view engraves the inputs and rule log. ChatGPT’s Storage view stacks two independent entries and its Next use view converges them into a reply. Dreaming’s later reply uses a two-part reading with an arrow from the earlier setup. In the matched 15-view comparison, the twelve other poses match their prior artwork pixel for pixel. The selected change passed 480 direct-view checks, 36 cold source returns and 285 native engraving checks. [Three before and after crops](/workspace/scratch/v8-clarity/next-use-study/next-use-compact.png) · [Direct-view matrix](/workspace/scratch/v8-clarity/permalink-review/pass35/matrix.json) · [Engraving edge measurements](/workspace/scratch/v8-clarity/engraving-audit/pass-35.json)
+
+### Pass 36. Say what the record shows
+
+The short readings now explain the operation or limit visible in each selection. GPT-3’s lines stop before the target translation. Voyager’s admission check has its own section 2.3 pin. Dreaming’s reply comparison uses the same question in both published examples and links the separate product image by name. An independent check compared these paraphrases with the pinned primary records. [GPT-3, Figure 2.1](https://arxiv.org/pdf/2005.14165v1#page=7) · [Voyager, section 2.3](https://arxiv.org/pdf/2305.16291v1#page=6) · [Published camera replies](https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context)
+
+### Passes 37 and 38. Open the record edges
+
+The regular opening reads on a single charcoal surface. Open rules group the MYCIN records, a bracket groups the prompt lines, a dashed edge separates the two Voyager examples, and an offset rule separates Dreaming’s input from its summary. The colored underscore still marks exact compared words. The wider single-column case headings fit the narrow phones and the cover credit names the original repository using its short path. [Runnable flat-rule study](/workspace/scratch/v8-clarity/ruled-study/index.html) · [Font metrics at eleven widths](/workspace/scratch/v8-clarity/fit-audit/PASS38-PHONE-TYPE.md)
+
+### Passes 39 to 42. Bring the five lead proofs forward
+
+Each era reaches its first record before the optional explanation. The phone globe keeps the assembly count in the existing inspection control. The lower-width cover gives each command a full line. Voyager’s link to its earlier library examples says where it goes, and the source returns name the file trees in their new location. The replay retains its fixed question and identifies its path check before the results. [Six reading paths](/workspace/scratch/v8-clarity/pass39-reader-audit/MEMO.md) · [Opening, source and replay checks](/workspace/scratch/v8-clarity/pass-42-poses.json)
+
+### Passes 43 and 47. Improve the fallback lettering and drawing time
+
+The guarded alpha filter reconnects strokes in small engravings and preserves the original coverage at plate joins. Its largest additional near-edge ink loss was 0.159 percent across four native art sizes. I replaced two general distance calculations with equivalent bounded operations in the raster path. The paired samples measure about 28 to 31 percent shorter median draw times after that replacement. The pixel comparison matched all 118 poses at both tested sizes and both densities. The pick comparison also agreed at ordinary pointer positions. [Engraving samples](/workspace/scratch/v8-clarity/atlas-aa-study/NOTES.md) · [Paired drawing times](/workspace/scratch/v8-clarity/engraving-audit/sqrt-timing.json) · [Pixel and pointer comparisons](/workspace/scratch/v8-clarity/sqrt-equivalence/results.json)
+
+### Passes 44 to 48. Preserve the source through Back and rotation
+
+A cached return keeps focus on the Dreaming screenshot link. When a cold return follows a viewport change, the page goes back to the evidence link at its new position. The sticky globe also remembers the active proof independently of the opening's URL. Voyager's first proof credits the version 1 preprint beside its figure. [Cached-return integration check](/workspace/scratch/v8-clarity/pass-44-poses.json) · [Rotation and source-return checks](/workspace/scratch/v8-clarity/permalink-review/pass48/stress.json) · [Voyager preprint metadata](https://arxiv.org/abs/2305.16291v1)
+
+### Pass 49. Use more line width between 900 and 1200 px
+
+At 1100 px the estimated median full line increases from 49.5 to 61 characters in era leads and from 54 to 59 in proof prose. The 1440 and 390 px estimates remain 66 and 44 for the era leads. [Native font-metric comparison](/workspace/scratch/v8-clarity/fit-audit/prose-trial.json)
+
+### Pass 50. Protect the exact source while the guide repaints
+
+A delayed sticky-guide update now returns keyboard focus to the same primary link in the visible proof. At the same width it retains the saved scroll offset. [Delayed-repaint test](/workspace/scratch/v8-clarity/permalink-review/pass50/stress.json)
+
+### Passes 51 and 52. Start with the chronology and give the abstract room
+
+I compared openings with the repository commands first, the dates followed by the commands, and the dates followed by the abstract. The third brings the first dated record forward and gives the abstract the earliest start. The two pinned commands remain together after the abstract with both original citation markers. Relative to commands first, the font and line-box estimate puts the first era source about 180 px earlier on a 390 px phone and 210 px earlier on a 1440 px desktop. Shorter outer spacing leaves the controls the same height. [Three runnable drafts](/workspace/scratch/v8-clarity/delivery/index.html) · [Opening order estimates](/workspace/scratch/v8-clarity/fit-audit/final-order-estimates.json)
+
+### Passes 53 to 55. Preserve the reader's choices in the offline draft
+
+Opening comparisons, chapter explanations and related records keep their independent disclosure states on a cold return. The standalone opening keeps the chosen system and uses a same-document fragment when the file origin rejects the History API address. The three Evidence Room choices follow the same convention. The 45 standalone opening states and 12 direct fragment choices passed in the local-file fixture. [Disclosure restoration](/workspace/scratch/v8-clarity/disclosures/pass-53-restoration.json) · [Standalone navigation](/workspace/scratch/v8-clarity/offline/pass-55.json)
+
+### Passes 56 and 57. Give the small labels and the February example a clearer scope
+
+The expanded mobile globe gives the current proof its own line through 350 px, keeping WebQuestions whole. The two Temporary Chat engravings describe the source available in their own release. February's opening Record view links the announcement's meeting-note example and paraphrases the preference. Storage and Next use retain their own dated evidence. [Narrow proof measurements](/workspace/scratch/v8-clarity/fit-audit/PASS55-MOBILE-REVIEW.md) · [February publication example](https://openai.com/index/memory-and-new-controls-for-chatgpt/#how-memory-works) · [Source visit and motion checks](/workspace/scratch/v8-clarity/permalink-review/pass57/README.md)
+
+### Pass 58. Keep engraved records crisp across density changes
+
+A size and density change can leave a canvas with the same backing dimensions. The lettering also depends on its CSS size. All three such transitions reproduced a stale drawing in Pass 57 and refreshed to match a new renderer after the fix. Eight repeated cycles submitted 2,832 frames using the recorded forward and reverse poses. The 203 repeated image checks and 22 comparisons with fresh renderers matched. [Original three reproductions](/workspace/scratch/v8-clarity/artwork-runtime/pass-57-equal-backing.json) · [Retest and cycle results](/workspace/scratch/v8-clarity/artwork-runtime/pass-58-soak.json)
+
+### Pass 59. Keep each incoming piece inside the frame
+
+The old pose put part of the incoming piece beyond the right edge during some joins. The camera shifts and pulls back slightly while the piece enters, then returns to the same settled composition. Of 288 sampled desktop and phone poses, 96 previously reached the drawing edge in Canvas2D and 95 with each shader precision. The revised artwork stayed inside the frame in all 288 samples. All 48 settled shader poses had identical pixels before and after. The native shader film uses 106 app-traced poses and their actual engravings. [Before and after](/workspace/scratch/v8-clarity/delivery/visuals/arrival-framing.png) · [Shader checks](/workspace/scratch/v8-clarity/shader-audit/native-pass59/README.md) · [Canvas2D checks](/workspace/scratch/v8-clarity/artwork-runtime/pass-59-arrival-final.json) · [Assembly film](/workspace/scratch/v8-clarity/delivery/visuals/globe-in-motion.mp4)
+
+### Pass 60. Keep the phone globe clear even when closed
+
+The smallest closed globe uses a 33 px buffer at single density. In three samples its left edge still reached the edge of the buffer. The moving composition now reserves slightly more space in buffers smaller than 75 px. Each shader precision keeps a clear margin in all 384 samples across the two closed phone sizes and two densities. The 64 settled frames in each branch keep identical pixels. The adjustment leaves all 106 film poses at their previous pixels. [Closed phone edge checks](/workspace/scratch/v8-clarity/shader-audit/native-pass60/compact-edge-comparison-gles2.json) · [Reading size film trace](/workspace/scratch/v8-clarity/scroll-study/native60/native-frame-report.json)
+
+## Selected charcoal draft checks
+
+The selected HTML is `61e419d`, SHA-256 `c08a57eadba94937dbe709768ad17d47bc982985229925dea476bae22d877485`. It passed the 15-view opening suite at six simulated widths, 240 direct proof checks at 1440, 390 and 320 px with both motion settings, and all 91 source returns across eight profiles. The local-file test exercised another 160 direct proof selections. Both replay states come from the same pinned files. The exact controller supplied the artwork trace for four era joins. The managed preview relay timed out again on the chronology-first draft. Full-page color and grayscale screenshots and the resulting 20-test screenshot score remain pending. [Interaction tests](/workspace/scratch/v8-clarity/permalink-review/pass60/README.md) · [Reciprocal source checks](/workspace/scratch/v8-clarity/citations/pass-60-citations.json) · [Local-file proofs](/workspace/scratch/v8-clarity/offline/bookmarks/pass-60.json) · [Native artwork, replay and scorecard evidence](/workspace/scratch/v8-clarity/delivery/index.html)
+
+| Screenshot criterion | Source, logic or native check | Capture status |
+| --- | --- | --- |
+| 1. Opening | Title, definition and coverage precede the dates, record and abstract. The typography estimate puts the abstract heading inside both target heights. | Pending |
+| 2. Alignment | Desktop cover and chapter copy share the right track. Phone copy uses the reading frame. | Pending |
+| 3. Measure | Estimated full era lead lines contain 66 characters at 1440 and 44 at 390. | Pending |
+| 4. Typeface | Arial and plain sans-serif declarations throughout. | Pending |
+| 5. Cover furniture | The opening uses the record sculpture, literal evidence and navigation. | Pending |
+| 6. Contents | All five named destinations and the reference sections have open index links. | Pending |
+| 7. Era boundaries | Every chapter gives its range before the first proof. Both overlap periods appear in the range chart. | Pending |
+| 8. Scholarly entries | Voyager's preprint credit and ChatGPT's dated test appear beside the corresponding proofs. | Pending |
+| 9. Rhythm | Separate era, proof and caption spacing. | Pending |
+| 10. Controlled comparison | Both replay states retain the fixed question, frozen record and policy order. | Pending |
+| 11. Retained bytes | Both commands keep the saved workbook argument. Only `scripts/` marks the changed path. | Pending |
+| 12. Output provenance | The script calculates both sets of results and the caption names the execution boundary. | Pending |
+| 13. Taxonomy | Five linked propositions and four cells with the printed empty-cell convention. | Pending |
+| 14. Layer stack | Four literal rows include separate stored and current records. | Pending |
+| 15. Exhibit provenance | Seven witnesses carry pinned versions and locators. | Pending |
+| 16. Annotation precision | Exact compared words and paired witness notes. | Pending |
+| 17. Grayscale | Symbols, words and clock cutoff are present. Native replay outputs also render in grayscale. | Pending |
+| 18. Open questions | All three identify the record and its missing observation. | Pending |
+| 19. Citation tracing | 38 source entries, 91 exact reciprocal markers and distinct source [2] return labels. | Pending |
+| 20. Edges | Font checks cover eleven widths and all the opening source/action pairs. All 288 reading-size artwork samples and 384 compact shader samples keep the arriving piece inside the canvas. | Pending |
+
+
+## Pass 61. One record at a time
+
+The proof leads again, with the archived and revised commands on separate rows. The abstract begins above the dated chooser and opens in place. Each era has a larger title, a short lead, one open record with its original controls, and two ways to expand. Eighteen secondary records now sit inside the five existing era disclosures. In the unexpanded reading path, the DOM count across the five eras falls from 2,762 to 703 words, including controls and source labels.
+
+The desktop globe holds the same canvas size across the cover and the reading path. The first proof in each era lifts into view on scroll in browsers that support view timelines. Direct proof targets and focused controls present at rest. Reduced-motion settings use the existing settled globe poses. Direct links open enclosing disclosures before a jump. An exact-source Back check reopened the released Voyager code disclosure and returned keyboard focus to line 18.
+
+Selected HTML commit `c813255`, SHA-256 `4b0d9c0b67a7613e9dfdfe3fee6bf6d4de159bc827e732a62f4853236cff4a54`. The proof controller passed 240 exact edition routes and 42 folded-record checks at 1440, 390 and 320 px in ordinary and reduced motion. The two final stylesheet refinements preserve the tested markup and controller bytes. All 91 reciprocal citation routes passed in eight profiles. The exact HTML also passed 160 edition routes and 28 folded-record routes at a file origin. The native motion film renders 106 traced poses across the five scenes. The managed preview relay again timed out before supplying a browser URL. [Proof checks](/workspace/scratch/v8-cinematic/proofs/README.md) · [Reading density and source Back](/workspace/scratch/v8-cinematic/disclosures.json) · [Citation checks](/workspace/scratch/v8-cinematic/citations.json) · [Standalone proof checks](/workspace/scratch/v8-cinematic/offline-proofs.json) · [Native globe motion](/workspace/scratch/v8-cinematic/globe-in-motion.mp4)
+
+| Screenshot criterion | Current source or interaction check | Capture status |
+| --- | --- | --- |
+| 1. Opening | Definition and cutoff precede the proof. The abstract begins above the date chooser. | Pending |
+| 2. Alignment | The title, abstract and scene headings share the wide reading column. | Pending |
+| 3. Measure | Lead paragraphs use the existing bounded prose width. | Pending |
+| 4. Typeface | Arial and plain sans-serif declarations throughout. | Pending |
+| 5. Cover furniture | The cover uses the source-linked globe and the exact revisions. | Pending |
+| 6. Contents | The open era bands and record index name their destinations. | Pending |
+| 7. Era boundaries | Each scene prints its range and change. The era bands include both overlaps. | Pending |
+| 8. Scholarly entries | The Voyager preprint and the February product test retain event labels and exact source links. | Pending |
+| 9. Rhythm | Wide scenes have more space at their boundaries. The first records and their captions stay grouped. | Pending |
+| 10. Controlled comparison | Both replay states use the fixed question and policy order. | Pending |
+| 11. Retained bytes | The same frozen instruction appears for both revisions. The active path adds only `scripts/`. | Pending |
+| 12. Output provenance | The replay derives its output from the two snapshots and identifies the evidence boundary. | Pending |
+| 13. Taxonomy | Populated cells include propositions and exhibit locators. The remaining cells use the empty-cell convention. | Pending |
+| 14. Layer stack | All rows carry literal content with distinct stored and current locators. | Pending |
+| 15. Exhibit provenance | Each pair identifies its witnesses, source and location. | Pending |
+| 16. Annotation precision | The compared spans and both witness locators are preserved. | Pending |
+| 17. Grayscale | Judgments print their words and symbols. The time-limited record prints its cutoff. | Pending |
+| 18. Open questions | All three name the existing record and the additional observation. | Pending |
+| 19. Citation tracing | The 38 sources and 91 reciprocal citation routes remain accessible, including the folded abstract. | Pending |
+| 20. Edges | The commands sit on separate rows. The native shader movie retains the incoming pieces inside its frame. | Pending |
+
+## Pass 62. Opening, joins and stress checks
+
+Started from `2198066` (HTML SHA-256 `4b0d9c0b67a7613e9dfdfe3fee6bf6d4de159bc827e732a62f4853236cff4a54`) on `design/devin-cinematic`. Browser: Playwright Chromium 159.0.8154.6, headless, device scale factor 1 unless stated. Viewports: 1440 × 900, 390 × 844, 320 × 640, 844 × 390, plus 720 × 450 and 195 × 422 at scale factor 2 for 200 percent zoom. Pages are opened from a file URL; the managed preview relay was not used. Capture binaries are kept outside the branch.
+
+**Iteration 1, opening.** Issue: at 1440 × 900 the first screen cut the dated chooser in half (bottom 939 px), and "Scroll to assemble the globe" gave no reason for the globe. At 320 px the two instruction pins were right aligned, away from the command they label, and "UTC" wrapped alone. Change: the title is 4.6vw (66 px at 1440), the abstract and the Five eras block are 30 px closer together, and on desktop the method line moves under the globe as "Each era adds one piece: the record its system kept." The phone line reads "Scroll to assemble the globe, one piece per era." The pins start at the command's edge, and the date stays on one line. Capture: the chooser now ends at 883 px, inside the first desktop screen. The 390 and 320 px openings keep the chooser in view. Verdict: kept.
+
+**Iteration 2, joins.** Issue: on the phone the era label changed only when the next scene reached the compact header. Four stretches of 240 px showed the new era's record in the reading center under the old era's label. On desktop, scene rules ended 178 px short of the opening column. At 390 × 844 the selected revision showed a box with no inner padding after a click, and at 1440 the revision choices were centered inside 164 px boxes, away from the column edge. Change: on stacked layouts the era switches at 40 percent of the viewport height, capped at the viewport height minus 280 px so that the lead record stays in view on short screens. Desktop scenes span the full reading column. Revision choices start at the column edge, and the focus ring appears for keyboard focus only. Capture: no wrong-era stretches remain at any of the three viewports, in forward, fast or reverse scrolling. At the moment of switching, the lead record's top is at 69 to 86 percent of the phone viewport and 57 to 78 percent of the desktop viewport. Verdict: kept.
+
+**Iteration 3, stress.** Issue: at 200 percent zoom on a phone (195 CSS px) the page overflowed by 3 px. The chooser's last column, the demo and taxonomy headers and the chronology's 2026 tick extended past the edge. This was the same on the baseline. Change: below 240 px the quick links stack, the chooser wraps three plus two, the two tables become scroll boxes, and the middle chronology tick is hidden. Verdict: kept.
+
+**Final checks at `82d871e`** (HTML SHA-256 `36aa311eb38623a894633e2bd7e38b552a11d5ae684243c05829b5b96bbc8e33`):
+- 0 occurrences of the owner's name, Paper 2, CORVUS, post-training, or em and en dashes and their entities.
+- Document overflow is 0 px at every viewport, including both 200 percent zoom profiles. The only clipped text is the visually hidden chooser legend.
+- Direct jumps: 31 targets at four viewports, each measured on load, on reload and after Back. 0 covered headings, 0 closed disclosures, 0 half-finished reveals and 0 era label mismatches.
+- Citations: all 91 markers and 38 sources make the round trip in both directions, and no marker is covered by the stage.
+- 16 disclosures (holding the 18 folded records), the 15 opening views and the 40 edition and mode routes pass at 1440 × 900 and 390 × 844.
+- Focus partway through a reveal shows the record at rest.
+- With JavaScript off, all five scenes, the replay section and the 38 sources remain visible.
+- Reduced-motion captures settle at all five eras.
+
+Full page height is 15,024 px at 1440, from 15,100. At 390 it is unchanged at 19,828 px.
+
+| Screenshot criterion | Evidence in the final captures | Result |
+| --- | --- | --- |
+| 1. Opening | Definition, cutoff, both pinned commands and the full dated chooser are on the first 1440 × 900 screen. The phone shows the chooser at 727 to 785 px. | Pass |
+| 2. Alignment | Title, proof, abstract, chooser and the five scenes share the left edge and, on desktop, the right edge of the reading column. The pins align with their commands at 320 px. | Pass |
+| 3. Measure | Lead and beat paragraphs keep their 54ch desktop cap after the scenes widen. Phone prose reads in a single column. | Pass |
+| 4. Typeface | Arial and plain sans-serif only, unchanged. | Pass |
+| 5. Cover furniture | The globe is in the left column, with the pinned revisions and the source-linked era labels. | Pass |
+| 6. Contents | Quick links, the dated chooser and the globe index name their destinations. All 31 direct targets land uncovered. | Pass |
+| 7. Era boundaries | Each scene prints its range. The era label now changes when the scene reaches the reading line on every viewport. | Pass |
+| 8. Scholarly entries | Lead records keep their event labels and exact source links. No copy was changed. | Pass |
+| 9. Rhythm | Scenes keep their boundary spacing. The largest gap between visible text is 150 px on desktop and 103 px on the phone, and no sweep sample is blank. | Pass |
+| 10. Controlled comparison | Both replay states keep the fixed question and the policy order at both widths. | Pass |
+| 11. Retained bytes | The same frozen line appears in both states. The After state underlines only `scripts/`. | Pass |
+| 12. Output provenance | The editorial replay label and the execution boundary note are present in both states. | Pass |
+| 13. Taxonomy | Populated cells name a proposition and its exhibit locators. Empty cells read "No cited example." The phone stacks the three judgments. | Pass |
+| 14. Layer stack | The four rows carry literal content, with separate archived and current locators. | Pass |
+| 15. Exhibit provenance | Each witness prints its owner, artifact, revision and locator. | Pass |
+| 16. Annotation precision | Only the compared words are underlined: closed and open, and `scripts/`. | Pass |
+| 17. Grayscale | In the grayscale full pages, the judgments still read = Confirmed, × Contradicted and ? Unresolved, and the underlines remain visible. | Pass |
+| 18. Open questions | All three questions name their exhibit and the missing observation. | Pass |
+| 19. Citation tracing | 91 of 91 round trips, including citations in the folded abstract and in the hidden replay state. | Pass |
+| 20. Edges | 0 px overflow at every viewport, including 200 percent zoom. Incoming pieces stay inside the globe frame in the joins recording. | Pass |
+
+## Pass 63. More detail on the globe, at the same frame cost
+
+**Engraved record text.** Each piece now carries its era's literal record text, engraved small around the printed label. Every phrase appears verbatim in that era's records on the page:
+- MYCIN: Patient Data Table · Starting conditions for the case · HERSTORY List · Rules the monitor invoked
+- GPT-3: Translate English to French: · sea otter => loutre de mer · peppermint => menthe poivrée · plush girafe => girafe peluche · cheese =>
+- Voyager: async function combatZombie(bot) { · Library entry · Embedding of the description
+- ChatGPT: Saved memories · Details collected in earlier conversations · A later reply · Can draw on the saved detail
+- Dreaming: Memory summary · Updated 2h ago · Summary header · Selected detail · Update field
+
+Details of the engraving:
+- The text sits in a 512 × 2048 mipmapped atlas at about 167 texels per radian in both directions, so it keeps its proportions on the sphere.
+- It fades toward the limb and under the label, and it is strongest on the piece in focus.
+- It is skipped on the compact phone globe and on software rasterizers.
+- Its texture is created only when first needed.
+
+**Arrival.** The arriving piece eases out on a cubic curve, presses about 2 percent past its seat, then settles exactly at rest. While it seats, a highlight runs along its tab edge. A cast shadow was tried and dropped, because it needed a third surface evaluation per pixel.
+
+**Phone arrival.** On stacked layouts the arrival now runs against the same switch line as the era label, so the piece finishes seating as the era changes.
+
+**Character view (experiment).** A desktop button under the globe, "Character view", redraws the same shading as a ramp of Arial glyphs. The record windows keep their printed labels. It is a separate WebGL program compiled on first use, so the default view pays nothing for it. Keyboard focus shows a ring. The button stays hidden when only the 2D fallback is available.
+
+**Cost.** Measured in headless Chromium 159 with SwiftShader. A frame is counted as slow if it took more than 33 ms. Each run scrolls the five scenes in 12 px steps.
+
+| Profile | 82d871e | First Pass 63 build | e12f3a8 |
+| --- | --- | --- | --- |
+| 1440 × 900, CPU 1× | 0 slow frames | 59 slow frames, 1,328 ms long tasks | 1 slow frame, 0 long tasks |
+| 1440 × 900, CPU 4× | 0 to 1 slow frames | 72 slow frames | 5 slow frames, 108 ms long tasks |
+| 390 × 844, CPU 4× | 1 slow frame, 101 ms | 1 slow frame, 257 ms | 1 slow frame, 119 ms |
+
+Variant builds isolated the first build's cost:
+- An unused character branch in the main shader cost the most, even when that branch was off. Moving it to its own program removed that cost.
+- The shadow and the text fetch caused the rest.
+
+This machine has no GPU, so the engraved path itself was captured but not timed.
+
+## Pass 64. Five stages, and the picture sharpens at each one
+
+Request: treat the scroll as a video essay in stages, with the globe as the screen that shows each shift; simplify; let color or fidelity rise to show the progression.
+
+**Fidelity by stage.** The globe's rendering now depends on the stage, and blends between them during each join:
+1. MYCIN: the surface is set in Arial characters from a 12 step ramp, 7 × 12 px cells.
+2. GPT-3: square grey blocks posterized to about 4 tones.
+3. Voyager: smaller blocks with about 18 tones.
+4. ChatGPT memory: the continuous shaded surface, with era hues beginning to enter.
+5. Dreaming: muted per-piece hues and the engraved record text from Pass 63.
+
+The printed record labels render at full resolution at every stage. The coarse pass skips label ink, so blocks under a label never pick up label brightness. The progression is an editorial device for the scroll, not a claim about any system; the caption says what it is: "The picture gains resolution at every stage, from typed characters to color."
+
+**Color.** The hues sit on the globe only, at about 60 percent of a muted palette, and never on the page's compared evidence. The underline accent stays reserved for compared words.
+
+**Stages on the page.** Each scene opens with "Stage N of 5" before its dates, and the globe caption reads "Stage N of 5 · N pieces assembled". The separate Character view button is removed; characters are now stage 1.
+
+**Cost.** The first build sampled the surface once per screen pixel even at the coarse stages: 13 slow frames at 1440 × 900, CPU 1×, and 32 at CPU 4×. The coarse stages now shade each cell once into a small framebuffer, then a second pass sets the cells as characters or blocks. One WebGL program serves stages 4 and 5. Measured in headless Chromium 159 with SwiftShader, frames over 33.4 ms:
+
+| Profile | e12f3a8 | 56eac13 | 77b7428 |
+| --- | --- | --- | --- |
+| 1440 × 900, CPU 1× | 1 | 13 | 0 |
+| 1440 × 900, CPU 4× | 5 | 32 | 2, 84 ms long tasks |
+| 390 × 844, CPU 4× | 1 | 1 | 2, 279 ms long tasks |
+
+With the renderer name hidden, which forces the engraved path, the counts are 0, 2 and 2.
+
+**Checks at 77b7428.** Same suite as Pass 63: 91 of 91 citation round trips, 15 of 15 opening views, 40 of 40 routes, 18 folded records, 31 direct targets in three states at four viewports, 0 wrong-era stretches, 0 px overflow including 200 percent zoom, JavaScript off and reduced motion passing, 0 console errors or warnings. The 20-test scorecard from Pass 62 is unchanged.
+
+## Pass 65: the canvas tells the story
+
+Request: low fidelity should mean less on the canvas, not pixels; puzzle pieces add nothing; show text in the background, highlights, connections and cards rising from past chats; replace the ruled lines and square boxes; try other fonts.
+
+- The WebGL puzzle globe is replaced by a Canvas2D memory canvas. Every word on it is copied from the records already on the page. Stage 1 shows one case record with one highlighted line. Stage 2 lifts the three worked examples out of the faint background text into one prompt and highlights each. Stage 3 connects the description embedding to the library entry. Stage 4 raises saved details out of earlier conversations into Saved memories and connects them to a later reply. Stage 5 joins the saved details into the memory summary. The camera pans from region to region and pulls back at stage 5 to show the whole board. The motion is labeled editorial.
+- Copy: the counter reads "Stage N of 5"; the caption reads "Each stage adds the record its system kept, set in that record's own words. The motion between records is editorial." Globe labels now say canvas.
+- Type and surfaces: Georgia for headings, a system monospace for record text, faint panel lines, soft panels. Evidence marks are a thick translucent accent underline, still on the compared words only. This departs from the AGENTS.md "Arial or plain sans-serif only" rule at the owner's request.
+- Verification at 34c6473 (cd0eb894...): 91/91 citations, 38 sources, 15/15 opening, 40/40 routes, 16 disclosures and 18 related beats, 31 direct targets, 0 wrong-era stretches, 0 px overflow at every viewport including both 200 percent zooms, 0 console errors, warnings or page errors, JavaScript-disabled and reduced-motion checks passing.
+- Performance (software renderer): desktop CPU 1x 0 frames over 33.4 ms; desktop CPU 4x 4 frames at 33.4 ms, 0 long tasks; phone CPU 4x 0 frames, 0 long tasks.
+
+## Pass 66: the globe returns as the canvas
+
+Request: change the color scheme, bring the globe back, remove the nested blocks, more flow.
+
+- Bug fixed: the Pass 65 rule that softened panel lines set a solid border on every descendant, so each element drew its own box. It is now a plain faint border color on existing borders only.
+- The canvas is a globe again, drawn in Canvas2D. Record text from all five eras is set in bands around the surface; fewer bands show at stage 1 and the surface fills in as stages pass. Each stage's record lifts off its place on the globe as a card in its literal words, then sets back down as a colored, labeled place when the next stage begins. The worked examples and saved details fly up from the surface into their cards. At stage 5, arcs join every earlier place to the summary. The globe turns from place to place as you scroll. The motion is editorial.
+- Palette: navy paper #10151D, ink #EEF0F3, amber #E9C46A as the single evidence accent. Era hues are used only on the globe and the phone stage dots.
+- Verification at 95b5f92: 91/91 citations, 38 sources, 15/15 opening, 40/40 routes, 16 disclosures and 18 related beats, 31 direct targets, 124 Back checks, 0 wrong-era stretches, 0 px overflow at every viewport including both 200 percent zooms, 0 console errors, warnings or page errors, JavaScript-disabled and reduced-motion checks passing.
+- Performance at 7835b70 (software renderer, surface text font set once, word widths cached): 0 frames over 33.4 ms and 0 long tasks in all three profiles (desktop CPU 1x and 4x, phone CPU 4x).
+
+## Overnight run, cycle 1 (30 November 2026)
+
+Run rules come from the owner's overnight message: push and update draft PR #2 every cycle; queue is performance, open decisions, 20 tests, fact sweep, generated-copy sweep; never pause to ask.
+
+### Decisions made for the owner
+
+| # | Decision | Resolution | Basis |
+|---|---|---|---|
+| D1 | Fonts (Pass 65 used Georgia headings and monospace records) | Resolved: Arial everywhere, page and canvas | AGENTS.md hard rule "Arial or plain sans-serif only"; brief section 2 rule 1 covers filenames, controls and transcripts and names "a gratuitous serif and monospace pairing" as the failure; the overnight message repeats the rule. The owner's earlier "mess around w different fonts" is superseded by the later, explicit hard rule. |
+| D2 | Push authorization for design/devin-cinematic | Resolved: pushed at 0e66e54, draft PR #2 opened against main | Overnight message, first action. |
+| D3 | Era hues on the globe and phone stage dots | Resolved: neutrals only; stages are told apart by label, number and lightness | Brief rule "Reserve one accent for compared evidence"; overnight hard rule "one accent reserved for compared evidence". The Pass 64 to 66 hues were a flagged bend of that rule. |
+| D4 | Accent value on the dark page | Resolved: keep one amber accent (#E9C46A) for compared evidence only | The brief's #863D28 is specified for paper #F8F6F0; the cinematic mission fixes a dark background and the owner asked for a new scheme in Pass 66. A rust mark on #10151D would not separate from the paper. One accent, still reserved, is the rule that carries over. |
+| D5 | Research-file wording (RESEARCH.md section 6.6, ERA-DETAIL.md item 5 still carry the old Jev-Mem and MINJA wording) | Open, asked once in the PR summary | AGENTS.md puts RESEARCH.md on research/ branches only and this run is scoped to design/devin-cinematic; whether to open that branch is the owner's call. |
+| D6 | Opening chooser repeats the MYCIN records shown by the first scene | Deferred to cycle 2 | Needs a measurement of whether both are visible in the same default view before deciding. |
+
+### Performance (queue item 1)
+
+New harness `drawcost.py` (outside Git): CDP Performance.getMetrics deltas divided by rendered frames over the fixed globe scroll, median of 3 runs. Values are main-thread TaskDuration ms per frame; frames over 33.4 ms in brackets. Software renderer, no GPU.
+
+| Build | Desktop CPU 1x | Desktop CPU 4x | Phone CPU 4x |
+|---|---|---|---|
+| 0e66e54 (Pass 66 end) | 1.395 [0] | 5.266 [0] | 1.989 [0] |
+| cd17e4b (Arial + neutral globe) | 2.257 [0] | 7.997 [8, 3 long tasks] | 2.142 [0] |
+| e66d758 (scroll geometry cached) | 1.806 [0] | 6.457 [3] | 1.566 [0] |
+
+Kept: caching story, step and detail positions (refreshed by a ResizeObserver and on toggles) instead of calling getBoundingClientRect every frame; 20 to 27 percent less work per frame, pixel-identical stages. Rejected: a word atlas (changed 0.3 to 1.3 percent of pixels, raised script time) and a cached sphere (worse at CPU 1x). The redraw skip and the DPR cap of 2 already existed. Net against 0e66e54 the phone is 21 percent cheaper but the desktop is 29 to 23 percent dearer; the style commit is the cause and is the first target of cycle 2.
+
+### Fact sweep (queue item 4)
+
+Inventory: 158 page blocks that carry a source link or numbered citation (91 numbered citations, 38 sources). Cycle 1 checked five primary sources, one per era, against the pinned versions: MYCIN chapter 3 (pp. 55, 56, 61, 63, 65), GPT-3 v1 (Figure 2.1, sections 2.4, 3.2, 3.7, Table 3.3), Voyager v1 (sections 2.2, 2.3, 3.3, Figures 4 to 6, Table 2, Appendix B.4.1), OpenAI's memory announcement (13 February 2024, 10 April 2025), OpenAI's Dreaming release (4 June 2026).
+
+| Claim | Result |
+|---|---|
+| MYCIN experts could examine and critique rules without difficulty (p. 56) | = Confirmed |
+| HERSTORY list and Patient Data Table, two reevaluation triggers (p. 65, items 20 and 21) | = Confirmed |
+| GPT-3 WebQuestions 14.4 zero-shot, 41.5 few-shot, closed book (Table 3.3) | = Confirmed |
+| Voyager transfer: library 3/3 on all four tasks, without it Diamond Pickaxe 2/3, 50-iteration cap (Table 2) | = Confirmed |
+| ChatGPT memory test for a small portion of Free and Plus users; deleting a chat leaves the memory | = Confirmed |
+| Dreaming chart: "task success was 41.5 percent ... 82.8 percent" | × Contradicted in part. The chart data under the factual recall section is 41.5, 67.9, 82.8 on a 0 to 100 axis; the field is "adherence", the printed title reads "Preference adherence", and no unit or "task success" appears. Rewritten in the Era 5 entry and the stage 5 beat; the % signs are removed from the three bars. |
+
+Blocks covered this cycle: 69 of 158 (per-claim list in the run notes outside Git). Unresolved failures: 0.
+
+### Generated-copy sweep (queue item 5)
+
+Section read: Era 5 related records (seven entries). No sentence would fit any page on any topic and no ancestry claim lacks a traced successor. One conclusion outran its record (the Dreaming "task success" wording), fixed above.
+
+### Twenty tests (queue item 3), fresh captures at e66d758
+
+Captures: 1440x900 and 390x844, both demo states, colour and grayscale (8 full-page stills), plus 320x640 and 844x390. Capture checks: 0 px overflow at every size, 0 console errors, 91 citation round trips, 31 direct targets per viewport, 0 wrong-era stretches.
+
+| Test | Result |
+|---|---|
+| 1 Opening, 2 Alignment, 3 Measure | Pass |
+| 4 Typeface | Pass (now true: headings, records and controls are all Arial; failed in Passes 65 and 66) |
+| 5 Cover furniture, 6 Contents, 7 Era boundaries, 8 Scholarly entries, 9 Rhythm | Pass |
+| 10 Controlled comparison, 11 Retained bytes, 12 Output provenance | Pass |
+| 13 Taxonomy, 14 Layer stack, 15 Exhibit provenance, 16 Annotation precision | Pass |
+| 17 Grayscale | Pass (globe now neutral, statuses keep = × ? and words) |
+| 18 Open questions, 19 Citation tracing, 20 Edges | Pass |
+
+Score: 20 of 20.
+
+## Overnight run, cycle 2
+
+### Performance
+Bisection (drawcost.py, TaskDuration ms/frame, desktop 1x / desktop 4x / phone 4x): page CSS font alone 1.595 / 5.282 / 1.874 (near the 0e66e54 baseline 1.395 / 5.266 / 1.989); canvas font alone 2.801 / 6.772 / 1.823. The desktop regression comes from the canvas text drawn in Arial, which raises the commit and composite interval; the neutral palette shows no separate cost. Kept: words facing the viewer (face > 0.98) are drawn without a per-word transform. Result 1.948 / 6.157 / 1.591 (from 2.211 / 7.543 / 2.114 at cycle start); desktop 4x slow frames 9 to 3, long tasks 2 to 0. Changed pixels per stage 0.03 to 0.05 percent, glyph edges only. Rejected: skipping words under alpha 0.01 (desktop 4x worse, 7 long tasks) and a 0.995 threshold (phone worse).
+
+### Decision D6, opening chooser repeats the MYCIN records
+Measured: the opening MYCIN panel and the scene's "Two records from one case" are both in view between scroll 549 and 1183 at 1440x900 and between 635 and 1162 at 390x844. The same two records appear twice in one screen. Resolution: the opening panel keeps date, type, name and its source link and drops the record specimen; the record lives in the scene. Basis: the cinematic mission's "Each of the five eras should offer one source-linked record and its controls up front" (one, in the scene) and brief rule 9 rhythm (an era break larger than an entry break cannot hold when one record repeats across the break). Implemented in cycle 3.
+
+### Fact sweep
+Sources: MemGPT v1, ReAct v1, Reflexion v1 and v2, Anthropic's Claude memory article, Anthropic's "The components of agent memory" (6 November 2026).
+
+| Claim | Result |
+|---|---|
+| Reflexion v1 abstract: 97 percent ALFWorld, 51 percent HotPotQA; lamp on desk 1 retry (Fig. 4) | = Confirmed |
+| Reflexion v2 abstract: 91 percent pass@1 HumanEval, GPT-4 80 percent | = Confirmed |
+| MemGPT v1 "virtual context management"; function calls move data between main context and storage (Fig. 1) | = Confirmed |
+| Claude memory: Team and Enterprise first, Pro and Max on 23 October 2025, project-scoped, view and edit, incognito not saved | = Confirmed |
+| Anthropic Figure 3: Opus 5.5 0.655 stateless, 0.838 with memory; Mt Moon note corrected against the transcript, Cerulean City reached (Figs. 7, 8) | = Confirmed |
+
+Blocks covered: 83 of 158. Unresolved failures: 0.
+
+### Generated-copy sweep
+Section read: Era 4 entries and stage 4 beats. No generic sentences found; no edits.
+
+### Twenty tests at 1071fc7
+Fresh captures (8 full-page stills plus 320x640 and 844x390): 0 px overflow, 0 console errors, 91 citation round trips, 31 direct targets per viewport, 0 wrong-era stretches. No test row changed from cycle 1. Score: 20 of 20.
+
+## Overnight run, cycle 3
+
+### Decision D6 implemented
+Overlap measured for all five opening panels against each era's first scene block. Only MYCIN's specimen shared the viewport with its scene (117 to 1117 against 549 to 1872 at 1440x900; 86 to 1076 against 635 to 1994 at 390x844). The other four specimens leave view before their scenes arrive (gaps of 278 to 3129 px), so they stay. The MYCIN panel keeps type, date, name and the "MYCIN chapter, p. 65" link; the Patient Data Table and HERSTORY List now appear once, in the scene. No harness assertion changed; 91 citation round trips pass.
+
+### Performance
+TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x), post-D6 start 1.654 / 7.070 / 1.324, end 1.629 / 5.641 / 1.253. Desktop 4x slow frames 5 to 0, long tasks 1 to 0. Kept: ctx.font set only when it changes (kept in step with save and restore) and surface words drawn in alpha batches (1/64 steps; 0.14 to 0.51 percent of stage pixels change, by at most 2 of 255). Rejected: "Arial" without the sans-serif fallback (phone 6.6 percent worse) and skipping words under 4 px wide (desktop 4x and phone worse).
+
+Against the 0e66e54 baseline (1.395 / 5.266 / 1.989): phone 37 percent cheaper; desktop 1x 17 percent dearer and desktop 4x 7 percent dearer, the remaining cost of drawing the globe text in Arial.
+
+### Fact sweep
+Sources: REALM v1, RAG v1, DPR v1, Generative Agents v1, LoCoMo v1, LongMemEval v1 and its released cleaned data file.
+
+| Claim | Result |
+|---|---|
+| RAG v1 section 4.7: 2016 and 2018 indices, only 21 percent of predictions the same | = Confirmed |
+| REALM v1 Figure 1: retriever trained through masked language modeling; open-domain QA retrieves and extracts | = Confirmed |
+| DPR v1 abstract: top-20 retrieval 9 to 19 points absolute over BM25 | = Confirmed |
+| Generative Agents v1: memory stream retrieved by relevance, recency and importance; 25 agents | = Confirmed |
+| LoCoMo v1: up to 35 sessions; systems lag humans on long-range temporal and causal questions | = Confirmed |
+| LongMemEval: 500 questions, five abilities; released file has 78 knowledge-update questions, 72 answerable and 6 abstention | = Confirmed |
+
+Blocks covered: 95 of 158. Unresolved failures: 0.
+
+### Generated-copy sweep
+Section read: Era 3 introduction and entries. Cut "Other agents also kept records for later use.", a bridge that would fit any list; the next sentence names the three agents and what each kept.
+
+### Twenty tests at e16df6e
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips. Test 1 (opening) rechecked on the first screen after D6. Score: 20 of 20.
+
+## Overnight run, cycle 4
+
+### Performance
+Profile at CPU 4x desktop: draw 56 ms self time, fillText 33 ms, getBoundingClientRect 29 ms, card 5 ms. Kept: words on the far side of the globe are rejected by a per-band threshold before projection and measureText (0 changed pixels at every stage). TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x) 1.606 / 5.612 / 1.298 to 1.587 / 5.519 / 1.226. Rejected: an offscreen cache of card text (desktop worse), lazy widths, precomputed longitude trig, two threshold variants. The scroll handler already draws once per animation frame.
+
+Stopping rule for performance, set here so later cycles are judged the same way: a cycle counts as flat when no profile's median TaskDuration improves by more than 3 percent, which is about twice the drift seen between back-to-back baseline runs (1.4 percent from the cycle 3 end to the cycle 4 start). Cycle 4 is not flat: the phone improved 5.5 percent.
+
+### Fact sweep
+Sources: Memory Networks v1, Neural Turing Machines v1, Zep v1, Mem0 v1, MINJA v1 (HTML), Memory-R1 v1, Lenat 1995, Miller 1995, Apple's iPhone 4S release, Google's Knowledge Graph post, Vrandečić and Krötzsch 2014.
+
+| Claim | Result |
+|---|---|
+| Memory Networks v1: Figure 1 story, expected answer "office"; text model stores input in the next available slot | = Confirmed |
+| Era 1 intro: "The system could learn what to write and what to read" [6] [7] | × Contradicted for [6]: the v1 text model writes to the next free slot by rule (section 3). Rewritten to say what each model learned. |
+| NTM v1: controller with read and write heads over a memory matrix, differentiable | = Confirmed |
+| Zep v1 section 2.2.3: t_valid and t_invalid; a contradicting edge is invalidated, history kept | = Confirmed |
+| Mem0 v1: add, update, delete, no-op; full context has a slight accuracy edge at higher latency | = Confirmed |
+| MINJA v1: 98.2 percent average injection success without direct memory manipulation | = Confirmed |
+| Memory-R1 v1: four memory operations, outcome reward from the Answer Agent's exact match | = Confirmed |
+| Cyc assertions true only in contexts; WordNet synonym sets for program control; Siri finds "Mom" in the address book and sets reminders; Knowledge Graph 500 million objects and 3.5 billion facts; Wikidata open editing, qualifiers and references | = Confirmed |
+
+Blocks covered: 112 of 158. Unresolved failures: 0.
+
+### Generated-copy sweep
+Section read: Era 1 introduction and entries. The one conclusion that outran its record is the 2014 sentence above; no generic sentences.
+
+### Twenty tests at 52e7662
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
+
+## Overnight run, cycle 5
+
+### Performance
+The profile's remaining getBoundingClientRect time (24 ms sampled at desktop CPU 4x, 23 ms on the phone) came from the opening record readout on every scroll update. Its positions now come from the same cache as the globe, refreshed by ResizeObserver and toggles. TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x) 1.637 / 5.578 / 1.374 to 1.631 / 5.658 / 1.211: phone 11.9 percent cheaper, desktop flat (minus 0.4 and plus 1.4 percent, inside run drift). 0 changed pixels at every stage. Not a flat cycle under the 3 percent rule, because of the phone.
+
+### Layout
+The rules under the opening panel tab rows and readouts stopped short of the panel (716 and 789 px against 978 at 1440x900). Both now span the panel at both widths; checked on crops of all five panels.
+
+### Fact sweep
+Sources: anthropics/skills at 69c0b1a and 4e6907a (SKILL.md lines 136 and 139, commit file list), ReAct repository prompts at 6bdb3a1, generative_agents at fe05a71 (meta.json, node_912), LongMemEval oracle file at 98d7416 and the ICLR 2025 paper (pp. 5, 19), ReAct v3, Voyager repository at a9eb1a5, Claude Code memory documentation, OpenAI's Memory_summary.png, Mnemos changelog at 84a5211, Jev-Mem v1, Scaling Discovery Requires Forgetting v1, OpenAI's ChatGPT launch and custom instructions posts, the LangChain README at 18aeb72 and its repository record.
+
+| Claim | Result |
+|---|---|
+| Replay inputs: line 136 "python recalc.py output.xlsx", line 139 "python scripts/recalc.py output.xlsx"; commit of 4 February 2026 UTC removes skills/xlsx/recalc.py and adds skills/xlsx/scripts/recalc.py | = Confirmed |
+| Exhibit A: react_put_0 has "go to cabinet 2", "The cabinet 2 is closed.", "open cabinet 2" | = Confirmed |
+| Exhibit C: curr_time February 14, 2023, 00:02:30 at step 8655; node_912 plan opens Hobbs Cafe at 8:00 am | = Confirmed |
+| LongMemEval items 6a1eabeb and e66b632c: session times and reference answers; sessions simulated by language models and screened by hand | = Confirmed |
+| Voyager craftSpyglass.js: "await craftItem(bot, "spyglass", 1);" cited as line 18 | × Contradicted: it is line 19 at a9eb1a5. Label and link corrected. |
+| Claude Code: first 200 lines or 25KB of MEMORY.md at start; topic files read on demand with ordinary file tools | = Confirmed |
+| Mnemos 0.3.0, Jev-Mem, forgetting by restart from the best candidate, ChatGPT research preview, custom instructions beta (Plus, not yet UK and EU), LangChain created 17 October 2022 | = Confirmed |
+
+Blocks covered: 158 of 158 in this run. Failures found across the run: 3 (Dreaming chart unit, Memory Networks writing, spyglass line). Unresolved: 0.
+
+### Generated-copy sweep
+Section read: Evidence Room exhibits A to C. Every sentence names an artifact, a revision or a locator; no edits.
+
+### Twenty tests at fc94383
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Test 2 (alignment) improves with the full-width panel rules. Score: 20 of 20.
+
+## Overnight run, cycle 6
+
+### Performance: flat
+Fresh medians on HEAD b357f86, TaskDuration ms/frame (desktop 1x / desktop 4x / phone 4x): 1.613 / 5.530 / 1.243, inside drift of cycle 5. Profile leaders at desktop CPU 4x: draw 70 ms self, fillText 26, showOpeningRecord 23, update 23, font 18. Tried: a cached surface-word layer redrawn only on a yaw step (9 to 10 percent cheaper on desktop, but script time rose and frames during scroll differed by up to 255 of 255 on 0.6 percent of pixels, so the motion visibly stepped; rejected under "reduce the motion, not the evidence", since it changes neither); a cached font string (under 3 percent, phone worse). No code change this cycle. First flat cycle under the 3 percent rule.
+
+### Fact sweep
+Coverage complete since cycle 5 (158 of 158). This cycle re-read the four corrected blocks against their sources (Dreaming chart, Era 1 2014 sentence, Voyager line 19, MYCIN panel link); all = Confirmed.
+
+### Generated-copy sweep
+Section read: Era 2 introduction, diagrams and entries. "Different predictions across the two indices for most questions" matches RAG v1 section 4.7 (only 21 percent the same). No edits.
+
+### Twenty tests at b357f86
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
+
+## Overnight run, cycle 7 and stop
+
+### Performance: flat
+Candidate: cached element lookups and skipped unchanged DOM writes in the scroll update. Desktop 6 and 8 percent worse, phone 2.7 percent better; restored. Fresh medians on HEAD: 1.600 / 5.618 / 1.196 ms/frame. Second consecutive flat cycle.
+
+### Generated-copy sweep
+Section read: taxonomy. Each cell names a record and its locators, or says "No cited example"; no edits.
+
+### Twenty tests at 9061c27 (index.html unchanged since b357f86)
+Fresh captures: 0 px overflow at all sizes and both 200 percent zooms, 0 console errors, 15 opening combinations, 40 routes, 91 citation round trips, 31 direct targets per viewport. Score: 20 of 20.
+
+### Stop conditions, all true at once
+- 20 of 20 on fresh captures (cycle 7).
+- Fact sweep: 158 of 158 sourced blocks checked in this run; 3 failures found, all rewritten; 0 unresolved.
+- Performance flat in cycles 6 and 7 (no profile improved more than 3 percent).
+- Decisions D1 to D4 and D6 resolved with basis above; D5 (research-file wording) asked once in the PR summary.
+
+### Run totals
+| | 0e66e54 (start) | 9061c27 (end) |
+|---|---|---|
+| Desktop CPU 1x, ms/frame | 1.395 | 1.600 |
+| Desktop CPU 4x, ms/frame | 5.266 | 5.618 |
+| Phone CPU 4x, ms/frame | 1.989 | 1.196 |
+| Frames over 33.4 ms, desktop 4x | 0 | 1 |
+| Fonts | Georgia and monospace | Arial |
+| Globe colours | five era hues | neutrals; amber only on compared evidence |
+
+## Pass 69: A + D, the record is the picture inside a chaptered frame (3 December 2026)
+
+Request: "mix of A and d", then "go work"; and "make several subagents to look through these and integrate whichever ones are relevant" for the long-term memory reading list.
+
+Decisions:
+- Desktop (900 px and wider): the sticky globe stage becomes a full-height frame with a five-part chapter bar on top, the globe as a faint backdrop that scales during each transition, and the stage's lead record in front of it. The lead record is a clone of a record already on the page (MYCIN case table, GPT-3 prompt, Voyager library entry, ChatGPT saved-memory flow, Dreaming summary screenshot), with ids, form controls and hidden attributes removed. It is aria-hidden and inert because the original stays in "Show the records". Basis: AGENTS.md, every word on the canvas copied from page records.
+- The globe's own floating cards are turned off on desktop because the record now carries that role; the phone keeps the Pass 67 canvas unchanged.
+- In the opening state the frame layout is not applied, so the canvas keeps its Pass 68 size and does not cover the opening definition (verification found a 98 px overlap before this fix).
+- Reading list: six review sessions checked 91 items against primary sources. Nine were accepted after the lead re-read each cited passage; they enter RESEARCH.md 6.7 on research/longterm-memory-list first, then the page as Related records and two open-question notes, sources 39 to 47. The remaining 82 are architecture-internal, benchmark-only or not relevant.
+
+Checks: 0 overflow at 1440x900, 390x844, 320x640, 844x390; 0 console messages; 0 hard-rule matches; 0 duplicate ids and 0 focusable elements in the hero; citation, route, Back, no-JS, 200 percent zoom and reduced-motion checks pass. Frames over 33 ms: desktop 0 at 1x and 8 at 4x CPU; phone 0 at 1x and 1 at 4x. The 20 screenshot tests were not re-scored this pass.
+
+## Pass 70: sleeve treatment (Caretaker reference)
+
+- Request: simplify further, read less generated, take inspiration from The Caretaker (Leyland Kirby), Everywhere at the End of Time.
+- Reference taken: the album sleeves. One object on a plain field, a small caption under it, stages named plainly. No imagery, text or names from the albums were copied onto the page.
+- Desktop record frame: the record now sits on a plate with a thin inset frame, no drop shadow, no inner card fills or shadows. Source and the record, where, when notes moved under the plate as one small centred caption line.
+- Chapter bar: the five rules removed; it is now a plain centred track list, current stage in ink, the rest secondary.
+- Removed on desktop: the repeated grey caption under the globe; row slide and mark sweep entrance. The record now dissolves in over 1.1 s (skipped under reduced motion).
+- Globe backdrop opacity lowered to .32 outside the opening. Stage headings set to 30 to 40 px regular weight.
+- Phone layout unchanged. Hard-rule grep 0, dash grep 0, console errors none at 1440x900 and 390x844. 20 tests not re-scored this pass.
+
+## Passes 71 to 73: full-screen frames and a quiet pass
+
+Requests: "go reallly heavy with design improvements ... expensive company website / christopher nolan movie finish quality" and "i don't want this wirey look with soo many lines and so much text and references where not needed ... if smth is refenrecned just use [#] inline ... no big straight bars".
+
+- Pass 71 (02041e7), desktop: dark title card opening; one full-screen frame per stage, the record centred on a plain plate over the faint globe, the stage title and one sentence in a sticky card low in the frame. The right-hand text column is gone. Stages change by a hard cut (the card is shown only while it sits at 64 percent of the viewport; the record swaps in 140 ms from .85 opacity) instead of a 1.1 s dissolve. The plate lost its inset outline. Basis: three exploration sessions (film titles, product sites, archive presentation) each recommended cutting, not dissolving, and an unframed object on a plain field.
+- Pass 72 (8d1143f), all widths: section dividers, row lines, the era rail bars and link border underlines removed. Navigation links and summaries carry no underline until hover or focus. Prose links keep a 1 px faint underline. Stage sentences cite as [n] superscripts linked to the numbered sources; the old locator stays in the link title and in the source entry, and each new marker has a Used in backlink. The opening lost its date line, commit hashes, line links, the "Abstract" label (kept for screen readers), the "Scroll to build" line and the era rail sublabels. Direct links into a stage card now open the card for reading, including after reload.
+- Pass 73 (0b81364): the remaining bars (above Five eras, under the rail, under the phone globe) removed; a computed style scan at 1440, 784 and 390 px finds no visible border, shadow or thin bar except 1 px table header rules at 12 percent ink. Markers bind to the preceding word; one marker per stage sentence. The desktop caption notes under the plate are hidden.
+- Checks on 0b81364: overflow 0 at 1440x900, 784x1000, 390x844, 320x640 and 200 percent zoom; no console errors; hard-rule grep 0; dash grep 0; 105 citation markers over 47 sources with 0 round-trip failures; 15 of 15 direct links, 3 of 3 reloads; no-JS 5 of 5 headings and 47 of 47 sources. Performance at 4x CPU slowdown on Pass 72: desktop 1 frame over 33 ms in 573, phone 0 in 225.
+- Not done this pass: the 20 screenshot tests were not re-scored; no fact sweep, since no claim wording changed.
+
+## Pass 74: the brain as the opening visual
+
+- Replaced the embedded colour brain with monochrome character-rendered `brain.webp` and `brain-narrow.webp`. Rebuilt the opening as a dark cold open, moved the existing definition and coverage line, and grouped the supporting proof, evidence and research sections into native disclosures.
+- Visible words with disclosures closed, baseline `b2ce3d7` to Pass 74: desktop 1,491 to 892; phone 1,510 to 897.
+- Main and document scroll heights with disclosures closed: desktop 14,505/14,656 px at baseline and 11,813/11,959 px at Pass 74; phone 12,286/12,388 px at baseline and 8,380/8,488 px at Pass 74.
+
+| Check | Pass 74 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero restricted tokens or em/en dashes; Arial or sans-serif only |
+| Overflow and browser diagnostics | Zero overflow at 1440x900, 390x844, 320x640, 844x390 and 200 percent zoom; zero console errors or warnings |
+| Citations | 105 markers, 47 sources, zero round-trip failures |
+| Direct hashes | 15 of 15 initial targets, 15 of 15 hash changes, 3 of 3 reloads |
+| No JavaScript | 5 of 5 stage headings and 47 of 47 sources; folds open natively |
+| Performance at 4x CPU | Zero frames over 33 ms on desktop and phone |
+
+## Pass 75: brighter record render and shorter exhibit path
+
+- The stronger render and opening fit were prepared before the owner requested a new gear-free source. The current image assets were left unchanged for the rest of this pass. `cineharness/p75/render_variants.py` accepts an input path for the replacement source.
+- Sampled the real story scroll every 450 px: 15 desktop and 7 phone positions before and after. No sampled position was only empty field. Before, desktop positions 1266 and 7533 had no visible stage card, but showed the globe or the Dreaming record. No story layout change was needed.
+- Full-page scoring captures use a capture-only override on all five `.step-card` elements: set `data-reading`, opacity 1, and relative positioning before capture. This keeps every stage card visible in the full-page screenshots without changing the normal page behavior.
+- Moved witness Owner, Artifact and other metadata into per-witness Notes folds. Kept witness records, locators, verdicts and evidence marks visible. Moved the demo explanation into Notes and grouped the four era-support disclosures and the Era overlaps link in one closed More on the eras fold.
+- Visible words with disclosures closed: 892 at Pass 74 to 766 at Pass 75 on desktop; 897 to 771 on phone.
+- Main and document scroll heights with disclosures closed: desktop 11,813/11,959 px at Pass 74 and 11,356/11,502 px at Pass 75; phone 8,380/8,488 px at Pass 74 and 8,123/8,231 px at Pass 75.
+
+| Check | Pass 75 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero restricted tokens or em/en dashes; five Arial/sans-serif declarations and three inherited font shorthands |
+| Overflow and browser diagnostics | Zero overflow at 1440x900, 390x844, 320x640, 844x390 and six 200 percent states per device; zero console errors, warnings or page errors |
+| Citations | 105 markers, 47 sources, zero round-trip failures at desktop and phone |
+| Direct hashes | 15 of 15 initial targets, 15 of 15 hash changes, 3 of 3 reloads; 4 of 4 grouped-fold targets |
+| No JavaScript | 5 of 5 stage headings, 47 of 47 sources, and 24 of 24 visible folds opened natively |
+| Performance at 4x CPU | Desktop 1 of 577 frames over 33 ms; phone 0 of 225; zero long tasks |
+| Story scroll and captures | No blank viewport in 15 desktop or 7 phone samples; 16 full-page colour/grayscale captures and 2 opening screens |
+
+SCORECARD
+
+## Pass 77: example-led memory stories
+
+- Added JavaScript-built example switchers to all five stages. Each selection changes the desktop hero or phone example plate and the matching brain record glyphs; selection state is retained per stage and in `history.state`. Labels, focus lines and example headings reuse existing page text.
+- Replaced the p=0 scatter with a deterministic, sparse outline from the brain silhouette and major fissure cells. At desktop and phone, the opening still reads as a two-lobed brain outline; stage 1 interior fades in from p=0.
+- Added the requested reasoning-model witness to Era 5 and three primary API documentation sources. The stage now has 108 citation markers and 50 sources.
+- Decision log: the switcher uses existing beat text only. The reasoning beat follows the supplied research PR #4 and RESEARCH.md 6.8 reference, with inline citations to the three vendor documents. RESEARCH.md was not changed, as requested.
+- Full-page captures use capture-only overrides to set all five stage cards to `data-reading`, opacity 1 and relative positioning. This leaves normal page behavior unchanged.
+
+| Check | Pass 77 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero matches for Turna, Paper 2, CORVUS, post-training, em dash or en dash; Arial or sans-serif only |
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in desktop and phone 200 percent states |
+| Browser diagnostics | Zero console errors, warnings or page errors in captures, citation checks, keyboard checks and performance runs |
+| Citations | 108 markers, 50 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes selected the expected example |
+| No JavaScript | 5 of 5 stage headings, 50 of 50 sources and 24 of 24 folds reachable |
+| Keyboard | Tab reached a switcher with a 2 px focus outline; Enter and Space selected examples and updated `aria-pressed` and `history.state` |
+| Performance at 4x CPU, GPU disabled | Desktop 3 of 525 frames over 33.4 ms and 1 long task (70 ms); phone 0 of 256 frames over 33.4 ms and 0 long tasks. Ten rapid switches produced ten redraws; idle redraws were zero on both |
+| Captures | 32 story stills, 16 full-page colour/grayscale combinations and 2 opening screens; the p=0 outline was visually inspected at desktop and phone |
+
+SCORECARD
+
+## Pass 76: scroll-built record-glyph brain
+
+- Replaced the globe renderer with the prototype's inline procedural SDF views. The map has no external mesh; each era's glyphs are derived at runtime from its existing page records, with citations and fold summaries excluded. Removed the rejected brain image assets and the opening toggle.
+- Desktop canvas: 1440x900 viewport, canvas at 0,56 with size 1440x844; the stage card and hero plate align at x=777.6, with the card below the plate. At p=1 the brain sits in the left half with a 48 px margin. Phone canvas: 390x844 viewport, sticky band 390x354.5, with the brain centered.
+- `index.html` size: 511,955 bytes at Pass 75 and 980,951 bytes at Pass 76.
+- Story captures include opening and stages 1 to 5 at desktop and phone, plus reduced-motion stages 1 and 5. Scroll captures sample 15 desktop and 7 phone positions. Full-page capture mode sets every stage card to reading state for capture only.
+
+| Check | Pass 76 result |
+|---|---|
+| Restricted terms, dashes and fonts | Zero restricted tokens and em/en dashes; five Arial/sans-serif font-family declarations |
+| Overflow and browser diagnostics | Zero overflow at 1440x900, 390x844, 320x640 and 844x390; zero overflow in six 200 percent states per device; zero console errors, warnings or page errors |
+| Citations | 105 markers, 47 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped-fold targets |
+| No JavaScript | 5 of 5 stage headings, 47 of 47 sources and 24 of 24 folds available |
+| Performance at 4x CPU, GPU disabled | Desktop 1 of 407 frames over 33.4 ms; phone 0 of 178; zero long tasks and zero idle redraws |
+| Captures | 16 full-page colour/grayscale combinations, 2 opening screens, 12 story stills, 4 reduced-motion stills, 15 desktop and 7 phone scroll samples |
+
+SCORECARD
+
+## Pass 77b: desktop hero fit
+
+- Positioned the desktop hero at 8svh in the viewport with a 48svh minus 32px height cap, keeping its 54vw left edge. Moved the sticky stage card to 56svh.
+- Scaled oversized hero plates uniformly to fit, down to 0.7. If a plate remains too tall at that scale, it is clipped with a 32px fade to the plate paper; the source record remains reachable under Show the records.
+- The supplied mapping contains 15 stage and example combinations, although the brief calls it 13. All 15 were checked in normal and data-reading states at four desktop viewports, for 120 total checks.
+
+| Viewport | Checks | Minimum hero-to-card gap | Intersections |
+|---|---:|---:|---:|
+| 1440x900 | 30 | 24.86px | 0 |
+| 1280x800 | 30 | 25.06px | 0 |
+| 1024x768 | 30 | 24.15px | 0 |
+| 900x700 | 30 | 24.88px | 0 |
+
+| Check | Pass 77b result |
+|---|---|
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in 200 percent desktop and phone states |
+| Browser diagnostics | Zero console errors, warnings or page errors in captures, citation checks and performance |
+| Citations | 108 markers, 50 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| Performance at 4x CPU, GPU disabled | Desktop 1 of 486 frames over 33.4 ms; 0 long tasks; 10 rapid switches; zero idle redraws |
+| Captures | 15 stage and example stills at 1440x900, plus opening and reduced-motion stills; 16 full-page colour/grayscale combinations and 2 opening screens |
+
+SCORECARD (Pass 77b, lead-scored from /home/ubuntu/cineshots/p77b/captures, before-state, folds closed, 1440x900 and 390x844): 10 pass, 9 fail, 1 unverified.
+- Pass: 1 opening; 4 Arial throughout; 5 no stock image, badge or gradient (brain is procedural characters); 6 five eras row; 7 ranges and the 2023 and 2025 overlaps; 9 rhythm; 10 one revision, fixed question, three strategies; 15 exhibit revision and locator on both witnesses; 17 = x ? labels hold in grayscale, C shows its clock; 20 phone and desktop edges contained.
+- Fail: 2 centred title does not share the stage column's left edge; 3 desktop stage sentence about 44 characters per line (brief asks 55 to 75); 8, 12, 13, 14, 16, 18, 19 the entry metadata, replay caption, taxonomy, stack, exhibit notes, open questions and sources are behind folds by the Pass 74 brief, so they are not visible in a folds-closed still.
+- Unverified: 11 (after-state still not yet read by the lead).
+
+## Pass 78: align the opening and widen story lines
+
+- Aligned the desktop opening title, definition, coverage, abstract, Five eras heading and era row with the 54vw stage column. On phone, the opening block and stage headings share the 24px edge. The brain remains in place. Replay and exhibit section headings were not moved.
+- Desktop stage sentences use a 54ch maximum at 12px. Full-line counts at 1440, 1024 and 900 pixels are 58 to 62 for sentences and 59 to 61 for wrapped example-use lines. At 390 pixels they are 36 to 38 and 36 to 45 respectively. At 900 pixels the stage column retains a 48px right margin.
+- Moved the existing replay provenance caption directly after the strategy table, outside Notes. The caption is visible below the active table in both revision states while all Notes folds remain closed.
+
+| Viewport | Opening and stage heading left edge | Replay heading | Exhibit heading |
+|---|---:|---:|---:|
+| 1440x900 | 777.59px | 104px | 104px |
+| 390x844 | 24px | 20px | 20px |
+
+| Check | Pass 78 result |
+|---|---|
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in desktop and phone 200 percent states. The phone zoom heuristic reported 8 clipped elements in each state, the same count as Pass 77b |
+| Browser diagnostics | Zero console errors, warnings or page errors in captures, citation checks and no-JavaScript checks |
+| Citations | 108 markers, 50 sources; zero round-trip failures on desktop and phone |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| No JavaScript | 5 of 5 stage headings, 50 of 50 sources and 23 of 23 folds reachable |
+| Hero fit | 120 of 120 checks; zero intersections. Minimum hero-to-card gaps: 25.22px at 1440x900, 25.06px at 1280x800, 24.15px at 1024x768 and 24.88px at 900x700 |
+| Captures | 32 story stills; 16 full-page colour/grayscale combinations for both revisions, both fold states and desktop/phone; 2 opening screens |
+| Static checks | Hard-rule token and dash scans returned zero matches; `git diff --check` clean |
+
+Lead fix after review: the coverage line kept a 12px inline padding from an older rule; set to 0 so h1, coverage and abstract share 777.6px at 1440 and 24px at 390 (overflow 0 at both).
+SCORECARD (Pass 78, lead-scored from /home/ubuntu/cineshots/p78, folds closed, both widths): 14 pass, 6 fail, 0 unverified.
+- Pass: 1, 2 (title, abstract, era and stage headings share one edge), 3 (62 characters desktop, 36 to 38 phone), 4, 5, 6, 7, 9, 10, 11 (the replay stills show an identical frozen command with its system path changed to scripts/), 12 (replay caption under the table), 15, 17, 20.
+- Fail: 8, 13, 14, 16, 18, 19, all behind folds by the Pass 74 brief.
+
+## Pass 79: show existing validity labels in the example switcher
+
+- Added an existing-label inventory to each example choice. Only a beat with an existing validity line gets a symbol; the button also has the label word in clipped screen-reader text. The selected example's existing sentence follows its heading in the example-use line. Cloned IDs are removed.
+- The 15-source inventory found one validity label:
+
+| Example | Mark | Source selector |
+|---|---|---|
+| MYCIN | None | `.mycin-ledger` |
+| MYCIN story | None | `#globe-rules-story` |
+| GPT-3 | None | `.prompt-manuscript` |
+| REALM | None | `#globe-prompts-realm` |
+| Index swap | None | `#globe-prompts-index-swap` |
+| Voyager | None | `.skill-envelope` |
+| Reflexion | None | `#globe-skills-reflexion` |
+| ChatGPT | None | `.chat-flow` |
+| MemGPT paging | None | `#globe-chats-paging` |
+| Claude app | None | `#globe-chats-claude-app` |
+| Dreaming | None | `.summary-source` |
+| Updated record | None | `#globe-summaries-updated-record` |
+| Claude Code index | None | `#globe-summaries-index` |
+| Managed Agents correction | None | `#globe-summaries-correction` |
+| Reasoning models | `? Unresolved` | `#globe-summaries-reasoning .reasoning-validity` |
+
+- Selecting an example emphasizes its era without aging; other visible eras use an age-based tone from `eraAge`. The desktop hero is hidden while expanded record text is open, avoiding overlap with the reading card.
+
+| Check | Pass 79 result |
+|---|---|
+| Overflow | Zero at 1440x900, 390x844, 320x640 and 844x390; zero document overflow in all 200 percent states. Phone zoom has 8 clipped-element heuristic flags per state |
+| Browser diagnostics | Zero console errors, warnings or page errors |
+| Citations | 108 markers / 50 sources in the page and round-trip suite, zero failures. Selecting Reasoning models renders 3 cited hero clones (111 markers / 50 sources), with no duplicate IDs |
+| Direct hashes | 15 of 15 initial targets and hash changes; 3 of 3 reloads; 4 of 4 grouped folds; 3 of 3 example hashes |
+| No JavaScript | 5 of 5 stage headings, 50 of 50 sources and 23 of 23 folds reachable |
+| Hero fit | 120 of 120 boxes, zero intersections, including 60 with the first disclosure open |
+| Keyboard | Tab, Enter and Space select examples; `aria-pressed` and history state update |
+| Performance at 4x CPU, GPU disabled | Desktop 1 of 470 frames over 33.4ms; zero long tasks; 10 rapid switches caused 10 redraws; zero idle redraws |
+| Grayscale | Existing `= Confirmed`, `× Contradicted` and switcher `? Unresolved` remain distinct; inspected captures in `/home/ubuntu/cineshots/p79/story/` |
+| Captures | 32 story stills at 1440x900 and 390x844, including defaults, all marked examples at desktop and all Stage 5 examples on phone |
+| Static checks | Hard-rule and dash scans returned zero matches; `git diff --check` clean |
+
+SCORECARD
+
+### Pass 79b (lead fix)
+- Pass 78 had met the measure test by setting the stage sentence to 12px. Restored `clamp(17px,1.25vw,18px)` with `max-width:min(62ch,100%)`, `.example-use` at 14px, and widened the desktop column caps from 480px to 580px. Full lines now hold 63 to 69 characters at 1440 (18px) and 32 to 39 on phone (19px). Test 3 stays a pass at 1440 and 390; at 1024 lines hold about 48 characters.
+- Re-verified: hero fit 120 of 120 (min gap 31.6px), overflow 0 at 4 sizes and 200%, console 0, 108 markers / 50 sources round-trip, hashes 15 of 15, alignment 0px difference at 1440, 1024, 900 and 390. Artifacts in /home/ubuntu/cineshots/p79b/.
+- SCORECARD: unchanged from Pass 78 after the test 11 correction, 14 pass, 6 fail (8, 13, 14, 16, 18, 19, folded by design).
