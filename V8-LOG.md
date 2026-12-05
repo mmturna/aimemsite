@@ -1238,4 +1238,7 @@ SCORECARD
 | Performance at 4x CPU, GPU disabled | Desktop 1 of 486 frames over 33.4 ms; 0 long tasks; 10 rapid switches; zero idle redraws |
 | Captures | 15 stage and example stills at 1440x900, plus opening and reduced-motion stills; 16 full-page colour/grayscale combinations and 2 opening screens |
 
-SCORECARD
+SCORECARD (Pass 77b, lead-scored from /home/ubuntu/cineshots/p77b/captures, before-state, folds closed, 1440x900 and 390x844): 10 pass, 9 fail, 1 unverified.
+- Pass: 1 opening; 4 Arial throughout; 5 no stock image, badge or gradient (brain is procedural characters); 6 five eras row; 7 ranges and the 2023 and 2025 overlaps; 9 rhythm; 10 one revision, fixed question, three strategies; 15 exhibit revision and locator on both witnesses; 17 = x ? labels hold in grayscale, C shows its clock; 20 phone and desktop edges contained.
+- Fail: 2 centred title does not share the stage column's left edge; 3 desktop stage sentence about 44 characters per line (brief asks 55 to 75); 8, 12, 13, 14, 16, 18, 19 the entry metadata, replay caption, taxonomy, stack, exhibit notes, open questions and sources are behind folds by the Pass 74 brief, so they are not visible in a folds-closed still.
+- Unverified: 11 (after-state still not yet read by the lead).
