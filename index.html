@@ -4627,6 +4627,17 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xr-lane{grid-template-columns:minmax(150px,190px) minmax(40px,1fr) minmax(0,300px)}
 .xr-tile,.xr-out{justify-self:start}
 @media (max-width:640px){.xv-h{font-size:20px;margin-top:64px}.xr-lane{grid-template-columns:28px minmax(0,1fr)}}
+
+.xq-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 8px;max-width:1100px}
+.xq-card{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:6px;align-content:start;padding:20px;background:#f2f2f0;color:inherit;text-decoration:none}
+.xq-card:hover,.xq-card:focus-visible{background:#fff}
+.xq-ex{grid-column:1/-1;font-size:12px;color:var(--secondary)}
+.xq-q{grid-column:1/-1;font-size:19px;line-height:25px;font-weight:700;margin-bottom:10px}
+.xq-k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:0;box-sizing:border-box}
+.xq-k1::before{background:#1b1b1b}.xq-k0::before{border:1.5px solid #1b1b1b}
+.xq-k{font-size:12px;color:var(--secondary);line-height:20px}.xq-v{font-size:14px;line-height:20px}
+.xq-miss{color:var(--secondary)}
+@media (max-width:640px){.xq-row{grid-template-columns:minmax(0,1fr);gap:10px}.xq-q{font-size:17px;line-height:22px}.xq-card{padding:16px}}
 </style>
 </head>
 <body>
@@ -6384,8 +6395,29 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     </figure>
   </article>
 </section>
+<h2 class="xv-h">Open questions</h2>
+<figure class="xq-row" aria-label="Open questions by exhibit">
+  <a class="xq-card" href="#exhibit-a">
+    <span class="xq-ex">Exhibit A</span>
+    <span class="xq-q">When does an observation expire?</span>
+    <span class="xq-k xq-k1">Has</span><span class="xq-v">the open action</span>
+    <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">a later observation of the same object</span>
+  </a>
+  <a class="xq-card" href="#b-s2">
+    <span class="xq-ex">Exhibit B</span>
+    <span class="xq-q">Which tool changes invalidate a procedure?</span>
+    <span class="xq-k xq-k1">Has</span><span class="xq-v">a path change</span>
+    <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">execution records for the same workbook</span>
+  </a>
+  <a class="xq-card" href="#exhibit-c">
+    <span class="xq-ex">Exhibit C</span>
+    <span class="xq-q">What turns a remembered plan into evidence of an event?</span>
+    <span class="xq-k xq-k1">Has</span><span class="xq-v">an intention and a clock</span>
+    <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">a timestamped observation of the café opening</span>
+  </a>
+</figure>
 <details class="section-fold">
-  <summary>Open questions</summary>
+  <summary>The open questions in full</summary>
 <section class="major" id="questions">
   <div class="qs off">
     <p>When does an observation expire?<span class="qp"><a href="#exhibit-a">Exhibit A</a> supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point. Embodied VideoAgent updates an object's entry, including its state, when it perceives an action on that object, and keeps separate history buffers <sup class="cit" id="cit-46-1"><a href="#src-46">[46]</a></sup>.</span></p>

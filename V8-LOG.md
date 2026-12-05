@@ -1197,6 +1197,12 @@ SCORECARD
 
 SCORECARD
 
+## Pass 86: open questions as three visible cards
+
+- "Open questions" now shows one card per exhibit, with the question, what the exhibit has (filled dot) and the record that would settle it (hollow dot). Each card links to its exhibit; B links to B.S2. The fold, renamed "The open questions in full", keeps the full text and sources [46] and [47].
+- The card wording only paraphrases the folded text. Nothing new is claimed.
+- Lead checks: 0 overflow at 1440, 390 and 195 CSS px; 0 page errors; the B card lands on #b-s2 with its fold open; 0 forbidden tokens, 0 dashes. Scorecard unchanged: 19 pass, 1 fail (8).
+
 ## Pass 85: headings for the grid and the stack, aligned replay lanes
 
 - The taxonomy grid and the stack figure each get a visible heading ("Retention and validity", "The stack, traced on one command"). Their folds are renamed "The full table of retention and validity" and "Every layer, with its provenance".
