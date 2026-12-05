@@ -4621,6 +4621,12 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   .xt-cell{padding:8px 7px;gap:4px}.xt-prop{font-size:11px;line-height:14px;overflow-wrap:anywhere}.xt-mark{font-size:20px;line-height:22px}.xt-none{font-size:10px;line-height:13px}
 }
 @media (max-width:340px){.xt-prop{font-size:9px;line-height:12px}.xt-loc{font-size:9px}.xt-none{font-size:9px}}
+
+.xv-h{font:700 22px/1.25 Arial,sans-serif;margin:88px 0 0;max-width:960px}
+.xt-grid,.xs-stack{margin-top:24px}
+.xr-lane{grid-template-columns:minmax(150px,190px) minmax(40px,1fr) minmax(0,300px)}
+.xr-tile,.xr-out{justify-self:start}
+@media (max-width:640px){.xv-h{font-size:20px;margin-top:64px}.xr-lane{grid-template-columns:28px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -6147,6 +6153,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
         </div>
       </template>
     </section>
+<h2 class="xv-h">Retention and validity</h2>
 <figure class="xt-grid" aria-label="Cited cases by retention form and validity">
   <div class="xt-row xt-head" aria-hidden="true"><span></span><span>= Confirmed</span><span>× Contradicted</span><span>? Unresolved</span></div>
   <div class="xt-row"><span class="xt-form">Working transcript</span><a class="xt-cell xt-hit" href="#a-m1"><span class="xt-mark">=</span><span class="xt-prop">The object is still cabinet 2.</span><span class="xt-loc">A.M1, A.S1</span></a><a class="xt-cell xt-hit" href="#a-m1"><span class="xt-mark">×</span><span class="xt-prop">Cabinet 2 is still closed after the open action.</span><span class="xt-loc">A.M1, A.S1</span></a><span class="xt-cell xt-none">No cited example.</span></div>
@@ -6155,7 +6162,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   <figcaption>Dark squares are cited exhibits, each naming its claim and locators. Pale squares mark no cited example.</figcaption>
 </figure>
 <details class="section-fold">
-  <summary id="taxonomy-heading">Taxonomy of retention and validity</summary>
+  <summary id="taxonomy-heading">The full table of retention and validity</summary>
 <section class="major" id="taxonomy">
   <p class="body prose off">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
   <p class="caption off tax-key" id="taxonomy-key">“No cited example” marks a gap in the survey. An unresolved case has cited evidence that leaves the claim open.</p>
@@ -6185,6 +6192,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   </table>
 </section>
 </details>
+<h2 class="xv-h">The stack, traced on one command</h2>
 <figure class="xs-stack" aria-label="One command through the stack">
   <div class="xs-col">
     <p class="xs-head">From the archived instruction</p>
@@ -6202,7 +6210,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   <figcaption>The command passes through three layers unchanged. Only the path check reads the tree after the move. <a href="#b-s2">B.S2</a></figcaption>
 </figure>
 <details class="section-fold">
-  <summary>The stack, traced on one command</summary>
+  <summary>Every layer, with its provenance</summary>
 <section class="major" id="stack">
   <p class="body prose off">After the move, the reuse policy still carries line 136 from 69c0b1a <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The path check consults the revised tree at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
   <figure class="off stack-trace">

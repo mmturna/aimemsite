@@ -1197,6 +1197,12 @@ SCORECARD
 
 SCORECARD
 
+## Pass 85: headings for the grid and the stack, aligned replay lanes
+
+- The taxonomy grid and the stack figure each get a visible heading ("Retention and validity", "The stack, traced on one command"). Their folds are renamed "The full table of retention and validity" and "Every layer, with its provenance".
+- Replay lanes use a fixed tile column, so the three end paths and their marks line up on one edge.
+- Lead checks: 0 overflow at 1440, 390 and 195 CSS px; 0 page errors; 0 forbidden tokens, 0 dashes. Scorecard unchanged: 19 pass, 1 fail (8).
+
 ## Pass 84: claims in the taxonomy squares, locators under the exhibit pictures
 
 - Every dark square in the taxonomy grid now prints its mark, the claim from the folded table and its locators (for example "Cabinet 2 is still closed after the open action. A.M1, A.S1"). Pale squares print "No cited example." The ? square reads "Whether the café opened at 08:00", so it doesn't state the opening as fact.
