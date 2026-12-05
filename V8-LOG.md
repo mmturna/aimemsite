@@ -1202,6 +1202,7 @@ SCORECARD
 - Every dark square in the taxonomy grid now prints its mark, the claim from the folded table and its locators (for example "Cabinet 2 is still closed after the open action. A.M1, A.S1"). Pale squares print "No cited example." The ? square reads "Whether the café opened at 08:00", so it doesn't state the opening as fact.
 - Each exhibit picture ends with a visible "Compared:" line linking its locators: A.M1, A.S1; B.M1, B.S1, B.S2; C.M1, C.S1.
 - Lead checks: 0 overflow at 1440, 390 and 195 CSS px; 0 page errors; 0 forbidden tokens, 0 dashes.
+- Full suite on ddee2e5: 0 px overflow at 7 sizes and at 200% zoom on desktop and phone; 0 console errors, warnings or page errors; 111/111 citation round trips over 50 sources; 7/7 direct hashes; 5/5 grid and 7/7 "Compared:" links land, and Tab reaches all 12; no-JS 24/24 records, 50/50 sources; lanes 6/6; hero fit 144/144; 4x CPU 0 frames over 33.4 ms over #exhibits and the stack figure at 1440 and 390. Captures: 8 full-page (both widths, both demo states, colour and grayscale).
 - SCORECARD (Pass 84, folds closed): 19 pass, 1 fail (8), 0 unverified. Test 13 passes: each occupied cell names a claim and an exhibit locator, and each empty cell prints the empty-cell convention. Test 16 passes: each exhibit shows locators on both sides, and the evidence mark covers only the compared words. Test 8 still fails, because entry dates, event types and credited sources stay inside the era folds.
 
 ## Pass 83: the layer stack drawn as one command through its layers
