@@ -1197,6 +1197,13 @@ SCORECARD
 
 SCORECARD
 
+## Pass 84: claims in the taxonomy squares, locators under the exhibit pictures
+
+- Every dark square in the taxonomy grid now prints its mark, the claim from the folded table and its locators (for example "Cabinet 2 is still closed after the open action. A.M1, A.S1"). Pale squares print "No cited example." The ? square reads "Whether the café opened at 08:00", so it doesn't state the opening as fact.
+- Each exhibit picture ends with a visible "Compared:" line linking its locators: A.M1, A.S1; B.M1, B.S1, B.S2; C.M1, C.S1.
+- Lead checks: 0 overflow at 1440, 390 and 195 CSS px; 0 page errors; 0 forbidden tokens, 0 dashes.
+- SCORECARD (Pass 84, folds closed): 19 pass, 1 fail (8), 0 unverified. Test 13 passes: each occupied cell names a claim and an exhibit locator, and each empty cell prints the empty-cell convention. Test 16 passes: each exhibit shows locators on both sides, and the evidence mark covers only the compared words. Test 8 still fails, because entry dates, event types and credited sources stay inside the era folds.
+
 ## Pass 83: the layer stack drawn as one command through its layers
 
 - A `.xs-stack` figure now sits before the stack fold in the main flow. It shows three slabs (durable instruction, supplied context and returned answer), each carrying the same literal `python recalc.py output.xlsx`, with SKILL.md line 136 at 69c0b1a on the base slab. Beside them, an outlined slab holds the current system record `skills/xlsx/scripts/recalc.py` from the tree at 4e6907a, and between the two sits "× Contradicted: the script path". The caption links to B.S2. All values come from the existing stack rows.

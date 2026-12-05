@@ -4608,6 +4608,19 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   .xs-cmp{margin:0;max-width:none}.xs-x{display:inline;font-size:22px}
   .xs-cmd{font-size:16px;line-height:21px}.xs-slab{padding:12px 14px}
 }
+
+.xt-row{align-items:stretch}
+.xt-cell{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:6px;height:auto;min-height:64px;padding:12px 14px;box-sizing:border-box}
+.xt-prop{font-size:13px;line-height:17px}.xt-loc{font-size:11px;opacity:.75}
+.xt-mark{line-height:28px}
+.xt-none{font-size:12px;color:var(--secondary);justify-content:center}
+.xt-form{align-self:center}
+.exviz .xv-loc{grid-column:1/-1;margin:6px 0 0;font-size:13px;color:var(--secondary)}
+.exviz .xv-loc a{color:inherit}
+@media (max-width:640px){
+  .xt-cell{padding:8px 7px;gap:4px}.xt-prop{font-size:11px;line-height:14px;overflow-wrap:anywhere}.xt-mark{font-size:20px;line-height:22px}.xt-none{font-size:10px;line-height:13px}
+}
+@media (max-width:340px){.xt-prop{font-size:9px;line-height:12px}.xt-loc{font-size:9px}.xt-none{font-size:9px}}
 </style>
 </head>
 <body>
@@ -6136,10 +6149,10 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     </section>
 <figure class="xt-grid" aria-label="Cited cases by retention form and validity">
   <div class="xt-row xt-head" aria-hidden="true"><span></span><span>= Confirmed</span><span>× Contradicted</span><span>? Unresolved</span></div>
-  <div class="xt-row"><span class="xt-form">Working transcript</span><a class="xt-cell xt-hit" href="#a-m1" aria-label="Confirmed, Exhibit A"><span class="xt-mark">=</span><span class="xt-ex">A</span></a><a class="xt-cell xt-hit" href="#a-s1" aria-label="Contradicted, Exhibit A"><span class="xt-mark">×</span><span class="xt-ex">A</span></a><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span></div>
-  <div class="xt-row"><span class="xt-form">Stored procedural instruction</span><a class="xt-cell xt-hit" href="#b-s1" aria-label="Confirmed, Exhibit B"><span class="xt-mark">=</span><span class="xt-ex">B</span></a><a class="xt-cell xt-hit" href="#b-s2" aria-label="Contradicted, Exhibit B"><span class="xt-mark">×</span><span class="xt-ex">B</span></a><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span></div>
-  <div class="xt-row"><span class="xt-form">Agent-written note</span><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span><span class="xt-cell xt-none"><span class="xt-vh">No cited example</span></span><a class="xt-cell xt-hit" href="#c-s1" aria-label="Unresolved, Exhibit C"><span class="xt-mark">?</span><span class="xt-ex">C</span></a></div>
-  <figcaption>A dark square is a cited exhibit. A pale square marks no cited example.</figcaption>
+  <div class="xt-row"><span class="xt-form">Working transcript</span><a class="xt-cell xt-hit" href="#a-m1"><span class="xt-mark">=</span><span class="xt-prop">The object is still cabinet 2.</span><span class="xt-loc">A.M1, A.S1</span></a><a class="xt-cell xt-hit" href="#a-m1"><span class="xt-mark">×</span><span class="xt-prop">Cabinet 2 is still closed after the open action.</span><span class="xt-loc">A.M1, A.S1</span></a><span class="xt-cell xt-none">No cited example.</span></div>
+  <div class="xt-row"><span class="xt-form">Stored procedural instruction</span><a class="xt-cell xt-hit" href="#b-m1"><span class="xt-mark">=</span><span class="xt-prop">Both instructions name the same workbook.</span><span class="xt-loc">B.M1, B.S1</span></a><a class="xt-cell xt-hit" href="#b-m1"><span class="xt-mark">×</span><span class="xt-prop">The script is still at the skill root after the move.</span><span class="xt-loc">B.M1, B.S2</span></a><span class="xt-cell xt-none">No cited example.</span></div>
+  <div class="xt-row"><span class="xt-form">Agent-written note</span><span class="xt-cell xt-none">No cited example.</span><span class="xt-cell xt-none">No cited example.</span><a class="xt-cell xt-hit" href="#c-m1"><span class="xt-mark">?</span><span class="xt-prop">Whether the café opened at 08:00. The saved clock reads 00:02:30.</span><span class="xt-loc">C.M1, C.S1</span></a></div>
+  <figcaption>Dark squares are cited exhibits, each naming its claim and locators. Pale squares mark no cited example.</figcaption>
 </figure>
 <details class="section-fold">
   <summary id="taxonomy-heading">Taxonomy of retention and validity</summary>
@@ -6234,6 +6247,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
         <dl class="xa-read"><dt>World</dt><dd><u class="evm">open</u></dd><dt>Record</dt><dd><u class="evm">closed</u></dd></dl>
       </div>
       <ul class="xv-marks"><li>= Confirmed: the same cabinet 2</li><li>× Contradicted: the state word</li></ul>
+  <p class="xv-loc">Compared: <a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></p>
     </div>
     <details class="block-notes exhibit-records"><summary>The records</summary>
       <div class="pair off">
@@ -6283,6 +6297,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
         <dt>Revised, line 139</dt><dd><span class="xb-cmd">python <u class="evm">scripts/</u>recalc.py output.xlsx</span><span class="xb-v">names the added path</span></dd>
       </dl>
       <ul class="xv-marks"><li>= Confirmed: both name the same workbook</li></ul>
+  <p class="xv-loc">Compared: <a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a>, <a href="#b-s2">B.S2</a></p>
     </div>
     <details class="block-notes exhibit-records"><summary>The records</summary>
       <div class="pair off">
@@ -6336,6 +6351,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
         <dt>Shaded</dt><dd><span class="xc-s">7 h 57 min 30 s from the saved clock to the planned opening</span></dd>
       </dl>
       <ul class="xv-marks"><li>? Unresolved: whether the café opened at 08:00</li></ul>
+  <p class="xv-loc">Compared: <a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></p>
     </div>
     <details class="block-notes exhibit-records"><summary>The records</summary>
       <div class="pair off">
