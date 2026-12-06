@@ -2040,3 +2040,60 @@ Generated 52 PNGs: opening, first and middle frames for each of the 5 chapters, 
 - Allow-list: `/home/ubuntu/cineharness/p1pro/approved-removals.json`
 - Selection captures: `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-0.png`, `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-0-grayscale.png`, `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-1.png`, `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-1-grayscale.png`
 - Opening captures: `/home/ubuntu/cineshots/r1d/captures/1440x900-before-opening-color.png`, `/home/ubuntu/cineshots/r1d/captures/390x844-before-opening-color.png`
+
+## Run R Pass 2: historical motion
+
+This section is a two-commit record. The foundation commit is the first push; the five chapter scenes, complete verification, capture matrix, and visible-string mapping will be added in the second commit. The Pass 2 baseline is `6a71ccf1240b5a38a5c7a82289fae2cbf3a58a39`.
+
+### Foundation
+
+The Replay, Exhibits, and Sources links now sit inside the top of the dark opening band. The separate header strip is gone. The links retain their existing destinations and have 44px targets with light ink. The desktop sticky brain mount is transparent over the chapter grey. The pre-existing global transition and animation suppression is now scoped to `prefers-reduced-motion: reduce`; no global kill rule remains.
+
+GSAP and ScrollTrigger are pinned to 3.13.0 as deferred scripts with SHA-384 integrity and anonymous CORS:
+
+| Asset | URL | SRI | Source bytes | Gzip bytes |
+|---|---|---|---:|---:|
+| GSAP core 3.13.0 | `https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js` | `sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc` | 72,435 | 28,102 |
+| ScrollTrigger 3.13.0 | `https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js` | `sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh` | 44,157 | 17,820 |
+
+The official license page is `https://gsap.com/community/standard-license/` and returned HTTP 200. The motion layer waits for both `data-navigation-ready` and `data-replay-ready`, then checks both GSAP globals. Its `gsap.matchMedia()` branches cover desktop, mobile, short viewports, and reduced motion. `data-motion-ready` is set only after setup succeeds. Setup failures revert the context and restore the static page. The navigation controller schedules `ScrollTrigger.refresh()` only when its measured layout signature changes. This foundation contains no chapter timelines yet.
+
+The Pass 1d directory did not contain `check.py`; the Pass 1 PRO checker and allow-list were copied into `/home/ubuntu/cineharness/p2pro/` for this pass. Against the 03c65af baseline inventory, the checker returned 0 failures, 73 approved removal occurrences, and 0 unused allow-list entries. The five record counts remain MYCIN 4, GPT-3 5, Voyager 4, ChatGPT memory 4, and Dreaming and maintenance 7.
+
+Foundation inventory counts:
+
+| Measure | Source HTML | Live at 1440x900 and 390x844 |
+|---|---:|---:|
+| Sources | 50 | 50 |
+| Citations | 108 | 111 (108 with IDs, 3 without) |
+| IDs / duplicates | 299 / 0 | 309 / 0 |
+| Internal anchors | 385 | 426 |
+| External URLs, unique / occurrences | 111 / 177 | 111 / 174 |
+| Quotes / claim blocks / controls | 100 / 1,078 / 129 | 111 / 1,209 / 173 |
+| Supporting records | 24 | 24 |
+| Figcaptions | 49 | 53 |
+| Images / interactive visuals | 4 / 4 | 4 / 15 |
+| Source-entry dates | 50 | 50 |
+| Sources with at least 50 quoted words | 0 | 0 |
+| Repeated quote groups | 4 | 11 |
+
+There are 32 control probes and 149 controller entries. The inventory records 50 sources and all 24 supporting records at both live viewports.
+
+| Foundation check | Result |
+|---|---|
+| MatchMedia branches | Desktop 1440x900, mobile 390x844, short viewport 1440x650, and reduced motion all set the expected mode and ready flag. Page errors: 0 in each case. |
+| Quick links and brain plate | Three links remain inside the opening, each 44px high with `rgb(244, 244, 241)` ink. The opening band spans 1440px desktop and 390px phone. The sticky background is transparent. |
+| Blocked CDN | Aborting both jsDelivr requests left navigation and replay ready, all 24 records in the page, motion uninitialized, and 0 application page errors. |
+| No JavaScript | At 390x844, all 24 records remain, with 0 canvases and 0 replay radios. The three quick links remain visible and 44px high. |
+
+Foundation payload uses `gzip -9 -n`: `index.html` is 702,897 bytes, or 242,753 gzip bytes. New application code is 2,734 source bytes and 940 gzip bytes. The two pinned libraries plus new application code total 46,862 gzip bytes, below the 90,000-byte limit. The four existing data URIs total 17,388 encoded bytes. The foundation `index.html` SHA-256 is `970705a44ecf902353c54b3553b359d92594761b392b394e9e73c83974e89ad2`.
+
+Foundation artifacts:
+
+- Checker: `/home/ubuntu/cineharness/p2pro/check.py`
+- Allow-list: `/home/ubuntu/cineharness/p2pro/approved-removals.json`
+- Inventory: `/home/ubuntu/cineharness/p2pro/inventory-foundation.json`
+- Preservation report: `/home/ubuntu/cineharness/p2pro/check-foundation.json`
+- Foundation captures are not included; the complete capture matrix is deferred until the scene commit.
+
+No new site copy was introduced in the foundation. The browser checks were programmatic; the foundation was not visually reviewed.

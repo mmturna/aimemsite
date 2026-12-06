@@ -16,7 +16,10 @@
   --lifted-proof:#F3F3F1;
   --proof-edge:#8A8F98;
 }
-*{box-sizing:border-box; transition:none !important; animation:none !important}
+*{box-sizing:border-box}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif;-webkit-tap-highlight-color:rgba(29,31,35,.1);-webkit-font-smoothing:antialiased}
 ::selection{background:#DEDEDE;color:#000}
@@ -4814,6 +4817,8 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
 }
 .opening .tb-local-readout{background:#262626;color:#d0d0cb;border-color:#555}
 .opening .tb-local-readout [data-tb-title]{color:#f4f4f1}
+.opening .room-nav{margin:0 0 12px;color:#f4f4f1}
+.opening .room-nav a{color:inherit}
 .opening-grid{
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;column-gap:24px;min-width:0
 }
@@ -4843,6 +4848,7 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
 .brain-mount{position:relative;min-width:0;min-height:0;aspect-ratio:712 / 742;overflow:hidden}
 .brain-opening{grid-column:7 / 13;width:100%;background:#262626}
 .brain-sticky,.brain-flow{background:#e8e8e6}
+.brain-sticky{background:transparent}
 .brain-flow{display:none}
 .brain-canvas{
   position:absolute;inset:0 auto auto 0;display:block;max-width:none;margin:0;
@@ -4895,6 +4901,8 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 }
 </style>
 <script>document.documentElement.dataset.js="";</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to the history</a>
@@ -4921,12 +4929,6 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 </div>
 <div class="frame">
 
-<header class="site-header">
-  <nav class="room-nav" aria-label="Quick links">
-    <ul><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
-  </nav>
-</header>
-
 <main id="main-content">
 <noscript><style>
 .brain-mount{display:none!important}
@@ -4935,6 +4937,9 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 .brain-chapter-layout > .globe-steps{grid-column:auto}
 </style></noscript>
 <div class="opening">
+  <nav class="room-nav" aria-label="Quick links">
+    <ul><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
+  </nav>
   <div class="tb-local-readout" data-tb="opening" data-tb-target="memory-globe-title">
     <strong data-tb-title>A history of AI agent memory</strong>
     <span data-tb-range>Coverage through 26 November 2026</span>
@@ -9225,6 +9230,8 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   let scrollIdleTimer = 0;
   let deferredMeasure = false;
   let measureFrame = 0;
+  let motionRefreshFrame = 0;
+  let layoutSignature = "";
 
   function readoutValues(readout) {
     return {
@@ -9302,6 +9309,23 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         ? null
         : item.sentinel.getBoundingClientRect().top + scroll;
     }
+    const nextLayoutSignature = [
+      innerWidth,
+      innerHeight,
+      barHeight,
+      body.scrollHeight,
+      body.hasAttribute("data-tb-flow") ? 1 : 0,
+      ...registry.map(item => item.position === null ? "x" : item.position)
+    ].join("|");
+    if (nextLayoutSignature !== layoutSignature) {
+      layoutSignature = nextLayoutSignature;
+      if (root.hasAttribute("data-motion-ready") && window.ScrollTrigger && !motionRefreshFrame) {
+        motionRefreshFrame = requestAnimationFrame(() => {
+          motionRefreshFrame = 0;
+          window.ScrollTrigger?.refresh();
+        });
+      }
+    }
     queueUpdate();
   }
 
@@ -9368,6 +9392,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   };
 
   document.addEventListener("toggle", measure, true);
+  document.addEventListener("historicalmotionlayout", scheduleMeasure);
   window.addEventListener("load", measure);
   window.addEventListener("pageshow", followLocation);
   window.addEventListener("hashchange", followLocation);
@@ -9795,6 +9820,68 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   window.addEventListener("hashchange", syncReturn);
   window.addEventListener("pageshow", syncReturn);
   syncReturn();
+})();
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const conditions = {
+    desktop: "(min-width: 960px) and (min-height: 701px) and (prefers-reduced-motion: no-preference)",
+    mobile: "(max-width: 959px) and (prefers-reduced-motion: no-preference)",
+    short: "(min-width: 960px) and (max-height: 700px) and (prefers-reduced-motion: no-preference)",
+    reduced: "(prefers-reduced-motion: reduce)"
+  };
+  let media = null;
+  let started = false;
+
+  function layoutChanged() {
+    document.dispatchEvent(new Event("historicalmotionlayout"));
+  }
+
+  function rollback(context) {
+    try { context?.revert?.(); } catch {}
+    try { media?.revert?.(); } catch {}
+    root.removeAttribute("data-motion-ready");
+    root.removeAttribute("data-motion-mode");
+    root.setAttribute("data-motion-failed", "");
+    layoutChanged();
+  }
+
+  function boot() {
+    if (started || !root.hasAttribute("data-navigation-ready") ||
+        !root.hasAttribute("data-replay-ready") || !window.gsap || !window.ScrollTrigger) return;
+    started = true;
+
+    try {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      media = window.gsap.matchMedia();
+      media.add(conditions, context => {
+        const matches = context.conditions || {};
+        const mode = matches.reduced ? "reduced"
+          : matches.short ? "short"
+          : matches.mobile ? "mobile"
+          : "desktop";
+        try {
+          root.dataset.motionMode = mode;
+          window.p2SceneSetup?.(context, mode);
+          root.setAttribute("data-motion-ready", "");
+          root.removeAttribute("data-motion-failed");
+          layoutChanged();
+        } catch {
+          rollback(context);
+        }
+        return () => {
+          root.removeAttribute("data-motion-ready");
+          root.removeAttribute("data-motion-mode");
+          layoutChanged();
+        };
+      });
+    } catch {
+      rollback(media);
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", boot, {once:true});
 })();
 </script>
 </body>
