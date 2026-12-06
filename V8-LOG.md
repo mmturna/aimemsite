@@ -2312,3 +2312,12 @@ The required matrix contains **76 PNGs** (**38** color/grayscale pairs) in `/hom
 - Full verification report: `/home/ubuntu/cineshots/rb/final/verification/pass2-verification.json`
 - Segmented motion trace: `/home/ubuntu/cineshots/rb/final/verification/30-second-motion-trace.json`
 - Preservation inventory/report: `/home/ubuntu/cineharness/rbpro/inventory-final.json` and `/home/ubuntu/cineharness/rbpro/check-final.json`
+
+## Pass RB-f — partial, visual-regression fixes
+
+Changed the motion evidence grid to stack narrow cells, kept mobile beats in normal flow, retained the existing Figure 2.1 prompt examples and agent-statement quotes in the clones, hid the duplicate opening readout, compacted the opening links, and reduced contour opacity. The opening canvas renderer now adds a restrained sample of interior glyphs at the opening frame. The surface harness captures into `/home/ubuntu/cineshots/rb/final2/` and records poster/live mount geometry, phone contents columns, caption/provenance gaps, cell overflow, mid-word wraps, and text intersections.
+
+The generated matrix contains 76 PNGs. At both 1440x900 and 390x844, poster/live mount rectangles match exactly (0px delta); contents show 8 links in 4 desktop columns and 2 phone columns. Sticky-plate sampled pixel delta is 0. This run is not final: the scene geometry gate still reports desktop rules, skills, and chat cell overflow/intersection failures, and the caption/provenance minimum gap is 0px. `check.py` and the verifier citation, offset, context, overflow, and no-JavaScript subset remain unrun. The RB-f gate is open.
+
+- Captures: `/home/ubuntu/cineshots/rb/final2/captures/`
+- Surface report: `/home/ubuntu/cineshots/rb/final2/verification/rb-surface.json`

@@ -3958,19 +3958,20 @@ table.decision-index{
   border-top:1px solid var(--rule);font-size:18px;line-height:28px;pointer-events:none
 }
 .p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(12px)}
-.p2-motion-caption{max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
+.p2-motion-caption{display:block;max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
 .p2-motion-source{display:block;margin-top:6px;color:var(--secondary);font-size:12px;line-height:16px}
 .p2-motion-setting{color:var(--secondary);font-size:12px;line-height:16px}
-.p2-motion-evidence-grid{display:grid;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:stretch}
+.p2-motion-evidence-grid{display:grid;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:stretch}
 .p2-motion-layer td{padding-block:12px}
 .p2-motion-witness{display:flex;min-width:0;min-height:0;flex-direction:column}
+.p2-motion-witness :is(dt,dd,li,td,th){min-width:0;overflow-wrap:normal;word-break:normal}
 .p2-motion-witness > strong{display:block;font-size:15px;line-height:19px}
 .p2-motion-witness .globe-proof{display:flex;flex:1;min-height:0;flex-direction:column;margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
 .p2-motion-witness .globe-proof>table{flex:1;height:100%}
 .p2-motion-witness .globe-proof td,.p2-motion-witness .globe-proof th{vertical-align:middle}
 .p2-motion-witness .globe-proof figcaption{display:none}
 .p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th){font-size:inherit;line-height:inherit}
-.p2-motion-chat-layout{display:grid;flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.p2-motion-chat-layout{display:grid;flex:1;min-height:0;grid-template-columns:1fr;gap:8px;align-items:stretch}
 .p2-motion-chat-cell{display:flex;min-width:0;flex-direction:column;justify-content:space-between;border-top:1px solid var(--rule);padding-top:7px}
 .p2-motion-chat-cell > :first-child{margin-top:0}
 .p2-motion-chat-cell p{font-size:13px;line-height:18px}
@@ -3983,7 +3984,9 @@ body{font-variant-numeric:tabular-nums}
 :where(.p2-motion-source,.p2-motion-setting,.overlap-name span,.overlap-header>span,.overlap-record,.globe-era-range,.globe-source){font-size:12px;line-height:16px}
 main>:is(section,details,.major,.section-fold):not(.closing-band){border-top:1px solid var(--rule)}
 @media(max-width:959px){
-  .p2-motion-layer{height:auto;min-height:320px}
+  .p2-motion-layer{height:auto;min-height:0}
+  .p2-motion-beat{position:relative;inset:auto;display:none;opacity:1;transform:none}
+  .p2-motion-beat[data-flow-active]{display:flex}
   .p2-motion-chat-layout{grid-template-columns:1fr}
 }
 .scene-frame > h2{
@@ -4871,7 +4874,7 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
   content:"";position:absolute;z-index:-1;inset-block:0;left:50%;
   width:var(--viewport-inline-size,100vw);transform:translateX(-50%);background:#262626
 }
-.opening .tb-local-readout{background:#262626;color:#d0d0cb;border-color:#555}
+.opening .tb-local-readout{display:none;background:#262626;color:#d0d0cb;border-color:#555}
 .opening .tb-local-readout [data-tb-title]{color:#f4f4f1}
 .opening .room-nav{margin:0 0 12px;color:#f4f4f1}
 .opening .room-nav a{color:inherit}
@@ -4879,8 +4882,8 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
 .opening .room-nav li{min-width:0}
 .opening .room-nav a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 8px;border-top:1px solid #686868;text-decoration:none}
 .opening-shortcuts{margin:0 0 8px;color:#f4f4f1}
-.opening-shortcuts ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
-.opening-shortcuts a{display:flex;min-height:44px;align-items:center;padding:8px;border-bottom:1px solid #686868;color:inherit;text-decoration:none}
+.opening-shortcuts ul{display:flex;flex-wrap:wrap;gap:0 18px;list-style:none;margin:0;padding:0}
+.opening-shortcuts a{display:inline-flex;min-height:44px;align-items:center;color:inherit;text-decoration:none}
 .room-nav-number{font-variant-numeric:tabular-nums;color:#bdbdbb;font-size:12px;line-height:16px}
 .room-nav-mini{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:#bdbdbb;stroke-width:1}
 @media(max-width:959px){
@@ -4943,7 +4946,7 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
   .brain-opening,.brain-sticky{--brain-frame-scale:.88;--brain-anchor-y:48%;--brain-frame-crop-y:1%}
 }
 .brain-contours{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;color:#b9b9b6}
-.brain-contours path{fill:none;stroke:currentColor;stroke-width:1;opacity:.28}
+.brain-contours path{fill:none;stroke:currentColor;stroke-width:1;opacity:.18}
 .brain-poster{position:absolute;inset:0;z-index:1}
 .brain-poster img{
   display:block;width:100%;height:100%;object-fit:contain;
@@ -5056,8 +5059,16 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 <main id="main-content">
 <noscript><style>
 .brain-sticky,.brain-flow,.brain-closing{display:none!important}
-.opening-grid,.brain-chapter-layout{display:block}
-.opening-copy{width:100%}
+@media(min-width:960px){
+  .opening-grid{display:grid}
+  .opening-copy{grid-column:1 / 7;width:auto}
+  .brain-opening{grid-column:7 / 13;width:100%}
+}
+@media(max-width:959px){
+  .opening-grid{display:block}
+  .opening-copy{width:100%}
+}
+.brain-chapter-layout{display:block}
 .brain-chapter-layout > .globe-steps{grid-column:auto}
 </style></noscript>
 <div class="opening">
@@ -9181,8 +9192,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       if (era === emphasizedEra && gaps[era] && layer !== 0 &&
           (sulcusQ === 4 || sulcusQ === 5) && hash < .62) continue;
       if (p === 0) {
-        if (!((layer === 0 && edgeQ >= 2) || sulcusQ === 4 || sulcusQ === 5) || hash > .6) continue;
-        intensity = .56 + .24 * baseShade;
+        if (layer === 0) {
+          if ((edgeQ < 2 && sulcusQ < 4) || hash > .82) continue;
+          intensity = .64 + .30 * baseShade;
+        } else {
+          if (hash > .20) continue;
+          intensity = .28 + .32 * baseShade;
+        }
       } else if (layer === 0) {
         if (hash > .55 + .45 * openingFade) continue;
         intensity = (.28 + .22 * baseShade) +
@@ -10123,7 +10139,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       {records:[{id:"globe-skills-store",edition:"retrieve"}]},
       {records:[{id:"globe-skills-run",edition:"error"}]},
       {records:[{id:"globe-skills-run",edition:"spyglass"},{id:"globe-skills-run",edition:"coal"}]},
-      {records:[{id:"globe-skills-store",edition:"save"},{id:"globe-skills-store",edition:"retrieve"},{id:"globe-skills-run",edition:"all"}]}
+      {records:[{id:"globe-skills-store",edition:"save"},{id:"globe-skills-store",edition:"retrieve"}]}
     ]},
     {id:"globe-chats",length:3.6,progress:[0,.16,.36,.54,.72,.86],beats:[
       {records:[{id:"globe-chats-saved-entry",edition:"test"}]},
@@ -10248,7 +10264,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     }
     if (item.openDetails) figure.querySelectorAll("details").forEach(detail => detail.open = true);
     figure.querySelectorAll("fieldset,figcaption").forEach(element => element.remove());
-    figure.querySelectorAll("blockquote,q").forEach(element => element.remove());
+    figure.querySelectorAll("blockquote:not(.prompt-manuscript)").forEach(element => element.remove());
     figure.classList.add("p2-motion-evidence");
     return scrubMotionClone(figure);
   }
@@ -10437,6 +10453,10 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         const paint = () => {
           visualStates.forEach((state,node) => {
             const active = state.opacity > .001;
+            const flowActive = state.opacity > .5;
+            if (node.hasAttribute("data-flow-active") !== flowActive) {
+              node.toggleAttribute("data-flow-active",flowActive);
+            }
             const previous = painted.get(node);
             if (!previous || previous.opacity !== state.opacity) node.style.opacity = String(state.opacity);
             if (!previous || previous.y !== state.y) node.style.transform = `translate3d(0,${state.y}px,0)`;
