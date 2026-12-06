@@ -67,41 +67,57 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-note{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 16px}
 .replay-note b{color:var(--ink)}
 .demo-figure{margin-top:0}
-.replay-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:20px 32px;align-items:start}
+.replay-stage{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(280px,1fr);gap:20px 32px;align-items:start}
 .replay-command{grid-column:1}
 .replay-command .pair{display:flex;flex-direction:column;gap:8px}
-.replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:26px}
-.aligned-command{display:grid;grid-template-columns:7ch 8ch 11ch max-content;align-items:baseline}
-.aligned-command > span{white-space:pre}
+.replay-command .ev,.replay-command #frozen-command{font-size:26px;line-height:36px}
+.aligned-command{display:block;font-size:26px;line-height:36px;white-space:pre}
+.aligned-command > :nth-child(1){display:inline-block;width:7ch;white-space:pre}
+.aligned-command > :nth-child(2){display:inline-block;width:8ch;white-space:pre}
+.aligned-command > :nth-child(3){display:inline-block;width:11ch;white-space:pre}
+.aligned-command > :nth-child(4){display:inline-block;white-space:pre}
 .aligned-command .evm{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.aligned-command .common-output{outline:1px solid var(--rule);outline-offset:2px}
 .replay-repository{grid-column:2;grid-row:1 / span 2;min-height:176px}
 .replay-repository h3{font-size:16px;line-height:22px;margin:0 0 8px}
-.replay-tree{font:16px/24px Arial,sans-serif;margin:0}
-.replay-tree p{margin:0}
-.replay-tree .removed,.replay-tree .added{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);padding:5px 0}
-.replay-tree .status{font-size:13px;color:var(--secondary)}
+.replay-tree{position:relative;font:18px/24px Arial,sans-serif;margin:0;padding:0;list-style:none}
+.replay-tree ul{margin:0;padding-inline-start:44px;list-style:none}
+.replay-tree li{position:relative;margin:0}
+.replay-tree .tree-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.replay-tree .tree-name{white-space:nowrap}
+.replay-tree .tree-directory>.tree-line>.tree-name{font-weight:700}
+.replay-tree .tree-status{font-size:13px;line-height:19px;color:var(--secondary)}
+.replay-moving-file{position:absolute;left:min(280px,calc(100% - 66px));top:72px;width:22px;height:18px;visibility:hidden;border:1px solid var(--secondary);background:var(--paper);pointer-events:none;transform:translate(var(--replay-file-x,0),var(--replay-file-y,0))}
+.replay-moving-file::after{content:"";position:absolute;inset:3px 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .replay-policies{grid-column:1/-1;min-height:216px}
 .replay-policies .xr-lanes{display:none}
 .replay-policies .demo-t tbody tr{height:72px}
-.replay-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
 .replay-follow{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
 #demo[data-manual="true"] .replay-follow{font-weight:700;border-color:var(--ink)}
-#demo[data-beat="5"] .demo-t tbody tr,
-#demo[data-beat="6"] .demo-t tbody tr,
-#demo[data-beat="7"] .demo-t tbody tr,
-#demo[data-beat="8"] .demo-t tbody tr{opacity:.38}
-#demo .demo-t tbody tr{transition:opacity 120ms linear}
-#demo[data-beat="9"] .demo-t tbody tr:nth-child(n+2),
-#demo[data-beat="10"] .demo-t tbody tr:nth-child(3){opacity:.38}
-#demo[data-beat="5"] .demo-judge,
-#demo[data-beat="6"] .demo-judge,
-#demo[data-beat="7"] .demo-judge{opacity:.38}
-@media(prefers-reduced-motion:reduce){#demo .demo-t tbody tr{transition:none}}
+#demo [data-stage-hidden]{visibility:hidden!important;pointer-events:none}
+#demo[data-beat="6"]:not([data-manual="true"]) [data-tree-source-name],
+#demo[data-beat="6"]:not([data-manual="true"]) [data-tree-target-name]{visibility:hidden}
+#demo[data-beat="6"]:not([data-manual="true"]) .replay-moving-file{visibility:visible}
+#demo[data-beat="5"] .replay-policies,
+#demo[data-beat="6"] .replay-policies,
+#demo[data-beat="7"] .replay-policies{opacity:.38}
+#demo[data-beat="9"] #demo-results [data-replay-record="after"] .demo-t tbody tr:nth-child(n+2),
+#demo[data-beat="10"] #demo-results [data-replay-record="after"] .demo-t tbody tr:nth-child(3){opacity:.38}
+#demo .replay-policies,.demo-t tbody tr{transition:opacity 120ms linear}
+#demo[data-manual="true"] .replay-policies,
+#demo[data-manual="true"] .demo-t tbody tr{opacity:1!important;transition:none}
+#demo[data-manual="true"] [data-tree-source-name],
+#demo[data-manual="true"] [data-tree-target-name]{visibility:visible}
+#demo[data-manual="true"] .replay-moving-file{visibility:hidden}
+.replay-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:767px){
   .replay-stage{display:flex;flex-direction:column;gap:12px}
   .replay-command,.replay-repository,.replay-policies{width:100%;min-height:0}
   .replay-policies .demo-t tbody tr{height:auto}
+  .replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:27px}
+  .aligned-command{font-size:18px;line-height:27px}
 }
+@media(prefers-reduced-motion:reduce){#demo .replay-policies,#demo .demo-t tbody tr{transition:none}html[data-replay-ready] .demo-fallback{display:block}}
 .demo-views{display:grid;grid-template-columns:minmax(0,1fr)}
 .demo-views > *{grid-area:1 / 1}
 .demo-views > [inert]{visibility:hidden}
@@ -4890,6 +4906,8 @@ body{padding-block-start:var(--tb-h)}
 .tb-sentinel{display:block;position:relative;inline-size:0;block-size:0;overflow:visible;pointer-events:none}
 .anchor-alias{display:block;position:relative;inline-size:0;block-size:0}
 html[data-replay-ready] .demo-fallback{display:none}
+#demo-inputs{display:none}
+@media(prefers-reduced-motion:reduce){html[data-replay-ready] .demo-fallback{display:block}}
 .demo-native-links{display:flex;gap:16px;margin:12px 0 18px}
 .demo-native-links a{min-height:44px;display:inline-flex;align-items:center;color:inherit}
 .demo-static{max-width:1184px;margin:20px 0;padding:16px 0;border-top:1px solid #d5d5d0}
@@ -6491,7 +6509,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       </div>
       <h2 id="replay-title">Replay the file move</h2>
       <p class="demo-q">From the skill directory, which command recalculates output.xlsx?</p>
-      <nav class="demo-native-links" aria-label="Replay revisions">
+      <nav class="demo-native-links" aria-label="Replay revisions" data-reveal-beat="2">
           <a href="#demo-before">Before the move</a><a href="#demo-after">After the move</a><a href="#demo">Replay sequence</a>
       </nav>
       <div class="demo-fallback" id="demo-fallback">
@@ -6524,13 +6542,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       </div>
       <figure class="demo-figure">
         <div id="demo-live" hidden>
-          <details class="block-notes"><summary>Notes</summary>
-            <p class="replay-note"><b>Deterministic editorial replay.</b> Compares instructions and checks the named path. <span id="active-revision" aria-live="polite"></span></p>
+          <details class="block-notes" data-reveal-beat="2"><summary>Notes</summary>
+            <p class="replay-note"><b>Deterministic editorial replay.</b> Compares instructions and checks the named path. <span id="active-revision" class="replay-sr-only" role="status" aria-live="polite" aria-atomic="true"></span></p>
           </details>
           <div class="replay-stage">
             <div class="replay-command">
               <div class="pair">
-                <div class="witbox">
+                <div class="witbox" data-reveal-beat="2">
                   <p class="tag">Frozen instruction</p>
                   <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
                   <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
@@ -6538,10 +6556,10 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
                 <div class="demo-views" id="demo-records"></div>
               </div>
             </div>
-            <div class="replay-repository" data-replay-repository></div>
+            <div class="replay-repository" data-replay-repository data-reveal-beat="2"></div>
             <div class="replay-policies demo-views" id="demo-results"></div>
           </div>
-          <p class="replay-note">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
+          <p class="replay-note" data-reveal-beat="8">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
         </div>
         <div id="demo-inputs">
           <details class="block-notes"><summary>Notes</summary>
@@ -9796,8 +9814,13 @@ function revealReadingTarget(target) {
 (() => {
   "use strict";
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const frozen = document.querySelector("#frozen-command").textContent;
   const inputs = document.querySelector("#demo-inputs");
+  if (reducedMotion) {
+    document.documentElement.setAttribute("data-replay-ready", "");
+    return;
+  }
   const workingDirectory = "skills/xlsx";
   const savedScript = frozen.split(" ")[1];
   const savedPath = workingDirectory + "/" + savedScript;
@@ -9834,6 +9857,7 @@ function revealReadingTarget(target) {
       cell.textContent = text;
       cell.setAttribute("aria-hidden", "true");
       if (index === 1 && after) cell.className = "evm";
+      if (index === 3) cell.classList.add("common-output");
       target.append(cell);
     });
   }
@@ -9856,6 +9880,7 @@ function revealReadingTarget(target) {
     revisionOptions.append(option);
   }
   revisionControl.append(revisionLegend, revisionOptions);
+  revisionControl.dataset.revealBeat = "2";
   demoLive.prepend(revisionControl);
   const radioInputs = [...revisionControl.querySelectorAll('input[name="rev"]')];
   const records = document.querySelector("#demo-records");
@@ -9865,38 +9890,100 @@ function revealReadingTarget(target) {
   const repository = document.querySelector("[data-replay-repository]");
   let manualSelection = false;
   let activeKey = null;
+  let currentBeat = 1;
+
+  function applyStage(beat, showAll = manualSelection) {
+    currentBeat = beat;
+    demo.dataset.beat = String(beat);
+    for (const node of demo.querySelectorAll("[data-reveal-beat]")) {
+      const staged = !showAll && beat < Number(node.dataset.revealBeat);
+      const inactive = node.dataset.replayRecord && node.dataset.replayRecord !== activeKey;
+      const hidden = staged || inactive;
+      node.toggleAttribute("data-stage-hidden", Boolean(hidden));
+      node.inert = Boolean(hidden);
+      if (hidden) node.setAttribute("aria-hidden", "true");
+      else node.removeAttribute("aria-hidden");
+    }
+  }
 
   function renderRepository(key) {
     const snapshot = snapshots[key];
-    const oldPath = workingDirectory + "/" + savedScript;
-    const newPath = workingDirectory + "/scripts/" + savedScript;
     const before = key === "before";
     repository.replaceChildren();
     const heading = document.createElement("h3");
-    heading.textContent = before ? "Before the move" : "After the move · 4 February 2026 UTC";
-    const tree = document.createElement("div");
+    heading.textContent = before
+      ? "Before the move · " + snapshot.revision
+      : "After the move · " + snapshot.revision + " · 4 February 2026 UTC";
+    const tree = document.createElement("ul");
     tree.className = "replay-tree";
-    const entry = (path, status) => {
-      const row = document.createElement("p");
-      row.className = status === "removed" ? "removed" : status === "added" ? "added" : "";
-      const filename = document.createElement("span");
-      filename.textContent = path;
-      const state = document.createElement("span");
-      state.className = "status";
-      state.textContent = status === "removed" ? "removed at " + snapshot.revision
-        : status === "added" ? "added at " + snapshot.revision
-        : "in the tree at " + snapshot.revision;
-      row.append(filename, state);
-      return row;
+    const makeItem = (name, status = "", classes = "", revealBeat = null) => {
+      const item = document.createElement("li");
+      item.className = classes;
+      if (revealBeat !== null) item.dataset.revealBeat = String(revealBeat);
+      const line = document.createElement("div");
+      line.className = "tree-line";
+      const label = document.createElement("span");
+      label.className = "tree-name";
+      label.textContent = name;
+      line.append(label);
+      if (status) {
+        const state = document.createElement("span");
+        state.className = "tree-status";
+        state.textContent = status;
+        line.append(document.createTextNode(" "), state);
+      }
+      item.append(line);
+      return {item, label};
     };
-    tree.append(entry(oldPath, before ? "present" : "removed"));
-    if (!before) tree.append(entry(newPath, "added"));
+    const addChildren = item => {
+      const children = document.createElement("ul");
+      item.append(children);
+      return children;
+    };
+    const skills = makeItem("skills/", "", "tree-directory");
+    const xlsx = makeItem("xlsx/", "", "tree-directory");
+    const skillsChildren = addChildren(skills.item);
+    const xlsxChildren = addChildren(xlsx.item);
+    const skillFile = makeItem(
+      "SKILL.md", "in the tree at " + snapshot.revision, "tree-file"
+    );
+    const rootFile = makeItem(
+      savedScript,
+      before ? "in the tree at " + snapshot.revision : "removed at " + snapshot.revision,
+      "tree-file tree-source"
+    );
+    rootFile.label.dataset.treeSourceName = "";
+    skillsChildren.append(xlsx.item);
+    xlsxChildren.append(skillFile.item, rootFile.item);
+    tree.append(skills.item);
+    if (!before) {
+      const scripts = makeItem("scripts/", "", "tree-directory", 6);
+      const scriptsChildren = addChildren(scripts.item);
+      const nestedFile = makeItem(
+        savedScript, "added at " + snapshot.revision, "tree-file tree-target"
+      );
+      nestedFile.label.dataset.treeTargetName = "";
+      scriptsChildren.append(nestedFile.item);
+      xlsxChildren.append(scripts.item);
+      const movement = document.createElement("li");
+      movement.className = "replay-moving-layer";
+      movement.setAttribute("aria-hidden", "true");
+      const specimen = document.createElement("span");
+      specimen.className = "replay-moving-file";
+      movement.append(specimen);
+      tree.append(movement);
+    }
     repository.append(heading, tree);
   }
 
   const views = Object.entries(snapshots).map(([key, snapshot]) => {
     const record = document.querySelector("#demo-witness").content.firstElementChild.cloneNode(true);
     const panel = document.querySelector("#demo-policies").content.firstElementChild.cloneNode(true);
+    record.dataset.replayRecord = key;
+    record.dataset.revealBeat = key === "before" ? "3" : "7";
+    panel.dataset.replayRecord = key;
+    panel.querySelector(".demo-judge").dataset.revealBeat = key === "before" ? "3" : "8";
+    panel.querySelector(".demo-t").dataset.revealBeat = key === "before" ? "4" : "5";
     const field = name => panel.querySelector("[data-" + name + "]");
     const present = snapshot.tracked.includes(savedPath);
     const current = snapshot.instruction === frozen;
@@ -9958,7 +10045,10 @@ function revealReadingTarget(target) {
       manualSelection = true;
       demo.dataset.manual = "true";
     }
-    if (activeKey === key) return;
+    if (activeKey === key) {
+      applyStage(currentBeat, manualSelection);
+      return;
+    }
     activeKey = key;
     for (const input of radioInputs) input.checked = input.value === key;
     for (const view of views) {
@@ -9968,6 +10058,7 @@ function revealReadingTarget(target) {
     }
     activeRevision.textContent = "Active revision " + snapshots[key].revision;
     renderRepository(key);
+    applyStage(currentBeat, manualSelection);
   }
 
   function selectCitedRevision(hash, manual = true) {
@@ -9998,6 +10089,7 @@ function revealReadingTarget(target) {
     delete demo.dataset.manual;
     window.updateReplayFromScroll?.(window.replayProgress || 0, true);
   });
+  revisionControl.dataset.revealBeat = "2";
   document.querySelector(".sources").addEventListener("click", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#cit-"]');
@@ -10008,6 +10100,18 @@ function revealReadingTarget(target) {
   if (!selectCitedRevision(location.hash, true)) selectRevision("before", false);
   inputs.remove();
   demoLive.hidden = false;
+  const setRelocation = progress => {
+    const raw = Math.max(0, Math.min(1, (progress - .38) / .07));
+    const eased = raw < .75 ? raw : .75 + .25 * (1 - Math.pow(1 - (raw - .75) / .25, 2));
+    const x = (44 * eased).toFixed(2) + "px";
+    const y = (48 * eased).toFixed(2) + "px";
+    if (demo.style.getPropertyValue("--replay-file-x") !== x) {
+      demo.style.setProperty("--replay-file-x", x);
+    }
+    if (demo.style.getPropertyValue("--replay-file-y") !== y) {
+      demo.style.setProperty("--replay-file-y", y);
+    }
+  };
   window.updateReplayFromScroll = (progress, force = false) => {
     window.replayProgress = progress;
     if (manualSelection && !force) return;
@@ -10015,10 +10119,12 @@ function revealReadingTarget(target) {
       : progress < .30 ? 4 : progress < .38 ? 5 : progress < .49 ? 6
       : progress < .57 ? 7 : progress < .65 ? 8 : progress < .73 ? 9
       : progress < .81 ? 10 : progress < .89 ? 11 : 12;
-    demo.dataset.beat = String(beat);
+    if (beat !== currentBeat) applyStage(beat, false);
     selectRevision(progress < .30 ? "before" : "after", false);
+    setRelocation(progress);
   };
   window.updateReplayFromScroll(0);
+  if (!window.gsap || !window.ScrollTrigger) applyStage(12, true);
   window.mountReplayTimeline = mode => {
     if (mode === "reduced" || !window.gsap || !window.ScrollTrigger) return null;
     const pin = mode === "desktop";
@@ -10028,7 +10134,9 @@ function revealReadingTarget(target) {
         id: "r3-replay",
         trigger: demoLive,
         start: () => `top top+=${Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height) + 16}`,
-        end: () => `+=${Math.max(1, innerHeight - document.querySelector("#timebar").getBoundingClientRect().height - 32) * 8}`,
+        end: () => pin
+          ? `+=${Math.max(1, innerHeight - document.querySelector("#timebar").getBoundingClientRect().height - 32) * 8}`
+          : "bottom bottom",
         pin: pin ? demoLive : false,
         pinSpacing: pin,
         scrub: true,

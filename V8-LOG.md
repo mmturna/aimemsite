@@ -2442,3 +2442,47 @@ No command was executed and no workbook output was added or implied.
 - The exact before/after policy outputs have not been rerun against the Pass 0 replay baseline. Source visits and return from each revision, 111 citation round trips, 201 offsets, all required contexts, overflow at the full size/zoom matrix, full blocked-CDN behavior, timing, 10-second idle, and 30-second trace remain unverified.
 
 Pass 3 remains **partial**. Do not describe the replay centrepiece as complete.
+
+## Run R Pass 3b - partial replay choreography
+
+This checkpoint extends the Pass 3 partial state. It is not a final gate closure.
+
+### Implemented
+
+- Replaced the single revision boundary swap with progressive reveal: beat 1 is the question; the frozen command and earlier tree arrive next; the active record and confirmed result follow; then the second revision/date, removed root path, nested `scripts/` tree, aligned command, judgment and policy-row emphasis.
+- The repository is a nested tree. At beat 5 the root `recalc.py` is marked removed. At beat 6 the `scripts/` branch and added state appear with a neutral file specimen moving down and right. At beat 7 the nested filename and revised command are visible.
+- The command tokens are inline fixed-width spans so the visible and copied strings remain exact. `output.xlsx` has a neutral outline. The `scripts/` fragment is the only replay accent.
+- Manual Before/After selection renders the selected revision's complete state immediately. Follow scroll was exercised from beat 6: the manual Before pick resumed to After at beat 6 with `scrollY` unchanged at 28,707.
+- Desktop replay remains pinned for its 8H timeline. Phone replay is unpinned and uses the live stage's normal-flow end. The brain remains outside `#demo`.
+- Reduced motion presents both canonical static results in normal flow with zero replay pin spacers. No-JavaScript presents both static results and keeps `#demo-inputs` hidden.
+
+### Visible-string mapping
+
+| Replay string | Existing source |
+|---|---|
+| `python recalc.py output.xlsx` | Frozen instruction in the existing line 136 record |
+| `python scripts/recalc.py output.xlsx` | Revised instruction in the existing line 139 record |
+| `skills/`, `xlsx/`, `scripts/`, `SKILL.md`, `recalc.py` and the added/removed/present states | The two snapshots' existing tracked paths and path-presence results |
+| `4 February 2026 UTC` | Existing revised snapshot date |
+| Judgment and policy outputs | Existing Pass 0 replay table |
+
+No example command was executed and no workbook output was added or implied. The tree shows the supplied tracked paths, not a complete repository inventory.
+
+### Checks completed
+
+- Pass 0 policy outputs compare exactly for Before and After. Candidate inventory: `/home/ubuntu/cineharness/rbpro/inventory-r3b.json`.
+- `check.py` against `03c65af709ae60efc8af003e3c1859c214875584`, using the cumulative RB allow-list: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**. Report: `/home/ubuntu/cineharness/rbpro/check-r3b.json`.
+- The live trigger was sampled at all 12 beats at both viewport sizes. **24/24** states had the expected revision and beat, `#demo-live` intersected the viewport, and the readout was `Replay the file move`.
+- Source visit and browser return passed from both revisions. Reduced-motion check: both canonical states visible, dynamic replay hidden, **0 pin spacers**. No-JavaScript check: both canonical states visible and inputs hidden.
+- Current beat matrix: **48 PNGs** (color and grayscale for 12 beats at 1440x900 and 390x844) under `/home/ubuntu/cineshots/r3pro/captures/`. Geometry report: `/home/ubuntu/cineshots/r3pro/verification/replay-geometry-r3b.json`.
+- Geometry result: **0 mid-word wraps**. Desktop has **0 intersections**. Phone has **37 intersections** in beats 2-7; beats 1 and 8-12 have 0. The text pairs include `Taxonomy` / `Notes`, `Open questions` / the replay notes and `Frozen instruction`, `Abstract` / `python recalc.py output.xlsx`, and `Numbered sources` / the replay notes.
+
+The phone overlap is between the preceding `#record-index` content and `#demo`, not within the replay tree. At phone beat 2, the measured `#record-index` box spans y=-8.84 to 397.16px, while `#demo` spans y=-86.84 to 1,297.97px and `#demo-live` starts at y=124.97px. The section overlap remains to be fixed before the all-painted-text gate can close.
+
+### Still open
+
+- Fix the phone `#record-index` / `#demo` cross-section overlap, recapture, and get 0 all-painted-text intersections at all 24 beats.
+- Run 111 citation round trips, 201 offsets, 18 contexts and cold links, the nine-size overflow matrix, interaction timing, 10-second idle in `#demo`, and the 30-second trace.
+- The full capture matrix and captures for manual states are not complete; generated captures have not been visually reviewed.
+
+Pass 3b remains **partial**. Do not mark the replay gate final.
