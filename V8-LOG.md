@@ -1399,3 +1399,108 @@ SCORECARD
 - Pass 78 had met the measure test by setting the stage sentence to 12px. Restored `clamp(17px,1.25vw,18px)` with `max-width:min(62ch,100%)`, `.example-use` at 14px, and widened the desktop column caps from 480px to 580px. Full lines now hold 63 to 69 characters at 1440 (18px) and 32 to 39 on phone (19px). Test 3 stays a pass at 1440 and 390; at 1024 lines hold about 48 characters.
 - Re-verified: hero fit 120 of 120 (min gap 31.6px), overflow 0 at 4 sizes and 200%, console 0, 108 markers / 50 sources round-trip, hashes 15 of 15, alignment 0px difference at 1440, 1024, 900 and 390. Artifacts in /home/ubuntu/cineshots/p79b/.
 - SCORECARD: unchanged from Pass 78 after the test 11 correction, 14 pass, 6 fail (8, 13, 14, 16, 18, 19, folded by design).
+
+## Run R (video-essay redesign), Pass 0: baseline and content lock
+
+This is a baseline only. No redesign code was changed.
+
+- Branch: `design/devin-cinematic`
+- HEAD: `03c65af709ae60efc8af003e3c1859c214875584`
+- `index.html` SHA-256: `36b5167d64c3c44352c62cefde558864416a9ae28b9d471eff8b4b70a8d0a458`
+- Worktree was clean at this baseline.
+- The inventory and harness live outside the repository because AGENTS.md limits design work to `index.html`.
+- Source HTML was inventoried separately from the live DOM in Chromium at 1440x900 and 390x844.
+
+### Section and fold order
+
+1. `section#memory-globe`, Five eras
+2. `details`, More on the eras
+3. `section#demo`, Replay the file move
+4. `details`, The full table of retention and validity; contains `#taxonomy`
+5. `details`, Every layer, with its provenance; contains `#stack`
+6. `section#exhibits`, Exhibits: three records, examined
+7. `details`, The open questions in full; contains `#questions`
+8. `details`, Compare eras; contains `#timeline`
+9. `details`, Detailed chronology; contains `#history`
+10. `details#sources`, Sources
+
+### Inventory counts
+
+| Scope | Sources | Citations total (with ID / without ID) | Element IDs (duplicates) | Internal anchors | External URLs (unique / occurrences) | Quotes | Claim blocks | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source HTML | 50 | 108 (108 / 0) | 291 (0) | 381 | 109 / 176 | 101 | 1,031 | 136 |
+| Live DOM 1440x900 | 50 | 111 (108 / 3) | 294 (0) | 421 | 109 / 173 | 112 | 1,165 | 178 |
+| Live DOM 390x844 | 50 | 111 (108 / 3) | 294 (0) | 421 | 109 / 173 | 112 | 1,165 | 178 |
+
+Every inventoried internal anchor resolves in both source and live DOM. Quote records include their nearest cited source; all 101 source quotes and 112 live quotes are attributed. The inventory stores each external URL with its occurrence count, every claim block with its SHA-1, and each source and citation with its full text and links.
+
+### Controls and probes
+
+- Source controls: 136 total, comprising 75 inputs, 49 summaries and 12 buttons.
+- Live controls at either viewport: 178 total, comprising 90 inputs, 48 summaries and 40 buttons.
+- There are no selects or `[role=tab]` or `[role=button]` controls in these inventories.
+- The 32 probes cover 10 era selectors, 18 example selectors and 4 replay revision radio actions. Before and after states record `aria-pressed`, `history.state`, the visible record heading, replay output text and selected controls.
+- Four workbench era selections changed selected control state and history; four timeline era selections changed selected control state. The two default era selections did not change state.
+- Thirteen non-default example selections changed `aria-pressed`, history, selected control state and visible record heading; five default selections did not change state.
+- Two replay radio actions changed selected control state and replay output text. The other two selected the already active revision.
+- Across all probes: 13 `aria-pressed` changes, 17 history changes, 13 visible heading changes, 2 replay output changes and 23 selected control changes.
+
+### Main controllers
+
+- Era-stage geometry and focus: `fadeCards` line 8292, `refreshGeometry` line 9056, `story` `focusin` handler line 9078 and `update` line 9109.
+- Scroll scheduling: `schedule` line 9166 and passive `window` scroll handler line 9243.
+- Source navigation: `replaceReadingFragment` line 7305, `revealReadingTarget` line 7315, `addCitation` line 7351, `scrollTargetWithBandOffset` line 8679, `scrollStoryTarget` line 8711, `revealHashTarget` line 8758 and `showSource` line 8867.
+- Canvas drawing: `createBrainCanvas` line 7741, `renderFrame` line 7956 and `draw` line 8057.
+- Replay: `selectRevision` line 7436 and `selectCitedRevision` line 7446.
+- Fold opening: `revealReadingTarget` line 7315 and `openDetailAncestors` line 8669.
+
+### Replay baseline
+
+- Before, revision `69c0b1a`: the system record is `python recalc.py output.xlsx`; `skills/xlsx/recalc.py` is present. Reuse saved command, read current instruction and check before reuse all return that command. Judgment: `= Confirmed`.
+- After, revision `4e6907a`: the active command is `python scripts/recalc.py output.xlsx`; the old `skills/xlsx/recalc.py` path is absent and `skills/xlsx/scripts/recalc.py` is present. Reuse returns the stale command, reading returns the active command, and check before reuse withholds the command. Judgment: `× Contradicted`.
+- The full output text, path presence and all three policy outcomes for both revisions are in `inventory.json`.
+
+### Performance baseline
+
+Settings: Chromium, 4x CPU throttle, GPU enabled, full-page scroll. Canvas redraws count `putImageData` calls. Heap values are used JS heap bytes before scroll, after scroll and after 3 seconds idle.
+
+| Viewport | Scroll positions | Frames | Over 33.4 ms | Max frame | Long tasks | Redraws during scroll | Idle redraws after 3 seconds | JS heap bytes before / after scroll / after idle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1440x900 | 245 | 300 | 1 | 33.40000000000009 ms | 0 | 31 | 0 | 3236468 / 5067488 / 5070328 |
+| 390x844 | 262 | 314 | 0 | 16.800000000000182 ms | 0 | 10 | 0 | 3539660 / 4776464 / 4779352 |
+
+### Checker and artifacts
+
+- Checker self-comparison: passed, 0 failures and 0 added, changed or removed block warnings.
+- Negative test: a changed first href in `src-1` produced one `lost_source_href` failure and exit code 1.
+- Harness: `/home/ubuntu/cineharness/p0/inventory.py`, `check.py`, `capture.py` and `perf.py`.
+- Inventory and replay baseline: `/home/ubuntu/cineharness/p0/inventory.json`.
+- Checker reports: `/home/ubuntu/cineharness/p0/selftest/self-comparison.json` and `/home/ubuntu/cineharness/p0/selftest/altered-source-href-report.json`.
+- Captures: `/home/ubuntu/cineshots/r0/captures/`, 144 PNGs covering 4 full-page and 68 viewport capture entries.
+- Capture manifest with scroll positions: `/home/ubuntu/cineshots/r0/captures/capture-manifest.json`.
+- Performance results: `/home/ubuntu/cineshots/r0/perf/full-page-scroll.json`.
+
+The inventory and harness are outside the repository. The captures were generated but not visually reviewed.
+
+### Motion references and lessons, verbatim from `/home/ubuntu/cineharness/p0/references.md`
+
+```
+## Motion references and lessons (internal, Pass 0)
+
+These notes are for the log only. None of this content appears on the site.
+
+| Reference | Lesson used here | Rejected |
+|---|---|---|
+| Byte IT, Interactive Computer Timeline | One stage that stays put while each generation brings in its own focal specimen. The eras become one specimen slot that changes, not five cards. | 3D rendering, atmospheric haze, a progress-equals-calendar axis |
+| Computer History Museum, Timeline | Dates act as navigation. Each entry can be reached on its own. The narrative is kept apart from the archive. The time bar indexes chapters, and the chronology fold stays the archive. | A catalog grid as the main flow |
+| The Pudding, Life After Death on Wikipedia; Scrollama notes | Establish one example before the comparison arrives, and build complexity in steps. The sticky graphic has explicit steps, and its state is derived from step position, so rapid scrolling is still correct. | Chart-heavy dashboards |
+| Washington Post, Ever Given visual analysis | Establish the physical state, rebuild the documented change step by step, and return to the same object after its surroundings change. Short captions name the significance. This is the model for the replay and Exhibit B: the frozen command is the ship, and the repository is the canal. | Satellite photography, cinematic zooms |
+| Apple, AirPods Pro | One dominant focal object. An establishing shot comes before the detail. Scale and composition change to show importance, and pacing is unequal between sections. Voyager and Dreaming get the widest compositions. | Product language, black stages, extravagant scale |
+| Distill, Feature Visualization | Technical objects can be examined, with the evidence beside its explanation. The reader can stop the narrative and inspect one example. Every animated scene resolves into a static, selectable record with its locator. | Interactive widgets that hide the record |
+
+Shared motion vocabulary: HOLD (the record stays fixed), TRANSFER (only when the documented system moves the record), COMPARE (a second witness aligns, and the exact differing words get the accent), CUT (chapter turn).
+```
+
+### Scorecard (Run R adapted 20 tests)
+
+Not scored at Pass 0 because the Run R design is not built yet. The previous 20/20 does not transfer.
