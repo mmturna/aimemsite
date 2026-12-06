@@ -2216,7 +2216,7 @@ Implemented the R3 section-specific SVG miniatures, R9 tabular numeral/type/hair
 
 This push is partial. Inventory completed at 50 sources and 111 live citations per viewport. Preservation check is not closed: the attempted comparison reports 9 failures (three lost claim-block hashes repeated in source and both live viewports). The added palette/surface run stopped at the overview transition timeout; the capture matrix, 111 round trips, offsets, context/palette suite, overflow, no-JS, reduced-motion, idle, 4x trace, LCP/CLS, payload and contrast gates remain unverified. No RB capture matrix was produced. Continue from this commit, fix the checker comparison and palette transition, then rerun the complete brief before marking RB complete.
 
-## Run R Pass RB-d — partial, gates remain open
+## Run R Pass RB-d — partial at checkpoint (superseded by RB-e)
 
 This section supersedes the RB-c status above. The preservation gate now uses the required p0b inventory for baseline `03c65af709ae60efc8af003e3c1859c214875584` and the cumulative p2pro allow-list. The checker reports 0 failures, 70 approved-removal occurrences, and 1 unused cumulative allow-list entry; no new allow-list entries were added. The three previously reported hashes are baseline quick-link labels, not R9 typography or scene text:
 
@@ -2248,3 +2248,67 @@ The 200% phone-width overflow is not closed. A diagnostic probe ruled out the re
 The final surface/capture harness stopped before producing its matrix: it timed out after 30 seconds waiting for `.brain-opening[data-brain-live]`. The verifier did produce 52 PNGs at `/home/ubuntu/cineshots/rb/final/verification-captures/`, but these are not the required matrix. The sticky-plate pixel delta, every scene caption/provenance gap, 85%-viewport held composition, 12px evidence spacing, and one held frame per chapter remain unverified. No final capture matrix is available under `/home/ubuntu/cineshots/rb/final/captures/`.
 
 **RB remains partial.** Resolve the 195x422 overflow, determine why the surface harness does not observe `data-brain-live`, then rerun the remaining surface gates and capture matrix before claiming closure.
+
+## Run R Pass RB-e — final, gates closed
+
+This section supersedes the RB-d checkpoint above. No factual copy, research material, IDs, records, or controls were added or removed. The preservation comparison uses the required p0b inventory for baseline `03c65af709ae60efc8af003e3c1859c214875584` and the cumulative p2pro allow-list: **0 failures**, **70 approved-removal occurrences**, **1 unused cumulative entry**, and **no new allow-list entries**.
+
+### Brain activation and narrow-width layout
+
+The opening renderer is correctly viewport-gated by its intersection observer. At 1440x900, after normal JavaScript load, `.brain-opening` has `data-brain-live`, the canvas is visible at progress `0.000`, and the poster is hidden. At 390x844, the mount begins at y=863, so after load the attribute is absent, the canvas is hidden, and the poster is visible. The capture harness now scrolls the mount into view before waiting: it then becomes live, the canvas is visible, and the poster is hidden. The phone mount remains 318x331.390625 before and after the swap; the observed layout-shift value is **0** with **0** layout-shift entries. This was a harness-ordering issue, not a site renderer failure.
+
+At 200% zoom, both 720x450 and 195x422 now have **0px** document overflow. At 195x422 with DPR 2, the document width equals the 195px viewport; the chronology remains horizontally scrollable within its own region, while its explorer, evidence grid, decision record, and opening navigation reflow without removing content or controls. The full width sweep also measured **0px** at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, 844x390, and 1920x1080.
+
+### Held scene, caption, and sticky-plate checks
+
+The desktop held-scene evidence layer is **645px** at 1440x900, exactly matching the 85%-viewport endpoint less the 120px time bar. All **5/5** desktop held chapters meet that target; the 12px evidence-grid gap is retained in all **10/10** desktop and phone holds. Caption-to-provenance spacing was measured for **130** pairs across the held beats: minimum gap **6px**, all pairs pass, including “OpenAI’s published screenshot.”
+
+The sticky brain mount is transparent. Three inside/outside pixel pairs in the held Voyager plate capture all sampled RGB **(233, 233, 231)**, for maximum pixel delta **0**. The computed mount background is transparent and the page background is `rgb(233, 233, 231)`.
+
+The fine-pointer turn reaches **+1.6deg on both axes** at both main viewports, resets to **0deg** after leaving the mount, and causes **0** canvas redraws; the sticky brain receives no pointer tilt. Reduced motion disables the turn.
+
+### Final verification
+
+The full verifier returned **`ok: true`**, with **0** console errors, **0** warnings, and **0** unexpected external requests.
+
+| Gate | Result |
+|---|---|
+| Readout contexts and cold deep links | 18/18 of each at both 1440x900 and 390x844; 0 mismatches; 5 rail links |
+| Palette | 19 down/up states and 10 deep links at each of 1440x900, 390x844, and 844x390; dark/light contrast minima **8.6334:1 / 5.2983:1** |
+| Citation round trips | 111/111 at each main viewport; 0 failures |
+| Anchor offsets | 201/201 clear at each main viewport: 26 headings, 111 citations, 50 sources, 2 focused controls, and 12 result rows; minimum clearance **15.53125px desktop / 15.515625px phone**; 3 cold-fragment targets |
+| Overflow | 0px at all 8 width-sweep sizes above and both 200% zoom sizes |
+| No JavaScript | 18/18 readouts, 24 records, and 50 sources visible at both main sizes; 0 canvases; native Before/After links pass |
+| Contents and explorer without JavaScript | 8 tiles, 8 miniatures, minimum tile height 44px, slider absent; phone uses 2 columns |
+| Reduced motion | Preference matched; time-bar transition is 0s; all 5 static chapter frames pass |
+| Pointer turn | Fine-pointer turn/reset pass at both main viewports; 0 canvas redraws; no sticky-brain tilt |
+| 10-second idle | Opening and chapter redraws are 0 at both main sizes; closing-band redraws are 0 at both sizes |
+| Full-page 4x scroll sample | 0 scroll-path layout reads. Desktop: 114 frames, p95 16.7ms, max 16.8ms, 0 long tasks. Phone: 68 frames, p95 16.8ms, max 33.4ms, 0 long tasks. Heap remained 11.2MB desktop and 10MB phone. |
+| Fast 4G at 4x CPU | LCP **1252ms desktop / 1236ms phone**; CLS **0.004747 desktop / 0 phone**. Relative to Pass 2, LCP is +60ms / +40ms; desktop CLS is +0.004747 and phone CLS remains 0. |
+
+The separate 30-second 4x trace records **10 seconds each** through Voyager, Replay, and Exhibit C, with segment start positions settled outside the timed windows. Both measured traces pass: each segment has p95 **16.7ms**, **0** long tasks, and there are **0** transition long tasks and **0** idle DOM writes.
+
+| Viewport | Segment | Measured ms | Frames | p95 ms | Max interval ms | Long tasks |
+|---|---|---:|---:|---:|---:|---:|
+| 1440x900 | Voyager | 10,012.9 | 2,992 | 16.7 | 33.3 | 0 |
+| 1440x900 | Replay | 10,021.6 | 1,791 | 16.7 | 50.1 | 0 |
+| 1440x900 | Exhibit C | 10,017.9 | 1,763 | 16.7 | 100.1 | 0 |
+| 390x844 | Voyager | 10,009.0 | 2,998 | 16.7 | 16.8 | 0 |
+| 390x844 | Replay | 10,013.0 | 1,828 | 16.7 | 33.3 | 0 |
+| 390x844 | Exhibit C | 10,008.5 | 1,797 | 16.7 | 33.3 | 0 |
+
+Measured duration is **30,052.4ms desktop / 30,030.5ms phone**. The overall maximum interval is **100.1ms desktop / 33.3ms phone**. A separate **65ms** phone startup task occurred before the measured trace began; it is recorded separately in the trace artifact and is not counted as a scroll-segment long task.
+
+Payload: HTML **750,245 bytes**; gzip **256,412**; Brotli q11 **227,680**. Geometry is **358,746 raw / 111,094 gzip / 148,128 stored-base64 bytes**; runtime JavaScript **20,989 / 5,812 gzip bytes**; **6** data URIs / **23,682 encoded bytes**; **5** images; **109** external URL references. Relative to Pass 2, HTML is +26,510 bytes, gzip +10,185, Brotli +7,794. The final HTML SHA-256 is `744919599e844096c8a2470152261c7701b40a96fbedfbcc5a999205b37db17d`.
+
+### Captures and artifacts
+
+The required matrix contains **76 PNGs** (**38** color/grayscale pairs) in `/home/ubuntu/cineshots/rb/final/captures/`: the poster and live opening, dark and light bar, contents, three year-slider states, closing band, pointer turned/reset, responsive brain framings, and one held frame for each of the five chapters at both main viewports. Captures were generated but not visually reviewed.
+
+- Capture directory: `/home/ubuntu/cineshots/rb/final/captures/`
+- Capture manifest: `/home/ubuntu/cineshots/rb/final/captures/capture-manifest.json`
+- Held frames: `1440x900-{rules,prompts,skills,chats,summaries}-held-color.png` and `390x844-{rules,prompts,skills,chats,summaries}-held-color.png` in the capture directory; grayscale counterparts are also included.
+- Surface and pixel report: `/home/ubuntu/cineshots/rb/final/verification/rb-surface.json`
+- Full verification report: `/home/ubuntu/cineshots/rb/final/verification/pass2-verification.json`
+- Segmented motion trace: `/home/ubuntu/cineshots/rb/final/verification/30-second-motion-trace.json`
+- Preservation inventory/report: `/home/ubuntu/cineharness/rbpro/inventory-final.json` and `/home/ubuntu/cineharness/rbpro/check-final.json`

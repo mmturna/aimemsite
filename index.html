@@ -3975,6 +3975,9 @@ table.decision-index{
 .p2-motion-chat-cell > :first-child{margin-top:0}
 .p2-motion-chat-cell p{font-size:13px;line-height:18px}
 .p2-motion-chat-cell li{font-size:13px;line-height:18px}
+@media(min-width:960px) and (min-height:701px){
+  .p2-motion-layer{height:clamp(560px,calc(85svh - var(--tb-h)),760px)}
+}
 :where(time,[data-numeric],.num,.date,.range,.locator,.commit,code,.loc,.tb-current-range,.overlap-years,.overlap-name span,.overlap-record,.time-axis,.globe-era-range,.citation-locator,.source-locator,.room-nav-number,.year-explorer output){font-variant-numeric:tabular-nums}
 body{font-variant-numeric:tabular-nums}
 :where(.p2-motion-source,.p2-motion-setting,.overlap-name span,.overlap-header>span,.overlap-record,.globe-era-range,.globe-source){font-size:12px;line-height:16px}
@@ -4758,6 +4761,13 @@ body{padding-block-start:var(--tb-h)}
 @media(max-width:243px){
   .tb-list{flex-wrap:wrap}
   .tb-list>li{flex:1 1 44px}
+  .opening-shortcuts ul,.opening .room-nav ul{grid-template-columns:minmax(0,1fr)}
+  .opening .room-nav a{overflow-wrap:anywhere}
+  .decision-side-record>div{grid-template-columns:minmax(0,1fr)}
+  .decision-side-record :is(dt,dd){min-width:0;overflow-wrap:anywhere}
+  #era-overlaps{overflow-x:auto}
+  .year-explorer{grid-template-columns:minmax(0,1fr)}
+  .p2-motion-evidence-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:899px){
   #memory-globe[data-globe-ready][data-tb-stage-unpinned] .globe-stage{position:relative;top:auto}
