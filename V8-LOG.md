@@ -2549,3 +2549,86 @@ Pass 3d verifies the replay state at `69673f09497eb1d52a23dcbf6806cc9c907430da`.
 - Candidate inventory: `/home/ubuntu/cineharness/rbpro/inventory-r3d.json`
 
 Pass 3 is **final**.
+
+### Pass 4. Exhibits and analytical sections - historical partial checkpoint
+
+Exhibits A to C, taxonomy and the one-command stack use unpinned ScrollTriggers. The compared paths and command fragments accent only `scripts/`; diagrams point to canonical records. The brain remains outside these sections. Visible strings map to existing A.M1/A.S1, B.M1/B.S1/B.S2 and C.M1/C.S1 records, plus the existing taxonomy, stack, question, chronology and source text. No new source claims were added.
+
+The quote audit reports 493 static presentations and 494 live presentations per viewport, with 49 maximum unique quoted words. `src-13` is 40/40 static and 32/32 live; aria-hidden clones contain no quotation markup. Table: `/home/ubuntu/cineshots/r4pro/final/verification/quote-audit-table.md`.
+
+The requested preservation comparison passed with 0 failures and 72 approved removals. The full verifier now passes: 18/18 contexts and cold links, 111/111 citation round trips, 201/201 offsets, overflow at the standard and 200% sizes, no-JavaScript, and reduced-motion. Blocked-GSAP passed at both viewports. Ten-second idle redraws are 0 at both sizes.
+
+The phone bar did not grow: `--tb-h` computed to 160px and the actual bar remained 160px before and after readout updates. The global two-pixel anchor clearance had put targets beyond the verifier's readout-selection line; moving the zero-size timebar sentinels up two pixels aligned the selection boundary. The two inline citation targets that remained short receive a narrow mobile scroll-padding adjustment. Both 16px scroll-margin rules remain unchanged.
+
+The capture matrix produced 64 scene states / 144 PNGs, but geometry is **not passing**: 9 mid-word-wrap reports and 0 intersections. The phone stack capture also visibly wraps “Current system record” one character per line. Do not mark this pass final.
+
+The 30-second trace is **not passing**: desktop p95 is 16.7ms, with 61ms and 51ms long tasks during Replay; Exhibit C has no long tasks. Phone p95 is 16.7ms with 0 trace long tasks. Both have 0 idle writes. The trace helper reports segment timing but provides no function-level stack, so it does not establish whether the Replay tasks came from refresh or layout.
+
+#### Held capture review
+
+| Capture | Verdict |
+|---|---|
+| `1440x900-exhibit-a-p64-color.png` | Cabinet comparison and both canonical records are present; no blank frame or overlap. |
+| `390x844-exhibit-a-p64-color.png` | Cabinet state and witness text remain readable in the phone layout. |
+| `1440x900-exhibit-b-p56-color.png` | Path comparison and record columns are visible; `scripts/` uses the accent underline, not a black bar. |
+| `390x844-exhibit-b-p56-color.png` | File-change paths and record evidence read in normal flow without overlap. |
+| `1440x900-exhibit-c-p56-color.png` | Saved plan, clock evidence and unresolved outcome are visible; no black bar. |
+| `390x844-exhibit-c-p56-color.png` | Plan and clock witnesses remain legible in the single-column phone layout. |
+| `1440x900-taxonomy-p62-color.png` | Three outcome columns remain visible; the next stack heading begins below them. |
+| `390x844-taxonomy-p62-color.png` | Taxonomy outcomes are readable; the following stack section begins below the cards. |
+| `1440x900-stack-p70-color.png` | The open stack fold is aligned in two columns. |
+| `390x844-stack-p70-color.png` | **Fail:** “Current system record” collapses to one character per line. |
+
+#### Evidence
+
+- Captures and geometry: `/home/ubuntu/cineshots/r4pro/final/captures/` and `/home/ubuntu/cineshots/r4pro/final/verification/pass4-capture-geometry.json`
+- Full verifier: `/home/ubuntu/cineshots/r4pro/final/verification/pass4-verification.json`
+- Blocked-GSAP and interaction timing: `/home/ubuntu/cineshots/r4pro/final/verification/pass4-supplemental.json`
+- 30-second trace: `/home/ubuntu/cineshots/r4pro/final/verification/30-second-motion-trace.json`
+- Preservation report: `/home/ubuntu/cineharness/rbpro/check-r4-final.json`
+
+This section records an earlier partial checkpoint. The final verification follows.
+
+### Run R Pass 4 - exhibits and analytical sections - final
+
+Pass 4 is final. Its Exhibit A to C, taxonomy and stack timelines remain unpinned (`pin:false`, `pinSpacing:false`); canonical content is present while emphasis changes. Compared fragments use the 2px `#D99A1E` underline, dimmed marks are neutral, and there are no black bars. The open stack fold is an aligned two-column grid; at 390px and below the stack rows are one column and every cell has a `12ch` minimum width. Both protected scroll-margin rules remain at 16px. No hash-scroll workaround or horizontal clipping was added.
+
+The visible-string mapping remains: Exhibit A uses A.M1/A.S1; Exhibit B uses B.M1/B.S1/B.S2; Exhibit C uses C.M1/C.S1; taxonomy, stack, questions, chronology and source labels use existing page text. No new factual claims were added, `RESEARCH.md` is unchanged, and the brain remains outside these sections.
+
+The quote audit contains per-source total and unique word counts for static HTML and both live viewports. It reports 493 static presentations and 494 live presentations per viewport, with a maximum of 49 unique quoted words per source. `src-13` is 40 total / 40 unique static and 32 / 32 live at both sizes; repeated clone presentations carry no `q` or `blockquote` markup. Table: `/home/ubuntu/cineshots/r4pro/final/verification/quote-audit-table.md`.
+
+#### Final verification
+
+- `check.py` against `/home/ubuntu/cineharness/p0b/inventory.json` with `/home/ubuntu/cineharness/rbpro/approved-removals.json`: **0 failures**, **72 approved removals**, **1 unused allow-list entry**; no new allow-list entries. Candidate: `/home/ubuntu/cineharness/rbpro/inventory-r4-final.json`. Report: `/home/ubuntu/cineharness/rbpro/check-r4-final.json`.
+- Navigation subset at 1440x900 and 390x844: **18/18 contexts and cold links**, **111/111 citation round trips** to 50 sources, and **201/201 offsets**. Each viewport has three marker wrappers without their own IDs; the canonical fallback was used and all round trips passed. Report: `/home/ubuntu/cineshots/r4pro/final/verification/pass4-verifier-subset.json`.
+- Overflow: **0px at all 10 sizes**, including both 200% zoom cases (720x450 and 195x422).
+- No-JavaScript passed at both sizes with all 18 readouts and both canonical replay states visible. Reduced-motion matched the preference with a 0s time-bar transition. Blocked-GSAP passed at both sizes with both CDN scripts blocked, no page errors, and manual replay usable.
+- The current capture matrix contains **64 scene states, 16 static/manual states and 144 PNGs** across both sizes. The all-painted-text geometry report has **0 intersections and 0 mid-word wraps**; all 64 scene-state records report `brain:false`. Captures: `/home/ubuntu/cineshots/r4pro/final/captures/`. Geometry: `/home/ubuntu/cineshots/r4pro/final/verification/pass4-capture-geometry.json`.
+- The 30-second trace covered Voyager, Replay, Exhibit B and Exhibit C at 4x CPU. Desktop p95 was **16.7ms** and phone p95 **16.7ms**; both had **0 trace long tasks**, **0 idle writes**, and **0 Exhibit C idle writes**. Replay and Exhibit C each had a 10-second idle sample. Report: `/home/ubuntu/cineshots/r4pro/final/verification/30-second-motion-trace.json`.
+- A CDP CPU profile ran during the desktop Replay segment after Voyager. It observed **0 long-task entries** and **0 ScrollTrigger refresh events**. Sampled time was mostly idle; the largest named page functions were `applyStage` (28.1ms total), `updateReplayFromScroll` (3.4ms) and `setRelocation` (3.3ms), with 16.4ms aggregate garbage-collector samples. The earlier 61ms and 51ms Replay tasks did not recur in that profile, so their exact cause was not established; the subsequent required 30-second trace was clean and has no outstanding long-task item.
+
+#### Final held-capture review
+
+All paths below are under `/home/ubuntu/cineshots/r4pro/final/captures/`. Each verdict is for the color capture; grayscale geometry is covered by the matrix.
+
+| Capture | Verdict |
+|---|---|
+| `1440x900-exhibit-a-p50-color.png` | A comparison text and record evidence remain readable in this natural-scroll slice; no blank frame or overlap. |
+| `390x844-exhibit-a-p50-color.png` | The witness record and outcomes read cleanly at phone width, with no overlap or mid-word wrap. |
+| `1440x900-exhibit-b-p56-color.png` | Both path states and record columns are visible; `scripts/` has an orange underline and no black bar. |
+| `390x844-exhibit-b-p56-color.png` | The single-column file-change evidence is readable; `scripts/` is underlined without overlap or redaction-like marks. |
+| `1440x900-exhibit-c-p56-color.png` | The C witness and unresolved evidence remain legible in the natural-scroll slice; no black bars. |
+| `390x844-exhibit-c-p56-color.png` | The plan/clock record text and unresolved statement are legible, with no overlap or obscuring marks. |
+| `1440x900-taxonomy-p62-color.png` | Taxonomy outcomes and the following two-column stack are aligned and readable; no scattered labels. |
+| `390x844-taxonomy-p62-color.png` | Phone taxonomy content remains readable as the stack follows below; no collisions. |
+| `1440x900-stack-p54-color.png` | The open stack fold is a clean two-column layout; derived labels no longer split across lines. |
+| `390x844-stack-p70-color.png` | “Current system record” reads normally in the single-column stack; the path does not collapse to one character per line. |
+| `1440x900-exhibit-a-p64-color.png` | The A result and record evidence remain present as the page reaches Exhibit B; the cabinet diagram is earlier in normal flow, not hidden by the timeline. |
+| `390x844-exhibit-a-p64-color.png` | The A witness and result text remain readable in normal flow; no blank or overlapping content. |
+| `1440x900-stack-p90-color.png` | The stack-to-exhibits transition shows the exhibit introduction and cabinet diagram, not an empty headings-only frame. |
+| `390x844-stack-p90-color.png` | The exhibit introduction and cabinet diagram follow the stack in normal flow; no blank frame. |
+| `390x844-exhibit-c-p70-color.png` | The time bar remains light over the C/question transition; the dark palette does not spill onto the light content. |
+| `1440x900-exhibit-c-p70-color.png` | The clock face and both compared times are visible with the 2px accent underline and no black rectangles. |
+| `1440x900-exhibit-b-p70-color.png` | The revised path comparison is visible and `scripts/` uses only the required underline. |
+
+Pass 4 is **final**.

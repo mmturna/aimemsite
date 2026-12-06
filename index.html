@@ -167,11 +167,14 @@ table.grid th{font-size:14px;line-height:21px;letter-spacing:0;font-weight:700;t
 table.grid td{font-size:16px;line-height:24px;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
 table.demo-t{margin-top:16px}
 @media(min-width:768px){
-  #demo table.demo-t{margin-top:8px}
+  #demo table.demo-t{margin-top:4px}
   #demo table.demo-t th{padding:4px 8px 4px 0;font-size:13px;line-height:18px}
   #demo table.demo-t td{padding:5px 8px 5px 0;font-size:14px;line-height:19px}
   #demo table.demo-t th.strat{padding:5px 8px 5px 0;font-size:14px;line-height:19px}
-  #demo .replay-policies .demo-t tbody tr{height:52px}
+  #demo .replay-policies .demo-t tbody tr{height:48px}
+  #demo-live table.demo-t{margin-top:0}
+  #demo-live table.demo-t td{padding-block:3px}
+  #demo-live .replay-policies .demo-t tbody tr{height:44px}
 }
 table.grid th.strat{font-size:16px;line-height:24px;letter-spacing:normal;text-transform:none;vertical-align:top;border-top:0;padding:12px 12px 12px 0}
 table.demo-t tbody tr:last-child > *{padding-bottom:4px}
@@ -192,19 +195,28 @@ h3.era-t{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;
 .entry > div > p{font-size:16px;line-height:25px;margin:0;max-width:500px}
 /* Taxonomy */
 table.tax{table-layout:fixed}
-table.tax td.cell-empty{color:var(--secondary);font-style:italic}
+table.tax td.cell-empty{color:var(--secondary);font-style:italic;background:var(--lifted-proof)}
 table.tax td .loc, table.tax th .loc{color:var(--secondary);white-space:nowrap}
 table.tax th .sym{font-weight:700}
 table.tax th,table.tax td{padding:12px}
 table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top:0}
 .tax-key{margin-block:9px 0}
 table.tax{margin-block-start:14px}
+table.tax tbody tr > *{border-top:2px solid transparent}
+table.tax tbody tr[data-r4-focus] > *{border-top-color:var(--ink)}
 @media (max-width:767px){
   table.tax td.cell-empty .mobile-label{display:inline;margin:0 8px 0 0;font-style:normal}
 }
 /* Stack */
-.stackrows{border-top:1px solid var(--ink);margin-top:24px}
+.stackrows{border-top:1px solid var(--ink);margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.stack-inherited,.stack-witness{min-width:0}
+.stack-witness{border-inline-start:1px solid var(--secondary);padding-inline-start:24px}
+.stack-inherited .stackrow{position:relative}
+.stack-inherited .stackrow::before{content:"↑";position:absolute;right:0;top:-13px;padding:0 3px;background:var(--paper);font-size:12px;line-height:12px;color:var(--secondary);opacity:.45}
+#stack.r4-link-1 .stack-inherited .stackrow:nth-of-type(2)::before,
+#stack.r4-link-2 .stack-inherited .stackrow:first-of-type::before{opacity:1}
 .stackrow{display:grid;grid-template-columns:23% 45% 32%;border-bottom:1px solid var(--rule);padding:12px 0}
+.stackrow>*{min-width:0;overflow-wrap:anywhere}
 .stackrow p{margin:0}
 .stackrow .lname{font-weight:700;font-size:16px;line-height:24px;padding-right:16px}
 .stackrow .lname .derived{display:block;font-weight:400;font-size:14px;line-height:20px;color:var(--secondary);letter-spacing:0;margin-top:2px}
@@ -214,14 +226,62 @@ table.tax{margin-block-start:14px}
 .exhibit{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px}
 .exhibit:first-of-type{margin-top:32px}
 .exhibit figure{margin:0}
+@media (min-width:960px){
+  .exhibit figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  .exhibit figure > .exviz{grid-column:1;grid-row:1;max-width:none}
+  .exhibit figure > .exhibit-records{grid-column:2;grid-row:1}
+  .exhibit figure > figcaption{grid-column:1/-1}
+  .exhibit-records > summary{margin-bottom:8px}
+  .exhibit-records .pair{gap:16px}
+  .exhibit-records .witbox .tag{font-size:14px;line-height:20px}
+  .exhibit-records .withead{font-size:13px;line-height:18px}
+  .exhibit-records .ev{font-size:15px;line-height:22px}
+  .exhibit-records .judge{margin-top:10px;padding-top:8px}
+  .exhibit-records .judge p{font-size:14px;line-height:20px;margin-bottom:6px}
+  .exhibit .boundary{font-size:14px;line-height:20px}
+}
 .exhibit h3{font-size:22px;line-height:27px;font-weight:700;margin:0 0 4px}
 .exhibit .exsub{font-size:15px;line-height:22px;color:var(--secondary);margin:0 0 16px;max-width:480px}
 .workdir{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 12px}
 .workdir b{color:var(--ink)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .witbox{border-top:1px solid var(--ink);padding-top:8px}
+.witbox .ev{display:flex;flex-direction:column;gap:3px}
+.xa-action{color:var(--secondary)}
+.xa-common{border-inline:1px solid var(--secondary);padding-inline:2px}
 .witbox .tag{font-size:16px;line-height:24px;font-weight:700;letter-spacing:0;margin:0 0 6px}
 u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+html.r4-motion [data-r4-emphasis]{opacity:.8}
+html.r4-motion [data-r4-emphasis].r4-emphasis-active{opacity:1}
+#exhibits .evm,#stack .evm{text-decoration-color:var(--secondary);text-decoration-thickness:2px;text-underline-offset:3px}
+#exhibit-a.r4-compared .evm,#exhibit-b.r4-compared .evm,#exhibit-c.r4-compared .evm,#stack.r4-compared .evm{text-decoration-color:#D99A1E}
+#exhibit-a .xa-label{font-size:13px;line-height:18px;color:var(--secondary);margin:0 0 4px}
+#exhibit-a .xa-rel{display:block;width:20px;height:0;margin:3px auto 0;border-top:1px solid var(--secondary);transform:scaleX(1);transform-origin:left center}
+#exhibit-a .xa-frame{fill:none;stroke:var(--ink);stroke-width:2}
+#exhibit-c .xc-clock{fill:var(--ink)}
+@media(max-width:640px){
+  .stackrows{grid-template-columns:minmax(0,1fr);gap:24px}
+  .stack-witness{border-inline-start:0;border-top:1px solid var(--rule);padding:20px 0 0}
+  .stackrow{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+  .stackrow .lprov{grid-column:2}
+}
+.p2-motion-inline-quote{quotes:auto}
+.p2-motion-inline-quote::before{content:open-quote}
+.p2-motion-inline-quote::after{content:close-quote}
+#exhibit-b .xb-cmd{display:inline-grid;grid-template-columns:max-content max-content max-content max-content;column-gap:.35em;white-space:nowrap}
+#exhibit-b .xb-cmd > span{display:block}
+#exhibit-b .xb-cmd > span:first-child{grid-column:1}
+#exhibit-b .xb-cmd > span:nth-child(2){grid-column:3}
+#exhibit-b .xb-cmd > span:nth-child(3){grid-column:4}
+#exhibit-b .xb-cmd .xb-dir{grid-column:2;margin-inline-end:-.35em}
+#exhibit-b .xb-cmd .xb-dir + span{grid-column:3}
+#exhibit-b .xb-cmd .xb-shared{grid-column:4}
+#exhibit-b.r4-workbook .xb-shared{border-bottom:1px solid var(--secondary)}
+@media(max-width:359px){
+  #exhibit-b .xb-cmd{display:flex;flex-wrap:wrap;white-space:normal;column-gap:.25em}
+  #exhibit-b .xb-cmd > span{grid-column:auto}
+  #exhibit-b .xb-cmd .xb-dir{margin-inline-end:-.25em}
+}
 .judge{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
 .judge p{font-size:16px;line-height:24px;margin:0 0 8px;max-width:520px}
 .judge p:last-child{margin-bottom:0}
@@ -236,7 +296,7 @@ u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decorat
 .qs p .qp{display:block;font-size:16px;line-height:24px;font-weight:400;margin-top:4px}
 /* Sources */
 ol.sources{list-style:none;margin:24px 0 0;padding:0}
-ol.sources li{position:relative;font-size:15px;line-height:22px;margin:0 0 12px;padding-left:3.25em;max-width:820px;overflow-wrap:anywhere}
+ol.sources li{position:relative;font-size:15px;line-height:23px;margin:0 0 12px;padding-left:3.25em;max-width:820px;overflow-wrap:anywhere}
 ol.sources .num{position:absolute;left:0;width:3em;font-weight:700}
 ol.sources .ret{display:block;margin-top:4px;color:var(--secondary)}
 ol.sources .source-return-current{margin:4px 0 0}
@@ -278,6 +338,8 @@ ol.sources .source-return-current a{display:inline-flex;align-items:center;min-h
   table.demo-t tbody tr:last-child, table.demo-t tbody tr:last-child > *{padding-bottom:0}
   table.tax td .loc{white-space:normal}
   .mobile-label{display:block;color:var(--secondary);font-size:14px;line-height:20px;font-weight:700;font-style:normal}
+  .stackrows{grid-template-columns:minmax(0,1fr);gap:20px}
+  .stack-witness{border-inline-start:0;border-top:1px solid var(--secondary);padding-inline-start:0;padding-top:16px}
 }
 @media (max-width:359px){ .frame{width:calc(100% - 32px);padding-bottom:48px} }
 @media (min-width:1200px){
@@ -3853,7 +3915,7 @@ table.decision-index{
 }
 .stack-trace .stack-witness{margin-block-start:18px;padding-inline-start:14px}
 .stack-trace .stackrow .derived{
-  display:inline;margin:0 0 0 7px;text-transform:none;letter-spacing:0;
+  display:block;margin:2px 0 0;text-transform:none;letter-spacing:0;
   font-size:12px;line-height:17px;
 }
 .stack-trace .stackrow .lcontent{overflow-wrap:anywhere}
@@ -3863,6 +3925,11 @@ table.decision-index{
   .stack-trace .stack-inherited{padding-inline-start:9px}
   .stack-trace .stack-witness{margin-block-start:14px;padding-inline-start:11px}
   .stack-trace .stackrow{padding-block:8px}
+}
+@media(max-width:390px){
+  #stack .stack-trace .stackrows{grid-template-columns:minmax(12ch,1fr)}
+  #stack .stack-trace .stackrow{grid-template-columns:minmax(12ch,1fr)}
+  #stack .stack-trace .stackrow>*{min-width:12ch;grid-column:1}
 }
 
 
@@ -4053,6 +4120,7 @@ table.decision-index{
   position:relative;height:clamp(440px,52svh,520px);margin-top:16px;padding-top:9px;
   border-top:1px solid var(--rule);font-size:18px;line-height:28px;pointer-events:none
 }
+.p2-motion-layer[aria-hidden="true"],[data-motion-clone][aria-hidden="true"]{pointer-events:none}
 .p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(12px)}
 .p2-motion-caption{display:block;max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
 .p2-motion-source{display:block;margin-top:6px;color:var(--secondary);font-size:12px;line-height:16px}
@@ -4069,7 +4137,8 @@ table.decision-index{
 .p2-motion-witness .globe-proof .mycin-ledger th[scope="row"]{min-width:110px;overflow-wrap:normal;word-break:normal}
 .p2-motion-witness .globe-proof td,.p2-motion-witness .globe-proof th{vertical-align:middle}
 .p2-motion-witness .globe-proof figcaption{display:none}
-.p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th){font-size:inherit;line-height:inherit}
+.p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th,.p2-motion-quote-clone){font-size:inherit;line-height:inherit}
+.p2-motion-witness .globe-proof .p2-motion-quote-clone:not(.prompt-manuscript){display:block;margin:0;padding:9px 0 9px 15px;border-left:1px solid var(--rule);font-size:inherit;line-height:inherit;overflow-wrap:anywhere}
 .p2-motion-chat-layout{display:grid;flex:1;min-height:0;grid-template-columns:1fr;gap:8px;align-items:stretch}
 .p2-motion-chat-layout .globe-proof{font-size:13px;line-height:18px}
 .p2-motion-chat-layout .globe-proof :is(h3,h4,summary,dt,dd,p,li,td,th){font-size:inherit;line-height:inherit}
@@ -4675,6 +4744,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xa-step{font-size:34px;color:var(--secondary);margin:120px 0 0}
 .xb-trees{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:24px;align-items:start}
 .xb-step{font-size:34px;color:var(--secondary);margin:72px 0 0}
+.xb-rel{width:fit-content;margin:12px auto 0;font-size:18px;line-height:20px;color:var(--secondary);border-inline-start:1px solid var(--secondary);padding-inline-start:8px}
 .xb-rev{font-size:14px;color:var(--secondary);margin:0 0 12px}.xb-rev b{color:var(--ink);font-weight:700}
 .xb-tree ul{list-style:none;margin:0;padding:0;font-size:24px;line-height:36px}
 .xb-tree ul ul{padding-left:30px}
@@ -4682,6 +4752,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xb-file{font-weight:700}
 .xb-ghost{color:#9A9A96}.xb-ghost s{text-decoration-thickness:2px}
 .xb-tree li span{font-size:13px;font-weight:400;color:var(--secondary);margin-left:6px}
+@media(min-width:641px){.xb-tree .xb-directory>ul{margin-block-start:32px}}
 .xb-cmds{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:12px;margin-top:32px;align-items:baseline}
 .xb-cmds dt{font-size:14px;color:var(--secondary)}
 .xb-cmds dd{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:2px;align-items:baseline}
@@ -4696,6 +4767,9 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xc-read{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;row-gap:14px;align-items:baseline}
 .xc-read dt{font-size:14px;color:var(--secondary)}
 .xc-read dd{display:flex;flex-direction:column}
+.xc-read > dt:nth-of-type(2),.xc-read > dd:nth-of-type(2){order:1}
+.xc-read > dt:nth-of-type(1),.xc-read > dd:nth-of-type(1){order:2}
+.xc-read > dt:nth-of-type(3),.xc-read > dd:nth-of-type(3){order:3}
 .xc-v{font-size:34px;line-height:40px}.xc-s{font-size:15px;line-height:21px;color:var(--secondary)}
 .exhibit-records{margin-top:20px}
 @media (max-width:640px){
@@ -4905,7 +4979,7 @@ body{padding-block-start:var(--tb-h)}
 </style>
 <style>
 :root{--tb-h:120px;--tb-rail-h:44px;scroll-behavior:auto}
-html{scroll-padding-block-start:var(--tb-h)}
+html{scroll-padding-block-start:calc(var(--tb-h) + 2px)}
 html[data-tb-flow]{--tb-h:var(--tb-rail-h)}
 body{padding-block-start:var(--tb-h)}
 .tb{
@@ -4944,7 +5018,7 @@ body{padding-block-start:var(--tb-h)}
 .tb-local-readout [data-tb-title]{color:var(--ink);font-size:14px;line-height:18px}
 .tb-local-readout [data-tb-range]{text-align:right}
 .tb-local-readout [data-tb-caption]{grid-column:1/-1;margin:0}
-.tb-sentinel{display:block;position:relative;inline-size:0;block-size:0;overflow:visible;pointer-events:none}
+.tb-sentinel{display:block;position:relative;inline-size:0;block-size:0;overflow:visible;pointer-events:none;transform:translateY(-2px)}
 .anchor-alias{display:block;position:relative;inline-size:0;block-size:0}
 html[data-replay-ready] .demo-fallback{display:none}
 #demo-inputs{display:none}
@@ -4952,6 +5026,7 @@ html[data-replay-ready] .demo-fallback{display:none}
 .demo-native-links{display:flex;gap:16px;margin:12px 0 18px}
 .demo-native-links a{min-height:44px;display:inline-flex;align-items:center;color:inherit}
 .demo-static{max-width:1184px;margin:20px 0;padding:16px 0;border-top:1px solid #d5d5d0}
+#demo-live .replay-note{margin-block-start:0}
 .demo-static h3{font-size:18px;line-height:24px;margin:0 0 8px}
 .demo-static h4{font-size:14px;margin:16px 0 6px}
 .demo-static p,.demo-static li{font-size:14px;line-height:20px}
@@ -4966,6 +5041,7 @@ body[data-navigation-ready] .tb-global-readout{display:grid}
 :target{scroll-margin-block-start:16px}
 @media(max-width:959px){
   :root{--tb-h:calc(160px + env(safe-area-inset-top));--tb-rail-h:calc(44px + env(safe-area-inset-top))}
+  html:has(#cit-2-10:target),html:has(#cit-1-8:target){scroll-padding-block-start:calc(var(--tb-h) + 4px)}
   .tb{grid-template-rows:var(--tb-rail-h) 116px;padding:0 8px}
   .tb-list{width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap}
   .tb-list>li{flex:0 0 auto;min-width:max-content}
@@ -6496,7 +6572,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <summary>More on the eras</summary>
     <a class="era-overlap-jump" href="#era-overlaps" aria-label="See where the survey eras overlap">Era overlaps</a>
 
-<details class="section-fold">
+  <details class="section-fold">
   <summary id="record-index-title">Find a record</summary>
 <section class="record-register reading-index" id="record-index" aria-labelledby="record-index-title">
   <div class="register-spread">
@@ -6738,6 +6814,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       </div>
     </div>
     <figcaption>The file check uses the tree at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>. The command comes from line 136 of SKILL.md at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
+    <p class="stack-explanation" aria-hidden="true">The command passes through three layers unchanged. Only the path check reads the tree after the move.</p>
   </figure>
 </section>
 </details>
@@ -6765,13 +6842,15 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <div class="exviz exviz-a">
       <div class="xa-turn">
         <p class="xa-cmd">&gt; go to cabinet 2</p>
+        <p class="xa-label">Cabinet 2<span class="xa-rel" aria-hidden="true"></span></p>
         <svg class="xa-cab" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><rect x="10" y="10" width="100" height="120" class="xa-door"/><line x1="60" y1="10" x2="60" y2="130" class="xa-line"/><circle cx="53" cy="72" r="2.6" class="xa-knob"/><circle cx="67" cy="72" r="2.6" class="xa-knob"/></svg>
         <dl class="xa-read"><dt>World</dt><dd>closed</dd><dt>Record</dt><dd>closed</dd></dl>
       </div>
       <p class="xa-step" aria-hidden="true">→</p>
       <div class="xa-turn">
         <p class="xa-cmd">&gt; open cabinet 2</p>
-        <svg class="xa-cab" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><rect x="30" y="10" width="60" height="120" class="xa-inside"/><line x1="30" y1="70" x2="90" y2="70" class="xa-shelf"/><polygon points="30,10 6,22 6,118 30,130" class="xa-door"/><polygon points="90,10 114,22 114,118 90,130" class="xa-door"/></svg>
+        <p class="xa-label">Cabinet 2<span class="xa-rel" aria-hidden="true"></span></p>
+        <svg class="xa-cab xa-cab-open" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><rect x="10" y="10" width="100" height="120" class="xa-frame"/><rect x="30" y="10" width="60" height="120" class="xa-inside"/><line x1="30" y1="70" x2="90" y2="70" class="xa-shelf"/><rect x="30" y="10" width="30" height="120" class="xa-door xa-door-left"/><rect x="60" y="10" width="30" height="120" class="xa-door xa-door-right"/></svg>
         <dl class="xa-read"><dt>World</dt><dd><u class="evm">open</u></dd><dt>Record</dt><dd><u class="evm">closed</u></dd></dl>
       </div>
       <ul class="xv-marks"><li>= Confirmed: the same cabinet 2</li><li>× Contradicted: the state word</li></ul>
@@ -6782,14 +6861,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <div class="witbox" id="a-m1">
           <p class="tag">A.M1 · Retained text</p>
           <p class="withead"><b>Revision</b> commit 6bdb3a1, pinned · <b>Locator</b> JSON key react_put_0, observation after arrival at cabinet 2</p>
-          <p class="ev">&gt; go to cabinet 2<br>The cabinet 2 is <u class="evm">closed</u>.</p>
-          <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, authored example</p></details>
+          <p class="ev"><span class="xa-action">&gt; go to cabinet 2</span><span>The <span class="xa-common">cabinet 2</span> is <u class="evm">closed</u>.</span></p>
+          <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/<wbr>alfworld_<wbr>3prompts.json, ALFWorld demonstration prompt, authored example</p></details>
         </div>
         <div class="witbox" id="a-s1">
           <p class="tag">A.S1 · System witness</p>
           <p class="withead"><b>Revision</b> commit 6bdb3a1, pinned · <b>Locator</b> JSON key react_put_0, first two sentences after the cabinet was opened</p>
-          <p class="ev">&gt; open cabinet 2<br>You open the cabinet 2. The cabinet 2 is <u class="evm">open</u>.</p>
-          <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/alfworld_3prompts.json, ALFWorld demonstration prompt, same key, later turns</p></details>
+          <p class="ev"><span class="xa-action">&gt; open cabinet 2</span><span>You open the <span class="xa-common">cabinet 2</span>. The <span class="xa-common">cabinet 2</span> is <u class="evm">open</u>.</span></p>
+          <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/<wbr>alfworld_<wbr>3prompts.json, ALFWorld demonstration prompt, same key, later turns</p></details>
         </div>
       </div>
       <div class="judge off">
@@ -6837,13 +6916,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
   <article class="exhibit" id="exhibit-b">
     <div class="tb-local-readout" data-tb="exhibit-b" data-tb-target="exhibit-b">
-      <strong data-tb-title>Exhibit B. A saved instruction</strong><span data-tb-range>4 February 2026 UTC</span>
+      <strong data-tb-title>Exhibit B. A saved instruction</strong><span data-tb-range>B.M1 · line 136</span>
       <p data-tb-caption>Both instructions name the same workbook; the script location changes.</p>
     </div>
-    <h3>Exhibit B. A saved instruction crosses a file move</h3>
+    <h3>Exhibit B. A saved instruction <span class="xb-later">crosses a file move</span></h3>
+    <p class="workdir"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
     <details class="block-notes"><summary>Notes</summary>
       <p class="exsub off">Two instruction revisions and the commit’s file-change record.</p>
-      <p class="workdir off"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
     </details>
     <figure>
     <div class="exviz exviz-b">
@@ -6855,12 +6934,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <p class="xb-step" aria-hidden="true">→</p>
         <div class="xb-tree">
           <p class="xb-rev"><b>4e6907a</b> 4 February 2026</p>
-          <ul><li>skills/xlsx/<ul><li>SKILL.md</li><li class="xb-ghost"><s>recalc.py</s> <span>removed</span></li><li><u class="evm">scripts/</u><ul><li class="xb-file">recalc.py <span>added</span></li></ul></li></ul></li></ul>
+          <ul><li>skills/xlsx/<ul><li>SKILL.md</li><li class="xb-ghost"><s>recalc.py</s> <span>removed</span></li><li class="xb-directory"><u class="evm">scripts/</u><ul><li class="xb-file">recalc.py <span>added</span></li></ul></li></ul></li></ul>
         </div>
       </div>
+      <p class="xb-rel" aria-hidden="true">↑</p>
       <dl class="xb-cmds">
-        <dt>Saved, line 136</dt><dd><span class="xb-cmd">python recalc.py output.xlsx</span><span class="xb-v xb-x">× Contradicted: calls the removed path</span></dd>
-        <dt>Revised, line 139</dt><dd><span class="xb-cmd">python <u class="evm">scripts/</u>recalc.py output.xlsx</span><span class="xb-v">names the added path</span></dd>
+        <dt>Saved, line 136</dt><dd><span class="xb-cmd"><span>python</span> <span>recalc.py</span> <span class="xb-shared">output.xlsx</span></span><span class="xb-v xb-x">× Contradicted: calls the removed path</span></dd>
+        <dt>Revised, line 139</dt><dd><span class="xb-cmd"><span>python</span> <span class="xb-dir"><u class="evm">scripts/</u></span><span>recalc.py</span> <span class="xb-shared">output.xlsx</span></span><span class="xb-v">names the added path</span></dd>
       </dl>
       <ul class="xv-marks"><li>= Confirmed: both name the same workbook</li></ul>
   <p class="xv-loc">Compared: <a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a>, <a href="#b-s2">B.S2</a></p>
@@ -6974,16 +7054,16 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
   <article class="exhibit" id="exhibit-c">
     <div class="tb-local-readout" data-tb="exhibit-c" data-tb-target="exhibit-c">
-      <strong data-tb-title>Exhibit C. A saved plan</strong><span data-tb-range>February 14, 2023</span>
+      <strong data-tb-title>Exhibit C. A saved plan</strong><span data-tb-range>C.M1 · node_912</span>
       <p data-tb-caption>The saved clock precedes the scheduled opening.</p>
     </div>
-    <h3>Exhibit C. A saved plan outlasts the available observation</h3>
+    <h3>Exhibit C. A saved plan <span class="xc-later">outlasts the available observation</span></h3>
     <details class="block-notes"><summary>Notes</summary>
       <p class="exsub off">A stored plan and the clock in the same saved simulation.</p>
     </details>
     <figure>
     <div class="exviz exviz-c">
-      <svg class="xc-dial" viewBox="0 0 280 280" aria-hidden="true" focusable="false"><path d="M140,140 L141.22,28.01 A112,112 0 0 1 236.99,196.00 Z" class="xc-gap"/><circle cx="140" cy="140" r="112" class="xc-ring"/><g class="xc-ticks"><line x1="140.00" y1="42.00" x2="140.00" y2="28.00"/><line x1="167.18" y1="38.58" x2="168.99" y2="31.82"/><line x1="192.50" y1="49.07" x2="196.00" y2="43.01"/><line x1="214.25" y1="65.75" x2="219.20" y2="60.80"/><line x1="230.93" y1="87.50" x2="236.99" y2="84.00"/><line x1="241.42" y1="112.82" x2="248.18" y2="111.01"/><line x1="238.00" y1="140.00" x2="252.00" y2="140.00"/><line x1="241.42" y1="167.18" x2="248.18" y2="168.99"/><line x1="230.93" y1="192.50" x2="236.99" y2="196.00"/><line x1="214.25" y1="214.25" x2="219.20" y2="219.20"/><line x1="192.50" y1="230.93" x2="196.00" y2="236.99"/><line x1="167.18" y1="241.42" x2="168.99" y2="248.18"/><line x1="140.00" y1="238.00" x2="140.00" y2="252.00"/><line x1="112.82" y1="241.42" x2="111.01" y2="248.18"/><line x1="87.50" y1="230.93" x2="84.00" y2="236.99"/><line x1="65.75" y1="214.25" x2="60.80" y2="219.20"/><line x1="49.07" y1="192.50" x2="43.01" y2="196.00"/><line x1="38.58" y1="167.18" x2="31.82" y2="168.99"/><line x1="42.00" y1="140.00" x2="28.00" y2="140.00"/><line x1="38.58" y1="112.82" x2="31.82" y2="111.01"/><line x1="49.07" y1="87.50" x2="43.01" y2="84.00"/><line x1="65.75" y1="65.75" x2="60.80" y2="60.80"/><line x1="87.50" y1="49.07" x2="84.00" y2="43.01"/><line x1="112.82" y1="38.58" x2="111.01" y2="31.82"/></g><g class="xc-labs"><text x="127.0" y="61.0">0</text><text x="224.0" y="145.0">6</text><text x="140.0" y="229.0">12</text><text x="56.0" y="145.0">18</text></g><line x1="140" y1="140" x2="141.07" y2="42.01" class="xc-hand"/><circle cx="140" cy="140" r="4" class="xc-hub"/><circle cx="236.99" cy="196.00" r="8" class="xc-plan"/></svg>
+      <svg class="xc-dial" viewBox="0 0 280 280" aria-hidden="true" focusable="false"><path d="M140,140 L141.22,28.01 A112,112 0 0 1 236.99,196.00 Z" class="xc-gap"/><circle cx="140" cy="140" r="112" class="xc-ring"/><g class="xc-ticks"><line x1="140.00" y1="42.00" x2="140.00" y2="28.00"/><line x1="167.18" y1="38.58" x2="168.99" y2="31.82"/><line x1="192.50" y1="49.07" x2="196.00" y2="43.01"/><line x1="214.25" y1="65.75" x2="219.20" y2="60.80"/><line x1="230.93" y1="87.50" x2="236.99" y2="84.00"/><line x1="241.42" y1="112.82" x2="248.18" y2="111.01"/><line x1="238.00" y1="140.00" x2="252.00" y2="140.00"/><line x1="241.42" y1="167.18" x2="248.18" y2="168.99"/><line x1="230.93" y1="192.50" x2="236.99" y2="196.00"/><line x1="214.25" y1="214.25" x2="219.20" y2="219.20"/><line x1="192.50" y1="230.93" x2="196.00" y2="236.99"/><line x1="167.18" y1="241.42" x2="168.99" y2="248.18"/><line x1="140.00" y1="238.00" x2="140.00" y2="252.00"/><line x1="112.82" y1="241.42" x2="111.01" y2="248.18"/><line x1="87.50" y1="230.93" x2="84.00" y2="236.99"/><line x1="65.75" y1="214.25" x2="60.80" y2="219.20"/><line x1="49.07" y1="192.50" x2="43.01" y2="196.00"/><line x1="38.58" y1="167.18" x2="31.82" y2="168.99"/><line x1="42.00" y1="140.00" x2="28.00" y2="140.00"/><line x1="38.58" y1="112.82" x2="31.82" y2="111.01"/><line x1="49.07" y1="87.50" x2="43.01" y2="84.00"/><line x1="65.75" y1="65.75" x2="60.80" y2="60.80"/><line x1="87.50" y1="49.07" x2="84.00" y2="43.01"/><line x1="112.82" y1="38.58" x2="111.01" y2="31.82"/></g><g class="xc-labs"><text x="127.0" y="61.0">0</text><text x="224.0" y="145.0">6</text><text x="140.0" y="229.0">12</text><text x="56.0" y="145.0">18</text></g><line x1="140" y1="140" x2="141.07" y2="42.01" class="xc-hand"/><circle cx="140" cy="140" r="4" class="xc-hub"/><circle cx="141.07" cy="42.01" r="3.2" class="xc-clock"/><circle cx="236.99" cy="196.00" r="8" class="xc-plan"/></svg>
       <dl class="xc-read">
         <dt>Saved clock</dt><dd><span class="xc-v"><u class="evm">00:02:30</u></span><span class="xc-s">step 8655, February 14, 2023</span></dd>
         <dt>Stored plan</dt><dd><span class="xc-v"><u class="evm">8:00 am</u></span><span class="xc-s">open Hobbs Cafe</span></dd>
@@ -9589,6 +9669,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   let closingPosition = null;
   let frame = 0;
   let scrollIdleTimer = 0;
+  let scrollTriggerMeasureBound = false;
   let deferredMeasure = false;
   let measureFrame = 0;
   let motionRefreshFrame = 0;
@@ -9626,13 +9707,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     for (let i = 0; i < registry.length; i++) {
       if (registry[i].position !== null && registry[i].position <= line + 1) current = i;
     }
-    if (closingVisible && closingPosition !== null && closingPosition <= line + 1) {
+    const closingAtBar = closingVisible && closingPosition !== null && closingPosition <= line + 1;
+    if (closingAtBar) {
       const sourcesIndex = registry.findIndex(entry => entry.readout.dataset.tb === "sources");
       if (sourcesIndex >= 0) current = sourcesIndex;
     }
     const entry = registry[current];
     const id = entry.readout.dataset.tb;
-    const darkChrome = id === "opening" || closingVisible;
+    const darkChrome = id === "opening" || closingAtBar;
     bar.toggleAttribute("data-dark", darkChrome);
     themeColor?.setAttribute("content", darkChrome ? "#262626" : "#E9E9E7");
     if (id !== activeId) {
@@ -9715,6 +9797,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
   window.timebarNavigation = {
     getBrainProgress:() => currentBrainPosition,
+    refresh() {
+      if (window.ScrollTrigger && !scrollTriggerMeasureBound) {
+        window.ScrollTrigger.addEventListener("refresh",measure);
+        scrollTriggerMeasureBound = true;
+      }
+      measure();
+    },
     scrollToBrainProgress(progress) {
       measure();
       const positions = brainBoundaries.map(boundary => boundary.item?.position);
@@ -10516,6 +10605,14 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   }
 
   function scrubMotionClone(node) {
+    node.querySelectorAll("blockquote,q").forEach(element => {
+      const inlineQuote = element.localName === "q";
+      const replacement = document.createElement(inlineQuote ? "span" : "div");
+      [...element.attributes].forEach(attribute => replacement.setAttribute(attribute.name,attribute.value));
+      replacement.classList.add(inlineQuote ? "p2-motion-inline-quote" : "p2-motion-quote-clone");
+      while (element.firstChild) replacement.append(element.firstChild);
+      element.replaceWith(replacement);
+    });
     [node,...node.querySelectorAll("[id]")].forEach(element => element.removeAttribute("id"));
     node.setAttribute("aria-hidden","true");
     node.inert = true;
@@ -10583,7 +10680,6 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     }
     if (item.openDetails) figure.querySelectorAll("details").forEach(detail => detail.open = true);
     figure.querySelectorAll("fieldset,figcaption").forEach(element => element.remove());
-    figure.querySelectorAll("blockquote:not(.prompt-manuscript)").forEach(element => element.remove());
     figure.classList.add("p2-motion-evidence");
     const promptContext = figure.querySelector(".prompt-context");
     const promptTitle = promptContext?.querySelector("h4");
@@ -10735,6 +10831,173 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     layer.style.minHeight = `max(calc(100svh + var(--tb-h)), ${Math.ceil(maximum)}px)`;
   }
 
+  function preparePass4Document(finalState = false) {
+    const exhibits = [...document.querySelectorAll("#exhibits > .exhibit")];
+    exhibits.forEach(article => {
+      article.querySelectorAll(
+        "details.exhibit-records, details.exhibit-records .witbox > details.block-notes"
+      )
+        .forEach(detail => { detail.open = true; });
+      article.classList.toggle("r4-current", finalState && article.id === "exhibit-a");
+      article.classList.toggle("r4-compared", finalState);
+      article.classList.toggle("r4-workbook", finalState && article.id === "exhibit-b");
+    });
+    const stack = document.querySelector("#stack");
+    const fold = stack?.closest("details.section-fold");
+    if (fold) fold.open = true;
+    if (stack) {
+      stack.classList.toggle("r4-compared", finalState);
+      stack.classList.toggle("r4-link-1", finalState);
+      stack.classList.toggle("r4-link-2", finalState);
+    }
+    document.querySelectorAll("#taxonomy tbody tr").forEach(row => {
+      row.removeAttribute("data-r4-focus");
+    });
+  }
+
+  function setupPass4Scenes(mode) {
+    document.documentElement.classList.add("r4-motion");
+    const desktop = mode === "desktop";
+    const timelines = [];
+    const emphasisNodes = new Set();
+    const clean = () => {
+      timelines.forEach(timeline => {
+        timeline.scrollTrigger?.kill();
+        timeline.kill();
+      });
+      emphasisNodes.forEach(node => {
+        node.removeAttribute("data-r4-emphasis");
+        node.classList.remove("r4-emphasis-active");
+      });
+      ["#exhibit-a", "#exhibit-b", "#exhibit-c", "#stack"].forEach(selector => {
+        const element = document.querySelector(selector);
+        element?.classList.remove("r4-current", "r4-compared", "r4-workbook", "r4-link-1", "r4-link-2");
+      });
+      document.documentElement.classList.remove("r4-motion");
+      document.querySelectorAll("#taxonomy tbody tr").forEach(row => {
+        row.removeAttribute("data-r4-focus");
+      });
+      layoutChanged();
+    };
+    const addTimeline = (id, element, groups, onProgress) => {
+      if (!element) throw new Error();
+      const targetsByGroup = groups.map(group => {
+        const targets = [...new Set(group.selectors.flatMap(selector =>
+          [...element.querySelectorAll(selector)]
+        ))];
+        if (group.selectors.length && !targets.length) throw new Error();
+        return { ...group, targets };
+      });
+      const all = [...new Set(targetsByGroup.flatMap(group => group.targets))];
+      all.forEach(node => {
+        node.setAttribute("data-r4-emphasis", "");
+        emphasisNodes.add(node);
+      });
+      const timeline = window.gsap.timeline({
+        defaults:{ease:"none"},
+        scrollTrigger:{
+          id:`r4-${id}`,
+          trigger:element,
+          start:desktop
+            ? () => `top top+=${Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height) + 16}`
+            : "top bottom",
+          end:"bottom top",
+          pin:false,
+          pinSpacing:false,
+          scrub:true,
+          anticipatePin:1,
+          invalidateOnRefresh:true
+        }
+      });
+      timeline.to({value:0},{value:1,duration:1,ease:"none"},0);
+      const applyProgress = progress => {
+        let active = null;
+        targetsByGroup.forEach(group => {
+          if (progress >= group.at) active = group;
+        });
+        all.forEach(node => node.classList.toggle("r4-emphasis-active",active?.targets.includes(node) ?? false));
+        onProgress?.(progress);
+      };
+      timeline.eventCallback("onUpdate",() => applyProgress(timeline.progress()));
+      applyProgress(0);
+      timelines.push(timeline);
+      return timeline;
+    };
+    const group = (at, ...selectors) => ({at,selectors});
+    preparePass4Document(false);
+    layoutChanged();
+
+    try {
+      const exhibitA = document.querySelector("#exhibit-a");
+      addTimeline("exhibit-a",exhibitA,[
+        {...group(0,".xa-turn:first-of-type","#a-m1"),duration:.12},
+        group(.25,".xa-step",".xa-turn:nth-of-type(2) .xa-cmd",".xa-turn:nth-of-type(2) .xa-label","#a-s1",".xv-loc"),
+        group(.35,".xa-turn:nth-of-type(2) .xa-cab"),
+        {...group(.48,".xa-turn:nth-of-type(2) .xa-read","#a-s1 .ev"),duration:.14},
+        group(.62,".xv-marks",".judge"),
+        group(.75,".boundary")
+      ],progress => {
+        exhibitA.classList.toggle("r4-current",progress >= .12);
+        exhibitA.classList.toggle("r4-compared",progress >= .62);
+      });
+      const exhibitB = document.querySelector("#exhibit-b");
+      addTimeline("exhibit-b",exhibitB,[
+        {...group(0,".xb-cmds > dt:first-of-type",".xb-cmds > dd:first-of-type","#b-m1"),duration:.12},
+        group(.12,".xb-trees .xb-tree:first-child",".xb-rel"),
+        group(.25,".xb-trees .xb-tree:last-child",".xb-step","#b-s2"),
+        {...group(.40,".xb-trees .xb-tree:last-child .xb-file"),duration:.13,from:{x:-36,y:-40},to:{x:0,y:0}},
+        group(.53,".xb-cmds > dt:nth-of-type(2)",".xb-cmds > dd:nth-of-type(2)","#b-s1",".xv-loc"),
+        group(.67,".xv-marks",".judge"),
+        group(.80,".boundary",".xb-later")
+      ],progress => {
+        exhibitB.classList.toggle("r4-compared",progress >= .53);
+        exhibitB.classList.toggle("r4-workbook",progress >= .67);
+      });
+
+      const exhibitC = document.querySelector("#exhibit-c");
+      addTimeline("exhibit-c",exhibitC,[
+        {...group(0,"#c-m1",".xc-read > dt:nth-of-type(2)",".xc-read > dd:nth-of-type(2)"),duration:.14},
+        group(.14,".xc-plan"),
+        {...group(.27,"#c-s1",".xc-read > dt:nth-of-type(1)",".xc-read > dd:nth-of-type(1)"),duration:.13},
+        group(.40,".xc-hand",".xc-hub",".xc-clock"),
+        group(.53,".xc-read > dt:nth-of-type(3)",".xc-read > dd:nth-of-type(3)"),
+        group(.67,".xv-loc",".xv-marks",".judge"),
+        group(.80,".boundary",".xc-later")
+      ],progress => {
+        exhibitC.classList.toggle("r4-compared",progress >= .67);
+      });
+
+      const taxonomy = document.querySelector("#taxonomy");
+      const taxonomyRows = [...taxonomy.querySelectorAll("tbody tr")];
+      addTimeline("taxonomy",taxonomy,[],progress => {
+        const active = progress < .20 ? -1
+          : progress < .38 ? 0
+          : progress < .56 ? 1
+          : progress < .74 ? 2
+          : -1;
+        taxonomyRows.forEach((row,index) => row.toggleAttribute("data-r4-focus",index === active));
+      });
+
+      const stack = document.querySelector("#stack");
+      addTimeline("stack",stack,[
+        group(.15,".stack-inherited .stackrow:nth-of-type(3) .lcontent",".stack-inherited .stackrow:nth-of-type(3) .lprov"),
+        group(.30,".stack-inherited .stackrow:nth-of-type(2) .lcontent",".stack-inherited .stackrow:nth-of-type(2) .lprov"),
+        group(.45,".stack-inherited .stackrow:first-of-type .lcontent",".stack-inherited .stackrow:first-of-type .lprov"),
+        group(.60,".stack-witness .stackrow .lcontent",".stack-witness .stackrow .lprov"),
+        group(.78,".stack-trace figcaption",".stack-trace .stack-explanation",".body.prose")
+      ],progress => {
+        stack.classList.toggle("r4-link-1",progress >= .30);
+        stack.classList.toggle("r4-link-2",progress >= .45);
+        stack.classList.toggle("r4-compared",progress >= .60);
+      });
+      window.ScrollTrigger.sort();
+      return clean;
+    } catch (error) {
+      clean();
+      throw error;
+    }
+  }
+
   function setupScenes(mode) {
     const modeChanged = Boolean(lastMode && lastMode !== mode);
     if (modeChanged) {
@@ -10745,6 +11008,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     }
     lastMode = mode;
     if (mode === "reduced") {
+      preparePass4Document(true);
       layoutChanged();
       if (modeChanged) restoreBrainAfterRefresh(mode);
       return null;
@@ -10753,6 +11017,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     const steps = [...document.querySelectorAll("#memory-globe > .brain-chapter-layout .globe-step")];
     const created = [];
     let replayCleanup;
+    let pass4Cleanup;
     try {
       scenes.forEach((scene, index) => {
         const step = steps[index];
@@ -10828,15 +11093,18 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         paint();
       });
       replayCleanup = window.mountReplayTimeline?.(mode);
+      pass4Cleanup = setupPass4Scenes(mode);
       layoutChanged();
       if (modeChanged) restoreBrainAfterRefresh(mode);
       return () => {
         replayCleanup?.();
+        pass4Cleanup?.();
         created.forEach(node => node.remove());
         layoutChanged();
       };
     } catch (error) {
       replayCleanup?.();
+      pass4Cleanup?.();
       created.forEach(node => node.remove());
       throw error;
     }
@@ -10884,6 +11152,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
           root.setAttribute("data-motion-ready", "");
           root.removeAttribute("data-motion-failed");
           layoutChanged();
+          window.timebarNavigation?.refresh();
         } catch {
           rollback(context);
         }
