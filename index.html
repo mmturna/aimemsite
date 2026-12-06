@@ -2355,7 +2355,7 @@ table.decision-index{
 }
 .prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{
   text-decoration:underline;
-  text-decoration-color:var(--accent);
+  text-decoration-color:var(--secondary);
   text-decoration-thickness:2px;
   text-underline-offset:3px;
 }
@@ -2389,6 +2389,7 @@ table.decision-index{
 .skill-envelope dl{margin:0}
 .skill-envelope dl>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid #c9c9c9}
 .skill-envelope dl>div:last-child{border-bottom:0;background:var(--lifted-proof);margin:4px -5px 0;padding:7px 5px}
+.p2-motion-witness .skill-envelope dl>div:last-child{margin-inline:0}
 .skill-envelope dt,.skill-request dt{font-size:12px;line-height:18px;color:var(--secondary)}
 .skill-envelope dd,.skill-request dd{margin:0;overflow-wrap:anywhere;font-size:15px;line-height:20px}
 .skill-request{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 8px;margin:0;padding:8px 0;border-block:1px solid var(--rule)}
@@ -2477,6 +2478,7 @@ table.decision-index{
 .chat-flow-control { margin: 0 0 8px; max-width: 54ch; font-size: 14px }
 .chat-flow-control summary { display: list-item; padding: 10px 0; cursor: pointer }
 .chat-flow-control > p { margin: 0 0 14px; padding-inline-start: 13px }
+.chat-flow-control:not([open]) > p { display:none }
 
 .correction-reading{margin:0 0 15px}
 .correction-claim{
@@ -3984,7 +3986,7 @@ body{font-variant-numeric:tabular-nums}
 :where(.p2-motion-source,.p2-motion-setting,.overlap-name span,.overlap-header>span,.overlap-record,.globe-era-range,.globe-source){font-size:12px;line-height:16px}
 main>:is(section,details,.major,.section-fold):not(.closing-band){border-top:1px solid var(--rule)}
 @media(max-width:959px){
-  .p2-motion-layer{height:auto;min-height:0}
+  .p2-motion-layer{height:auto;min-height:calc(100svh + var(--tb-h))}
   .p2-motion-beat{position:relative;inset:auto;display:none;opacity:1;transform:none}
   .p2-motion-beat[data-flow-active]{display:flex}
   .p2-motion-chat-layout{grid-template-columns:1fr}
@@ -4071,7 +4073,10 @@ a:hover,a:focus-visible{text-decoration-color:currentColor}
 .globe-proof{background:rgba(255,255,255,.45);border-radius:14px;padding:12px 14px}
 .globe-steps :is([data-prompt-literal],.globe-table td strong,.globe-table th[scope=row]){overflow-wrap:anywhere}
 @media (max-width:300px){.globe-proof{padding:0;background:none}}
-u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] .prompt-manuscript > [data-edition] [data-prompt-literal]{text-decoration:underline;text-decoration-color:rgba(232,180,64,.55);text-decoration-thickness:.32em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+u.evm,.room-zoom u.evm,.room-compare u.evm{text-decoration:underline;text-decoration-color:rgba(232,180,64,.55);text-decoration-thickness:.32em;text-underline-offset:.06em;text-decoration-skip-ink:none}
+.globe-steps u[data-prompt-literal]{text-decoration-color:var(--secondary);text-decoration-thickness:1px;text-underline-offset:3px}
+.p2-motion-witness .p2-prompt-frame{margin:6px 0;padding:8px;border:1px solid var(--rule);border-color:var(--rule)!important}
+.p2-motion-witness .p2-prompt-frame .prompt-manuscript{margin:6px 0 0;padding:0;border:0}
 .globe-steps :is(.globe-proof,.prompt-workspace,table) *{border-color:rgba(29,31,35,.1)}
 /* Pass 67. Light page, one caption per stage, the globe carries the story. */
 .globe-story[data-globe-ready] :is(.time-panels,.time-status){display:none}
@@ -9650,7 +9655,12 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     let target;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
     catch { target = null; }
-    if (target && openAncestors(target)) {
+    if (target) {
+      const opened = openAncestors(target);
+      if (!opened && !target.matches('li[id^="src-"]')) {
+        requestAnimationFrame(measure);
+        return;
+      }
       requestAnimationFrame(() => {
         target.scrollIntoView({block:"start"});
         requestAnimationFrame(measure);
@@ -10266,6 +10276,15 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     figure.querySelectorAll("fieldset,figcaption").forEach(element => element.remove());
     figure.querySelectorAll("blockquote:not(.prompt-manuscript)").forEach(element => element.remove());
     figure.classList.add("p2-motion-evidence");
+    const promptContext = figure.querySelector(".prompt-context");
+    const promptTitle = promptContext?.querySelector("h4");
+    const manuscript = promptContext?.querySelector(".prompt-manuscript");
+    if (promptTitle && manuscript) {
+      const frame = document.createElement("div");
+      frame.className = "p2-prompt-frame";
+      promptContext.insertBefore(frame,promptTitle);
+      frame.append(promptTitle,manuscript);
+    }
     return scrubMotionClone(figure);
   }
 

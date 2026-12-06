@@ -2321,3 +2321,46 @@ The generated matrix contains 76 PNGs. At both 1440x900 and 390x844, poster/live
 
 - Captures: `/home/ubuntu/cineshots/rb/final2/captures/`
 - Surface report: `/home/ubuntu/cineshots/rb/final2/verification/rb-surface.json`
+
+## Pass R RB-g - partial, visual fixes verified and phone navigation gates open
+
+This section supersedes the RB-f checkpoint above, but does not close the RB gate. The opening live brain was not changed.
+
+### Geometry, prompt, and phone capture
+
+The desktop geometry report now has zero scene text intersections, overflow, or mid-word wraps at both 1440x900 and 390x844. The caption/provenance minimum gap is at least 6px. The three desktop findings were:
+
+| Scene finding | Elements and cause |
+|---|---|
+| Rules, two width reports | The `li` labels “Expert explains a decision” and “Team writes one rule” each have an absolutely positioned `::after` connector extending 7px past the cell. Disabling the pseudo-elements removes the 8px `scrollWidth` excess; text ranges remain within the cells. These are decorative connectors, not text collisions. |
+| Skills, one row | The final `.skill-envelope dl` row had `margin-inline:-5px`, extending its text range 5px beyond the `dl`. The clone-only row override removes that extension. |
+| Chats, three overlaps | Paragraphs inside closed `.chat-flow-control` disclosures were still painted while the disclosure box contained only its summary. They overlapped following source paragraphs, including “OpenAI’s 10 April 2025 update.” The closed-state CSS now hides those paragraphs. |
+
+The held phone target is now selected only from `#globe-skills .related-records .globe-proof`; the helper opens its enclosing disclosure and asserts that the visible card belongs to `#globe-skills`. The final `390x844-skills-held-color.png` was visually checked: the readout is “GPT-4 in Voyager” and the visible card is the Voyager library entry, not the ChatGPT memory card.
+
+The GPT-3 examples have neutral underlines, and “Input to GPT-3” has a neutral 1px border. The task, three existing Figure 2.1 examples, and `cheese =>` are inside the frame in that order; “Trained weights stay fixed” is outside. The page-wide accent audit found these styling sites: `u.evm` marks exact fragments in paired old/new paths, matching benchmark answers, or open/closed observations; `.memory-story[data-active-edition] [data-clue]` marks the selected clue in its comparison; `.xc-plan` marks the stored plan in the clock-versus-plan comparison. The GPT-3 example underlines were the non-comparison use and are now neutral. No other non-comparison use of `#D99A1E` remains.
+
+### Preservation and verifier subset
+
+The preservation check used p0b baseline `03c65af709ae60efc8af003e3c1859c214875584` and the cumulative p2pro allow-list. It reports **0 failures**, **72 approved-removal occurrences**, and **1 unused source-scope entry**. Two RB-g entries cover one empty SHA-1 claim-block artifact per live viewport. These are zero-text layout artifacts: no claim, locator, or visible text is removed. No substantive claim-block exception was added.
+
+| Check | Result |
+|---|---|
+| Citations | 111/111 round trips at both viewports; 0 failures |
+| Offsets | 201 targets at each viewport. Desktop passes. Phone fails 4 targets: `prompt-shelf-title` (-2.27px clearance), `register-reference-title` (-225.98px), `cit-13-4` (-2.30px), and `cit-23-5` (-226.28px). |
+| Readout contexts | 18 contexts and 18 cold links at each viewport, with 0 text mismatches. Desktop passes. Phone has 4 deep-link readout/current-link errors: prompts displays MYCIN and chats displays GPT-4 in Voyager after the deep link. |
+| Overflow | 0px at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, 844x390, 1920x1080, and 200% sizes 720x450 and 195x422 |
+| No JavaScript | Passes at both main sizes. The opening local readout remains hidden to avoid duplication; the visible global time-bar readout carries the same title. The verifier now checks that representation explicitly. |
+| Reduced motion | Passes; time-bar transition is 0s |
+| LCP / CLS | 1260ms / 0.002790 desktop; 1228ms / 0.000014 phone |
+
+The citation failure was a real page interaction issue: the capture-phase handler opens the source disclosure before `hashchange`; the existing `followLocation` then saw an already-open disclosure and skipped the post-reflow scroll. Source citations now receive a post-hash scroll even when their ancestors were opened earlier. Both citation round-trip sets pass. The phone offset and deep-link readout failures remain open and must be resolved before RB is final.
+
+### Artifacts and status
+
+- Surface report and overwritten captures: `/home/ubuntu/cineshots/rb/final2/verification/rb-surface.json` and `/home/ubuntu/cineshots/rb/final2/captures/`
+- Verifier subset: `/home/ubuntu/cineshots/rb/final2/verification/rb-g-subset.json`
+- Final citation, offset, and context rerun: `/home/ubuntu/cineshots/rb/final2/verification/rb-g-scroll-fix.json`
+- Preservation candidate and report: `/home/ubuntu/cineharness/rbpro/inventory-final.json` and `/home/ubuntu/cineharness/rbpro/check-final.json`
+
+**RB-g remains partial.** The 4 phone offset targets and 4 phone deep-link errors are still open; do not describe the RB gate as closed.
