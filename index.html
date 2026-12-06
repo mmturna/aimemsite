@@ -9572,13 +9572,15 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     const previousEffectivePosition = reducedMotion.matches
       ? Math.round(currentPosition) : currentPosition;
     const positionChanged = Math.abs(effectivePosition - previousEffectivePosition) >= 1e-4;
+    const eraChanged = nextEra !== currentEra;
     const selectionChanged = nextSelection !== currentSelection;
     currentPosition = nextPosition;
     currentEra = nextEra;
     currentSelection = nextSelection;
-    if (positionChanged || selectionChanged) queuePaint();
+    if (positionChanged || eraChanged || selectionChanged) queuePaint();
   }
 
+  const hasVisibleMount = () => canvasStates.some(target => target.visible);
   const intersectionObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const target = canvasStates.find(item => item.mount === entry.target);
@@ -9586,6 +9588,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       target.visible = entry.isIntersecting;
       if (target.visible) {
         target.lastKey = "";
+        window.timebarNavigation?.syncBrain();
         queuePaint();
       }
     }
@@ -9625,7 +9628,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     for (const target of canvasStates) target.lastKey = "";
     queuePaint();
   });
-  window.storyBrain = {draw};
+  window.storyBrain = {draw, isVisible:hasVisibleMount};
   loadGeometry().then(decoded => {
     pack = decoded;
     queuePaint();
@@ -9665,6 +9668,10 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   const reducedWidth = matchMedia("(max-width: 959px)");
   let barHeight = 120;
   let activeId = "";
+  let lastActiveKey = bar.dataset.activeKey || "";
+  let lastDarkChrome = bar.hasAttribute("data-dark");
+  let lastThemeColor = themeColor?.getAttribute("content") ?? null;
+  let lastCurrentLink;
   let closingVisible = false;
   let closingPosition = null;
   let frame = 0;
@@ -9674,7 +9681,25 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   let measureFrame = 0;
   let motionRefreshFrame = 0;
   let currentBrainPosition = null;
+  let lastDrawnBrainPosition = null;
+  let lastDrawnBrainEra = null;
+  let lastDrawnExampleState = null;
+  let lastDrawnExampleRevision = -1;
+  let brainExampleRevision = 0;
+  let lastBrainExampleSignal = (() => {
+    const state = window.brainExampleState;
+    const picked = state?.picked;
+    return `${state?.choices?.join(",") ?? ""}|${picked?.index ?? ""}:${picked?.choice ?? ""}`;
+  })();
   let layoutSignature = "";
+  window.addEventListener("brain-selection-change", () => {
+    const state = window.brainExampleState;
+    const picked = state?.picked;
+    const signal = `${state?.choices?.join(",") ?? ""}|${picked?.index ?? ""}:${picked?.choice ?? ""}`;
+    if (signal === lastBrainExampleSignal) return;
+    lastBrainExampleSignal = signal;
+    brainExampleRevision += 1;
+  });
   const preserveBrainPosition = () => {
     if (currentBrainPosition !== null && window.brainMotionQueries) {
       window.brainMotionQueries.pendingProgress = currentBrainPosition;
@@ -9714,19 +9739,41 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     }
     const entry = registry[current];
     const id = entry.readout.dataset.tb;
-    bar.dataset.activeKey = id;
+    if (id !== lastActiveKey) {
+      bar.dataset.activeKey = id;
+      lastActiveKey = id;
+    }
     const darkChrome = id === "opening" || closingAtBar;
-    bar.toggleAttribute("data-dark", darkChrome);
-    themeColor?.setAttribute("content", darkChrome ? "#262626" : "#E9E9E7");
+    if (darkChrome !== lastDarkChrome) {
+      if (darkChrome) bar.setAttribute("data-dark", "");
+      else bar.removeAttribute("data-dark");
+      lastDarkChrome = darkChrome;
+    }
+    const themeColorValue = darkChrome ? "#262626" : "#E9E9E7";
+    if (themeColor && themeColorValue !== lastThemeColor) {
+      themeColor.setAttribute("content", themeColorValue);
+      lastThemeColor = themeColorValue;
+    }
     if (id !== activeId) {
       activeId = id;
       const values = readoutValues(entry.readout);
       updateReadout(globalReadout, values);
       updateReadout(flowReadout, values);
     }
-    for (const link of railLinks) {
-      if (chapterContexts.has(id) && link.dataset.tb === id) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+    const currentLink = chapterContexts.has(id)
+      ? railLinks.find(link => link.dataset.tb === id) ?? null
+      : null;
+    if (currentLink !== lastCurrentLink) {
+      for (const link of railLinks) {
+        if (link === currentLink) {
+          if (link.getAttribute("aria-current") !== "location") {
+            link.setAttribute("aria-current", "location");
+          }
+        } else if (link.hasAttribute("aria-current")) {
+          link.removeAttribute("aria-current");
+        }
+      }
+      lastCurrentLink = currentLink;
     }
     let brainPosition = 0;
     for (let i = 0; i < brainBoundaries.length - 1; i++) {
@@ -9746,7 +9793,19 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     const brainEra = brainPosition >= 1
       ? Math.min(4, Math.floor(brainPosition - 1 + 1e-7))
       : -1;
-    window.storyBrain?.draw(brainPosition, brainEra, window.brainExampleState);
+    const exampleState = window.brainExampleState;
+    const positionChanged = lastDrawnBrainPosition === null ||
+      Math.abs(brainPosition - lastDrawnBrainPosition) >= 1e-4;
+    const eraChanged = brainEra !== lastDrawnBrainEra;
+    const exampleChanged = exampleState !== lastDrawnExampleState ||
+      brainExampleRevision !== lastDrawnExampleRevision;
+    if (window.storyBrain?.isVisible?.() && (positionChanged || eraChanged || exampleChanged)) {
+      window.storyBrain.draw(brainPosition, brainEra, exampleState);
+      lastDrawnBrainPosition = brainPosition;
+      lastDrawnBrainEra = brainEra;
+      lastDrawnExampleState = exampleState;
+      lastDrawnExampleRevision = brainExampleRevision;
+    }
   }
 
   function queueUpdate() {
@@ -9815,7 +9874,8 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         : positions[index] + (positions[index + 1] - positions[index]) * (value - index);
       window.scrollTo({top:Math.max(0,target - barHeight - 16),behavior:"instant"});
       return true;
-    }
+    },
+    syncBrain:queueUpdate
   };
 
   function scheduleMeasure() {
