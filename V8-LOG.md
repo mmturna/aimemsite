@@ -2688,7 +2688,7 @@ Score: 13/20. An untested criterion scores 0.
 
 ### Run R Pass 5b
 
-**Status: incomplete; no commit or push.** The capture matrix, preservation check, verifier subset, and history gate pass. trace gate open: intermittent 50 to 92 ms long tasks in desktop Replay, cause not established.
+**Status: committed and pushed with the performance gate open** (`21299910af07b38213e9835c389d7495b6f89fba`). The capture matrix, preservation check, verifier subset, and history gate pass. trace gate open: intermittent 50 to 92 ms long tasks in desktop Replay, cause not established.
 
 Pass 5b fixes the in-scene capture assertions and phone evidence frames; aligns the frozen and system-record commands on the shared four-column grid; keeps the Exhibit C values unwrapped; and fixes the 200%-zoom overflow by stacking the Exhibit C value rows only below 260px. The stack provenance fold uses a compact three-column table. No canonical text was changed, no 5b criteria were scored, and no new removals were made.
 
@@ -2702,3 +2702,38 @@ Pass 5b fixes the in-scene capture assertions and phone evidence frames; aligns 
 - 30-second trace: **not passed**. The first run recorded one **53ms** desktop Replay long task and one **53ms** phone transition task. The second run recorded **three desktop Replay tasks (92ms, 54ms, 50ms)**; phone had **0 in-trace long tasks**. Both runs had **p95 16.7ms** and **0 idle writes** at both viewports. Reports: `/home/ubuntu/cineshots/r5b/verification/30-second-motion-trace-first-attempt.json` and `/home/ubuntu/cineshots/r5b/verification/30-second-motion-trace.json`.
 
 CDP profiling did not reproduce the Replay long tasks consistently or attribute the failed trace events to a specific function. A profile across Voyager and Replay recorded one **51ms** task during the Voyager/transition window, with samples in the brain-canvas `renderFrame`/`putImageData` path and browser GC, but that does not establish the cause of the later Replay tasks. The failure remains unresolved.
+
+## Run R Pass 5b: lead's 20-point scorecard (from /home/ubuntu/cineshots/r5b/captures, scored by the lead)
+Score: 18/20.
+1 to 4: 1 each, unchanged evidence (opening, timebar-boundary-*, overlap-figure).
+5 MYCIN: 0. era-mycin-final-hold 1440x900: the locator "MYCIN chapter, p. 65, items..." paints over "Patient Data Table" and "affected earlier cases". The geometry harness reported 0 intersections, so it missed this. Content is otherwise complete (case conditions vs HERSTORY trace).
+6 GPT-3: 1. Task, three examples, unfinished "cheese =>", "Trained weights stay fixed"; phone shows the WebQuestions chart separately labelled [13].
+7 Voyager: 1. Unchanged.
+8 ChatGPT memory: 1. Saved memories vs chat history, 10 April 2025 rollout, Settings control, 13 February 2024 test [23].
+9 Dreaming V3: 1. Summary header and update field [31]; original-note run vs transcript-checked run are separate.
+10, 11: 1. Unchanged.
+12 Replay command comparison: 1. One shared token grid: python | (gap) | recalc.py | output.xlsx over python | scripts/ | recalc.py | output.xlsx; locators 69c0b1a line 136 and 4e6907a line 139 attached; only scripts/ accented.
+13 to 16: 1. Unchanged; "8:00 am" no longer wraps.
+17 Taxonomy: 1. taxonomy-final-hold: claims with locators, "No cited example" gaps and the Unresolved cell are distinct, marked by symbols (=, ×, ?) as well as shading.
+18: 1. The stack fold is now a Layer / Command / Provenance table.
+19 Typography and provenance: 0. The MYCIN locator overlap above.
+20: 1. Unchanged.
+Performance gate (separate from the score): open. Intermittent 50 to 92 ms long tasks in desktop Replay.
+
+### Run R Pass 5c
+
+**Status: partial; the MYCIN overlap and offscreen brain gate checks pass, while the Replay performance gate remains open.** No performance code was changed after capturing the requested timeline evidence; the observed timeline frame was outside Pass 4 scene code and replay-table compaction, and the trace did not establish a cause for every recorded long task.
+
+- Geometry harness diagnosis: final-hold captures had been omitted from the earlier geometry calls, rather than their text being excluded because of cloning or `aria-hidden`. On the unchanged 5b layout, the corrected targeted capture reported **2 desktop intersections**: the MYCIN locator with “Patient Data Table” and “affected earlier cases”; both elements had `ariaHidden: true` and were included by the corrected text-paint geometry. Phone reported **0**. Baseline: `/home/ubuntu/cineshots/r5b/verification/pass5c-mycina-geometry-before-fix.json`.
+- The MYCIN evidence table now does not shrink, its figure retains intrinsic height, and the evidence grid gives its rows intrinsic height. Final affected-state geometry passes at both viewports with **0 intersections, 0 mid-word wraps, and 0 page errors**: `/home/ubuntu/cineshots/r5b/verification/pass5c-mycina-geometry-after-fix.json`. The capture asserts the MYCIN scene is active before measuring it.
+- Visual review: `/home/ubuntu/cineshots/r5b/verification/pass5c-mycin-1440x900.png` shows the locator in its own row below the table and before the next witness; no overlap. `/home/ubuntu/cineshots/r5b/verification/pass5c-mycin-390x844.png` shows the readable case card without overlap; the locator is below the captured phone viewport.
+- Preservation check: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**: `/home/ubuntu/cineshots/r5b/verification/check-r5c.json`.
+- Full verifier: `ok: true`; **18/18 contexts and cold deep links** at both viewports, **111 markers / 50 sources / 0 citation round-trip failures** at both viewports, and **202/202 offset targets clear** at each viewport. Overflow is **0px at all 8 standard sizes and both 200%-zoom sizes**, including 195×422. No-JavaScript and reduced motion pass; console errors, warnings and unexpected external requests are **0**; idle redraws are **0** at both sizes. Report: `/home/ubuntu/cineshots/r5b/verification/pass5-verification.json`.
+- The full verifier's separate 4× CPU scripted-scroll diagnostic also recorded **one 54ms long task at each viewport**, with **0 layout reads during scroll**; p95 frame intervals were **16.8ms desktop / 16.7ms phone**. These are separate from the 30-second traces below.
+- Brain instrumentation wrapped `renderFrame` and `putImageData` over the measured scroll. While `#demo` fully covered the viewport, both call counts were **0 at 1440×900 and 0 at 390×844**. The broader entry-to-exit interval recorded **one call to each on desktop**, when `#demo` began at y=300 and did not yet cover the viewport; the sticky brain mount still intersected the viewport (bottom y=157) and was marked visible. Phone recorded **0** in that broader interval. This is a visible boundary frame, not an offscreen draw.
+- Three 30-second traces were run at 4× CPU. All runs had **16.7ms p95** and **0 idle writes** at both sizes; the Replay long tasks were intermittent:
+  - Run 1: desktop Replay **52ms, 51ms**; phone Replay **208ms**. No pre-trace or transition tasks.
+  - Run 2: desktop **51ms before trace** and **52ms in Replay**; phone **55ms before trace**, with no in-trace Replay task.
+  - Run 3: desktop **55ms in Voyager**, **62ms, 55ms, 118ms, 80ms, 51ms in Replay**, and **65ms at a segment transition**; phone **53ms before trace**, with no in-trace Replay task.
+  Reports: `/home/ubuntu/cineshots/r5b/verification/pass5c-30-second-motion-trace-run-1.json`, `/home/ubuntu/cineshots/r5b/verification/pass5c-30-second-motion-trace-run-2.json`, and `/home/ubuntu/cineshots/r5b/verification/pass5c-30-second-motion-trace-run-3.json`.
+- Timeline tracing used the requested categories `devtools.timeline,disabled-by-default-devtools.timeline.stack,v8.execute`. One initial desktop Replay capture recorded a **119.35ms `UpdateLayoutTree`** event (`elementCount: 829`); its top frames were `update` at `index.html:9705`, queued by `queueUpdate` at `index.html:9753` (the associated function call was about **20.3ms**). The raw trace from this initial sample was superseded by later captures; its observed event metadata and stack are recorded here. This is the global timebar update path, not the MYCIN scene or replay-table compaction. The phone capture did not record a >50ms event. Subsequent 10-second and 30-second timeline captures at both viewports recorded no >50ms events, so this sample does not attribute every long-task entry from the three 30-second traces. Retained timeline reports: `/home/ubuntu/cineshots/r5b/verification/pass5c-devtools-timeline-10s-1440x900.json`, `/home/ubuntu/cineshots/r5b/verification/pass5c-devtools-timeline-10s-390x844.json`, `/home/ubuntu/cineshots/r5b/verification/pass5c-devtools-timeline-30s-1440x900.json`, and `/home/ubuntu/cineshots/r5b/verification/pass5c-devtools-timeline-30s-390x844.json`.
