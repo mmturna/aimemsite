@@ -2215,3 +2215,36 @@ Owner request: “devour this website, understand key 5-10 missing levels of det
 Implemented the R3 section-specific SVG miniatures, R9 tabular numeral/type/hairline rules, R5 responsive brain presets, R7 opening-only pointer turn, R8 closing band, and a taller held-scene evidence layout. The closing thesis and return link reuse the existing strings. Visible-string mapping: contents miniatures → existing section artifacts; closing thesis → existing thesis sentence; closing link → existing “Return to the record index” string. The scene layout adds no copy.
 
 This push is partial. Inventory completed at 50 sources and 111 live citations per viewport. Preservation check is not closed: the attempted comparison reports 9 failures (three lost claim-block hashes repeated in source and both live viewports). The added palette/surface run stopped at the overview transition timeout; the capture matrix, 111 round trips, offsets, context/palette suite, overflow, no-JS, reduced-motion, idle, 4x trace, LCP/CLS, payload and contrast gates remain unverified. No RB capture matrix was produced. Continue from this commit, fix the checker comparison and palette transition, then rerun the complete brief before marking RB complete.
+
+## Run R Pass RB-d — partial, gates remain open
+
+This section supersedes the RB-c status above. The preservation gate now uses the required p0b inventory for baseline `03c65af709ae60efc8af003e3c1859c214875584` and the cumulative p2pro allow-list. The checker reports 0 failures, 70 approved-removal occurrences, and 1 unused cumulative allow-list entry; no new allow-list entries were added. The three previously reported hashes are baseline quick-link labels, not R9 typography or scene text:
+
+| Baseline claim-block hash | Baseline text | RB-d disposition |
+|---|---|---|
+| `c0f85d6679730ccd89a8730e6639a423b4297ef8` | Replay | Restored as the opening link to `#demo` |
+| `f10ffa2667fa9df22be8760c5f11db6d3f038151` | Exhibits | Restored as the opening link to `#exhibits` |
+| `2eb56be3c2d93cdab0c52e677e3167dfddb30ac5` | Sources | Restored as the opening link to `#sources` |
+
+The overview palette timeout was a harness wait issue: `scroll_into_view_if_needed()` did not cross the measured overview sentinel. Direct navigation to its measured position switched the palette. The overview palette is not driven by an `IntersectionObserver` root-margin strip. A separate closing-band readout override was narrowed so it selects Sources only after the closing band reaches the active line. Focused checks then passed 18 contexts and 18 cold links at 1440x900 and 390x844, and palette checks in both scroll directions and by deep link at 1440x900, 390x844, and 844x390. Minimum contrast was 5.2983:1 on light and 8.6334:1 on dark.
+
+The full verifier completed after the closing-position fix but returned `ok: false`:
+
+| Gate | Latest result |
+|---|---|
+| 111 citation round trips | 111/111 passed at both 1440x900 and 390x844 |
+| Native-anchor offsets | 201/201 passed at both viewports; minimum clearance 15.71875px desktop and 15.515625px phone |
+| Contexts | 18/18 passed at both viewports; 0 readout mismatches |
+| Overflow | 0px at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, 844x390, and 1920x1080; 200% checks were 0px at 720x450 but **55px at 195x422** |
+| No JavaScript and reduced motion | Both no-JS viewports passed; reduced-motion preference matched and bar transition was 0s |
+| Idle redraws | 0 at opening and chapter after 10 seconds at both sizes; closing-band idle remains unverified |
+| 4x full-page scroll sample | 0 layout reads; desktop 112 frames, 0 over 33.4ms, p95 16.8ms; phone 71 frames, 1 over 33.4ms, max 50ms, 1 long task / 58ms, p95 16.8ms |
+| Fast 4G at 4x CPU | LCP 1260ms desktop and 1232ms phone; CLS 0 and 0.0012917161247443586 |
+| Payload | HTML 749706 bytes; gzip 256298; Brotli q11 227720. Geometry 358746 raw / 111094 gzip / 148128 stored base64 bytes; runtime JS 20989 / 5812 gzip bytes; 6 data URIs / 23682 encoded bytes; 5 images; 109 external URL references |
+| Diagnostics | 0 console errors, 0 console warnings, 0 unexpected external requests |
+
+The 200% phone-width overflow is not closed. A diagnostic probe ruled out the restored opening quick links as its cause; the timeline section contributes horizontal overflow at 195px, but the full offending layout and correction are not verified. The separate 30-second segmented 4x trace was not run.
+
+The final surface/capture harness stopped before producing its matrix: it timed out after 30 seconds waiting for `.brain-opening[data-brain-live]`. The verifier did produce 52 PNGs at `/home/ubuntu/cineshots/rb/final/verification-captures/`, but these are not the required matrix. The sticky-plate pixel delta, every scene caption/provenance gap, 85%-viewport held composition, 12px evidence spacing, and one held frame per chapter remain unverified. No final capture matrix is available under `/home/ubuntu/cineshots/rb/final/captures/`.
+
+**RB remains partial.** Resolve the 195x422 overflow, determine why the surface harness does not observe `data-brain-live`, then rerun the remaining surface gates and capture matrix before claiming closure.
