@@ -2398,3 +2398,47 @@ The full verifier reports `ok: true`. The surface run generated **188 PNGs** for
 - Surface report: `/home/ubuntu/cineshots/rb/final2/verification/rb-surface.json`
 - Full verifier report: `/home/ubuntu/cineshots/rb/final/verification/pass2-verification.json`
 - Preservation inventory/report: `/home/ubuntu/cineharness/rbpro/inventory-rb-h.json` and `/home/ubuntu/cineharness/rbpro/check-rb-h.json`
+
+## Run R Pass 3 — partial, replay centrepiece
+
+This checkpoint builds on RB-h. It is not a complete Pass 3 and does not close the replay gate.
+
+### Implemented
+
+- Added a 12-beat scroll timeline spanning 8H on desktop and a non-pinned timeline for phone. Reduced-motion mode does not pin or create a scrub timeline.
+- Kept the frozen command in place and renders the selected revision's command as aligned token columns. Only the compared `scripts/` fragment is accented.
+- Renders repository paths and their before/after tree status from the two existing snapshots. The displayed command and repository state switch together at the 30% revision boundary.
+- Added a manual Before/After radio selection that remains locked during scrolling and a “Follow scroll (Resume guided replay)” control intended to return to the reader's current progress.
+- Kept the existing static before/after results and native anchors as the no-JavaScript fallback. The brain remains outside `#demo`.
+
+### Visible-string mapping
+
+| Replay string | Existing page source |
+|---|---|
+| Frozen command, `python recalc.py output.xlsx` | Existing `#demo-before` command and snapshot at `skills/xlsx/SKILL.md`, line 136 |
+| Revised command, `python scripts/recalc.py output.xlsx` | Existing `#demo-after` command and snapshot at `skills/xlsx/SKILL.md`, line 139 |
+| Old and new repository paths, with “removed”, “added”, and “in the tree” status | Existing before/after path-presence results and the tracked paths in the two snapshots |
+| “Before the move”, “After the move”, the judgment, and all three policy labels and results | Existing static replay headings, judgment, and policy table |
+| “Replay sequence” and “Follow scroll (Resume guided replay)” | Navigation and follow-control labels specified for this replay; they add no historical claim |
+| “4 February 2026 UTC” | Existing revised snapshot date |
+
+No command was executed and no workbook output was added or implied.
+
+### Checks run
+
+- `check.py` against p0b baseline `03c65af709ae60efc8af003e3c1859c214875584` with the cumulative RB allow-list: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**. Report: `/home/ubuntu/cineharness/rbpro/check-r3.json`.
+- Inventory: **50 sources**, **111 live citations per viewport**, **315 unique IDs**, **24 supporting records**, and no duplicate IDs. Report: `/home/ubuntu/cineharness/rbpro/inventory-r3.json`.
+- Browser smoke sampled all **12** scroll positions at both 1440×900 and 390×844 (**24/24** expected beat and revision states); page errors: **0**. A manual Before choice stayed selected after scrolling to the final beat at both sizes.
+- No-JavaScript smoke: both static result sections remain visible, the Before command is present, the after result remains withheld, and the native after link changes the hash to `#demo-after`.
+- Reduced-motion smoke: preference is detected, mode is `reduced`, the After selection works, and `#demo` has no pin spacer.
+- With GSAP CDN requests blocked, the replay controls still initialize and select After; page errors: **0**. Motion does not initialize in this condition.
+- Captured **60 PNGs**: color and grayscale at all 12 beat positions and both viewports, plus manual-override captures. Files are in `/home/ubuntu/cineshots/r3pro/captures/`; individual beat files use `{1440x900,390x844}-beat-{01..12}-{color,gray}.png`.
+
+### Still open
+
+- The replay records a beat index and emphasizes policy rows, but the full section 7 choreography is not implemented: the command and repository movement are a single state change at the revision boundary rather than the requested staged relocation and complete beat-by-beat visual sequence.
+- The “Follow scroll” control has not been verified to resume the exact current progress.
+- The expanded all-painted-text geometry harness has **not** been run on the 12 beat captures at both sizes. The 60 captures are not geometry-certified or a complete color/grayscale matrix for both final holds and manual Before/After states.
+- The exact before/after policy outputs have not been rerun against the Pass 0 replay baseline. Source visits and return from each revision, 111 citation round trips, 201 offsets, all required contexts, overflow at the full size/zoom matrix, full blocked-CDN behavior, timing, 10-second idle, and 30-second trace remain unverified.
+
+Pass 3 remains **partial**. Do not describe the replay centrepiece as complete.
