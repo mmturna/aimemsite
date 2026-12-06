@@ -71,13 +71,15 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-command{grid-column:1}
 .replay-command .pair{display:flex;flex-direction:column;gap:8px}
 .replay-command .ev,.replay-command #frozen-command{font-size:26px;line-height:36px}
-.aligned-command{display:block;font-size:26px;line-height:36px;white-space:pre}
-.aligned-command > :nth-child(1){display:inline-block;width:7ch;white-space:pre}
-.aligned-command > .command-path{display:inline-block;width:19ch;white-space:nowrap}
-.aligned-command > .command-path > :nth-child(1){display:inline-block;width:8ch;white-space:pre}
-.aligned-command > .command-path > :nth-child(2){display:inline-block;width:11ch;white-space:pre}
-.aligned-command > :nth-child(2){display:inline-block;white-space:pre}
-.aligned-command .evm{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.aligned-command{display:grid;grid-template-columns:7ch 8ch 9ch 11ch;column-gap:.12em;width:max-content;max-width:100%;font-size:26px;line-height:36px;white-space:nowrap}
+.replay-command .ev.aligned-command{display:grid;gap:0 .12em}
+.aligned-command > :nth-child(1){grid-column:1;white-space:pre}
+.aligned-command > .command-path{display:contents}
+.aligned-command > .command-path > :nth-child(1){grid-column:2;white-space:pre}
+.aligned-command > .command-path > :nth-child(2){grid-column:3;white-space:pre}
+.aligned-command > :nth-child(3){grid-column:4;white-space:pre}
+.aligned-command .evm{text-decoration-color:#D99A1E!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+#demo-results .aligned-command{font-size:inherit;line-height:inherit;grid-template-columns:5ch 6ch 7ch 8ch;column-gap:0}
 .replay-repository{grid-column:2;grid-row:1 / span 2;min-height:176px}
 .replay-repository h3{font-size:16px;line-height:22px;margin:0 0 8px}
 .replay-tree{position:relative;font:18px/24px Arial,sans-serif;margin:0;padding:0;list-style:none}
@@ -133,19 +135,25 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-controls .rev{display:block;flex:1 1 100%}
   .replay-controls .rev legend{margin-bottom:4px}
   .replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:27px}
-  .aligned-command{font-size:18px;line-height:27px}
+  .replay-command .ev.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
+  #demo #frozen-command.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
 }
 @media(max-width:359px){
-  .aligned-command{white-space:normal}
-  .aligned-command > :nth-child(1),
-  .aligned-command > :nth-child(2){display:inline;width:auto;white-space:normal}
-  .aligned-command > .command-path{display:inline-block;white-space:nowrap}
-  .aligned-command > .command-path > :nth-child(-n+2){display:inline;width:auto;white-space:nowrap}
+  .replay-command .ev.aligned-command{font-size:14px;line-height:20px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
+  #demo #frozen-command.aligned-command{font-size:14px;line-height:20px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
   .demo-native-links{flex-wrap:wrap;gap:4px 8px}
   .demo-native-links a{max-width:100%;white-space:normal}
   .replay-controls .rev-opts{flex-wrap:wrap;gap:4px}
   .replay-controls .rev-opts label{flex:1 1 74px;padding-inline:4px;white-space:normal}
   .replay-controls .replay-follow{max-width:100%;white-space:normal}
+}
+@media(max-width:279px){
+  .replay-command .ev.aligned-command{font-size:10px;line-height:14px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
+  #demo #frozen-command.aligned-command{font-size:10px;line-height:14px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
+}
+@media(max-width:219px){
+  .replay-command .ev.aligned-command{font-size:8px;line-height:12px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
+  #demo #frozen-command.aligned-command{font-size:8px;line-height:12px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
 }
 @media(min-width:960px){
   .replay-controls{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:8px 16px}
@@ -4753,13 +4761,13 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xc-labs text{font:13px Arial,sans-serif;fill:var(--secondary);text-anchor:middle}
 .xc-hand{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.xc-hub{fill:var(--ink)}
 .xc-plan{fill:var(--paper);stroke:var(--accent);stroke-width:4}
-.xc-read{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;row-gap:14px;align-items:baseline}
+.xc-read{display:grid;grid-template-columns:max-content minmax(150px,1fr);column-gap:18px;row-gap:14px;align-items:baseline}
 .xc-read dt{font-size:14px;color:var(--secondary)}
 .xc-read dd{display:flex;flex-direction:column}
 .xc-read > dt:nth-of-type(2),.xc-read > dd:nth-of-type(2){order:1}
 .xc-read > dt:nth-of-type(1),.xc-read > dd:nth-of-type(1){order:2}
 .xc-read > dt:nth-of-type(3),.xc-read > dd:nth-of-type(3){order:3}
-.xc-v{font-size:34px;line-height:40px}.xc-s{font-size:15px;line-height:21px;color:var(--secondary)}
+.xc-v{font-size:34px;line-height:40px;white-space:nowrap}.xc-s{font-size:15px;line-height:21px;color:var(--secondary)}
 .exhibit-records{margin-top:20px}
 @media (max-width:640px){
   .exviz{margin-top:20px}
@@ -4822,6 +4830,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   .xt-row{grid-template-columns:minmax(56px,1fr) repeat(3,minmax(0,1fr));column-gap:4px}
   .xt-head span{font-size:9px;overflow-wrap:anywhere;min-width:0}.xt-form{font-size:11px;line-height:14px}
 }
+@media(max-width:259px){.xc-read{grid-template-columns:minmax(0,1fr);column-gap:0}}
 
 .xs-stack{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1fr);column-gap:28px;align-items:start;margin:56px 0 8px;max-width:960px}
 .xs-head{font-size:14px;color:var(--secondary);margin:0 0 12px}
@@ -5183,6 +5192,34 @@ html[data-brain-failed] .brain-chapter-layout > .globe-steps{grid-column:auto}
 fieldset.rev legend,.witbox .tag{font-size:16px;line-height:24px;font-weight:700}
 table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 .stackrow .lname .derived{font-size:14px;line-height:20px}
+.stack-trace{max-width:880px;margin-inline:0}
+.stack-trace .stackrows{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:880px;margin:12px 0 8px}
+.stack-trace .stack-inherited,.stack-trace .stack-witness{display:contents}
+.stack-trace .stack-table-head,.stack-trace .stackrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr);column-gap:16px;align-items:start}
+.stack-trace .stack-table-head{font-size:13px;line-height:18px;font-weight:700;border-bottom:1px solid var(--rule);padding:8px 0}
+.stack-trace .stack-origin{grid-column:1/-1;margin:0;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px;line-height:18px;font-weight:700;color:var(--secondary)}
+.stack-trace .stack-witness .stack-origin{margin:0;padding:8px 0;border:0;border-bottom:1px solid var(--rule)}
+.stack-trace .stack-witness{border:0;padding:0}
+.stack-trace .stackrow{border-bottom:1px solid var(--rule);padding:8px 0}
+.stack-trace .stackrow{border-block-end:1px solid var(--rule)!important}
+.stack-trace .stackrow::before{content:none}
+.stack-trace .stack-table-head span,.stack-trace .stackrow>*{min-width:0;overflow-wrap:anywhere}
+.stack-trace .lcontent{font-size:14px;line-height:20px}
+.stack-trace .lprov{font-size:13px;line-height:18px}
+.exhibit{margin-top:24px;padding-top:12px}
+.exhibit:first-of-type{margin-top:16px}
+.exhibit-records{margin-top:12px}
+.exviz{margin-top:20px}
+.xt-grid,.xs-stack{margin-top:16px}
+.xv-h{margin-top:48px}
+#exhibit-b .xb-cmd .evm,#exhibit-c .xc-v u{text-decoration-color:#D99A1E!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+.evm{text-decoration-color:#D99A1E!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
+@media(max-width:640px){
+  .stack-trace .stack-table-head,.stack-trace .stackrow{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.3fr);column-gap:6px}
+  .stack-trace .stackrow .lname,.stack-trace .stackrow .lcontent{font-size:12px;line-height:17px;padding-right:0}
+  .stack-trace .stackrow .lprov{font-size:11px;line-height:15px}
+  .stack-trace .stackrows{gap:0}
+}
 .globe-stage-number{font-size:14px;line-height:20px}
 .tax th{font-size:14px;line-height:21px;font-weight:700;letter-spacing:0;text-transform:none}
 .overlap-name span,.overlap-header>span,.overlap-record,.overlap-years,
@@ -6763,11 +6800,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     </tbody>
   </table>
 </section>
-<div class="tb-local-readout" data-tb="stack" data-tb-target="stack">
+<div class="tb-local-readout" data-tb="stack" data-tb-target="stack-heading">
   <strong data-tb-title>The stack, traced on one command</strong><span data-tb-range>69c0b1a / 4e6907a</span>
   <p data-tb-caption>Only the path check reads the tree after the move.</p>
 </div>
-<h2 class="xv-h">The stack, traced on one command</h2>
+<h2 class="xv-h" id="stack-heading">The stack, traced on one command</h2>
 <figure class="xs-stack" aria-label="One command through the stack">
   <div class="xs-col">
     <p class="xs-head">From the archived instruction</p>
@@ -6789,16 +6826,17 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 <section class="major" id="stack">
   <p class="body prose off">After the move, the reuse policy still carries line 136 from 69c0b1a <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The path check consults the revised tree at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
   <figure class="off stack-trace">
-    <div class="stackrows">
-      <div class="stack-inherited" role="group" aria-label="From the archived instruction">
-        <p class="stack-origin" aria-hidden="true">From the archived instruction</p>
-        <div class="stackrow"><p class="lname">Returned answer<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
-        <div class="stackrow"><p class="lname">Supplied context<span class="derived">Derived row</span></p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
-        <div class="stackrow"><p class="lname">Durable instruction</p><p class="lcontent">python recalc.py output.xlsx</p><p class="lprov">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
+    <div class="stackrows" role="table" aria-label="Every layer, with its provenance">
+      <div class="stack-table-head" role="row"><span role="columnheader">Layer</span><span role="columnheader">Command</span><span role="columnheader">Provenance</span></div>
+      <div class="stack-inherited" role="rowgroup" aria-label="From the archived instruction">
+        <p class="stack-origin">From the archived instruction</p>
+        <div class="stackrow" role="row"><p class="lname" role="rowheader">Returned answer<span class="derived">Derived row</span></p><p class="lcontent" role="cell">python recalc.py output.xlsx</p><p class="lprov" role="cell">Editorial replay, reuse policy. Demonstration table, first row.</p></div>
+        <div class="stackrow" role="row"><p class="lname" role="rowheader">Supplied context<span class="derived">Derived row</span></p><p class="lcontent" role="cell">python recalc.py output.xlsx</p><p class="lprov" role="cell">Exact frozen line inserted into the replay. Saved instruction panel.</p></div>
+        <div class="stackrow" role="row"><p class="lname" role="rowheader">Durable instruction</p><p class="lcontent" role="cell">python recalc.py output.xlsx</p><p class="lprov" role="cell">Earlier SKILL.md, line 136, revision 69c0b1a.</p></div>
       </div>
-      <div class="stack-witness" role="group" aria-label="Independent path check">
-        <p class="stack-origin" aria-hidden="true">Independent path check</p>
-        <div class="stackrow"><p class="lname">Current system record</p><p class="lcontent">skills/xlsx/<u class="evm">scripts/</u>recalc.py</p><p class="lprov">Revised repository tree, commit 4e6907a. <a href="#b-s2">Inspect its file changes.</a></p></div>
+      <div class="stack-witness" role="rowgroup" aria-label="Independent path check">
+        <p class="stack-origin">Independent path check</p>
+        <div class="stackrow" role="row"><p class="lname" role="rowheader">Current system record</p><p class="lcontent" role="cell">skills/xlsx/<u class="evm">scripts/</u>recalc.py</p><p class="lprov" role="cell">Revised repository tree, commit 4e6907a. <a href="#b-s2">Inspect its file changes.</a></p></div>
       </div>
     </div>
     <figcaption>The file check uses the tree at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>. The command comes from line 136 of SKILL.md at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
@@ -9673,6 +9711,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     }
     const entry = registry[current];
     const id = entry.readout.dataset.tb;
+    bar.dataset.activeKey = id;
     const darkChrome = id === "opening" || closingAtBar;
     bar.toggleAttribute("data-dark", darkChrome);
     themeColor?.setAttribute("content", darkChrome ? "#262626" : "#E9E9E7");
@@ -10042,6 +10081,8 @@ function revealReadingTarget(target) {
     target.insertBefore(path, target.lastChild);
   }
 
+  showInstruction(document.querySelector("#frozen-command"), frozen);
+
   const demoLive = document.querySelector("#demo-live");
   const replayQuestion = document.querySelector("#demo-fallback .demo-q");
   replayQuestion.dataset.revealBeat = "1";
@@ -10189,7 +10230,7 @@ function revealReadingTarget(target) {
       : "The saved path was removed in " + snapshot.revision;
     addCitation(field("reuse-evidence"), snapshot.source, 3);
 
-    showInstruction(field("read"), snapshot.instruction);
+    field("read").textContent = snapshot.instruction;
     field("read-evidence").textContent = locator + " at " + snapshot.revision;
     addCitation(field("read-evidence"), snapshot.source, 4);
 

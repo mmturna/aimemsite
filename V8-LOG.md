@@ -2662,3 +2662,43 @@ Proven removals from `index.html`:
 - Capture matrix: **50 states / 174 PNGs**, both required viewports, color and CSS-filtered grayscale; **25 geometry states**, **0 text intersections**, **0 mid-word wraps**, and no page errors. The manifest maps criteria 1–20 to existing files without scores: `/home/ubuntu/cineshots/r5pro/capture-manifest.json`; captures: `/home/ubuntu/cineshots/r5pro/captures/`; geometry: `/home/ubuntu/cineshots/r5pro/verification/pass5-capture-geometry.json`.
 
 Pass 5 is **final**. The section 15 criteria remain unscored for the lead.
+
+## Run R Pass 5a: lead's 20-point scorecard (from /home/ubuntu/cineshots/r5pro/captures, scored by the lead)
+Score: 13/20. An untested criterion scores 0.
+1 Opening hierarchy: 1. opening-color (both sizes): title, definition, coverage, thesis in order.
+2 Instrument: 1. Five chapter links; active name, range and caption in timebar-boundary-*.
+3 Instrument behaviour: 1. The boundary captures show the correct context. Verifier 18/18 cold links, 201/201 offsets.
+4 Era overlap: 1. overlap-figure: concurrent bars remain concurrent; the year output names the active eras.
+5 MYCIN: 0. era-mycin-final-hold is captured after the scene and shows the GPT-3 entrance. Case conditions and trace are not visible. Harness defect, untested.
+6 GPT-3: 0. era-gpt-3-final-hold shows only the end of the card and the Voyager entrance. Weights and evaluation labels are not visible.
+7 Voyager: 1. The establishing view shows the library entry, search key, stored value and the check caption. The final hold shows the transfer chart. 6H scene length.
+8 ChatGPT memory: 0. The final hold shows only tabs and folds. Saved details, past chats and separate controls are not visible.
+9 Dreaming V3: 0. The final hold shows tabs, folds and the replay entrance. Summary evidence and correction controls are not visible.
+10 Replay before: 1. replay-before-baseline: the full before record and three exact results. Outputs match the baseline.
+11 Replay relocation: 1. The frozen instruction is stationary; removed/added are marked in the tree.
+12 Replay command comparison: 0. The system-record command is stacked vertically (python / scripts/ recalc.py / output.xlsx), not token-aligned under the frozen command. The "Read current instruction" table row uses large spaced tokens that don't match the other rows.
+13 Replay after and manual override: 1. All three after results are held. Manual Before holds at progress 0.945.
+14 Exhibit A: 1. Both observations, go then open, the same cabinet 2, closed vs open, the authored-demonstration label.
+15 Exhibit B: 1. Both commands, removed/added rows, B.M1/B.S1/B.S2, the execution-evidence limitation.
+16 Exhibit C: 1. C.M1/C.S1, 00:02:30, 8:00 am, 7 h 57 min 30 s shaded, Unresolved; no event depicted.
+17 Taxonomy: 0. taxonomy-final-hold shows the stack, not the taxonomy. Untested.
+18 Stack and questions: 1. The carried command is distinct from the independent path check; each question gives Has and Missing.
+19 Typography and provenance: 0. Desktop Exhibit C "8:00 am" wraps across 2 lines; the replay system-record tokens are stacked; large empty bands in the desktop exhibits; the stack provenance fold is spread across a wide sparse row.
+20 Alternative reading modes: 1. no-JS and reduced-motion captures show the full exhibits, both replay result sets and the time bar.
+
+### Run R Pass 5b
+
+**Status: incomplete; no commit or push.** The capture matrix, preservation check, verifier subset, and history gate pass. trace gate open: intermittent 50 to 92 ms long tasks in desktop Replay, cause not established.
+
+Pass 5b fixes the in-scene capture assertions and phone evidence frames; aligns the frozen and system-record commands on the shared four-column grid; keeps the Exhibit C values unwrapped; and fixes the 200%-zoom overflow by stacking the Exhibit C value rows only below 260px. The stack provenance fold uses a compact three-column table. No canonical text was changed, no 5b criteria were scored, and no new removals were made.
+
+#### Gates and evidence
+
+- Preservation: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**. Candidate inventory: **50 sources**, **24 supporting historical records**, **108 static citations**, **111 live citations per viewport**, **0 duplicate IDs**. Reports: `/home/ubuntu/cineshots/r5b/verification/check-r5b.json` and `/home/ubuntu/cineshots/r5b/verification/inventory-r5b-final.json`.
+- Verifier subset: **18/18 contexts and cold links** at both viewports; **111/111 citation round trips** across **50 sources** at both viewports; all offset targets clear at both viewports (the helper measures **202 target instances** per viewport); **0px overflow at all 10 sizes**, including 195×422 at 200% zoom. Report: `/home/ubuntu/cineshots/r5b/verification/pass5b-verifier-subset.json`.
+- History: **3 citation hops, 5 Back and 5 Forward steps per viewport**, all passing; the manual Before override holds at progress about **0.945**. Report: `/home/ubuntu/cineshots/r5b/verification/pass5b-extra-gates.json`.
+- Capture matrix: **61 states, 196 PNGs, 25 geometry states, 0 geometry failures, 0 page errors**. All **108 scene-shot assertions passed**. Manifest: `/home/ubuntu/cineshots/r5b/capture-manifest.json`; captures: `/home/ubuntu/cineshots/r5b/captures/`; geometry: `/home/ubuntu/cineshots/r5b/verification/pass5-capture-geometry.json`.
+- Replay alignment was visually checked in `/home/ubuntu/cineshots/r5b/captures/390x844-replay-aligned-command-hold-color.png` and `/home/ubuntu/cineshots/r5b/captures/1440x900-replay-aligned-command-hold-color.png`: both command rows remain single-line, common tokens align, and only `scripts/` has the accent underline.
+- 30-second trace: **not passed**. The first run recorded one **53ms** desktop Replay long task and one **53ms** phone transition task. The second run recorded **three desktop Replay tasks (92ms, 54ms, 50ms)**; phone had **0 in-trace long tasks**. Both runs had **p95 16.7ms** and **0 idle writes** at both viewports. Reports: `/home/ubuntu/cineshots/r5b/verification/30-second-motion-trace-first-attempt.json` and `/home/ubuntu/cineshots/r5b/verification/30-second-motion-trace.json`.
+
+CDP profiling did not reproduce the Replay long tasks consistently or attribute the failed trace events to a specific function. A profile across Voyager and Replay recorded one **51ms** task during the Voyager/transition window, with samples in the brain-canvas `renderFrame`/`putImageData` path and browser GC, but that does not establish the cause of the later Replay tasks. The failure remains unresolved.
