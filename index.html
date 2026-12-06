@@ -77,7 +77,6 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .aligned-command > :nth-child(3){display:inline-block;width:11ch;white-space:pre}
 .aligned-command > :nth-child(4){display:inline-block;white-space:pre}
 .aligned-command .evm{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-.aligned-command .common-output{outline:1px solid var(--rule);outline-offset:2px}
 .replay-repository{grid-column:2;grid-row:1 / span 2;min-height:176px}
 .replay-repository h3{font-size:16px;line-height:22px;margin:0 0 8px}
 .replay-tree{position:relative;font:18px/24px Arial,sans-serif;margin:0;padding:0;list-style:none}
@@ -93,7 +92,17 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-policies .xr-lanes{display:none}
 .replay-policies .demo-t tbody tr{height:72px}
 .replay-follow{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:8px}
+.replay-controls .rev{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:12px;margin:0;min-width:0}
+.replay-controls .rev legend{margin:0;font-size:14px;line-height:20px;white-space:nowrap}
+.replay-controls .rev-opts{display:flex;flex-wrap:nowrap;gap:8px}
+.replay-controls .rev-opts label{min-width:0;min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap}
+.replay-controls .rev-opts label:has(input:checked){padding:0 9px}
+.replay-controls .replay-follow{min-height:40px;font-size:14px;white-space:nowrap}
+.replay-controls .block-notes{margin:0;min-width:max-content}
+.replay-controls .block-notes>summary{min-height:40px;padding:8px 0;font-size:14px;line-height:20px}
 #demo[data-manual="true"] .replay-follow{font-weight:700;border-color:var(--ink)}
+#demo{overflow-anchor:none}
 #demo [data-stage-hidden]{visibility:hidden!important;pointer-events:none}
 #demo[data-beat="6"]:not([data-manual="true"]) [data-tree-source-name],
 #demo[data-beat="6"]:not([data-manual="true"]) [data-tree-target-name]{visibility:hidden}
@@ -101,6 +110,11 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 #demo[data-beat="5"] .replay-policies,
 #demo[data-beat="6"] .replay-policies,
 #demo[data-beat="7"] .replay-policies{opacity:.38}
+#demo[data-beat="5"] .evm,
+#demo[data-beat="6"] .evm,
+#demo[data-beat="7"] .evm,
+#demo[data-beat="9"] #demo-results [data-replay-record="after"] .demo-t tbody tr:nth-child(n+2) .evm,
+#demo[data-beat="10"] #demo-results [data-replay-record="after"] .demo-t tbody tr:nth-child(3) .evm{text-decoration-color:var(--secondary)}
 #demo[data-beat="9"] #demo-results [data-replay-record="after"] .demo-t tbody tr:nth-child(n+2),
 #demo[data-beat="10"] #demo-results [data-replay-record="after"] .demo-t tbody tr:nth-child(3){opacity:.38}
 #demo .replay-policies,.demo-t tbody tr{transition:opacity 120ms linear}
@@ -114,8 +128,15 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-stage{display:flex;flex-direction:column;gap:12px}
   .replay-command,.replay-repository,.replay-policies{width:100%;min-height:0}
   .replay-policies .demo-t tbody tr{height:auto}
+  .replay-controls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
+  .replay-controls .rev{display:block;flex:1 1 100%}
+  .replay-controls .rev legend{margin-bottom:4px}
   .replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:27px}
   .aligned-command{font-size:18px;line-height:27px}
+}
+@media(min-width:960px){
+  .replay-controls{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:8px 16px}
+  .replay-controls .rev{grid-template-columns:max-content max-content}
 }
 @media(prefers-reduced-motion:reduce){#demo .replay-policies,#demo .demo-t tbody tr{transition:none}html[data-replay-ready] .demo-fallback{display:block}}
 .demo-views{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -132,6 +153,13 @@ table.grid{width:100%;border-collapse:collapse;margin-top:24px}
 table.grid th{font-size:14px;line-height:21px;letter-spacing:0;font-weight:700;text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
 table.grid td{font-size:16px;line-height:24px;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
 table.demo-t{margin-top:16px}
+@media(min-width:768px){
+  #demo table.demo-t{margin-top:8px}
+  #demo table.demo-t th{padding:4px 8px 4px 0;font-size:13px;line-height:18px}
+  #demo table.demo-t td{padding:5px 8px 5px 0;font-size:14px;line-height:19px}
+  #demo table.demo-t th.strat{padding:5px 8px 5px 0;font-size:14px;line-height:19px}
+  #demo .replay-policies .demo-t tbody tr{height:52px}
+}
 table.grid th.strat{font-size:16px;line-height:24px;letter-spacing:normal;text-transform:none;vertical-align:top;border-top:0;padding:12px 12px 12px 0}
 table.demo-t tbody tr:last-child > *{padding-bottom:4px}
 .mobile-label{display:none}
@@ -6508,11 +6536,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <p data-tb-caption>Compares instructions and checks the named path.</p>
       </div>
       <h2 id="replay-title">Replay the file move</h2>
-      <p class="demo-q">From the skill directory, which command recalculates output.xlsx?</p>
       <nav class="demo-native-links" aria-label="Replay revisions" data-reveal-beat="2">
           <a href="#demo-before">Before the move</a><a href="#demo-after">After the move</a><a href="#demo">Replay sequence</a>
       </nav>
       <div class="demo-fallback" id="demo-fallback">
+        <p class="demo-q">From the skill directory, which command recalculates output.xlsx?</p>
         <section class="demo-static" id="demo-before">
           <h3>Before the move · 69c0b1a</h3>
           <p>System record · Anthropic · skills/xlsx/SKILL.md · line 136 <a href="#src-1">[1]</a></p>
@@ -9857,12 +9885,15 @@ function revealReadingTarget(target) {
       cell.textContent = text;
       cell.setAttribute("aria-hidden", "true");
       if (index === 1 && after) cell.className = "evm";
-      if (index === 3) cell.classList.add("common-output");
       target.append(cell);
     });
   }
 
   const demoLive = document.querySelector("#demo-live");
+  const replayQuestion = document.querySelector("#demo-fallback .demo-q");
+  replayQuestion.dataset.revealBeat = "1";
+  demoLive.prepend(replayQuestion);
+  const replayNotes = demoLive.querySelector(".block-notes");
   const revisionControl = document.createElement("fieldset");
   revisionControl.className = "rev";
   const revisionLegend = document.createElement("legend");
@@ -9880,8 +9911,6 @@ function revealReadingTarget(target) {
     revisionOptions.append(option);
   }
   revisionControl.append(revisionLegend, revisionOptions);
-  revisionControl.dataset.revealBeat = "2";
-  demoLive.prepend(revisionControl);
   const radioInputs = [...revisionControl.querySelectorAll('input[name="rev"]')];
   const records = document.querySelector("#demo-records");
   const results = document.querySelector("#demo-results");
@@ -10083,13 +10112,17 @@ function revealReadingTarget(target) {
   follow.type = "button";
   follow.className = "replay-follow";
   follow.textContent = "Follow scroll (Resume guided replay)";
-  revisionControl.append(follow);
   follow.addEventListener("click", () => {
     manualSelection = false;
     delete demo.dataset.manual;
-    window.updateReplayFromScroll?.(window.replayProgress || 0, true);
+    const progress = window.ScrollTrigger?.getById("r3-replay")?.progress ?? window.replayProgress ?? 0;
+    window.updateReplayFromScroll?.(progress, true);
   });
-  revisionControl.dataset.revealBeat = "2";
+  const controls = document.createElement("div");
+  controls.className = "replay-controls";
+  controls.dataset.revealBeat = "2";
+  controls.append(revisionControl, follow, replayNotes);
+  demoLive.insertBefore(controls, replayQuestion.nextSibling);
   document.querySelector(".sources").addEventListener("click", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest('a[href^="#cit-"]');
@@ -10133,19 +10166,23 @@ function revealReadingTarget(target) {
       scrollTrigger: {
         id: "r3-replay",
         trigger: demoLive,
-        start: () => `top top+=${Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height) + 16}`,
-        end: () => pin
-          ? `+=${Math.max(1, innerHeight - document.querySelector("#timebar").getBoundingClientRect().height - 32) * 8}`
-          : "bottom bottom",
+        start: () => {
+          const instrument = Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height);
+          return `top top+=${instrument + (pin ? 16 : 56)}`;
+        },
+        end: () => {
+          const distance = Math.max(1, innerHeight - document.querySelector("#timebar").getBoundingClientRect().height - 32);
+          return `+=${distance * (pin ? 8 : 1)}`;
+        },
         pin: pin ? demoLive : false,
         pinSpacing: pin,
         scrub: true,
+        onUpdate: self => window.updateReplayFromScroll(self.progress),
         anticipatePin: 1,
         invalidateOnRefresh: true
       }
     });
     timeline.to(state, {progress:1,duration:1,ease:"none"});
-    timeline.eventCallback("onUpdate", () => window.updateReplayFromScroll(timeline.progress()));
     window.updateReplayFromScroll(timeline.progress());
     return () => timeline.scrollTrigger?.kill(true);
   };

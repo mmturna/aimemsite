@@ -2486,3 +2486,37 @@ The phone overlap is between the preceding `#record-index` content and `#demo`, 
 - The full capture matrix and captures for manual states are not complete; generated captures have not been visually reviewed.
 
 Pass 3b remains **partial**. Do not mark the replay gate final.
+
+## Run R Pass 3c - partial replay fixes
+
+This checkpoint addresses the phone geometry diagnosis and the visual issues reported in the Pass 3c review. It is not a final gate closure.
+
+### Implemented
+
+- Moved the existing replay question, verbatim, into the dynamic pinned replay so beat 1 paints it. The no-JavaScript fallback retains the same question.
+- Put the revision controls, Before/After tabs, Follow scroll, and Notes on a single desktop row. Reduced the replay table row height and spacing so the frozen instruction, system record, nested tree, three policy outcomes, and closing limitation fit at 1440x900.
+- Removed the unexplained outline around `output.xlsx`. Dimmed `scripts/` marks use a neutral underline.
+- Increased the phone replay start inset so the question is below the taller phone time bar. Phone replay remains unpinned and now uses a fixed viewport-relative scroll distance rather than a content-height-dependent end.
+- Follow scroll reads the current ScrollTrigger progress. The phone and desktop probes at the start, middle, and end found no scroll-position jump and restored the scroll-driven revision and beat.
+
+### Phone overlap diagnosis
+
+At 390x844 the replay ScrollTrigger has `pin:false` and `pinSpacing:false`; `#demo` and `#record-index` are statically positioned, with no fixed/sticky ancestor or z-index/transform cause. The index is inside closed native `details` elements. The earlier text-node geometry harness counted descendant rectangles from that closed content even though the browser does not paint it. The external `painted_text_geometry()` helper now excludes text below closed `details` except their visible summary. The site was not changed to compensate for a false pin overlap.
+
+### Verification
+
+- Preservation comparison against baseline `03c65af709ae60efc8af003e3c1859c214875584` with the cumulative allow-list: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**. Candidate inventory: `/home/ubuntu/cineharness/rbpro/inventory-r3c.json`; report: `/home/ubuntu/cineharness/rbpro/check-r3c.json`.
+- Follow scroll: **6/6** probes across desktop and phone at start, middle, and end; scrollY delta **0px** in every probe.
+- The all-painted-text run found **0 intersections** and **0 mid-word wraps** across **36 states** (12 beats and six manual states at each viewport). Report: `/home/ubuntu/cineshots/r3pro/verification/replay-geometry-r3c.json`.
+- Desktop beat 1 shows the question; beat 12 shows all three outcomes and the existing execution-evidence limitation within the 900px viewport. Representative reviewed images: `/home/ubuntu/cineshots/r3pro/verification/replay-layout-1440x900-01.png` and `replay-layout-1440x900-12.png`.
+- The 72 color/grayscale PNGs and manual states are in `/home/ubuntu/cineshots/r3pro/captures/`, manifest `/home/ubuntu/cineshots/r3pro/captures/capture-manifest-r3c.json`.
+
+The capture and geometry matrix predates the final phone trigger-distance and progress-callback adjustments, so it must be recaptured and rerun before being treated as evidence for the current file. The current capture directory is not a final matrix.
+
+### Still open
+
+- Recapture all beats and manual states after the final phone trigger change; rerun the all-painted-text geometry harness against those current captures.
+- Run 111 citation round trips, 201 offsets, 18 contexts and cold links, the overflow matrix at nine sizes, replay interaction timing, 10-second idle in `#demo`, and the 30-second trace.
+- Run the required replay output comparison, source visit-and-return, no-JavaScript, reduced-motion, and blocked-GSAP checks against the final file.
+
+Pass 3c remains **partial**. Do not mark the replay gate final.
