@@ -667,7 +667,7 @@ header.site-header{padding-top:17px}
 .globe-method{display:none;margin:1px 0 6px;font-size:14px;line-height:20px;color:var(--secondary)}
 .globe-story[data-globe-ready] .globe-method{display:block}
 .globe-stage{
-  grid-area:stage;align-self:start;position:sticky;top:clamp(12px,5vh,52px);
+  grid-area:stage;align-self:start;position:sticky;top:calc(var(--tb-h) + clamp(12px,5vh,52px));
   margin:0;min-width:0;background:var(--paper);z-index:2;
 }
 .globe-stage canvas{
@@ -707,7 +707,7 @@ header.site-header{padding-top:17px}
 .globe-index a[aria-current]{text-decoration-thickness:2px}
 .globe-steps{grid-area:steps;list-style:none;padding:0;margin:0}
 .globe-step{
-  scroll-margin-top:var(--globe-reading-line,20px);
+  scroll-margin-top:var(--globe-reading-line,calc(var(--tb-h) + 20px));
   max-width:31em;padding:24px 0 72px;border-top:1px solid var(--rule);
 }
 .globe-step .globe-era-range{
@@ -750,14 +750,14 @@ header.site-header{padding-top:17px}
 .globe-step > a,.step-card > a{display:table}
 .globe-step .globe-evidence-link{margin-top:16px}
 .globe-beat{
-  scroll-margin-top:var(--globe-reading-line,20px);
+  scroll-margin-top:var(--globe-reading-line,calc(var(--tb-h) + 20px));
   padding:20px 0 2px;margin-top:31px;border-top:1px solid var(--rule);
 }
 .globe-beat h3{
   font-size:clamp(23px,2.2vw,31px);font-weight:400;letter-spacing:-.012em;
   line-height:1.12;margin:0 0 10px;text-wrap:pretty;
 }
-.globe-beat > p{font-size:16px;line-height:24px;max-width:47ch;margin:0 0 12px}
+.globe-beat > p{font-size:17px;line-height:24px;max-width:47ch;margin:0 0 12px}
 @media (min-width:900px){
   .scene-frame > p:not(.globe-era-range),.globe-beat > p{max-width:50ch}
 }
@@ -1040,7 +1040,7 @@ header.site-header{padding-top:17px}
   :is(#globe-summaries-index,#globe-summaries-correction) .maintenance-runs>section{grid-template-rows:auto;grid-row:auto}
 }
 .globe-steps :is(a,summary){
-  scroll-margin-top:var(--globe-reading-line,20px);
+  scroll-margin-top:var(--globe-reading-line,calc(var(--tb-h) + 20px));
 }
 .globe-steps :is(a,summary):focus-visible{
   outline:2px solid var(--ink);outline-offset:3px;
@@ -1071,7 +1071,7 @@ header.site-header{padding-top:17px}
 .edition-reading > p{margin:7px 0 0;color:var(--secondary);font-size:13px;line-height:19px}
 .edition-reading:not([hidden]) ~ .edition-reading:not([hidden]){margin-top:16px}
 .edition-reading dl a{font-size:inherit;line-height:inherit}
-.era-source-link{font-size:15px;line-height:22px;margin-top:13px;scroll-margin-top:18px}
+.era-source-link{font-size:14px;line-height:22px;margin-top:13px;scroll-margin-top:calc(var(--tb-h) + 18px)}
 #globe-skills-transfer .voyager-transfer-reading {
   padding: 11px 0;
   font-variant-numeric: tabular-nums;
@@ -1170,8 +1170,8 @@ header.site-header{padding-top:17px}
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-#path-artifact{scroll-margin-top:16px}
-.room-stage{scroll-margin-top:16px}
+#path-artifact{scroll-margin-top:calc(var(--tb-h) + 16px)}
+.room-stage{scroll-margin-top:calc(var(--tb-h) + 16px)}
 .room-stage-head{
   display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
   gap:5px 28px;padding:9px 0 0;border-top:1px solid var(--rule);
@@ -1259,7 +1259,7 @@ header.site-header{padding-top:17px}
 .room-follow .contents ul ul{font-size:13px;line-height:18px;margin-left:14px}
 .room-follow .contents li{margin-bottom:6px}
 .opening .chronology{margin-top:45px}
-:target:is(.witbox,.cit,ol.sources li){scroll-margin-top:20px}
+:target:is(.witbox,.cit,ol.sources li){scroll-margin-top:calc(var(--tb-h) + 20px)}
 :target.witbox .tag,:target.cit a,ol.sources li:target .num{
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;
 }
@@ -2625,10 +2625,10 @@ table.decision-index{
   font-size:14px;line-height:20px;
 }
 .support-volume-tail a{display:inline-flex;align-items:center;min-height:44px}
-.support-volume section[id],.support-volume .room-folio[id]{scroll-margin-top:52px}
+.support-volume section[id],.support-volume .room-folio[id]{scroll-margin-top:calc(var(--tb-h) + 52px)}
 .support-volume .room-stage{margin-top:3px}
 .support-volume #timeline,.support-volume #history,.support-volume section.major{margin-block-start:6px}
-.support-volume #demo{margin-block-start:6px;scroll-margin-top:0}
+.support-volume #demo{margin-block-start:6px;scroll-margin-top:calc(var(--tb-h) + 0px)}
 .support-volume #replay-title{font-size:24px;line-height:30px;margin-block-end:16px}
 .support-volume .abstract{margin-block-start:6px;padding-block-end:13px}
 .dated-entry-index{
@@ -2656,7 +2656,7 @@ table.decision-index{
   .support-volume[open]{margin-top:20px}
   .support-volume > summary{font-size:13px}
   .dated-entry-index{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:5px}
-  .support-volume .room-folio[id]{scroll-margin-top:74px}
+  .support-volume .room-folio[id]{scroll-margin-top:calc(var(--tb-h) + 74px)}
 }
 
 .survey-scope{margin-block:15px 13px;border-top:0;padding:0}
@@ -2680,7 +2680,7 @@ table.decision-index{
 }
 /* Open reading table. Only the exposed edges of the records are shaped. */
 #evidence-room{
-  scroll-margin-top:16px;
+  scroll-margin-top:calc(var(--tb-h) + 16px);
   padding-block:10px 34px;
 }
 #evidence-room .room-stage-head{
@@ -3640,7 +3640,7 @@ table.decision-index{
 .era-overlap-jump:focus-visible,#era-overlaps:focus-visible{
   outline:2px solid var(--ink);outline-offset:3px;
 }
-#era-overlaps{scroll-margin-top:44px}
+#era-overlaps{scroll-margin-top:calc(var(--tb-h) + 44px)}
 
 @media(min-width:1100px){
   .opening #memory-globe[data-globe-ready] .records-lead h2{
@@ -3924,7 +3924,7 @@ table.decision-index{
   border:0;border-block-start:1px solid var(--rule);
   margin-block:0;
   padding:10px 0 3px;
-  scroll-margin-block-start:16px;
+  scroll-margin-block-start:calc(var(--tb-h) + 16px);
 }
 #opening-proof .cover-witnesses{display:block}
 #opening-proof .cover-witness{
@@ -4046,7 +4046,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
 @media(min-width:900px){
   #memory-globe[data-globe-ready]{--reading-width:calc((100% - var(--reading-gap)) * .4)}
   #memory-globe[data-globe-ready] .globe-stage{
-    top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);
+    top:var(--tb-h);height:calc(100svh - var(--tb-h));display:grid;grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"chapters" "frame" "caption";
     padding-block:20px 16px;background:var(--paper);
   }
@@ -4098,7 +4098,7 @@ u.evm,.room-zoom u.evm,.room-compare u.evm,.prompt-workspace[data-prompt-ready] 
   #memory-globe[data-globe-ready] .globe-step:first-child{min-block-size:150svh;padding:0;margin:0;border:0;max-width:none}
   #memory-globe[data-globe-ready] .globe-step:first-child{padding-top:64svh}
   #memory-globe[data-globe-ready] .step-card{
-    display:flex;flex-direction:column;align-items:center;position:sticky;top:64svh;
+    display:flex;flex-direction:column;align-items:center;position:sticky;top:calc(var(--tb-h) + 64svh);
     width:min(100% - 48px,680px);margin-inline:auto;text-align:center;pointer-events:auto;opacity:0;
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame{display:flex;flex-direction:column;align-items:center}
@@ -4164,7 +4164,7 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
   text-decoration:underline!important;text-decoration-color:currentColor!important
 }
 @media(max-width:899px){
-  #memory-globe .step-card sup.cit:target{scroll-margin-block-start:calc(25svh + 120px)}
+  #memory-globe .step-card sup.cit:target{scroll-margin-block-start:calc(var(--tb-h) + 25svh + 120px)}
 }
 #memory-globe[data-globe-ready] .globe-index a,
 #memory-globe[data-globe-ready] .globe-index a[data-piece-assembled],
@@ -4288,7 +4288,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   }
   #memory-globe[data-globe-ready] .globe-stage{
     --brain-top:56px;
-    grid-area:auto;position:sticky;top:0;align-self:start;height:100svh;min-height:0;
+    grid-area:auto;position:sticky;top:var(--tb-h);align-self:start;height:calc(100svh - var(--tb-h));min-height:0;
     display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:48px minmax(0,1fr);
         grid-template-areas:"chapters" "frame";width:var(--viewport-inline-size,100vw);max-width:none;
         margin:0 0 0 calc(50% - var(--viewport-inline-size,100vw) / 2)!important;padding:8px 0 0;
@@ -4315,7 +4315,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   }
   #memory-globe[data-globe-ready] .globe-step:first-child{padding-top:34svh}
   #memory-globe[data-globe-ready] .step-card{
-    display:flex;flex-direction:column;align-items:flex-start;position:sticky;top:26svh;
+    display:flex;flex-direction:column;align-items:flex-start;position:sticky;top:calc(var(--tb-h) + 26svh);
     width:min(calc(46vw - 48px),580px);margin-left:calc(54vw - (50vw - 50%));text-align:left;pointer-events:auto;opacity:0
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame{
@@ -4325,7 +4325,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     margin:0 0 7px;font-size:13px;color:var(--secondary);font-variant-numeric:tabular-nums
   }
   #memory-globe[data-globe-ready] .step-card h2{
-    margin:0 0 7px;font-size:clamp(30px,2.6vw,40px);line-height:1.1;font-weight:400
+    margin:0 0 7px;font-size:clamp(44px,4.2vw,68px);line-height:1.04;font-weight:400
   }
   #memory-globe[data-globe-ready] .step-card .scene-frame > p:not(.globe-era-range){
     max-width:min(62ch,100%);margin:0 0 7px;font-size:clamp(17px,1.25vw,18px);line-height:1.4
@@ -4345,7 +4345,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   }
   #memory-globe[data-globe-ready] .globe-stage{
     --brain-top:0px;
-    position:sticky;top:0;z-index:3;display:block;height:42svh;min-height:0;max-height:none;
+    position:sticky;top:var(--tb-h);z-index:3;display:block;height:42svh;min-height:0;max-height:none;
         width:var(--viewport-inline-size,100vw);max-width:none;
         margin:0 0 0 calc(50% - var(--viewport-inline-size,100vw) / 2)!important;
         padding:0;background:#e8e8e6;overflow:clip
@@ -4378,7 +4378,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
     position:relative;top:auto;width:min(100% - 48px,680px);margin:0 auto;padding:0;
     background:none;box-shadow:none
   }
-  html{scroll-padding-block-start:calc(42svh + 16px)}
+  html{scroll-padding-block-start:calc(var(--tb-h) + 16px)}
 }
 .example-switch{display:none}
 #memory-globe[data-globe-ready] .globe-stage canvas{
@@ -4641,9 +4641,96 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 
 .example-card .card-meta{margin:2px 0 10px;font-size:12px;line-height:17px;color:var(--secondary)}
 .example-card .card-meta a{color:inherit;margin-left:2px}
+
+html{--tb-h:76px;scroll-behavior:auto;scroll-padding-block-start:calc(var(--tb-h) + 16px)}
+body{padding-block-start:var(--tb-h)}
+.tb{
+  position:fixed;inset:0 0 auto;z-index:1000;
+  display:grid;grid-template-columns:minmax(150px,.23fr) minmax(0,1fr);
+  grid-template-rows:auto auto;grid-template-areas:"note rail" "caption caption";
+  align-items:center;column-gap:18px;row-gap:2px;min-height:76px;
+  padding:6px max(20px,calc((100vw - 1320px)/2));
+  color:var(--ink);background:var(--paper)
+}
+.tb-note{grid-area:note;max-width:150px;margin:0;color:var(--secondary);font-size:12px;line-height:15px}
+.tb-list{
+  grid-area:rail;position:relative;display:flex;align-items:stretch;min-width:0;
+  margin:0;padding:0;list-style:none
+}
+.tb-list>li{flex:var(--tb-grow,1) 1 0;min-width:44px}
+.tb-list a{
+  display:grid;grid-template-columns:8px minmax(0,1fr);grid-template-rows:1fr auto;
+  align-items:center;gap:0 7px;min-width:44px;min-height:44px;padding:2px 3px 8px;
+  color:var(--secondary);font-size:12px;line-height:15px;text-decoration:none
+}
+.tb-list a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tb-list a[aria-current="true"]{color:var(--ink);font-weight:700}
+.tb-dot{grid-column:1;grid-row:1 / span 2;width:8px;height:8px;border:1px solid var(--secondary);border-radius:50%}
+.tb-list .is-past .tb-dot{border-color:#777;background:#777}
+.tb-list .is-active .tb-dot{border-color:var(--ink);background:var(--ink)}
+.tb-t{grid-column:2;grid-row:1;min-width:0;overflow-wrap:anywhere}
+.tb-short{display:none}
+.tb-r{grid-column:2;grid-row:2;color:var(--secondary);font-size:11px;line-height:13px}
+.tb-cap{
+  grid-area:caption;min-height:16px;margin:0;color:var(--secondary);
+  font-size:12px;line-height:16px;text-align:right
+}
+.tb-current-title{color:var(--ink);font-weight:700}
+.tb-current-range:not(:empty)::before,.tb-current-caption:not(:empty)::before{content:" · "}
+.tb-progress-dot{
+  position:absolute;top:0;left:0;width:6px;height:6px;border-radius:50%;
+  background:var(--ink);transform:translateX(var(--tb-progress-x,0px));pointer-events:none
+}
+.skip-link:focus{top:calc(var(--tb-h) + 8px)}
+@media(max-width:899px){
+  html{--tb-h:92px}
+  .tb{
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+    grid-template-areas:"rail" "caption";row-gap:2px;min-height:82px;
+    padding:6px 12px;padding-block-start:calc(6px + env(safe-area-inset-top))
+  }
+  .tb-note{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0
+  }
+  .tb-list a{
+    display:flex;flex-direction:column;justify-content:center;gap:3px;
+    min-height:44px;padding:2px 1px 8px;text-align:center
+  }
+  .tb-t{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0
+  }
+  .tb-short{display:block;font-size:11px;line-height:14px;white-space:nowrap}
+  .tb-r{display:none}
+  .tb-cap{font-size:12px;line-height:16px;text-align:center}
+}
+@media(max-width:243px){
+  .tb-list{flex-wrap:wrap}
+  .tb-list>li{flex:1 1 44px}
+}
+@media(max-width:899px){
+  #memory-globe[data-globe-ready][data-tb-stage-unpinned] .globe-stage{position:relative;top:auto}
+  #memory-globe[data-globe-ready] .time-specimen dd:first-of-type{font-size:clamp(26px,7vw,34px)}
+}
+@media(min-width:900px){
+  #memory-globe[data-globe-ready] .time-specimen dd:first-of-type{font-size:clamp(26px,2.2vw,32px)}
+}
 </style>
 </head>
 <body>
+<nav class="tb" id="timebar" aria-label="Chapter timeline">
+  <p class="tb-note">Chapter timeline. Era ranges overlap.</p>
+  <ol class="tb-list">
+    <li data-era="rules" style="--tb-grow:1"><a href="#globe-rules" data-tb="rules" aria-label="MYCIN, Through 2019"><span class="tb-dot" aria-hidden="true"></span><span class="tb-t">MYCIN</span><span class="tb-short" aria-hidden="true">MYCIN</span><span class="tb-r">Through 2019</span></a></li>
+    <li data-era="prompts" style="--tb-grow:1.15"><a href="#globe-prompts" data-tb="prompts" aria-label="GPT-3, 2020 to 2022"><span class="tb-dot" aria-hidden="true"></span><span class="tb-t">GPT-3</span><span class="tb-short" aria-hidden="true">GPT-3</span><span class="tb-r">2020 to 2022</span></a></li>
+    <li data-era="skills" style="--tb-grow:1.65"><a href="#globe-skills" data-tb="skills" aria-label="GPT-4 in Voyager, 2023"><span class="tb-dot" aria-hidden="true"></span><span class="tb-t">GPT-4 in Voyager</span><span class="tb-short" aria-hidden="true">Voyager</span><span class="tb-r">2023</span></a></li>
+    <li data-era="chats" style="--tb-grow:1.30"><a href="#globe-chats" data-tb="chats" aria-label="ChatGPT memory, 2023 to 2025"><span class="tb-dot" aria-hidden="true"></span><span class="tb-t">ChatGPT memory</span><span class="tb-short" aria-hidden="true">ChatGPT</span><span class="tb-r">2023 to 2025</span></a></li>
+    <li data-era="summaries" style="--tb-grow:1.80"><a href="#globe-summaries" data-tb="summaries" aria-label="ChatGPT with Dreaming V3, 2025 to 26 November 2026"><span class="tb-dot" aria-hidden="true"></span><span class="tb-t">ChatGPT with Dreaming V3</span><span class="tb-short" aria-hidden="true">Dreaming</span><span class="tb-r">2025 to 26 November 2026</span></a></li>
+  </ol>
+  <span class="tb-progress-dot" aria-hidden="true" hidden></span>
+  <p class="tb-cap" aria-hidden="true"><span class="tb-current-title">Introduction</span><span class="tb-current-range"></span><span class="tb-current-caption">Retention is automatic. Validity is not.</span></p>
+</nav>
 <div class="frame">
 
 <header class="site-header">
@@ -8274,6 +8361,54 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
   const choices = bench.querySelector(".time-choices");
   const systemInputs = [...choices.querySelectorAll("input")];
   const steps = [...story.querySelectorAll(".globe-step")];
+  const timebar = document.querySelector("#timebar");
+  const timebarList = timebar.querySelector(".tb-list");
+  const timebarLinks = [...timebarList.querySelectorAll("a[data-tb]")];
+  const timebarProgress = timebar.querySelector(".tb-progress-dot");
+  const timebarTitle = timebar.querySelector(".tb-current-title");
+  const timebarRange = timebar.querySelector(".tb-current-range");
+  const timebarCaption = timebar.querySelector(".tb-current-caption");
+  const eraCaptions = [
+    "Stored case conditions support reevaluation.",
+    "Worked examples enter the current prompt.",
+    "Successful programs become reusable skills.",
+    "Records become available across chats.",
+    "Synthesized memory becomes reviewable and correctable."
+  ];
+  const eraChapters = steps.map((step, index) => ({
+    kind:"era",
+    node:step,
+    title:step.querySelector(".scene-frame h2").textContent.trim(),
+    range:step.querySelector(".globe-era-range").textContent
+      .replace(/^Stage\s+\d+\s+of\s+\d+\s*[·.]\s*/, "").trim(),
+    caption:eraCaptions[index]
+  }));
+  const taxonomyTitle = "Retention and validity";
+  const stackHeading = document.querySelector(".xs-stack")?.previousElementSibling?.textContent.trim()
+    || "The stack, traced on one command";
+  const postChapters = [
+    {node:document.querySelector("#demo"), title:document.querySelector("#demo h2").textContent.trim(), caption:"One saved instruction, two repository revisions."},
+    {node:document.querySelector("#taxonomy"), title:taxonomyTitle, caption:""},
+    {node:document.querySelector("#stack"), title:stackHeading, caption:""},
+    ...["a","b","c"].map(letter => {
+      const node = document.querySelector("#exhibit-" + letter);
+      return {node, title:node.querySelector("h3").textContent.trim(), caption:[
+        "The object remains. Its state changes.",
+        "The workbook stays the same. The script location changes.",
+        "The saved clock precedes the planned opening."
+      ][letter.charCodeAt(0) - 97]};
+    }),
+    {node:document.querySelector("#questions"), title:"Open questions", caption:""},
+    {node:document.querySelector("#history"), title:"Detailed chronology", caption:""},
+    {node:document.querySelector("#sources"), title:"Sources", caption:""}
+  ];
+  const timebarChapters = [
+    {kind:"opening", node:document.querySelector(".opening"), title:"Introduction", range:"", caption:"Retention is automatic. Validity is not."},
+    ...eraChapters,
+    ...postChapters
+  ];
+  let timebarTops = [];
+  let timebarStateKey = "";
   function cleanRecordText(node) {
     if (!node) return "";
     const copy = node.cloneNode(true);
@@ -8288,7 +8423,7 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
     return card;
   });
   const cardOpacity = stepCards.map(() => "");
-  const cardStick = () => innerHeight * .26;
+  const cardStick = () => timebar.getBoundingClientRect().height + innerHeight * .26;
   function fadeCards(scroll) {
     const stick = cardStick();
     stepCards.forEach((card, i) => {
@@ -8679,7 +8814,11 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
   function scrollTargetWithBandOffset(target, block = "start") {
     target.scrollIntoView({block, inline:"nearest"});
     if (!stacked.matches) return;
-    const bandBottom = stage.getBoundingClientRect().bottom;
+    const barBottom = timebar.getBoundingClientRect().bottom;
+    const stageBottom = getComputedStyle(stage).position === "sticky"
+      ? stage.getBoundingClientRect().bottom
+      : barBottom;
+    const bandBottom = Math.max(barBottom, stageBottom);
     const targetTop = target.getBoundingClientRect().top;
     if (bandBottom > 0 && targetTop < bandBottom + 16) {
       window.scrollBy({top:targetTop - bandBottom - 16, behavior:"instant"});
@@ -9053,6 +9192,59 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
     return {edition, caption, view, key:target.id + ":" + view};
   }
 
+  function refreshTimebarGeometry() {
+    const scroll = window.scrollY;
+    timebarTops = timebarChapters.map(({node}) => {
+      const closed = node.closest("details:not([open])");
+      const target = closed?.querySelector(":scope > summary") ?? node;
+      return target.getBoundingClientRect().top + scroll;
+    });
+  }
+
+  function updateTimebar(scroll = window.scrollY) {
+    if (!timebarTops.length) refreshTimebarGeometry();
+    const lineAt = scroll + timebar.getBoundingClientRect().height + .35 * innerHeight;
+    let chapterIndex = 0;
+    while (chapterIndex < timebarTops.length - 1 && timebarTops[chapterIndex + 1] <= lineAt) chapterIndex++;
+    const chapter = timebarChapters[chapterIndex];
+    const activeEra = chapter.kind === "era" ? chapterIndex - 1 : -1;
+    const historyEnded = chapterIndex > eraChapters.length;
+
+    for (const [index, link] of timebarLinks.entries()) {
+      const item = link.closest("li");
+      const active = index === activeEra;
+      const past = historyEnded || activeEra > index;
+      if (item.classList.contains("is-active") !== active) item.classList.toggle("is-active", active);
+      if (item.classList.contains("is-past") !== past) item.classList.toggle("is-past", past);
+      if (link.hasAttribute("aria-current") !== active) {
+        if (active) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+    }
+
+    const key = [chapterIndex, chapter.title, chapter.range, chapter.caption].join("|");
+    if (key !== timebarStateKey) {
+      if (timebarTitle.textContent !== chapter.title) timebarTitle.textContent = chapter.title;
+      if (timebarRange.textContent !== chapter.range) timebarRange.textContent = chapter.range;
+      if (timebarCaption.textContent !== chapter.caption) timebarCaption.textContent = chapter.caption;
+      timebarStateKey = key;
+    }
+
+    const showProgress = activeEra >= 0 || historyEnded;
+    if (timebarProgress.hidden === showProgress) timebarProgress.hidden = !showProgress;
+    if (showProgress) {
+      const index = activeEra >= 0 ? activeEra : timebarLinks.length - 1;
+      const start = activeEra >= 0 ? timebarTops[index + 1] : timebarTops[eraChapters.length];
+      const end = activeEra >= 0 ? timebarTops[index + 2] : start;
+      const progress = activeEra < 0 ? 1 : Math.max(0, Math.min(1, (lineAt - start) / Math.max(1, end - start)));
+      const rect = timebarLinks[index].closest("li").getBoundingClientRect();
+      const x = rect.left - timebar.getBoundingClientRect().left + progress * Math.max(0, rect.width - 6);
+      const y = rect.bottom - timebar.getBoundingClientRect().top - 6;
+      const transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+      if (timebarProgress.style.transform !== transform) timebarProgress.style.transform = transform;
+    }
+  }
+
   function refreshGeometry() {
     const scroll = window.scrollY;
     const bounds = story.getBoundingClientRect();
@@ -9073,6 +9265,7 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
       cardHeights: stepCards.map(card => card.offsetHeight),
       detailTops
     };
+    refreshTimebarGeometry();
   }
 
   story.addEventListener("focusin", event => {
@@ -9108,6 +9301,7 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
 
   function update() {
     frame = 0;
+    updateTimebar();
     if (stage.hidden) return;
     if (!geometry) refreshGeometry();
     const opening = showOpeningRecord();
@@ -9167,17 +9361,36 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
     if (!frame) frame = requestAnimationFrame(update);
   }
 
+  let geometryFrame = 0;
+  function scheduleMeasure() {
+    if (geometryFrame) return;
+    geometryFrame = requestAnimationFrame(() => {
+      geometryFrame = 0;
+      measure();
+    });
+  }
+
   function measure() {
+    if (geometryFrame) {
+      cancelAnimationFrame(geometryFrame);
+      geometryFrame = 0;
+    }
     if (stage.hidden) return;
     const width = document.documentElement.clientWidth + "px";
     if (story.style.getPropertyValue("--viewport-inline-size") !== width) story.style.setProperty("--viewport-inline-size", width);
-    let readingLine = Math.max(135, Math.round(innerHeight * 0.26));
+    const barHeight = timebar.getBoundingClientRect().height;
+    const phoneStageUnpinned = stacked.matches && innerHeight - barHeight - stage.offsetHeight < innerHeight * .45;
+    if (story.hasAttribute("data-tb-stage-unpinned") !== phoneStageUnpinned) {
+      story.toggleAttribute("data-tb-stage-unpinned", phoneStageUnpinned);
+    }
+    const readingOffset = Math.max(135, Math.round(innerHeight * 0.26));
+    let readingLine = barHeight + readingOffset;
     if (stacked.matches) {
-      readingLine = stage.offsetHeight + 18;
+      readingLine = barHeight + stage.offsetHeight + 18;
     }
     if (line !== readingLine) {
       line = readingLine;
-      story.style.setProperty("--globe-reading-line", line + "px");
+      story.style.setProperty("--globe-reading-line", `calc(var(--tb-h) + ${readingLine - barHeight}px)`);
     }
     refreshGeometry();
     schedule();
@@ -9203,7 +9416,7 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
     requestAnimationFrame(() => {
       if (document.activeElement !== target) return;
       const figure = stage.getBoundingClientRect();
-      if (figure.top > .5 || figure.bottom <= 0) return;
+      if (figure.top > timebar.getBoundingClientRect().bottom + .5 || figure.bottom <= 0) return;
       const field = target.closest(".edition-options label") ?? target;
       const clearance = field.getBoundingClientRect().top - figure.bottom - 12;
       const proofTop = target.closest(".globe-beat, .globe-step")?.getBoundingClientRect().top ?? line;
@@ -9222,7 +9435,7 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
     measure();
   });
   bench.addEventListener("change", measure);
-  story.addEventListener("toggle", measure, true);
+  document.addEventListener("toggle", measure, true);
   bench.addEventListener("memory-boundaries-ready", measure);
   stacked.addEventListener("change", measure);
   const cover = story.parentElement.querySelector(".cover-spread");
@@ -9232,18 +9445,30 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
   };
   new ResizeObserver(updateCoverSize).observe(cover);
   updateCoverSize();
-  const geometryObserver = new ResizeObserver(measure);
+  const geometryObserver = new ResizeObserver(scheduleMeasure);
   geometryObserver.observe(stage);
   geometryObserver.observe(story);
   geometryObserver.observe(bench);
   geometryObserver.observe(narrative);
+  geometryObserver.observe(document.body);
   for (const step of steps) geometryObserver.observe(step);
+  const timebarObserver = new ResizeObserver(() => {
+    const height = Math.ceil(timebar.getBoundingClientRect().height);
+    const value = height + "px";
+    if (document.documentElement.style.getPropertyValue("--tb-h") === value) return;
+    document.documentElement.style.setProperty("--tb-h", value);
+    scheduleMeasure();
+  });
+  timebarObserver.observe(timebar);
   window.addEventListener("hashchange", measure);
   window.addEventListener("pageshow", measure);
+  window.addEventListener("load", measure);
   window.addEventListener("scroll", schedule, {passive:true});
   window.addEventListener("resize", measure);
+  window.addEventListener("orientationchange", measure);
   reducedMotion.addEventListener("change", schedule);
   window.addEventListener("resize", alignExamples);
+  if (document.fonts?.ready) document.fonts.ready.then(measure);
   measure();
   jumpToHash();
 })();

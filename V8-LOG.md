@@ -1504,3 +1504,104 @@ Shared motion vocabulary: HOLD (the record stays fixed), TRANSFER (only when the
 ### Scorecard (Run R adapted 20 tests)
 
 Not scored at Pass 0 because the Run R design is not built yet. The previous 20/20 does not transfer.
+
+## Run R (video-essay redesign), Pass 1: chapter time bar and header offsets
+
+- Branch: `design/devin-cinematic`
+- Base HEAD: `20a6959eda418f00cc09ff7a9bdcbd8a60b046d0`
+- Final `index.html` SHA-256: `26157817f0e73b432f3b7909fe2d143ae6b2e4b0d9f672cda0db65615332f53d`
+- The existing section and fold order is unchanged from Pass 0. The site header remains in normal flow, quick links remain non-fixed, and the phone stage retains its 42svh base.
+- Added one fixed native-link chapter time bar. Its five era weights are `1.0 / 1.15 / 1.65 / 1.30 / 1.80`. Future markers are hollow, past markers are filled gray, and the active marker is ink-filled, bold and `aria-current="true"`. A 6px ink dot moves by transform; there is no rail.
+- The bar height is content-driven and can grow. `--tb-h` is applied to body padding, scroll padding and margins, sticky tops, and the desktop stage height. The phone stage is unpinned only if the available reading space falls below 45 percent of viewport height.
+- The cached chapter boundaries use the existing passive scroll handler and requestAnimationFrame update. Resize invalidations are coalesced into a requestAnimationFrame. The cache is invalidated by body resize, detail toggles, `document.fonts.ready`, load and orientation change. State classes, `aria-current`, caption and dot transform update only when their values change. Scroll does not rewrite the URL, move focus or announce frame changes.
+- The five phone links remain native and at least 44px in both dimensions. The full title, range and caption remain visible at the 390x844 viewport and the simulated 200 percent phone viewport.
+- Typography changes stay within the brief targets: narration is 17px, locator links are 14px, desktop chapter titles are 44px to 68px, and short hero evidence is 26px to 34px. No unrelated passage or factual claim was changed.
+- No header or 42svh phone-stage conflict was found.
+
+### Caption to passage and citation map
+
+| Caption or heading | Passage | Direct citation links |
+|---|---|---|
+| Opening: “Retention is automatic. Validity is not.” | `.opening` | None |
+| MYCIN: “Stored case conditions support reevaluation.” | `#globe-rules` | `#src-3` |
+| GPT-3: “Worked examples enter the current prompt.” | `#globe-prompts` | `#src-13` |
+| GPT-4 in Voyager: “Successful programs become reusable skills.” | `#globe-skills` | `#src-20` |
+| ChatGPT memory: “Records become available across chats.” | `#globe-chats` | `#src-23` |
+| ChatGPT with Dreaming V3: “Synthesized memory becomes reviewable and correctable.” | `#globe-summaries` | `#src-31`, `#src-48`, `#src-49`, `#src-50` |
+| Replay: “One saved instruction, two repository revisions.” | `#demo` | `#src-1`, `#src-2` |
+| Exhibit A: “The object remains. Its state changes.” | `#exhibit-a` | `#src-36` |
+| Exhibit B: “The workbook stays the same. The script location changes.” | `#exhibit-b` | `#src-2`, `#src-1` |
+| Exhibit C: “The saved clock precedes the planned opening.” | `#exhibit-c` | `#src-37`, `#src-38` |
+| Taxonomy | Existing heading in `#taxonomy` | None in the section |
+| Stack | Existing heading in `#stack` | `#src-1`, `#src-2` |
+| Questions | Existing heading in `#questions` | `#src-46`, `#src-47` |
+| Chronology | Existing heading in `#history` | `#src-2` through `#src-35`, and `#src-39` through `#src-45` |
+| Sources | Existing heading in `#sources` | None in the section |
+
+Taxonomy, stack, questions, chronology and sources are analytical chapters, not additional historical eras. After the history, all five era markers are past and the dot is at the end of Era 5.
+
+### Content lock and inventory
+
+The inventory and harness are outside the repository because AGENTS.md limits design edits to `index.html`. The requested `V8-LOG.md` checkpoint is the only other repository file changed.
+
+| Scope | Sources | Citations total (with ID / without ID) | Element IDs (duplicates) | Internal anchors | External URLs (unique / occurrences) | Quotes | Claim blocks | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source HTML | 50 | 108 (108 / 0) | 292 (0) | 386 | 109 / 176 | 101 | 1,038 | 136 |
+| Live DOM 1440x900 | 50 | 111 (108 / 3) | 295 (0) | 426 | 109 / 173 | 112 | 1,172 | 178 |
+| Live DOM 390x844 | 50 | 111 (108 / 3) | 295 (0) | 426 | 109 / 173 | 112 | 1,172 | 178 |
+
+The inventory records 32 control probes and 164 controller entries. Comparing with Pass 0 produced zero failures, 21 added blocks, zero changed blocks and zero removed blocks. The additions are the seven time-bar text blocks in each of source, live desktop and live phone inventories.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| Native overflow | 0px at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640 and 844x390 |
+| 200 percent zoom | 0px document overflow in all six desktop states at 720x450 and all six phone states at 195x422, DPR 2. Clipping heuristic: 128 desktop and 166 phone elements per state. Out-of-viewport text outside a scrollable ancestor: 0 |
+| Browser diagnostics | 0 console errors, 0 warnings and 0 page errors |
+| Citation round trips | 111 markers and 50 sources at desktop and phone. Three cloned markers have no IDs. 0 failures, duplicate IDs or dangling return links |
+| General direct hashes | 25 of 25 targets after reload |
+| Time-bar cold hashes | 37 of 37 unique targets, including previous hashes, five era anchors and analytical IDs |
+| Time-bar boundaries | 56 of 56 boundary observations |
+| Marker and history behavior | 12 of 12 checks; source backlink passed |
+| Native link targets | 5 of 5 taxonomy grid links, 7 of 7 location links, 3 of 3 question links and 20 of 20 card metadata links landed with applicable folds open |
+| Card metadata | All 18 cards have metadata. 20 source links, 0 invalid hrefs and 0 IDs in metadata |
+| Keyboard | The 15 grid, location and question links were reached at both desktop and phone sizes. Card metadata keyboard traversal passed all 36 card and viewport groups. The time-bar keyboard cycle passed at both sizes with 0 focused non-bar elements above the bar |
+| No JavaScript | 5 of 5 stage headings and 50 of 50 sources visible at desktop and phone. 24 of 24 records and 50 of 50 sources reachable; three exhibit folds, the stack figure and fold, and all three question cards are present. No duplicate IDs |
+| No-JavaScript time bar | 5 of 5 native links, each 44px high, with all targets visible below the bar |
+| Reduced motion | Passed; scroll behavior is auto, transition duration is 0s and animation duration is 0s |
+| Replay lanes | 6 of 6 revision and viewport combinations matched their tables with no overflow or duplicate IDs |
+| Hero fit | 144 of 144 checks, including 32 chart selections across four desktop widths and both reading states. 0 intersections with stage titles or thumbnail strips |
+| Phone stage reading space | 390x844: 48.2857 percent, sticky. 320x640: 45.1880 percent, sticky. 844x390: 36.9752 percent, unpinned. All passed the 45 percent rule |
+| Phone labels and targets | 5 of 5 labels and 5 of 5 full era states at 390x844 and 195x422. All hit targets meet 44px. Bar heights at 390x844: 90, 82, 90, 90 and 90px. At simulated 200 percent: 150, 150, 150, 150 and 166px |
+
+Performance settings: Chromium, 4x CPU throttle, GPU enabled, full-page scroll, three seconds idle after scrolling.
+
+| Viewport | Scroll positions | Frames | Over 33.4ms | Max frame | Long tasks (count / total / max) | Redraws during scroll | Idle redraws | JS heap used before / after scroll / after idle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1440x900 | 247 | 301 | 0 | 16.8ms | 0 / 0ms / none | 27 | 0 | 3,473,544 / 3,999,788 / 4,004,272 bytes |
+| 390x844 | 264 | 376 | 5 | 83.4ms | 2 / 141ms / 87ms | 10 | 0 | 3,223,316 / 4,898,100 / 4,900,940 bytes |
+
+The first P1 phone run before measurement coalescing had five long tasks totaling 325ms. Coalescing resize-driven geometry measurement reduced the final phone result to two long tasks totaling 141ms, while five frames still exceeded 33.4ms. A separate profile recorded two long tasks with unknown attribution. Its top sampled entries were `getBoundingClientRect` at 147.12ms, `showOpeningRecord` at 23.29ms and `updateTimebar` at 19.09ms. This does not establish a single cause; the phone result remains worse than the Pass 0 baseline of zero long tasks and zero frames over 33.4ms.
+
+### Global motion rule audit and Pass 2 plan
+
+The global rule at `index.html` line 19 is unchanged: `*{box-sizing:border-box; transition:none !important; animation:none !important}`. It disables CSS transitions and animations throughout the page for all users, so the time-bar marker, caption, dot and stage state change immediately. Pass 1 does not replace this rule.
+
+For Pass 2, replace the blanket override with scoped transitions only for deliberate state changes, enabled only when `prefers-reduced-motion` is `no-preference`. Keep reduced-motion behavior static, then recheck keyboard focus, native links, phone reading space, 4x CPU scroll performance and idle redraw counts.
+
+### Captures and artifacts
+
+The capture suite generated 144 PNGs: four full-page entries and 68 viewport entries, with color and grayscale images for 17 target scenes per replay state and viewport. Scroll positions are in the manifest. Captures were generated but not visually reviewed.
+
+- Full-page captures: `/home/ubuntu/cineshots/r1/captures/1440x900-before-full-page-color.png`, `/home/ubuntu/cineshots/r1/captures/1440x900-before-full-page-grayscale.png`, `/home/ubuntu/cineshots/r1/captures/1440x900-after-full-page-color.png`, `/home/ubuntu/cineshots/r1/captures/1440x900-after-full-page-grayscale.png`, `/home/ubuntu/cineshots/r1/captures/390x844-before-full-page-color.png`, `/home/ubuntu/cineshots/r1/captures/390x844-before-full-page-grayscale.png`, `/home/ubuntu/cineshots/r1/captures/390x844-after-full-page-color.png` and `/home/ubuntu/cineshots/r1/captures/390x844-after-full-page-grayscale.png`.
+- All viewport captures and scroll positions: `/home/ubuntu/cineshots/r1/captures/` and `/home/ubuntu/cineshots/r1/captures/capture-manifest.json`.
+- Harness scripts: `/home/ubuntu/cineharness/p1/inventory.py`, `check.py`, `verify.py`, `timebar.py`, `timebar_targets.py`, `hero_fit.py`, `capture.py`, `perf.py` and `perf_diagnostic.py`
+- Source and live inventory: `/home/ubuntu/cineharness/p1/inventory.json`
+- Pass 0 comparison: `/home/ubuntu/cineharness/p1/inventory-comparison.json`
+- Main browser verification: `/home/ubuntu/cineshots/r1/verification/r1-verification.json`
+- Time-bar checks: `/home/ubuntu/cineshots/r1/verification/timebar-checks.json`
+- Phone target measurements: `/home/ubuntu/cineshots/r1/verification/timebar-target-metrics.json`
+- Hero fit: `/home/ubuntu/cineshots/r1/verification/hero-fit-144.json`
+- 4x CPU performance: `/home/ubuntu/cineshots/r1/perf/full-page-scroll.json`
+- Phone profile: `/home/ubuntu/cineshots/r1/perf/phone-cpu-profile.json`
