@@ -1485,6 +1485,49 @@ The inventory and harness are outside the repository. The captures were generate
 ### Motion references and lessons, verbatim from `/home/ubuntu/cineharness/p0/references.md`
 
 ```
+
+## Run R Pass 1 (governing brief)
+
+The PRO governing brief supersedes the earlier Run R design brief. Pass 2a was cancelled before any edit. The `src-3` page 3 URL is restored exactly as in baseline 03c65af; only its title quotation marks were removed, reducing its quoted-word count from 55 to 49. The candidate contains no `memory-globe-canvas` href, script or citation reference, so no alias is needed and the ID removal is approved. The taxonomy grid propositions and locators remain represented in the visible table. The 24 supporting record IDs and metadata match the baseline.
+
+### Preservation reconciliation
+
+The original 87 checker failures are classified once each: 66 approved presentation-copy removals (a), 21 moved but present (b), and 0 real losses (c). Of 3,110 original removed-claim-block warnings, 24 are approved removals, 3,086 match by stable text hash, and 0 are real losses. The 21 class (b) failure records match stable IDs (`src-1`, `src-2`, and `globe-rules`, `globe-prompts`, `globe-skills`, `globe-chats`, `globe-summaries`, across source and live scopes). The 3,086 moved blocks match by text hash.
+
+The explicit allow-list is `/home/ubuntu/cineharness/p1pro/approved-removals.json` (63 signatures, 69 approved occurrences, plus one documented `src-3` title transformation). `check.py` reads this file. Final comparison: 0 failures and 0 unused allow-list entries. Current warnings are 210 added, 24 changed, 3,088 moved, and 24 removed blocks. The matching checker and full classification are in `/home/ubuntu/cineharness/p1pro/check.py` and `/home/ubuntu/cineharness/p1pro/failure-classification.json`.
+
+### Inventory
+
+| Scope | Sources | Citations (with ID / without) | IDs (duplicates) | Internal anchors | External URLs (unique / occurrences) | Quotes | Claim blocks | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source HTML | 50 | 108 (108 / 0) | 296 (0) | 405 | 109 / 175 | 100 | 1,095 | 129 |
+| Live, 1440x900 | 50 | 111 (108 / 3) | 299 (0) | 446 | 109 / 172 | 111 | 1,226 | 173 |
+| Live, 390x844 | 50 | 111 (108 / 3) | 299 (0) | 446 | 109 / 172 | 111 | 1,226 | 173 |
+
+The record selector remains `#memory-globe ol.globe-steps > li.globe-step section.globe-beat`; counts match baseline: MYCIN 4, GPT-3 5, Voyager 4, ChatGPT memory 4, Dreaming and maintenance 7. Extended counts: figcaptions 50 source / 54 live; images 4 / 4; interactive visuals 4 / 8; source-entry dates 50 / 50; sources at or above 50 quoted words 0 / 0; repeated quote groups 4 / 11. There are 32 control probes and 117 controller entries. All 18 readout values match at both viewports. The stale displayed Dreaming count is derived from the seven records.
+
+### Payload
+
+| Measure | 03c65af baseline | Pass 1 candidate |
+|---|---:|---:|
+| HTML bytes | 1,025,143 | 523,778 |
+| Gzip bytes | 266,218 | 119,632 |
+| Brotli quality 11 bytes | 207,023 | 98,104 |
+| Data URIs | 6 | 4 |
+| Encoded data URI bytes | 17,398 | 17,388 |
+| External requests at tested viewports | 0 | 0 |
+
+Candidate `index.html` SHA-256: `3cabda8e4b8a6ccdef91c0c27688df20a16ba11f6e586177aabd81db5e2ad4de`.
+
+### Verification and captures
+
+Passing checks: preservation comparison 0 failures; 24 records match; 18 readouts match at desktop and phone; console errors 0; external requests 0; responsive overflow 0 px at all seven sizes (1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, 844x390); simulated 200 percent zoom overflow 0 px at 720x450 and 195x422; replay states 2/2 at each viewport; reduced-motion media query matched and the time-bar transition was 0s; JavaScript-disabled mode showed 18/18 local readouts and both static replay results and native links.
+
+The verification run also recorded unresolved results rather than treating them as passes. Citation round trips covered 111 markers and 50 sources at each viewport; 3 hidden markers for sources 48 to 50 were not actionable, leaving 108 successful actions per viewport. The navigation harness observed 4/18 cold deep links and reported 44 errors at desktop and 42 at phone; its scrolling checks targeted headings rather than the time-bar sentinels. The offset harness used `scrollIntoView()` and measured 0 px clearance for 12 of 15 anchors, so it did not verify the native-link offset path. Keyboard testing found the skip link first; the first time-bar link was focused before tabbing, and the remaining 17 links were reached at each viewport.
+
+At 4x CPU throttling, desktop recorded 222 frames, 1 frame over 33.4 ms, maximum 33.4 ms, 0 long tasks, 0 layout reads during scroll, and 0 idle redraws. Phone recorded 223 frames, 1 over 33.4 ms, maximum 50.1 ms, 0 long tasks, 96 instrumented layout reads during scroll, and 0 idle redraws. The phone scroll-path layout-read result remains unresolved. The heap API returned 10,000,000 bytes before and after each run.
+
+Generated 152 PNGs for both replay states, both viewports, color and grayscale, including all 18 context views. Captures were generated but not visually reviewed. Manifest: `/home/ubuntu/cineshots/r1pro/captures/capture-manifest.json`; captures: `/home/ubuntu/cineshots/r1pro/captures/`. Full verification report: `/home/ubuntu/cineshots/r1pro/verification/pro-verification.json`. Inventory: `/home/ubuntu/cineharness/p1pro/inventory.json`.
 ## Motion references and lessons (internal, Pass 0)
 
 These notes are for the log only. None of this content appears on the site.
