@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E9E9E7">
 <title>A history of AI agent memory</title>
 <style>
 :root{
@@ -3948,17 +3949,18 @@ table.decision-index{
 
 .scene-frame{min-width:0}
 .p2-motion-layer{
-  position:relative;height:clamp(280px,38svh,430px);margin-top:16px;padding-top:9px;
-  border-top:1px solid var(--rule);font-size:16px;line-height:24px;pointer-events:none
+  position:relative;height:clamp(520px,62svh,620px);margin-top:16px;padding-top:9px;
+  border-top:1px solid var(--rule);font-size:18px;line-height:28px;pointer-events:none
 }
-.p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(12px)}
+.p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(12px)}
 .p2-motion-caption{max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
-.p2-motion-source{color:var(--secondary);font-size:12px;line-height:16px}
+.p2-motion-source{display:block;margin-top:6px;color:var(--secondary);font-size:12px;line-height:16px}
 .p2-motion-setting{color:var(--secondary);font-size:12px;line-height:16px}
-.p2-motion-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;align-items:start}
+.p2-motion-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:start}
+.p2-motion-layer td{padding-block:12px}
 .p2-motion-witness{min-width:0}
 .p2-motion-witness > strong{display:block;font-size:15px;line-height:19px}
-.p2-motion-witness .globe-proof{margin:4px 0;padding:8px;background:var(--paper);border-radius:2px;font-size:13px;line-height:18px}
+.p2-motion-witness .globe-proof{margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
 .p2-motion-witness .globe-proof figcaption{display:none}
 .p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th){font-size:inherit;line-height:inherit}
 .p2-motion-chat-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
@@ -4679,6 +4681,12 @@ body{padding-block-start:var(--tb-h)}
   padding:6px max(20px,calc((100vw - 1320px)/2));
   color:var(--ink);background:var(--paper)
 }
+.tb[data-dark]{
+  color:#f4f4f1;background:#262626;border-bottom-color:#5b5b5b
+}
+.tb[data-dark] .tb-list a,.tb[data-dark] .tb-current-range,.tb[data-dark] .tb-current-caption{color:#d4d4d1}
+.tb[data-dark] .tb-list a[aria-current="location"],.tb[data-dark] .tb-current-title{color:#f4f4f1}
+.tb[data-dark] .tb-list a:focus-visible{outline-color:#f4f4f1}
 .tb-note{grid-area:note;max-width:150px;margin:0;color:var(--secondary);font-size:12px;line-height:15px}
 .tb-list{
   grid-area:rail;position:relative;display:flex;align-items:stretch;min-width:0;
@@ -4870,8 +4878,13 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
 }
 .brain-mount{position:relative;min-width:0;min-height:0;aspect-ratio:712 / 742;overflow:hidden}
 .brain-opening{grid-column:7 / 13;width:100%;background:#262626}
-.brain-sticky,.brain-flow{background:#e8e8e6}
+.brain-sticky,.brain-flow{background:var(--paper)}
 .brain-sticky{background:transparent}
+.brain-contours{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;color:#b9b9b6}
+.brain-contours path{fill:none;stroke:currentColor;stroke-width:1;opacity:.28}
+.brain-poster{position:absolute;inset:0;z-index:1}
+.brain-poster img{display:block;width:100%;height:100%;object-fit:contain}
+.brain-mount[data-brain-live] .brain-poster{visibility:hidden}
 .brain-flow{display:none}
 .brain-canvas{
   position:absolute;inset:0 auto auto 0;display:block;max-width:none;margin:0;
@@ -4954,7 +4967,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
 <main id="main-content">
 <noscript><style>
-.brain-mount{display:none!important}
+.brain-sticky,.brain-flow{display:none!important}
 .opening-grid,.brain-chapter-layout{display:block}
 .opening-copy{width:100%}
 .brain-chapter-layout > .globe-steps{grid-column:auto}
@@ -4983,7 +4996,22 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       <p class="coverage">Coverage through 26 November 2026.</p>
       <p class="abstract-lead" id="survey-scope">For a record carried across an update, retention is automatic and validity is not.</p>
     </div>
-    <div class="brain-mount brain-opening" data-brain-kind="opening" aria-hidden="true"></div>
+    <div class="brain-mount brain-opening" data-brain-kind="opening" aria-hidden="true">
+      <picture class="brain-poster">
+        <source media="(max-width:959px)" type="image/webp" width="214" height="223" srcset="data:image/webp;base64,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">
+        <img width="214" height="223" alt="" fetchpriority="high" src="data:image/webp;base64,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">
+      </picture>
+      <svg class="brain-contours" viewBox="0 0 712 742" aria-hidden="true" focusable="false">
+        <g>
+          <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(.82) translate(-356 -371)"/>
+          <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(.87) translate(-356 -371)"/>
+          <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(.92) translate(-356 -371)"/>
+          <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z"/>
+          <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(1.08) translate(-356 -371)"/>
+          <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(1.13) translate(-356 -371)"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </div>
 <div class="tb-local-readout" data-tb="overview" data-tb-target="overlap-heading">
@@ -5202,7 +5230,18 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     </div>
 
     <div class="brain-chapter-layout">
-    <div class="brain-mount brain-sticky" data-brain-kind="sticky" aria-hidden="true"></div>
+        <div class="brain-mount brain-sticky" data-brain-kind="sticky" aria-hidden="true">
+          <svg class="brain-contours" viewBox="0 0 712 742" aria-hidden="true" focusable="false">
+            <g>
+              <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(.82) translate(-356 -371)"/>
+              <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(.87) translate(-356 -371)"/>
+              <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(.92) translate(-356 -371)"/>
+              <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z"/>
+              <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(1.08) translate(-356 -371)"/>
+              <path d="M356 93C286 72 222 107 194 154C143 164 111 213 122 266C81 309 96 374 133 408C120 466 164 513 215 522C239 574 302 594 355 570C410 598 470 570 489 522C548 510 576 460 559 408C601 367 609 310 574 267C584 213 548 168 502 154C476 106 414 73 356 93Z" transform="translate(356 371) scale(1.13) translate(-356 -371)"/>
+            </g>
+          </svg>
+        </div>
     <ol class="globe-steps" aria-label="Five examples of agent memory">
       <li class="globe-step" id="globe-rules" data-globe-focus="Case and consultation records">
         <div class="tb-local-readout" data-tb="rules" data-tb-target="globe-rules">
@@ -8916,7 +8955,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     const spriteCtx = sprite.getContext("2d", {willReadFrequently:true});
     const [paper, ink] = theme === "dark"
       ? [[38,38,38], [244,244,241]]
-      : [[232,232,230], [29,31,35]];
+      : [[233,233,231], [29,31,35]];
     const alphaByShade = Array.from({length:shadeLevels}, (_, shade) => {
       const level = shade / (shadeLevels - 1);
       return .08 + .92 * Math.pow(level, 1.15);
@@ -8999,7 +9038,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     const viewIndex = Math.round(p / 5 * (pack.numViews - 1));
     const view = config.views[clamp(viewIndex, 0, pack.numViews - 1)];
     const {cols, rows, cellW, cellH, canvasW} = config;
-    config.frame32.fill(theme === "dark" ? 0xff262626 : 0xffe6e8e8);
+    config.frame32.fill(theme === "dark" ? 0xff262626 : 0xffe7e9e9);
     const eraVis = new Float32Array(5);
     const eraBoost = new Float32Array(5);
     const eraAge = new Float32Array(5);
@@ -9111,6 +9150,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       canvas.style.height = config.canvasH + "px";
     }
     target.ctx.putImageData(config.frameData, 0, 0);
+    if (target.kind === "opening") target.mount.setAttribute("data-brain-live", "");
     const maxWidth = target.width * .96;
     const maxHeight = target.height * .86;
     const scale = Math.max(.01, Math.min(maxWidth / visual.width, maxHeight / visual.height));
@@ -9127,6 +9167,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     failed = true;
     root.dataset.brainFailed = "";
     for (const target of canvasStates) target.canvas.remove();
+    for (const target of canvasStates) target.mount.removeAttribute("data-brain-live");
   }
 
   function paint() {
@@ -9228,6 +9269,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   const root = document.documentElement;
   const body = document.body;
   const bar = document.getElementById("timebar");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
   const railLinks = [...bar.querySelectorAll("a[data-tb]")];
   const chapterContexts = new Set(["rules","prompts","skills","chats","summaries"]);
   const globalReadout = bar.querySelector(".tb-global-readout");
@@ -9291,6 +9333,9 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     }
     const entry = registry[current];
     const id = entry.readout.dataset.tb;
+    const darkChrome = id === "opening" || id === "closing";
+    timebar.toggleAttribute("data-dark", darkChrome);
+    themeColor?.setAttribute("content", darkChrome ? "#262626" : "#E9E9E7");
     if (id !== activeId) {
       activeId = id;
       const values = readoutValues(entry.readout);
