@@ -2207,3 +2207,11 @@ The scene suite passes 5 chapter deep links, 5 time-bar seeks, desktop/mobile/sh
 - Final index SHA-256: `4ccf4505a64d1bc00451af16aac89c4a068a9205838804553df768d341386885`
 
 The final site and this record form the second Pass 2 commit on `design/devin-cinematic`, after the foundation commit `2599d5539cbcfea9cdb7ecd0669cdf0ec577718f`. No PR was updated and no CI checks were watched.
+
+## Run R Pass RB-c — partial, verification incomplete
+
+Owner request: “devour this website, understand key 5-10 missing levels of detail or other outclassings happening here and iteratively implement all of them until we are done (don't tkae it to a new direciton though instead improve on existing stuff mostly or buiold new stuff wuthout deleting what we have)”
+
+Implemented the R3 section-specific SVG miniatures, R9 tabular numeral/type/hairline rules, R5 responsive brain presets, R7 opening-only pointer turn, R8 closing band, and a taller held-scene evidence layout. The closing thesis and return link reuse the existing strings. Visible-string mapping: contents miniatures → existing section artifacts; closing thesis → existing thesis sentence; closing link → existing “Return to the record index” string. The scene layout adds no copy.
+
+This push is partial. Inventory completed at 50 sources and 111 live citations per viewport. Preservation check is not closed: the attempted comparison reports 9 failures (three lost claim-block hashes repeated in source and both live viewports). The added palette/surface run stopped at the overview transition timeout; the capture matrix, 111 round trips, offsets, context/palette suite, overflow, no-JS, reduced-motion, idle, 4x trace, LCP/CLS, payload and contrast gates remain unverified. No RB capture matrix was produced. Continue from this commit, fix the checker comparison and palette transition, then rerun the complete brief before marking RB complete.

@@ -3954,25 +3954,31 @@ table.decision-index{
 
 .scene-frame{min-width:0}
 .p2-motion-layer{
-  position:relative;height:clamp(520px,62svh,620px);margin-top:16px;padding-top:9px;
+  position:relative;height:clamp(440px,52svh,520px);margin-top:16px;padding-top:9px;
   border-top:1px solid var(--rule);font-size:18px;line-height:28px;pointer-events:none
 }
 .p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(12px)}
 .p2-motion-caption{max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
 .p2-motion-source{display:block;margin-top:6px;color:var(--secondary);font-size:12px;line-height:16px}
 .p2-motion-setting{color:var(--secondary);font-size:12px;line-height:16px}
-.p2-motion-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:start}
+.p2-motion-evidence-grid{display:grid;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:stretch}
 .p2-motion-layer td{padding-block:12px}
-.p2-motion-witness{min-width:0}
+.p2-motion-witness{display:flex;min-width:0;min-height:0;flex-direction:column}
 .p2-motion-witness > strong{display:block;font-size:15px;line-height:19px}
-.p2-motion-witness .globe-proof{margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
+.p2-motion-witness .globe-proof{display:flex;flex:1;min-height:0;flex-direction:column;margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
+.p2-motion-witness .globe-proof>table{flex:1;height:100%}
+.p2-motion-witness .globe-proof td,.p2-motion-witness .globe-proof th{vertical-align:middle}
 .p2-motion-witness .globe-proof figcaption{display:none}
 .p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th){font-size:inherit;line-height:inherit}
-.p2-motion-chat-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
-.p2-motion-chat-cell{min-width:0;border-top:1px solid var(--rule);padding-top:7px}
+.p2-motion-chat-layout{display:grid;flex:1;min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.p2-motion-chat-cell{display:flex;min-width:0;flex-direction:column;justify-content:space-between;border-top:1px solid var(--rule);padding-top:7px}
 .p2-motion-chat-cell > :first-child{margin-top:0}
 .p2-motion-chat-cell p{font-size:13px;line-height:18px}
 .p2-motion-chat-cell li{font-size:13px;line-height:18px}
+:where(time,[data-numeric],.num,.date,.range,.locator,.commit,code,.loc,.tb-current-range,.overlap-years,.overlap-name span,.overlap-record,.time-axis,.globe-era-range,.citation-locator,.source-locator,.room-nav-number,.year-explorer output){font-variant-numeric:tabular-nums}
+body{font-variant-numeric:tabular-nums}
+:where(.p2-motion-source,.p2-motion-setting,.overlap-name span,.overlap-header>span,.overlap-record,.globe-era-range,.globe-source){font-size:12px;line-height:16px}
+main>:is(section,details,.major,.section-fold):not(.closing-band){border-top:1px solid var(--rule)}
 @media(max-width:959px){
   .p2-motion-layer{height:auto;min-height:320px}
   .p2-motion-chat-layout{grid-template-columns:1fr}
@@ -4857,12 +4863,9 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
 .opening .room-nav a{color:inherit}
 .opening .room-nav ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px}
 .opening .room-nav li{min-width:0}
-.opening .room-nav a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 8px;border-top:1px solid #686868;text-decoration:none}
-.room-nav-number{font-variant-numeric:tabular-nums;color:#bdbdbb;font-size:12px}
-.opening .room-nav a::before{content:"";width:14px;height:14px;border:1px solid #bdbdbb;flex:0 0 14px}
-.opening .room-nav li:nth-child(2) a::before{border-radius:50%}
-.opening .room-nav li:nth-child(3) a::before{border-width:0 0 1px}
-.opening .room-nav li:nth-child(4) a::before{width:12px;height:12px;transform:rotate(45deg);margin:0 1px}
+.opening .room-nav a{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 8px;border-top:1px solid #686868;text-decoration:none}
+.room-nav-number{font-variant-numeric:tabular-nums;color:#bdbdbb;font-size:12px;line-height:16px}
+.room-nav-mini{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:#bdbdbb;stroke-width:1}
 @media(max-width:959px){
   .opening .room-nav ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -4892,15 +4895,61 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
   max-width:100%;margin:32px 0 0;padding:0;color:#f4f4f1;
   font-size:18px;line-height:28px;text-align:left
 }
-.brain-mount{position:relative;min-width:0;min-height:0;aspect-ratio:712 / 742;overflow:hidden}
+.brain-mount{
+  --brain-frame-scale:1;--brain-anchor-x:50%;--brain-anchor-y:50%;
+  --brain-frame-crop-x:0%;--brain-frame-crop-y:0%;
+  position:relative;min-width:0;min-height:0;aspect-ratio:712 / 742;overflow:hidden
+}
 .brain-opening{grid-column:7 / 13;width:100%;background:#262626}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .brain-opening{
+    --brain-tilt-x:0deg;--brain-tilt-y:0deg;
+    transform:perspective(1200px) rotateX(var(--brain-tilt-x)) rotateY(var(--brain-tilt-y));
+    transform-style:preserve-3d;will-change:transform
+  }
+}
 .brain-sticky,.brain-flow{background:var(--paper)}
 .brain-sticky{background:transparent}
+@media(min-aspect-ratio:2/1){
+  .brain-opening,.brain-sticky{--brain-frame-scale:.98;--brain-anchor-y:48%;--brain-frame-crop-y:1%}
+}
+@media(min-aspect-ratio:4/3) and (max-aspect-ratio:2/1){
+  .brain-opening,.brain-sticky{--brain-frame-scale:1;--brain-anchor-y:50%}
+}
+@media(min-aspect-ratio:3/4) and (max-aspect-ratio:4/3){
+  .brain-opening,.brain-sticky{--brain-frame-scale:.96;--brain-anchor-y:48%;--brain-frame-crop-x:1%}
+}
+@media(max-aspect-ratio:3/4){
+  .brain-opening,.brain-sticky{--brain-frame-scale:.94;--brain-anchor-y:46%;--brain-frame-crop-y:1%}
+}
+@media(max-height:700px){
+  .brain-opening,.brain-sticky{--brain-frame-scale:.88;--brain-anchor-y:48%;--brain-frame-crop-y:1%}
+}
 .brain-contours{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;color:#b9b9b6}
 .brain-contours path{fill:none;stroke:currentColor;stroke-width:1;opacity:.28}
 .brain-poster{position:absolute;inset:0;z-index:1}
-.brain-poster img{display:block;width:100%;height:100%;object-fit:contain}
+.brain-poster img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  object-position:var(--brain-anchor-x) var(--brain-anchor-y);
+  transform:translate(var(--brain-frame-crop-x),var(--brain-frame-crop-y)) scale(var(--brain-frame-scale));
+  transform-origin:var(--brain-anchor-x) var(--brain-anchor-y)
+}
 .brain-mount[data-brain-live] .brain-poster{visibility:hidden}
+.closing-band{
+  width:100vw;margin-inline:calc(50% - 50vw);padding:48px 24px;background:#262626;color:#f4f4f1
+}
+.closing-inner{
+  max-width:1184px;margin-inline:auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  align-items:center;gap:24px
+}
+.brain-closing{grid-column:1 / 7;width:100%;background:#262626}
+.closing-thesis{grid-column:7 / 13;margin:0;font-size:clamp(22px,3vw,40px);line-height:1.2}
+.closing-band a{display:inline-flex;grid-column:7 / 13;align-items:center;min-height:44px;color:inherit;text-underline-offset:4px}
+@media(max-width:959px){
+  .closing-band{padding:32px 16px}
+  .closing-inner{grid-template-columns:1fr}
+  .brain-closing,.closing-thesis,.closing-band a{grid-column:1}
+}
 .brain-flow{display:none}
 .brain-canvas{
   position:absolute;inset:0 auto auto 0;display:block;max-width:none;margin:0;
@@ -4927,6 +4976,12 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 .stackrow .lname .derived{font-size:14px;line-height:20px}
 .globe-stage-number{font-size:14px;line-height:20px}
 .tax th{font-size:14px;line-height:21px;font-weight:700;letter-spacing:0;text-transform:none}
+.overlap-name span,.overlap-header>span,.overlap-record,.overlap-years,
+.globe-step .globe-era-range,.globe-position .globe-source,
+.globe-story[data-globe-ready] .globe-method,.globe-stage-number,.globe-scope dt,
+.time-axis :is(time,.time-axis-date),.time-axis label>.time-axis-context{
+  font-size:12px;line-height:16px
+}
 main{padding-block-end:calc(var(--tb-h) + 16px)}
 main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 @media(max-width:959px){
@@ -4983,7 +5038,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
 <main id="main-content">
 <noscript><style>
-.brain-sticky,.brain-flow{display:none!important}
+.brain-sticky,.brain-flow,.brain-closing{display:none!important}
 .opening-grid,.brain-chapter-layout{display:block}
 .opening-copy{width:100%}
 .brain-chapter-layout > .globe-steps{grid-column:auto}
@@ -4991,14 +5046,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 <div class="opening">
   <nav class="room-nav" aria-label="Quick links">
     <ul>
-      <li><a href="#overlap-heading"><span class="room-nav-number">01</span><span>Five eras</span></a></li>
-      <li><a href="#demo"><span class="room-nav-number">02</span><span>Replay the file move</span></a></li>
-      <li><a href="#taxonomy"><span class="room-nav-number">03</span><span>Retention and validity</span></a></li>
-      <li><a href="#stack"><span class="room-nav-number">04</span><span>The stack traced on one command</span></a></li>
-      <li><a href="#exhibits"><span class="room-nav-number">05</span><span>Exhibits</span></a></li>
-      <li><a href="#questions"><span class="room-nav-number">06</span><span>Open questions</span></a></li>
-      <li><a href="#timeline"><span class="room-nav-number">07</span><span>Compare eras</span></a></li>
-      <li><a href="#sources"><span class="room-nav-number">08</span><span>Sources</span></a></li>
+      <li><a href="#overlap-heading"><span class="room-nav-number">01</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 4h15v6H2zM7 9h15v6H7zM2 14h15v6H2z"/></svg><span>Five eras</span></a></li>
+      <li><a href="#demo"><span class="room-nav-number">02</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 4h8v16H2zM14 4h8v16h-8zM4 8h4M4 12h3M16 8h4M16 12h3"/></svg><span>Replay the file move</span></a></li>
+      <li><a href="#taxonomy"><span class="room-nav-number">03</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg><span>Retention and validity</span></a></li>
+      <li><a href="#stack"><span class="room-nav-number">04</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>The stack traced on one command</span></a></li>
+      <li><a href="#exhibits"><span class="room-nav-number">05</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h5v14H2zM9.5 5h5v14h-5zM17 5h5v14h-5z"/><text x="4.5" y="14" font-family="Arial,sans-serif" font-size="7" text-anchor="middle" fill="#bdbdbb" stroke="none">A</text><text x="12" y="14" font-family="Arial,sans-serif" font-size="7" text-anchor="middle" fill="#bdbdbb" stroke="none">B</text><text x="19.5" y="14" font-family="Arial,sans-serif" font-size="7" text-anchor="middle" fill="#bdbdbb" stroke="none">C</text></svg><span>Exhibits</span></a></li>
+      <li><a href="#questions"><span class="room-nav-number">06</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 3h6v18H2zM9 3h6v18H9zM16 3h6v18h-6z"/><text x="5" y="14" font-family="Arial,sans-serif" font-size="8" text-anchor="middle" fill="#bdbdbb" stroke="none">?</text><text x="12" y="14" font-family="Arial,sans-serif" font-size="8" text-anchor="middle" fill="#bdbdbb" stroke="none">?</text><text x="19" y="14" font-family="Arial,sans-serif" font-size="8" text-anchor="middle" fill="#bdbdbb" stroke="none">?</text></svg><span>Open questions</span></a></li>
+      <li><a href="#timeline"><span class="room-nav-number">07</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12h20M4 9v6M8 10v4M12 8v8M16 10v4M20 9v6"/></svg><span>Compare eras</span></a></li>
+      <li><a href="#sources"><span class="room-nav-number">08</span><svg class="room-nav-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h14M7 12h14M7 19h14"/><text x="4" y="7" font-family="Arial,sans-serif" font-size="5" font-variant-numeric="tabular-nums" text-anchor="middle" fill="#bdbdbb" stroke="none">1</text><text x="4" y="14" font-family="Arial,sans-serif" font-size="5" font-variant-numeric="tabular-nums" text-anchor="middle" fill="#bdbdbb" stroke="none">2</text><text x="4" y="21" font-family="Arial,sans-serif" font-size="5" font-variant-numeric="tabular-nums" text-anchor="middle" fill="#bdbdbb" stroke="none">3</text></svg><span>Sources</span></a></li>
     </ul>
   </nav>
   <div class="tb-local-readout" data-tb="opening" data-tb-target="memory-globe-title">
@@ -7743,6 +7798,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <li id="src-50"><span class="num">50.</span>DeepSeek, "Thinking Mode," API documentation, read 5 December 2026. <a href="https://web.archive.org/web/20261124165123/https://api-docs.deepseek.com/guides/thinking_mode/">Wayback snapshot</a> · <a href="https://api-docs.deepseek.com/guides/thinking_mode/">live documentation</a>, "Multi-turn Conversation" and "Tool Calls". <span class="ret">Used in: <a href="#cit-50-1">Era 5</a></span></li>
   </ol>
 </details>
+<section class="closing-band" id="closing-band">
+  <div class="closing-inner">
+    <div class="brain-mount brain-closing" data-brain-kind="closing" aria-hidden="true"></div>
+    <p class="closing-thesis">For a record carried across an update, retention is automatic and validity is not.</p>
+    <a href="#main-content">Return to the record index</a>
+  </div>
+</section>
 </main>
 
 </div>
@@ -8878,7 +8940,8 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     return {
       mount, canvas, ctx:canvas.getContext("2d", {alpha:false}),
       kind:mount.dataset.brainKind, era:Number(mount.dataset.brainEra),
-      width:0, height:0, visible:false, lastKey:""
+      width:0, height:0, frameScale:1, anchorX:.5, anchorY:.5, cropX:0, cropY:0,
+      visible:false, lastKey:""
     };
   });
   let pack = null;
@@ -9159,13 +9222,15 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   function renderTarget(target, mobile, selection) {
     if (!target.ctx || target.width <= 0 || target.height <= 0) return;
     const mode = mobile ? "mobile" : "desktop";
-    const theme = target.kind === "opening" ? "dark" : "neutral";
+    const theme = target.kind === "opening" || target.kind === "closing" ? "dark" : "neutral";
     const config = layoutFor(mobile);
     const sprites = spritesFor(theme, mode, config);
     const progress = target.kind === "opening" ? 0
+      : target.kind === "closing" ? 5
       : target.kind === "chapter" ? 1 + target.era : currentPosition;
     const p = reducedMotion.matches ? Math.round(clamp(progress, 0, 5)) : clamp(progress, 0, 5);
-    const defaultEra = target.kind === "chapter" ? target.era
+    const defaultEra = target.kind === "closing" ? 4
+      : target.kind === "chapter" ? target.era
       : reducedMotion.matches && p >= 1 ? Math.min(4, p - 1) : currentEra;
     const pickedEra = Number.isInteger(selection?.picked?.index) ? selection.picked.index : defaultEra;
     const emphasizedEra = Number.isInteger(pickedEra) && pickedEra >= 0
@@ -9184,12 +9249,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     if (target.kind === "opening") target.mount.setAttribute("data-brain-live", "");
     const maxWidth = target.width * .96;
     const maxHeight = target.height * .86;
-    const scale = Math.max(.01, Math.min(maxWidth / visual.width, maxHeight / visual.height));
+    const scale = Math.max(.01, Math.min(maxWidth / visual.width, maxHeight / visual.height)) * target.frameScale;
     const contentWidth = visual.width * scale;
     const contentHeight = visual.height * scale;
-    const left = (target.width - contentWidth) / 2 - visual.x * scale;
-    const middle = (target.height - contentHeight) / 2;
-    const top = middle - visual.y * scale;
+    const left = (target.width - contentWidth) * target.anchorX - visual.x * scale - target.width * target.cropX;
+    const top = (target.height - contentHeight) * target.anchorY - visual.y * scale - target.height * target.cropY;
     canvas.style.transform = `translate(${left}px,${top}px) scale(${scale})`;
   }
 
@@ -9210,12 +9274,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       for (const target of canvasStates) {
         if (!target.visible || target.width <= 0 || target.height <= 0) continue;
         const progress = target.kind === "opening" ? 0
+          : target.kind === "closing" ? 5
           : target.kind === "chapter" ? 1 + target.era : currentPosition;
         const p = reducedMotion.matches ? Math.round(clamp(progress, 0, 5)) : clamp(progress, 0, 5);
         const era = Number.isInteger(selection?.picked?.index) ? selection.picked.index
+          : target.kind === "closing" ? 4
           : target.kind === "chapter" ? target.era
           : reducedMotion.matches && p >= 1 ? Math.min(4, p - 1) : currentEra;
-        const theme = target.kind === "opening" ? "dark" : "neutral";
+        const theme = target.kind === "opening" || target.kind === "closing" ? "dark" : "neutral";
         const key = `${mobile}:${theme}:${p}:${era}:${target.width}:${target.height}:${state.choices.join(",")}:${selection?.picked?.index ?? ""}`;
         if (target.lastKey === key) continue;
         renderTarget(target, mobile, selection);
@@ -9228,6 +9294,23 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
   function queuePaint() {
     if (!animationFrame && !failed) animationFrame = requestAnimationFrame(paint);
+  }
+
+  function updateFramePreset(target) {
+    const style = getComputedStyle(target.mount);
+    const scale = Number.parseFloat(style.getPropertyValue("--brain-frame-scale")) || 1;
+    const anchorX = Number.parseFloat(style.getPropertyValue("--brain-anchor-x")) / 100 || .5;
+    const anchorY = Number.parseFloat(style.getPropertyValue("--brain-anchor-y")) / 100 || .5;
+    const cropX = Number.parseFloat(style.getPropertyValue("--brain-frame-crop-x")) / 100 || 0;
+    const cropY = Number.parseFloat(style.getPropertyValue("--brain-frame-crop-y")) / 100 || 0;
+    const changed = scale !== target.frameScale || anchorX !== target.anchorX || anchorY !== target.anchorY ||
+      cropX !== target.cropX || cropY !== target.cropY;
+    target.frameScale = scale;
+    target.anchorX = anchorX;
+    target.anchorY = anchorY;
+    target.cropX = cropX;
+    target.cropY = cropY;
+    return changed;
   }
 
   function draw(position, eraIndex = -1, selectedExample = state) {
@@ -9264,7 +9347,8 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       const target = canvasStates.find(item => item.mount === entry.target);
       if (!target) continue;
       const width = entry.contentRect.width, height = entry.contentRect.height;
-      if (width === target.width && height === target.height) continue;
+      const presetChanged = updateFramePreset(target);
+      if (width === target.width && height === target.height && !presetChanged) continue;
       target.width = width;
       target.height = height;
       target.lastKey = "";
@@ -9272,6 +9356,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     queuePaint();
   });
   for (const target of canvasStates) resizeObserver.observe(target.mount);
+  for (const target of canvasStates) updateFramePreset(target);
+  window.addEventListener("resize", () => {
+    for (const target of canvasStates) {
+      if (updateFramePreset(target)) target.lastKey = "";
+    }
+    queuePaint();
+  });
   window.addEventListener("brain-selection-change", () => {
     for (const target of canvasStates) target.lastKey = "";
     queuePaint();
@@ -9323,6 +9414,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   const reducedWidth = matchMedia("(max-width: 959px)");
   let barHeight = 120;
   let activeId = "";
+  let closingVisible = false;
   let frame = 0;
   let scrollIdleTimer = 0;
   let deferredMeasure = false;
@@ -9362,10 +9454,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     for (let i = 0; i < registry.length; i++) {
       if (registry[i].position !== null && registry[i].position <= line + 1) current = i;
     }
+    if (closingVisible) {
+      const sourcesIndex = registry.findIndex(entry => entry.readout.dataset.tb === "sources");
+      if (sourcesIndex >= 0) current = sourcesIndex;
+    }
     const entry = registry[current];
     const id = entry.readout.dataset.tb;
-    const darkChrome = id === "opening" || id === "closing";
-    timebar.toggleAttribute("data-dark", darkChrome);
+    const darkChrome = id === "opening" || closingVisible;
+    bar.toggleAttribute("data-dark", darkChrome);
     themeColor?.setAttribute("content", darkChrome ? "#262626" : "#E9E9E7");
     if (id !== activeId) {
       activeId = id;
@@ -9540,6 +9636,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   resizeObserver.observe(document.querySelector("main"));
   for (const {sentinel} of registry) resizeObserver.observe(sentinel.parentElement);
 
+  const closingBand = document.getElementById("closing-band");
+  if (closingBand) {
+    const closingObserver = new IntersectionObserver(entries => {
+      closingVisible = entries.some(entry => entry.isIntersecting);
+      queueUpdate();
+    }, {threshold:0.01});
+    closingObserver.observe(closingBand);
+  }
   measure();
   body.setAttribute("data-navigation-ready", "");
   root.setAttribute("data-navigation-ready", "");
@@ -10429,6 +10533,36 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     observer.disconnect();
     init();
   }).observe(root, {attributes:true,attributeFilter:["data-navigation-ready"]});
+})();
+</script>
+<script>
+(() => {
+  const mount = document.querySelector(".brain-opening");
+  if (!mount || !matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) return;
+  let frame = 0;
+  let tiltX = 0;
+  let tiltY = 0;
+  const apply = () => {
+    frame = 0;
+    mount.style.setProperty("--brain-tilt-x", `${tiltX}deg`);
+    mount.style.setProperty("--brain-tilt-y", `${tiltY}deg`);
+  };
+  const queueApply = () => {
+    if (!frame) frame = requestAnimationFrame(apply);
+  };
+  mount.addEventListener("pointermove", event => {
+    const rect = mount.getBoundingClientRect();
+    const horizontal = rect.width ? (event.clientX - rect.left) / rect.width - .5 : 0;
+    const vertical = rect.height ? (event.clientY - rect.top) / rect.height - .5 : 0;
+    tiltX = Math.max(-2, Math.min(2, -vertical * 4));
+    tiltY = Math.max(-2, Math.min(2, horizontal * 4));
+    queueApply();
+  }, {passive:true});
+  mount.addEventListener("pointerleave", () => {
+    tiltX = 0;
+    tiltY = 0;
+    queueApply();
+  }, {passive:true});
 })();
 </script>
 </body>
