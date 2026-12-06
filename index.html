@@ -1349,6 +1349,11 @@ header.site-header{padding-top:17px}
   margin-block:18px 12px;
   color:var(--ink);
 }
+.year-explorer{display:grid;grid-template-columns:auto minmax(120px,1fr) auto;align-items:center;gap:8px 12px;margin:16px 0;padding:12px 0;border-block:1px solid var(--rule)}
+.year-explorer label,.year-explorer output{font-variant-numeric:tabular-nums}
+.year-explorer input{width:100%;accent-color:var(--ink)}
+.year-explorer p{grid-column:1/-1;margin:0;color:var(--secondary);font-size:14px;line-height:20px}
+.overlap-row.is-inactive{opacity:.28}
 .overlap-rail h2{
   margin:0 0 6px;
   font-size:clamp(22px,3.2vw,33px);
@@ -4850,6 +4855,17 @@ body[data-tb-flow] .tb-flow-readout{display:grid}
 .opening .tb-local-readout [data-tb-title]{color:#f4f4f1}
 .opening .room-nav{margin:0 0 12px;color:#f4f4f1}
 .opening .room-nav a{color:inherit}
+.opening .room-nav ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px}
+.opening .room-nav li{min-width:0}
+.opening .room-nav a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 8px;border-top:1px solid #686868;text-decoration:none}
+.room-nav-number{font-variant-numeric:tabular-nums;color:#bdbdbb;font-size:12px}
+.opening .room-nav a::before{content:"";width:14px;height:14px;border:1px solid #bdbdbb;flex:0 0 14px}
+.opening .room-nav li:nth-child(2) a::before{border-radius:50%}
+.opening .room-nav li:nth-child(3) a::before{border-width:0 0 1px}
+.opening .room-nav li:nth-child(4) a::before{width:12px;height:12px;transform:rotate(45deg);margin:0 1px}
+@media(max-width:959px){
+  .opening .room-nav ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .opening-grid{
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;column-gap:24px;min-width:0
 }
@@ -4974,7 +4990,16 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 </style></noscript>
 <div class="opening">
   <nav class="room-nav" aria-label="Quick links">
-    <ul><li><a href="#demo">Replay</a></li><li><a href="#exhibits">Exhibits</a></li><li><a href="#sources">Sources</a></li></ul>
+    <ul>
+      <li><a href="#overlap-heading"><span class="room-nav-number">01</span><span>Five eras</span></a></li>
+      <li><a href="#demo"><span class="room-nav-number">02</span><span>Replay the file move</span></a></li>
+      <li><a href="#taxonomy"><span class="room-nav-number">03</span><span>Retention and validity</span></a></li>
+      <li><a href="#stack"><span class="room-nav-number">04</span><span>The stack traced on one command</span></a></li>
+      <li><a href="#exhibits"><span class="room-nav-number">05</span><span>Exhibits</span></a></li>
+      <li><a href="#questions"><span class="room-nav-number">06</span><span>Open questions</span></a></li>
+      <li><a href="#timeline"><span class="room-nav-number">07</span><span>Compare eras</span></a></li>
+      <li><a href="#sources"><span class="room-nav-number">08</span><span>Sources</span></a></li>
+    </ul>
   </nav>
   <div class="tb-local-readout" data-tb="opening" data-tb-target="memory-globe-title">
     <strong data-tb-title>A history of AI agent memory</strong>
@@ -5028,6 +5053,12 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             <div class="overlap-years"><span>2020</span><span class="overlap-tick"></span><span>2022</span><span class="overlap-tick"></span><span>2024</span><span class="overlap-tick"></span><span>2026</span></div>
           </div>
           <span>Evidence</span>
+        </div>
+        <div class="year-explorer" id="year-explorer" hidden>
+          <label for="era-year">Explore a year</label>
+          <input id="era-year" type="range" min="2019" max="2026" step="1" value="2023">
+          <output id="era-year-value" for="era-year">2023</output>
+          <p id="era-year-active" aria-live="polite"></p>
         </div>
         <ol class="overlap-rows">
           <li class="overlap-row overlap-early">
@@ -10360,6 +10391,44 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   }
 
   document.addEventListener("DOMContentLoaded", boot, {once:true});
+})();
+</script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const init = () => {
+    const explorer = document.getElementById("year-explorer");
+    if (!explorer || explorer.dataset.ready) return;
+    explorer.dataset.ready = "";
+    explorer.hidden = false;
+    const range = explorer.querySelector("input");
+    const output = explorer.querySelector("output");
+    const active = explorer.querySelector("p");
+    const rows = [...document.querySelectorAll(".overlap-row")];
+    const periods = [[2019,2019],[2020,2022],[2023,2023],[2023,2025],[2025,2026]];
+    const names = ["MYCIN","GPT-3","GPT-4 in Voyager","ChatGPT memory","Dreaming V3"];
+    const update = () => {
+      const year = Number(range.value);
+      output.value = String(year);
+      output.textContent = String(year);
+      const present = [];
+      rows.forEach((row, index) => {
+        const [start, end] = periods[index];
+        const isActive = year >= start && year <= end;
+        row.classList.toggle("is-inactive", !isActive);
+        if (isActive) present.push(names[index]);
+      });
+      active.textContent = present.join(" · ");
+    };
+    range.addEventListener("input", update);
+    update();
+  };
+  if (root.hasAttribute("data-navigation-ready")) init();
+  else new MutationObserver((_, observer) => {
+    if (!root.hasAttribute("data-navigation-ready")) return;
+    observer.disconnect();
+    init();
+  }).observe(root, {attributes:true,attributeFilter:["data-navigation-ready"]});
 })();
 </script>
 </body>
