@@ -2364,3 +2364,37 @@ The citation failure was a real page interaction issue: the capture-phase handle
 - Preservation candidate and report: `/home/ubuntu/cineharness/rbpro/inventory-final.json` and `/home/ubuntu/cineharness/rbpro/check-final.json`
 
 **RB-g remains partial.** The 4 phone offset targets and 4 phone deep-link errors are still open; do not describe the RB gate as closed.
+
+## Run R Pass RB-h - final, RB gate closed
+
+This section supersedes the RB-g checkpoint. The phone scene layers reserve their final flow height before their ScrollTrigger timelines are created. The cold-link target remains at the expected position through motion readiness and one second later. No blind rescroll timer or post-ready hash reconciliation was added.
+
+The cold-link trace also records a known characteristic of the scroll scenes: document height grows from 17,488px before motion readiness to 22,089px after the pin spacing is installed. This is expected ScrollTrigger pin spacing. The target geometry remains stable:
+
+| Cold link | First hash scroll, before motion ready | Motion ready | One second later |
+|---|---|---|---|
+| Prompts | top 175.640625px, scrollY 3064 | top 175.640625px, scrollY 4213 | top 175.640625px, scrollY 4213 |
+| Chats | top 175.265625px, scrollY 5725 | top 176.265625px, scrollY 9075 | top 176.265625px, scrollY 9075 |
+
+The all-painted-text geometry harness includes aria-hidden scene clones and canonical records, clips against viewport, overflow, `clip-path`, and legacy clip bounds, and checks intersections across subtrees. Its positive control on c216004 detects the previous Voyager overlap with 26 intersections. The RB-h surface run reports zero text intersections and zero hyphenless mid-word wraps across held and transition captures at both viewports.
+
+The Skills source label is not duplicated when already present in its witness. Closed chat disclosures hide their paragraphs. The prompt scene expands its empty-shelf layout to the full frame width and uses compact row spacing, keeping the task, three existing examples, and `cheese =>` inside the neutral 1px frame while the trained-weights label stays outside. The phone MYCIN row has enough minimum width to keep “HERSTORY” intact. The desktop rules intro no longer collides with the active sticky scene. The Dreaming hold is unchanged.
+
+The preservation check uses the p0b inventory for baseline `03c65af709ae60efc8af003e3c1859c214875584` and the cumulative p2pro allow-list: **0 failures**, **72 approved-removal occurrences**, and **1 unused allow-list entry**.
+
+| Gate | Result |
+|---|---|
+| Painted text geometry | Zero intersections and zero mid-word wraps in all held and transition captures at 1440x900 and 390x844 |
+| Citations | 111/111 round trips at each main viewport; 0 failures |
+| Anchor offsets | 201/201 targets pass at each main viewport |
+| Time-bar contexts | 18/18 contexts and 18/18 cold links at each main viewport; 0 errors |
+| Fast 4G at 4x CPU | CLS 0.018571 desktop / 0 phone; LCP 1272ms desktop / 1252ms phone |
+| Surface checks | Sticky-plate maximum pixel delta 0; minimum sampled caption/provenance gap 6px; phone contents strip has 2 columns; prompt frame and Dreaming hold pass |
+
+The full verifier reports `ok: true`. The surface run generated **188 PNGs** for the lead's review. The inventory records 50 sources, 111 live citations per viewport, and 0 duplicate IDs. Final `index.html` SHA-256: `409bf3fe527e99116c69a50d766f0b83ea7387ecc05e9985555a77337b7ae324`.
+
+- Surface captures: `/home/ubuntu/cineshots/rb/final2/captures/`
+- Capture manifest: `/home/ubuntu/cineshots/rb/final2/captures/capture-manifest.json`
+- Surface report: `/home/ubuntu/cineshots/rb/final2/verification/rb-surface.json`
+- Full verifier report: `/home/ubuntu/cineshots/rb/final/verification/pass2-verification.json`
+- Preservation inventory/report: `/home/ubuntu/cineharness/rbpro/inventory-rb-h.json` and `/home/ubuntu/cineharness/rbpro/check-rb-h.json`

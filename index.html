@@ -3901,6 +3901,8 @@ table.decision-index{
 .related-records > summary:focus-visible{
   outline:2px solid var(--ink);outline-offset:2px;
 }
+#memory-globe .globe-era-explanation:not([open]) > :not(summary),
+#memory-globe .related-records:not([open]) > :not(summary){display:none}
 .related-records > .globe-beat:first-of-type{margin-block-start:10px}
 .globe-era-explanation .globe-step-links{margin-block-start:8px}
 .globe-era-explanation .globe-proof-nav{margin-block-end:16px}
@@ -3969,11 +3971,18 @@ table.decision-index{
 .p2-motion-witness :is(dt,dd,li,td,th){min-width:0;overflow-wrap:normal;word-break:normal}
 .p2-motion-witness > strong{display:block;font-size:15px;line-height:19px}
 .p2-motion-witness .globe-proof{display:flex;flex:1;min-height:0;flex-direction:column;margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
-.p2-motion-witness .globe-proof>table{flex:1;height:100%}
+.p2-motion-witness .globe-proof>table{flex:0 1 auto;height:auto}
+.p2-motion-witness .globe-proof .mycin-ledger{font-size:13px;line-height:18px}
+.p2-motion-witness .globe-proof .mycin-ledger thead th:first-child{width:28%}
+.p2-motion-witness .globe-proof .mycin-ledger th[scope="row"]{min-width:110px;overflow-wrap:normal;word-break:normal}
 .p2-motion-witness .globe-proof td,.p2-motion-witness .globe-proof th{vertical-align:middle}
 .p2-motion-witness .globe-proof figcaption{display:none}
 .p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th){font-size:inherit;line-height:inherit}
 .p2-motion-chat-layout{display:grid;flex:1;min-height:0;grid-template-columns:1fr;gap:8px;align-items:stretch}
+.p2-motion-chat-layout .globe-proof{font-size:13px;line-height:18px}
+.p2-motion-chat-layout .globe-proof :is(h3,h4,summary,dt,dd,p,li,td,th){font-size:inherit;line-height:inherit}
+#globe-chats .p2-motion-witness .globe-proof{font-size:13px;line-height:18px}
+#globe-chats .p2-motion-witness .globe-proof :is(h3,h4,summary,dt,dd,p,li,td,th){font-size:inherit;line-height:inherit}
 .p2-motion-chat-cell{display:flex;min-width:0;flex-direction:column;justify-content:space-between;border-top:1px solid var(--rule);padding-top:7px}
 .p2-motion-chat-cell > :first-child{margin-top:0}
 .p2-motion-chat-cell p{font-size:13px;line-height:18px}
@@ -4077,6 +4086,11 @@ u.evm,.room-zoom u.evm,.room-compare u.evm{text-decoration:underline;text-decora
 .globe-steps u[data-prompt-literal]{text-decoration-color:var(--secondary);text-decoration-thickness:1px;text-underline-offset:3px}
 .p2-motion-witness .p2-prompt-frame{margin:6px 0;padding:8px;border:1px solid var(--rule);border-color:var(--rule)!important}
 .p2-motion-witness .p2-prompt-frame .prompt-manuscript{margin:6px 0 0;padding:0;border:0}
+.p2-motion-witness .prompt-workspace:has(.prompt-shelf-items:empty) .prompt-context{grid-column:1 / -1}
+.p2-motion-witness .p2-prompt-frame{margin:0;padding:4px}
+.p2-motion-witness .p2-prompt-frame .prompt-manuscript{margin:2px 0 0}
+.p2-motion-witness .prompt-workspace .prompt-manuscript > div:not([hidden]){padding-block:2px}
+.p2-motion-witness .prompt-workspace .prompt-manuscript .prompt-input-target{padding-block:2px}
 .globe-steps :is(.globe-proof,.prompt-workspace,table) *{border-color:rgba(29,31,35,.1)}
 /* Pass 67. Light page, one caption per stage, the globe carries the story. */
 .globe-story[data-globe-ready] :is(.time-panels,.time-status){display:none}
@@ -4131,6 +4145,18 @@ u.evm,.room-zoom u.evm,.room-compare u.evm{text-decoration:underline;text-decora
 
 /* Pass 71: one frame per stage. Cold open, the record centred, a title card in the lower third. */
 .step-card{display:contents}
+@media(min-width:960px) and (min-height:701px){
+  body:has(#timebar a[data-tb="rules"][aria-current]) #memory-globe .globe-intro,
+  body:has(#timebar a[data-tb="prompts"][aria-current]) #memory-globe .globe-intro,
+  body:has(#timebar a[data-tb="skills"][aria-current]) #memory-globe .globe-intro,
+  body:has(#timebar a[data-tb="chats"][aria-current]) #memory-globe .globe-intro,
+  body:has(#timebar a[data-tb="summaries"][aria-current]) #memory-globe .globe-intro{visibility:hidden}
+  body:has(#timebar a[data-tb="rules"][aria-current]) #memory-globe .globe-step:not(#globe-rules) .p2-motion-layer,
+  body:has(#timebar a[data-tb="prompts"][aria-current]) #memory-globe .globe-step:not(#globe-prompts) .p2-motion-layer,
+  body:has(#timebar a[data-tb="skills"][aria-current]) #memory-globe .globe-step:not(#globe-skills) .p2-motion-layer,
+  body:has(#timebar a[data-tb="chats"][aria-current]) #memory-globe .globe-step:not(#globe-chats) .p2-motion-layer,
+  body:has(#timebar a[data-tb="summaries"][aria-current]) #memory-globe .globe-step:not(#globe-summaries) .p2-motion-layer{visibility:hidden}
+}
 @media(min-width:900px){
   header.site-header,.opening .cover-spread{background:var(--paper);box-shadow:none;clip-path:none}
   header.site-header a{color:var(--ink);text-decoration-color:rgba(217,217,214,.35)}
@@ -10346,19 +10372,25 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         .filter(paragraph => paragraph.children.length === 0)
         .map(paragraph => paragraph.textContent.trim())
         .find(text => text.length >= 70 && text.length <= 220 && !/[“”"‘’]/.test(text));
-      if (captionText) {
+      if (captionText && !witness.textContent.replace(/\s+/g," ").includes(captionText)) {
         const caption = document.createElement("span");
         caption.className = "p2-motion-caption";
         caption.textContent = captionText;
         witness.append(caption);
       }
-      const source = record.querySelector('a[data-stage-source],a[href^="#src-"],a[href^="https://"],a[href^="http://"]');
+      const sources = [...record.querySelectorAll('a[data-stage-source],a[href^="#src-"],a[href^="https://"],a[href^="http://"]')];
+      const source = sources.find(anchor => item.edition && item.edition !== "all" &&
+        anchor.dataset.stageFor === item.edition) ||
+        sources.find(anchor => !anchor.dataset.stageFor) || sources[0];
       if (source) {
+        const sourceText = source.textContent.trim();
         witness.dataset.source = source.getAttribute("href");
-        const locator = document.createElement("span");
-        locator.className = "p2-motion-source";
-        locator.textContent = source.textContent.trim();
-        witness.append(locator);
+        if (sourceText && !witness.textContent.replace(/\s+/g," ").includes(sourceText)) {
+          const locator = document.createElement("span");
+          locator.className = "p2-motion-source";
+          locator.textContent = sourceText;
+          witness.append(locator);
+        }
       }
       evidence.append(witness);
     });
@@ -10394,6 +10426,30 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     }
     pendingBrainRestore = restore;
     window.ScrollTrigger.addEventListener("refresh", pendingBrainRestore);
+  }
+
+  function reserveFlowHeight(layer, nodes) {
+    if (innerWidth >= 960) return;
+    layer.style.minHeight = "0px";
+    layer.style.height = "auto";
+    let maximum = 0;
+    for (const node of nodes) {
+      const originalStyle = node.getAttribute("style");
+      node.style.display = "flex";
+      node.style.position = "relative";
+      node.style.visibility = "hidden";
+      node.style.transform = "none";
+      node.style.opacity = "0";
+      maximum = Math.max(
+        maximum,
+        layer.getBoundingClientRect().height,
+        layer.scrollHeight
+      );
+      if (originalStyle === null) node.removeAttribute("style");
+      else node.setAttribute("style", originalStyle);
+    }
+    layer.style.height = "auto";
+    layer.style.minHeight = `max(calc(100svh + var(--tb-h)), ${Math.ceil(maximum)}px)`;
   }
 
   function setupScenes(mode) {
@@ -10434,6 +10490,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         });
         frame.append(layer);
         created.push(layer);
+        reserveFlowHeight(layer, stateNodes.values());
         const timeline = window.gsap.timeline({
           defaults:{ease:"none"},
           scrollTrigger:{
@@ -10464,8 +10521,8 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         scene.progress.slice(1).forEach((position,index) => {
           const current = index + 1;
           if (beats[current - 1] === beats[current]) return;
-          timeline.to(visualStates.get(beats[current - 1]),{opacity:0,duration:.02},position);
-          timeline.fromTo(visualStates.get(beats[current]),{opacity:0,y:settle},{opacity:1,y:0,duration:.04,ease:"none"},position);
+          timeline.set(visualStates.get(beats[current - 1]),{opacity:0,y:settle},position);
+          timeline.set(visualStates.get(beats[current]),{opacity:1,y:0},position);
         });
         const finalProgress = scene.progress[scene.progress.length - 1];
         timeline.to(visualStates.get(beats[beats.length - 1]),{y:0,duration:1 - finalProgress},finalProgress);
