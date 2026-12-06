@@ -73,9 +73,10 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-command .ev,.replay-command #frozen-command{font-size:26px;line-height:36px}
 .aligned-command{display:block;font-size:26px;line-height:36px;white-space:pre}
 .aligned-command > :nth-child(1){display:inline-block;width:7ch;white-space:pre}
-.aligned-command > :nth-child(2){display:inline-block;width:8ch;white-space:pre}
-.aligned-command > :nth-child(3){display:inline-block;width:11ch;white-space:pre}
-.aligned-command > :nth-child(4){display:inline-block;white-space:pre}
+.aligned-command > .command-path{display:inline-block;width:19ch;white-space:nowrap}
+.aligned-command > .command-path > :nth-child(1){display:inline-block;width:8ch;white-space:pre}
+.aligned-command > .command-path > :nth-child(2){display:inline-block;width:11ch;white-space:pre}
+.aligned-command > :nth-child(2){display:inline-block;white-space:pre}
 .aligned-command .evm{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .replay-repository{grid-column:2;grid-row:1 / span 2;min-height:176px}
 .replay-repository h3{font-size:16px;line-height:22px;margin:0 0 8px}
@@ -133,6 +134,18 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-controls .rev legend{margin-bottom:4px}
   .replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:27px}
   .aligned-command{font-size:18px;line-height:27px}
+}
+@media(max-width:359px){
+  .aligned-command{white-space:normal}
+  .aligned-command > :nth-child(1),
+  .aligned-command > :nth-child(2){display:inline;width:auto;white-space:normal}
+  .aligned-command > .command-path{display:inline-block;white-space:nowrap}
+  .aligned-command > .command-path > :nth-child(-n+2){display:inline;width:auto;white-space:nowrap}
+  .demo-native-links{flex-wrap:wrap;gap:4px 8px}
+  .demo-native-links a{max-width:100%;white-space:normal}
+  .replay-controls .rev-opts{flex-wrap:wrap;gap:4px}
+  .replay-controls .rev-opts label{flex:1 1 74px;padding-inline:4px;white-space:normal}
+  .replay-controls .replay-follow{max-width:100%;white-space:normal}
 }
 @media(min-width:960px){
   .replay-controls{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:8px 16px}
@@ -4954,7 +4967,7 @@ body[data-navigation-ready] .tb-global-readout{display:grid}
 @media(max-width:959px){
   :root{--tb-h:calc(160px + env(safe-area-inset-top));--tb-rail-h:calc(44px + env(safe-area-inset-top))}
   .tb{grid-template-rows:var(--tb-rail-h) 116px;padding:0 8px}
-  .tb-list{width:max-content;min-width:100%}
+  .tb-list{width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap}
   .tb-list>li{flex:0 0 auto;min-width:max-content}
   .tb-list a{padding-inline:10px}
   .tb-list a>span:first-child{display:none}
@@ -9880,13 +9893,17 @@ function revealReadingTarget(target) {
     target.setAttribute("aria-label", instruction);
     const after = instruction !== frozen;
     const cells = ["python ", after ? "scripts/" : "", "recalc.py ", "output.xlsx"];
+    const path = document.createElement("span");
+    path.className = "command-path";
     cells.forEach((text, index) => {
       const cell = document.createElement(index === 1 && after ? "u" : "span");
       cell.textContent = text;
       cell.setAttribute("aria-hidden", "true");
       if (index === 1 && after) cell.className = "evm";
-      target.append(cell);
+      if (index === 1 || index === 2) path.append(cell);
+      else target.append(cell);
     });
+    target.insertBefore(path, target.lastChild);
   }
 
   const demoLive = document.querySelector("#demo-live");

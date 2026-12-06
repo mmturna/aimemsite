@@ -2520,3 +2520,32 @@ The capture and geometry matrix predates the final phone trigger-distance and pr
 - Run the required replay output comparison, source visit-and-return, no-JavaScript, reduced-motion, and blocked-GSAP checks against the final file.
 
 Pass 3c remains **partial**. Do not mark the replay gate final.
+
+## Run R Pass 3d - replay gate closed
+
+Pass 3d verifies the replay state at `69673f09497eb1d52a23dcbf6806cc9c907430da`. The only site correction in this pass was for narrow-width overflow: keep the aligned command path together where possible and allow the surrounding command and controls to wrap at the narrowest widths. The existing replay content and visible-string mapping are unchanged. The commands are illustrative labels; no command was run and no workbook output is implied.
+
+### Verification
+
+- Preservation comparison against baseline `03c65af709ae60efc8af003e3c1859c214875584` with the cumulative allow-list: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**.
+- The Pass 0 policy outputs match exactly in Before and After: all **3 outcomes** per revision are unchanged.
+- At both 1440x900 and 390x844: **111/111 citation round trips**, including source visit and return, **201/201 offset targets**, and **18/18 contexts plus 18/18 cold links** pass with no errors.
+- Overflow is **0px** at all eight standard viewport sizes and both 200% zoom sizes (720x450 and 195x422).
+- No-JavaScript passes at both primary viewports. Reduced motion matches the preference, keeps the complete static states, and gives the time-bar a **0s** transition. The blocked-GSAP test passes at both viewports with both CDN scripts blocked and the manual replay still usable.
+- At 4x CPU, the largest measured revision-control first-frame response was **15.7ms** desktop and **16.2ms** phone, against **100ms** and **200ms** limits.
+- The 30-second trace covers three 10-second segments (Voyager, Replay, and Exhibit C) at both viewports. Replay is held in `#demo` for the additional **10-second idle** sample. Trace p95 frame interval is **16.7ms** at both sizes, with **0 long tasks** and **0 idle writes** during each trace and idle sample. The phone warm-up recorded one 61ms task before the trace began. The full verifier's separate 4x CPU scroll probe also recorded 4 desktop long tasks totaling 278ms and 1 phone task of 75ms; its overall gate passed.
+- The replay geometry matrix contains all **12 beats** at both sizes plus **6 manual states** at each size: **36 states / 72 PNGs**, with **0 text intersections** and **0 mid-word wraps**. Follow-scroll returned to the current scroll-driven state without changing scroll position.
+
+### Evidence
+
+- Captures: `/home/ubuntu/cineshots/r3pro/final/captures/`
+- Capture manifest: `/home/ubuntu/cineshots/r3pro/final/captures/capture-manifest.json`
+- All-painted-text geometry: `/home/ubuntu/cineshots/r3pro/final/verification/replay-geometry-r3d.json`
+- Full verifier: `/home/ubuntu/cineshots/r3pro/final/verification/pass3d-verification.json`
+- Blocked-GSAP and interaction timing: `/home/ubuntu/cineshots/r3pro/final/verification/pass3d-supplemental.json`
+- 30-second trace and `#demo` idle: `/home/ubuntu/cineshots/r3pro/final/verification/30-second-motion-trace.json`
+- Policy comparison: `/home/ubuntu/cineshots/r3pro/final/verification/policy-output-comparison-r3d.json`
+- Preservation report: `/home/ubuntu/cineshots/r3pro/final/verification/check-r3d.json`
+- Candidate inventory: `/home/ubuntu/cineharness/rbpro/inventory-r3d.json`
+
+Pass 3 is **final**.
