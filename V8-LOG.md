@@ -1881,3 +1881,65 @@ The baseline is 03c65af. Planned location means the target reading order in brie
 ## Run R intermediate checkpoint (owner request, Pass 1c in progress)
 
 This is an intermediate checkpoint, not a completed pass. The owner asked for the current working state to be pushed so GitHub Pages serves it. Pass 1c (review fixes and gate closure on top of af7d859) is partly applied in index.html at this commit and has not been verified. Pass 1c will report its own verification in a later section.
+
+## Run R Pass 1c: review fixes and gate closure
+
+This completed Pass 1c section supersedes the intermediate checkpoint at a4b848e. That commit remains unchanged and is the base for this work. Branch: `design/devin-cinematic`. The existing `:8765` preview was reused.
+
+### Review fixes
+
+- The rail contains exactly five chapter links. Desktop labels are MYCIN, GPT-3, GPT-4 in Voyager, ChatGPT memory, and ChatGPT with Dreaming V3. Phone labels are MYCIN, GPT-3, Voyager, ChatGPT, and Dreaming V3. The 18 keyed contexts remain in readouts, not the rail. `aria-current` is present only for the active chapter.
+- The opening remains dark at `rgb(38, 38, 38)`. Desktop title, definition, coverage and thesis begin at x=128 on the 1184px grid; the thesis stays in normal flow. The phone content begins at x=36. The global readout now aligns at x=128 on desktop and x=36 on phone.
+- Opening text contrast ratios at both sizes are 11.08, 10.52, 8.34 and 11.08.
+- The overview figure passed all five range checks. MYCIN runs from the axis left edge through 2019 with a dashed open start and a solid 2019 end. The other ranges are GPT-3, 2020 to 2022; GPT-4 in Voyager, 2023; ChatGPT memory, 2023 to 2025; and ChatGPT with Dreaming V3, 2025 to 26 Nov 2026.
+- Taxonomy headers use normal-case text, Arial bold at 14px or 16px, and normal letter spacing. The whole-page uppercase or tracked-label audit found zero flags.
+- Static example selectors are available without the retired canvas. Fragment navigation to a supporting reasoning record selects its owning example before the source visit. A cold load of `#globe-summaries-reasoning` selected "Reuse earlier reasoning" (index 5), with its selector pressed, its history state set to 5, its detail open, and the target 16.125px below the 120px desktop bar. Cloned citation markers receive an origin ID when needed, and the source return targets that exact marker.
+
+### Verification
+
+The full Pass 1c verifier returned `ok: true`. It used the keyed sentinel registry and native anchor navigation.
+
+| Check | Result |
+|---|---|
+| Rail and readouts | 5 rail links and 18 readouts at both viewports. All 18 cold deep links passed at 1440x900 and 390x844, with zero readout mismatches. Minimum target clearance was 15.5625px desktop and 15.5px phone. |
+| `aria-current` | No active rail item for opening, overview or non-chapter contexts. Exactly the matching chapter link was active for each of the five chapter contexts. |
+| Opening and taxonomy | Design checks passed at both sizes. Readout alignment delta was 0px. Opening title fit and thesis flow passed. Seven taxonomy headers passed; zero uppercase or tracked labels were flagged. |
+| Range bands | All five bands passed, including the open-ended MYCIN start and the 2019 endpoint. |
+| Citation round trips | 111 markers and 50 sources per viewport; 3 cloned markers initially had no IDs; zero duplicate IDs, dangling returns or round-trip/focus failures. The owning example was selected 6 times per viewport for sources 48 to 50. |
+| Offsets | 201 targets per viewport passed native anchor checks: 26 headings, 111 citation markers, 50 source entries, 2 focused controls and 12 result rows. Three cold fragment checks also passed. Minimum measured clearance was 15.515625px. |
+| Replay and keyboard | Before and after replay states passed at both viewports. Tab reached the skip link first, then all five rail links in order at both sizes. |
+| No JavaScript and motion | At both sizes, all 18 readouts, 24 supporting records and 50 sources were visible. Replay radio count and visible replay radio count were both 0. Both native Before and After links worked and both result sets were visible. Reduced motion matched; the time-bar transition was 0s. |
+| Overflow and zoom | Zero overflow at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640 and 844x390. Simulated 200 percent zoom had zero overflow at 720x450 and 195x422, DPR 2. |
+| Browser diagnostics | 0 console errors, 0 warnings and 0 external network requests. |
+
+4x CPU scroll measurements:
+
+| Viewport | Scroll height | Frames | Over 33.4ms | Max frame | Long tasks | Layout reads during scroll | Read stack samples | Idle redraws after 3s | Heap before / after scroll / after idle |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| 1440x900 | 12081px | 229 | 1 | 83.2ms | 0, 0ms total | 0 | None | 0 | 10000000 / 10000000 / 10000000 bytes |
+| 390x844 | 13421px | 235 | 1 | 50ms | 0, 0ms total | 0 | None | 0 | 10000000 / 10000000 / 10000000 bytes |
+
+The requested zero-layout-read scroll-path target passed at both sizes. One frame exceeded 33.4ms in each run; this is recorded rather than hidden. Both runs had zero long tasks, zero idle redraws and zero canvases.
+
+### Payload and captures
+
+| Measure | Result |
+|---|---:|
+| `index.html` | 528308 bytes |
+| Gzip | 120424 bytes |
+| Brotli, quality 11 | 98869 bytes |
+| Data URIs | 4, with 17388 encoded bytes |
+| Images | 4 |
+| External URL references in the payload inventory | 109 |
+| External network requests during verification | 0 |
+| `index.html` SHA-256 | `2f6098c0f03f9d06d9dd5572d06b137adcc48d297d0fa9b51e09f67125778fad` |
+
+After the full browser run and capture, indentation-only whitespace in the time-bar IIFE was normalized. The payload figures above were recomputed with the same harness function after that cleanup. The saved full verification report's payload hash reflects the pre-cleanup bytes; the UI, behavior and captures are unchanged.
+
+Generated 152 PNGs: 8 full-page captures and 144 context captures. The context matrix contains all 18 readouts at both viewports, both replay states, and in color and grayscale. Captures were generated but not visually reviewed.
+
+- Capture directory: `/home/ubuntu/cineshots/r1c/captures/`
+- Capture manifest: `/home/ubuntu/cineshots/r1c/captures/capture-manifest.json`
+- Verification report: `/home/ubuntu/cineshots/r1c/verification/pro-verification.json`
+- Harness: `/home/ubuntu/cineharness/p1c/verify.py`
+- Full-page captures: `/home/ubuntu/cineshots/r1c/captures/1440x900-before-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/1440x900-before-full-grayscale.png`, `/home/ubuntu/cineshots/r1c/captures/1440x900-after-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/1440x900-after-full-grayscale.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-before-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-before-full-grayscale.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-after-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-after-full-grayscale.png`

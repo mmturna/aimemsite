@@ -4387,7 +4387,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   aspect-ratio:auto;margin:0;opacity:1!important;pointer-events:none;
   image-rendering:pixelated;transform-origin:top left;will-change:transform
 }
-[data-globe-ready] .example-switch{
+[data-globe-ready] .example-switch,[data-examples-ready] .example-switch{
   display:block;width:100%;min-width:0;margin:14px 0 8px;container-type:inline-size
 }
 .example-card{
@@ -4730,7 +4730,7 @@ body:not([data-navigation-ready]) .tb-global-readout{display:none}
 .tb{
   box-sizing:border-box;height:var(--tb-h);min-height:0;
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px 76px;
-  grid-template-areas:"rail" "caption";gap:0;padding:0 max(16px,calc((100vw - 1232px)/2));
+  grid-template-areas:"rail" "caption";gap:0;padding:0 max(16px,calc((100vw - 1184px)/2));
   border-bottom:1px solid #d5d5d0;background:#f4f4f1
 }
 .tb-list{grid-area:rail;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin}
@@ -4792,7 +4792,7 @@ body[data-navigation-ready] .tb-global-readout{display:block}
   .tb-current-title{font-size:16px;line-height:21px}
   .tb-current-range{font-size:13px;line-height:18px;text-align:left}
   .tb-current-caption{font-size:14px;line-height:19px}
-  .tb-global-readout,.tb-flow-readout{padding:12px 8px}
+  .tb-global-readout,.tb-flow-readout{padding:12px 28px}
   .tb-local-readout{padding-inline:12px}
   .demo-static-table th,.demo-static-table td{padding:6px 4px}
 }
@@ -4847,6 +4847,8 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 .stackrow .lname .derived{font-size:14px;line-height:20px}
 .globe-stage-number{font-size:14px;line-height:20px}
 .tax th{font-size:14px;line-height:21px;font-weight:700;letter-spacing:0;text-transform:none}
+main{padding-block-end:calc(var(--tb-h) + 16px)}
+main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 @media(max-width:959px){
   .opening{padding:24px 16px 32px}
   .opening .cover-head{display:block}
@@ -4889,7 +4891,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 
 <main id="main-content">
 <div class="opening">
-  <div class="tb-local-readout" data-tb="opening">
+  <div class="tb-local-readout" data-tb="opening" data-tb-target="memory-globe-title">
     <strong data-tb-title>A history of AI agent memory</strong>
     <span data-tb-range>Coverage through 26 November 2026</span>
     <p data-tb-caption>For a record carried across an update, retention is automatic and validity is not.</p>
@@ -4907,7 +4909,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   <p class="coverage">Coverage through 26 November 2026.</p>
   <p class="abstract-lead" id="survey-scope">For a record carried across an update, retention is automatic and validity is not.</p>
 </div>
-<div class="tb-local-readout" data-tb="overview">
+<div class="tb-local-readout" data-tb="overview" data-tb-target="overlap-heading">
       <strong data-tb-title>Five eras</strong>
       <span data-tb-range>Overlapping era ranges</span>
       <p data-tb-caption>Five eras trace what each system keeps, where it keeps it and when it can use it.</p>
@@ -5133,7 +5135,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 
     <ol class="globe-steps" aria-label="Five examples of agent memory">
       <li class="globe-step" id="globe-rules" data-globe-focus="Case and consultation records">
-        <div class="tb-local-readout" data-tb="rules">
+        <div class="tb-local-readout" data-tb="rules" data-tb-target="globe-rules">
           <strong data-tb-title>MYCIN</strong><span data-tb-range>Through 2019</span>
           <p data-tb-caption>The case table supports reevaluation; the trace explains which rules MYCIN tried.</p>
         </div>
@@ -5329,7 +5331,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
         </details>
       </li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
-        <div class="tb-local-readout" data-tb="prompts">
+        <div class="tb-local-readout" data-tb="prompts" data-tb-target="globe-prompts">
           <strong data-tb-title>GPT-3</strong><span data-tb-range>2020 to 2022</span>
           <p data-tb-caption>From saved case conditions to worked examples in the current prompt.</p>
         </div>
@@ -5457,7 +5459,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
         </details>
       </li>
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
-        <div class="tb-local-readout" data-tb="skills">
+        <div class="tb-local-readout" data-tb="skills" data-tb-target="globe-skills">
           <strong data-tb-title>GPT-4 in Voyager</strong><span data-tb-range>2023</span>
           <p data-tb-caption>From examples in one prompt to programs retrieved for a new task.</p>
         </div>
@@ -5718,7 +5720,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
         </details>
       </li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
-        <div class="tb-local-readout" data-tb="chats">
+        <div class="tb-local-readout" data-tb="chats" data-tb-target="globe-chats">
           <strong data-tb-title>ChatGPT memory</strong><span data-tb-range>2023 to 2025</span>
           <p data-tb-caption>From saved programs to chat details available in later conversations.</p>
         </div>
@@ -5877,7 +5879,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
         </details>
       </li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
-        <div class="tb-local-readout" data-tb="summaries">
+        <div class="tb-local-readout" data-tb="summaries" data-tb-target="globe-summaries">
           <strong data-tb-title>ChatGPT with Dreaming V3</strong><span data-tb-range>2025 to 26 November 2026</span>
           <p data-tb-caption>From saved details to memory synthesized in the background and open to correction.</p>
         </div>
@@ -6181,7 +6183,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   </details>
 
 <section class="era-demo" id="demo" aria-labelledby="replay-title">
-      <div class="tb-local-readout" data-tb="demo">
+      <div class="tb-local-readout" data-tb="demo" data-tb-target="demo">
         <strong data-tb-title>Replay the file move</strong><span data-tb-range>4 February 2026 UTC</span>
         <p data-tb-caption>Compares instructions and checks the named path.</p>
       </div>
@@ -6299,7 +6301,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
       </template>
     </section>
 <section class="major" id="taxonomy">
-  <div class="tb-local-readout" data-tb="taxonomy">
+  <div class="tb-local-readout" data-tb="taxonomy" data-tb-target="taxonomy">
     <strong data-tb-title>Retention and validity</strong><span data-tb-range>Three records, examined</span>
     <p data-tb-caption>What is carried forward, and how a claim compares with a later witness.</p>
   </div>
@@ -6331,7 +6333,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
     </tbody>
   </table>
 </section>
-<div class="tb-local-readout" data-tb="stack">
+<div class="tb-local-readout" data-tb="stack" data-tb-target="stack">
   <strong data-tb-title>The stack, traced on one command</strong><span data-tb-range>69c0b1a / 4e6907a</span>
   <p data-tb-caption>Only the path check reads the tree after the move.</p>
 </div>
@@ -6375,7 +6377,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 </details>
 <section class="major" id="exhibits">
   <span class="anchor-alias" id="evidence-room"></span><span class="anchor-alias" id="evidence-room-title"></span><span class="anchor-alias" id="room-mode"></span>
-  <div class="tb-local-readout" data-tb="exhibits">
+  <div class="tb-local-readout" data-tb="exhibits" data-tb-target="exhibits">
     <strong data-tb-title>Exhibits: three records, examined</strong><span data-tb-range>Retained text and system witnesses</span>
     <p data-tb-caption>The exhibit locators pair retained text (M) with a witness to the system’s state (S).</p>
   </div>
@@ -6385,7 +6387,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   </details>
 
   <article class="exhibit" id="exhibit-a">
-    <div class="tb-local-readout" data-tb="exhibit-a">
+    <div class="tb-local-readout" data-tb="exhibit-a" data-tb-target="exhibit-a">
       <strong data-tb-title>Exhibit A. A remembered observation</strong><span data-tb-range>ReAct authored demonstration</span>
       <p data-tb-caption>Cabinet 2 changes state within the example.</p>
     </div>
@@ -6468,7 +6470,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 </article>
 
   <article class="exhibit" id="exhibit-b">
-    <div class="tb-local-readout" data-tb="exhibit-b">
+    <div class="tb-local-readout" data-tb="exhibit-b" data-tb-target="exhibit-b">
       <strong data-tb-title>Exhibit B. A saved instruction</strong><span data-tb-range>4 February 2026 UTC</span>
       <p data-tb-caption>Both instructions name the same workbook; the script location changes.</p>
     </div>
@@ -6605,7 +6607,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   </article>
 
   <article class="exhibit" id="exhibit-c">
-    <div class="tb-local-readout" data-tb="exhibit-c">
+    <div class="tb-local-readout" data-tb="exhibit-c" data-tb-target="exhibit-c">
       <strong data-tb-title>Exhibit C. A saved plan</strong><span data-tb-range>February 14, 2023</span>
       <p data-tb-caption>The saved clock precedes the scheduled opening.</p>
     </div>
@@ -6678,7 +6680,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
     </details>
 </article>
 </section>
-<div class="tb-local-readout" data-tb="questions">
+<div class="tb-local-readout" data-tb="questions" data-tb-target="questions">
     <strong data-tb-title>Open questions</strong><span data-tb-range>Observations, procedures and plans</span>
     <p data-tb-caption>Missing: a later observation, execution records, a timestamped observation of the café opening.</p>
   </div>
@@ -6718,7 +6720,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   <details class="section-fold support-volume" data-support-volume>
     <summary id="timeline-heading">Compare eras</summary>
 <section class="chronology" id="timeline" aria-labelledby="timeline-heading">
-    <div class="tb-local-readout" data-tb="timeline">
+    <div class="tb-local-readout" data-tb="timeline" data-tb-target="timeline">
       <strong data-tb-title>Compare eras</strong><span data-tb-range>Overlapping era ranges</span>
       <p data-tb-caption>What is kept. Who writes it. How it is checked.</p>
     </div>
@@ -6877,7 +6879,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   <details class="section-fold support-volume" data-support-volume>
     <summary id="history-heading">Detailed chronology</summary>
 <section class="major" id="history" aria-labelledby="history-heading">
-  <div class="tb-local-readout" data-tb="history">
+  <div class="tb-local-readout" data-tb="history" data-tb-target="history">
     <strong data-tb-title>Detailed chronology</strong><span data-tb-range>Through 26 November 2026</span>
     <p data-tb-caption>Five eras trace what each system keeps, where it keeps it and when it can use it.</p>
   </div>
@@ -7538,7 +7540,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
 </div>
 <details class="section-fold" id="sources">
   <summary>Sources</summary>
-  <div class="tb-local-readout" data-tb="sources">
+  <div class="tb-local-readout" data-tb="sources" data-tb-target="sources">
     <strong data-tb-title>Sources</strong><span data-tb-range>50 numbered sources</span>
     <p data-tb-caption>Numbered sources link back to where they are used.</p>
   </div>
@@ -8205,6 +8207,7 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   function showStaticStory() {
     stage.hidden = true;
     delete story.dataset.globeReady;
+    story.dataset.examplesReady = "";
     story.style.removeProperty("--globe-reading-line");
   }
 
@@ -8252,7 +8255,10 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   if (dreamCount) dreamCount.textContent = document.querySelectorAll("#related-summaries .globe-beat").length;
   exampleDefinitions.forEach((_, index) => updateExample(index, selectedExamples[index]));
   showStaticStory();
-  if (location.hash) scrollStoryTarget(location.hash);
+  if (location.hash) {
+    selectTarget(hashTarget(location.hash));
+    scrollStoryTarget(location.hash);
+  }
 })();
 (() => {
   const bench = document.querySelector("[data-time-workbench]");
@@ -8688,19 +8694,23 @@ table.grid th,.file-changes th{font-size:14px;line-height:21px;font-weight:700}
   const globalReadout = bar.querySelector(".tb-global-readout");
   const flowReadout = document.getElementById("tb-flow-readout");
   const readouts = [...document.querySelectorAll(".tb-local-readout")];
-const registry = readouts.map(readout => {
-  const sentinel = document.createElement("span");
-  sentinel.className = "tb-sentinel";
-  sentinel.setAttribute("aria-hidden", "true");
-  readout.before(sentinel);
-  return {readout, sentinel, anchor:readout.closest(".globe-step"), position:null};
-});
+  const registry = readouts.map(readout => {
+    const sentinel = document.createElement("span");
+    sentinel.className = "tb-sentinel";
+    sentinel.dataset.tb = readout.dataset.tb;
+    sentinel.setAttribute("aria-hidden", "true");
+    const target = document.getElementById(readout.dataset.tbTarget);
+    if (target) target.before(sentinel);
+    else readout.before(sentinel);
+    return {readout, sentinel, position:null};
+  });
   const reducedWidth = matchMedia("(max-width: 959px)");
   let barHeight = 120;
   let activeId = "";
   let frame = 0;
   let scrollIdleTimer = 0;
   let deferredMeasure = false;
+  let measureFrame = 0;
 
   function readoutValues(readout) {
     return {
@@ -8721,7 +8731,7 @@ const registry = readouts.map(readout => {
     const line = window.scrollY + barHeight + 16;
     let current = 0;
     for (let i = 0; i < registry.length; i++) {
-      if (registry[i].position !== null && registry[i].position <= line) current = i;
+      if (registry[i].position !== null && registry[i].position <= line + 1) current = i;
     }
     const entry = registry[current];
     const id = entry.readout.dataset.tb;
@@ -8758,17 +8768,21 @@ const registry = readouts.map(readout => {
       const closed = item.readout.closest("details:not([open])");
       item.position = closed
         ? null
-        : (item.anchor ?? item.sentinel).getBoundingClientRect().top + scroll;
+        : item.sentinel.getBoundingClientRect().top + scroll;
     }
     queueUpdate();
   }
 
   function scheduleMeasure() {
-    if (scrollIdleTimer) {
-      deferredMeasure = true;
-      return;
-    }
-    measure();
+    if (measureFrame) return;
+    measureFrame = requestAnimationFrame(() => {
+      measureFrame = 0;
+      if (scrollIdleTimer) {
+        deferredMeasure = true;
+        return;
+      }
+      measure();
+    });
   }
 
   function onScroll() {
@@ -8811,8 +8825,14 @@ const registry = readouts.map(readout => {
     let target;
     try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
     catch { target = null; }
-    if (target) openAncestors(target);
-    requestAnimationFrame(measure);
+    if (target && openAncestors(target)) {
+      requestAnimationFrame(() => {
+        target.scrollIntoView({block:"start"});
+        requestAnimationFrame(measure);
+      });
+    } else {
+      requestAnimationFrame(measure);
+    }
   };
 
   document.addEventListener("toggle", measure, true);
@@ -8834,7 +8854,7 @@ const registry = readouts.map(readout => {
   const resizeObserver = new ResizeObserver(scheduleMeasure);
   resizeObserver.observe(body);
   resizeObserver.observe(document.querySelector("main"));
-  for (const {sentinel,anchor} of registry) resizeObserver.observe(anchor ?? sentinel.parentElement);
+  for (const {sentinel} of registry) resizeObserver.observe(sentinel.parentElement);
 
   measure();
   body.setAttribute("data-navigation-ready", "");
@@ -9186,6 +9206,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   const sources = document.querySelector("ol.sources");
   let pending = null;
   let current = null;
+  let generatedCitationId = 0;
 
   function showReturn(reference) {
     current?.remove();
@@ -9194,15 +9215,16 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 
     const entry = document.getElementById(reference.source.slice(1));
     if (entry?.parentElement !== sources) return;
+    const marker = document.getElementById(reference.marker);
+    if (!marker) return;
     const links = entry.querySelector(".ret");
     const backlink = Array.from(links.querySelectorAll("a")).find(link => link.hash === "#" + reference.marker);
-    if (!backlink) return;
 
     current = document.createElement("p");
     current.className = "source-return-current";
     const link = document.createElement("a");
-    link.href = backlink.hash;
-    link.textContent = "Return to " + backlink.textContent;
+    link.href = backlink?.hash || "#" + reference.marker;
+    link.textContent = "Return to " + (backlink?.textContent.trim() || "cited passage");
     current.append(link);
     links.before(current);
   }
@@ -9218,9 +9240,16 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const citation = event.target.closest('.cit[id] > a[href^="#src-"]');
+    const citation = event.target.closest('.cit > a[href^="#src-"]');
     if (citation) {
-      pending = { source: citation.hash, marker: citation.parentElement.id };
+      const marker = citation.parentElement;
+      if (!marker.id) {
+        let id;
+        do { id = "citation-origin-" + (++generatedCitationId); }
+        while (document.getElementById(id));
+        marker.id = id;
+      }
+      pending = { source: citation.hash, marker: marker.id };
       if (location.hash === pending.source) syncReturn();
       else showReturn(pending);
     }
