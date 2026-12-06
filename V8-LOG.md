@@ -2632,3 +2632,33 @@ All paths below are under `/home/ubuntu/cineshots/r4pro/final/captures/`. Each v
 | `1440x900-exhibit-b-p70-color.png` | The revised path comparison is visible and `scripts/` uses only the required underline. |
 
 Pass 4 is **final**.
+
+### Run R Pass 5a
+
+**Status: final; all required gates passed.** Exhibit A–C and the stack were tightened without changing canonical text. The after-tree `recalc.py` leaf now shares a line with its `added` label. The protected 16px scroll-margin rules remain unchanged; disabling `:target:is(.witbox,.cit,ol.sources li)` moved an active target up 16px at both tested viewports, so that rule is active.
+
+Proven removals from `index.html`:
+
+- Duplicate global and mobile `scroll-padding` declarations; the consolidated global rule and targeted mobile override remain.
+- Uncalled `fadeCards`, `cardOpacity` and `cardStick`.
+- Uncalled `showPieces`, `shownPieces` and `pieceCount`, their `.globe-piece-count` styling, and `[data-piece-assembled]` styling. The selector/attribute had no elements or producer.
+- The Exhibit A identity transform and transform origin.
+- Unread `duration`, `from` and `to` metadata on the Pass 4 scene groups.
+
+#### History diagnosis and fix
+
+- The common-marker comparison found Pass 4 HEAD at **8/10 desktop and 6/10 phone**; Pass 5 before the alignment fix was **0/10 desktop and 6/10 phone**. The baseline measured 0/10 with the new bar-relative rule, but it has no fixed timebar, so that result is not directly comparable. Pass 4 already had failures, so Pass 5 worsened desktop behavior but the first introducing pass remains unknown; the Pass 3d commit object was unavailable. Comparison reports: `/home/ubuntu/cineshots/r5pro/verification/history-exact-head-f0e8c2a.json`, `/home/ubuntu/cineshots/r5pro/verification/history-exact-baseline-03c65af.json`, and `/home/ubuntu/cineshots/r5pro/verification/history-exact-current-pass5.json`.
+- Instrumented Back traces implicated `followLocation` and the measure/ScrollTrigger refresh path (`index.html` around lines 9750 and 9892) as scroll movers. Phone replay progress and the active revision changed while document height grew by about 70px; no `<details>` fold opened. The final alignment runs in the existing location-navigation flow after measurements and replay state settle; it adds no history listener and leaves both 16px scroll-margin rules unchanged.
+- Final history attempt: **10/10 Back/Forward transitions at both viewports**, each target within ±2px of `barBottom + 16`. Report: `/home/ubuntu/cineshots/r5pro/verification/history-fixed-attempt7.json`. The supplemental three-hop cross-section test also passed **5 Back and 5 Forward steps** at each viewport with zero failures.
+
+#### Final gates
+
+- Preservation: **0 failures**, **72 approved-removal occurrences**, **1 unused allow-list entry**. Report: `/home/ubuntu/cineshots/r5pro/verification/check-r5.json`. Candidate inventory: **50 sources**, **24 supporting historical records**, **108 static citations**, **111 live citations per viewport**, **0 duplicate IDs**: `/home/ubuntu/cineharness/rbpro/inventory-r5.json`.
+- Full verifier: **18/18 contexts and cold deep links**, **111/111 citation round trips**, and **201/201 offsets** at desktop and phone. Three marker wrappers lack their own IDs; canonical fallbacks were used. Overflow was **0px at all 8 standard sizes and both 200%-zoom sizes**, including 195×422. No-JS and reduced motion passed; console errors, warnings and unexpected external requests were **0**. Ten-second idle redraws were **0** at both viewports. Report: `/home/ubuntu/cineshots/r5pro/verification/pass5-verification.json`.
+- The full verifier's separate 4× CPU scripted-scroll diagnostic recorded **4 desktop long tasks (286ms total, 83.4ms maximum)** and **1 phone long task (62ms)**, with **0 layout reads during scroll**. These were outside the required motion trace; the 30-second trace below had no in-trace or transition long tasks.
+- Manual override remained Before at replay progress about **0.945** at both viewports, and the Before/After replay outputs matched the baseline. Keyboard traversal reached the timebar, both replay revisions, Follow, Notes, questions/stack/timeline folds and the year slider at both viewports; focus-under-bar cases were **0**. Report: `/home/ubuntu/cineshots/r5pro/verification/pass5-extra-gates.json`.
+- With GSAP and ScrollTrigger CDN scripts blocked, manual replay passed at both viewports with no errors. Maximum handler time was **3.3ms desktop / 2.4ms phone**; maximum first-frame response was **15.4ms / 17.5ms**, within the 100ms / 200ms limits. Report: `/home/ubuntu/cineshots/r5pro/verification/pass5-supplemental.json`.
+- The 30-second trace passed through Voyager, Replay and Exhibit C at both viewports: **p95 16.7ms**, **0 long tasks**, **0 idle writes**, and **0 pre-trace or transition long tasks**. Report: `/home/ubuntu/cineshots/r5pro/verification/30-second-motion-trace.json`.
+- Capture matrix: **50 states / 174 PNGs**, both required viewports, color and CSS-filtered grayscale; **25 geometry states**, **0 text intersections**, **0 mid-word wraps**, and no page errors. The manifest maps criteria 1–20 to existing files without scores: `/home/ubuntu/cineshots/r5pro/capture-manifest.json`; captures: `/home/ubuntu/cineshots/r5pro/captures/`; geometry: `/home/ubuntu/cineshots/r5pro/verification/pass5-capture-geometry.json`.
+
+Pass 5 is **final**. The section 15 criteria remain unscored for the lead.
