@@ -1197,6 +1197,12 @@ SCORECARD
 
 SCORECARD
 
+## Pass 87: one metadata line on every example card
+
+- Each of the 18 example cards now has one small line under its title giving the date, the kind of record, the credit and the source number, for example "20 March 2023 · Preprint · Shinn and colleagues [18]" and "13 February 2024 · Product test · OpenAI [23]". Every value comes from the matching numbered source entry. The links go to #src-N, with no new citation IDs.
+- Lead checks: 0 overflow at 1440 and 390; 18/18 cards carry the line; 0 page errors; 0 dashes.
+- SCORECARD (Pass 87, folds closed): 20 pass, 0 fail, 0 unverified. Test 8 passes: the default stills show the Voyager preprint (25 May 2023 · Preprint · Wang and colleagues [20]) and the 13 February 2024 ChatGPT product test, each with date, type, credit and adjacent citation. The Reflexion v1 card carries the same line, one card along the strip and not inside a fold.
+
 ## Pass 86: open questions as three visible cards
 
 - "Open questions" now shows one card per exhibit, with the question, what the exhibit has (filled dot) and the record that would settle it (hollow dot). Each card links to its exhibit; B links to B.S2. The fold, renamed "The open questions in full", keeps the full text and sources [46] and [47].

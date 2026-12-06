@@ -4638,6 +4638,9 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xq-k{font-size:12px;color:var(--secondary);line-height:20px}.xq-v{font-size:14px;line-height:20px}
 .xq-miss{color:var(--secondary)}
 @media (max-width:640px){.xq-row{grid-template-columns:minmax(0,1fr);gap:10px}.xq-q{font-size:17px;line-height:22px}.xq-card{padding:16px}}
+
+.example-card .card-meta{margin:2px 0 10px;font-size:12px;line-height:17px;color:var(--secondary)}
+.example-card .card-meta a{color:inherit;margin-left:2px}
 </style>
 </head>
 <body>
@@ -8322,6 +8325,7 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
   const links = [...stage.querySelectorAll(".globe-index a")];
   const stacked = matchMedia("(width < 900px)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const exampleMeta = {"globe-rules-trace": ["1984 · Book chapter · Buchanan and Shortliffe", [3]], "globe-rules-story": ["October 2014 · Preprint · Weston, Chopra and Bordes", [6]], "globe-prompts-pattern": ["28 May 2020 · Preprint · Brown and colleagues", [13]], "globe-prompts-realm": ["10 February 2020 · Preprint · Guu and colleagues", [11]], "globe-prompts-index-swap": ["22 May 2020 · Preprint · Lewis and colleagues", [12]], "globe-skills-store": ["25 May 2023 · Preprint · Wang and colleagues", [20]], "globe-skills-run": ["25 May 2023 · Preprint · Wang and colleagues", [20]], "globe-skills-reflexion": ["20 March 2023 · Preprint · Shinn and colleagues", [18]], "globe-chats-saved-entry": ["13 February 2024 · Product test · OpenAI", [23]], "globe-chats-history": ["10 April 2025 · Product update · OpenAI", [23]], "globe-chats-paging": ["12 October 2023 · Preprint · Packer and colleagues", [22]], "globe-chats-claude-app": ["11 September 2025 · Product launch · Anthropic", [28]], "globe-summaries-controls": ["June 2026 · Product rollout · OpenAI", [31]], "globe-summaries-reply": ["June 2026 · Published illustration · OpenAI", [31]], "globe-summaries-updated-record": ["14 October 2024 · Benchmark preprint · Wu and colleagues", [25]], "globe-summaries-index": ["6 November 2026 · Report · Anthropic", [35]], "globe-summaries-correction": ["6 November 2026 · Report · Anthropic", [35]], "globe-summaries-reasoning": ["Read 5 December 2026 · API documentation · Anthropic, OpenAI, DeepSeek", [48, 49, 50]]};
   const exampleDefinitions = [
     [
       ["globe-rules-trace", "Revisit the case", [["Stored record", "Patient Data Table"], ["It keeps", "Starting conditions for the case"], ["Read again", "When more information arrived"]]],
@@ -8509,6 +8513,15 @@ function createBrainCanvas(canvas, exampleTexts, exampleGaps) {
         card.append(exampleNode("p", "record-sequence-result", sequence[1].join(" / ")));
       }
       card.append(exampleNode("h3", "", title));
+      if (exampleMeta[id]) {
+        const meta = exampleNode("p", "card-meta", exampleMeta[id][0] + " ");
+        exampleMeta[id][1].forEach(n => {
+          const cite = exampleNode("a", "", "[" + n + "]");
+          cite.href = "#src-" + n;
+          meta.append(cite);
+        });
+        card.append(meta);
+      }
       const chart = exampleChart(id);
       if (chart) card.append(chart);
       const record = exampleNode("dl");
