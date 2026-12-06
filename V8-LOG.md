@@ -1943,3 +1943,100 @@ Generated 152 PNGs: 8 full-page captures and 144 context captures. The context m
 - Verification report: `/home/ubuntu/cineshots/r1c/verification/pro-verification.json`
 - Harness: `/home/ubuntu/cineharness/p1c/verify.py`
 - Full-page captures: `/home/ubuntu/cineshots/r1c/captures/1440x900-before-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/1440x900-before-full-grayscale.png`, `/home/ubuntu/cineshots/r1c/captures/1440x900-after-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/1440x900-after-full-grayscale.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-before-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-before-full-grayscale.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-after-full-color.png`, `/home/ubuntu/cineshots/r1c/captures/390x844-after-full-grayscale.png`
+
+## Run R Pass 1d: brain restored (owner override)
+
+Owner override, quoted verbatim: "restore the brain. The governing brief's instruction to retire the animated anatomical brain is reversed. Bring back the scroll-driven ASCII brain from the pre-brief design (head 03c65af) as the site's opening visual anchor, integrated with the new reading order and time bar rather than pasted over them. Everything else in the governing brief still governs: beat sheets, time-bar content model, replay centrepiece, era pacing, constraints."
+
+This override reverses governing brief section 3, "Retire the animated anatomical brain", and the related section 13 instruction to remove or disable the old renderer and competing scene controllers. The rest of the governing brief remains in force. The override is recorded here; PR #2 remains owner-managed and was not changed by this pass.
+
+### Implementation
+
+- Restored the 03c65af ASCII geometry and renderer in a self-contained module with `draw(position, eraIndex, selectedExample)`. Progress comes from the existing time-bar controller's cached sentinel registry. No renderer scroll listener, layout reads in the scroll path, or permanent animation loop were added. Offscreen canvases are gated by `IntersectionObserver`; the canvas stays `aria-hidden`.
+- The opening uses the dark version of the renderer. The sticky desktop plate uses the neutral version and ends with Dreaming V3; phone and short viewports use the opening plate and one in-flow plate per chapter. There are no brain canvases in `#demo`.
+- Selection testing found that `selectionData()` returned only text slots and validity gaps, discarding `picked` before rendering. It now passes the picked example through, so its era remains dark after scrolling to Voyager. The two selected states produced distinct canvas hashes, `2591116301` and `1104526672`.
+- The opening background band now spans the viewport while the copy and brain remain on the 1184px grid. Desktop title is 68px/72px and two lines in columns 1 to 6; phone title is 40px/44px. The opening readout title and range share a left-aligned baseline with a 16px gap, and the caption is below.
+- The readout's ready-state display is a grid rather than a block. The time bar keeps its full reserved height from first paint; a small head script marks JavaScript-enabled pages so the no-JS local readout is hidden before it can shift the opening. With JavaScript disabled, the local readout and complete page remain visible. The phone and short-height layouts retain their separate flow readout.
+- The 5 taxonomy headers use normal-case Arial bold with no tracking. The overview has five ranges; MYCIN starts at the axis edge with a dashed open marker and ends at 2019. The Dreaming V3 count remains derived from the seven supporting records.
+
+### Inventory and preservation
+
+The candidate is based on `beefac3909aff216540b853bac265c1117f300bd`; the preservation baseline is `/home/ubuntu/aimem-base` at `03c65af709ae60efc8af003e3c1859c214875584`. The candidate preview at `http://127.0.0.1:8765/` was used.
+
+| Measure | Source HTML | Live at 1440x900 and 390x844 |
+|---|---:|---:|
+| Sources | 50 | 50 |
+| Citations | 108 | 111 (108 with IDs, 3 without) |
+| Unique IDs | 299 | 309 |
+| Duplicate IDs | 0 | 0 |
+| Internal anchors | 385 | 426 |
+| External URLs, unique / occurrences | 109 / 175 | 109 / 172 |
+| Quotes | 100 | 111 |
+| Claim blocks | 1,078 | 1,209 |
+| Controls | 129 | 173 |
+| Supporting historical records | 24 | 24 |
+| Figcaptions | 49 | 53 |
+| Images | 4 | 4 |
+| Interactive visuals | 4 | 15 |
+| Source-entry dates | 50 | 50 |
+| Sources with at least 50 quoted words | 0 | 0 |
+| Repeated quote groups | 4 | 11 |
+
+There are 32 control probes and 143 controller entries. All five era record counts match the baseline: MYCIN 4, GPT-3 5, Voyager 4, ChatGPT memory 4, Dreaming and maintenance 7. `src-3` retains its exact `Chapter-03.pdf#page=3` URL; removing the approved quotation marks around its six-word title reduces its quoted-word total from 55 to 49.
+
+The preservation checker compared the candidate inventory with the 03c65af Pass 0b inventory and returned 0 failures. The external allow-list has 67 signatures, covering 73 approved removal occurrences, plus the `src-3` title transformation. There are 0 unused entries. The legacy `memory-globe-canvas` ID has no href, script, or citation references, so it remains retired without an alias; the restored canvases use `brain-canvas` IDs. The `globe-era-navigation` alias remains.
+
+### Verification
+
+The full verifier returned `ok: true`. It recorded 0 console errors, 0 console warnings, and 0 external network requests.
+
+| Check | Result |
+|---|---|
+| Time bar | 5 rail links and 18 readouts at both sizes. All 18 cold deep links passed at 1440x900 and 390x844, with 0 readout mismatches and 0 errors. Back and Forward returned `#globe-rules` and `#demo`. Bar heights were 120px desktop and 160px phone. |
+| Opening and readout | Dark background `rgb(38, 38, 38)`. The opening band measured 1440px and 390px wide. Desktop grid width was 1184px from x=128 to x=1312; title starts at column 1 and brain at column 7. Title measured 68px/72px and 144px high on desktop, 40px/44px and 88px high on phone. No title overflow. Readout alignment delta was 0px; title and range share a baseline after 16px, caption below. Contrast ratios at both sizes were 11.08, 10.52, 8.34, and 11.08, all above 4.5:1. |
+| Labels and ranges | All 7 taxonomy headers passed the Arial, normal-case, bold style check; whole-page uppercase or tracked-label audit found 0 flags. All 5 overlap bands passed. Ranges: MYCIN through 2019, open start; GPT-3 2020 to 2022; GPT-4 in Voyager 2023; ChatGPT memory 2023 to 2025; ChatGPT with Dreaming V3 2025 to 26 November 2026. |
+| Citations | 111 markers and 50 sources per viewport. There were 3 cloned markers without IDs, 0 duplicate IDs, 0 dangling return links, and 0 round-trip failures. The owning reasoning example was selected 6 times per viewport for sources 48 to 50. |
+| Offsets | 201 native-anchor targets passed per viewport: 26 headings, 111 citation markers, 50 source entries, 2 focused controls, and 12 result rows. Three cold-fragment targets also passed. Minimum clearance was 15.5px desktop and 15.515625px phone. |
+| Replay and keyboard | Before and after replay states passed at both viewports. Tab reached the skip link first, then the 5 rail links in order. Focus indication was a solid 2px outline. |
+| No JavaScript and motion | At both viewports, all 18 readouts, 24 supporting records, and 50 sources were visible. Replay radio count and visible replay radio count were both 0; both native state links and result sets were visible. No-JS canvas count was 0. Reduced motion matched, and the time-bar transition was 0s. Mid-session progress changed from 3.500 to 3.000 and back to 3.500. Static chapter frames 1 through 5 passed. |
+| Brain layouts | Layout checks passed at 1440x900, 390x844, 1440x650, and 720x450. JavaScript-enabled pages had 7 canvases, all `aria-hidden`; `#demo` had 0 canvases. The sticky plate was absent on phone and short viewports. |
+| Overflow and zoom | 0px overflow at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, and 844x390. Simulated 200% zoom at 720x450 and 195x422, DPR 2, had 0px overflow. |
+
+At 4x CPU:
+
+| Viewport | Scroll height | Frames | Over 33.4ms | Max frame | p95 interval | Long tasks | Layout reads in scroll path | Heap before / after scroll / after idle |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 1440x900 | 12,239px | 49 | 1 | 50.1ms | 16.8ms | 0 | 0 | 10,000,000 / 10,000,000 / 10,000,000 bytes |
+| 390x844 | 15,846px | 61 | 0 | 33.4ms | 16.7ms | 0 | 0 | 10,000,000 / 10,000,000 / 10,000,000 bytes |
+
+Ten-second idle checks at the opening and inside a chapter recorded 0 canvas redraws at both viewports. Fast 4G / 4x CPU used 150ms latency, 209,715.2 bytes/s download, and 96,000 bytes/s upload. LCP was 1,184ms desktop and 1,180ms phone. CLS was 0.018571 desktop and 0 phone; no CLS threshold was specified in the verifier.
+
+### Payload and captures
+
+Geometry was compacted from 478,328 base64 characters (358,746 decoded bytes) to 111,094 gzip bytes stored as 148,128 base64 characters. The restored runtime JavaScript is 19,196 bytes, or 5,439 gzip bytes.
+
+| Measure | Result |
+|---|---:|
+| `index.html` | 699,635 bytes |
+| Gzip | 240,871 bytes |
+| Brotli, quality 11 | 215,625 bytes |
+| Geometry, raw / gzip / stored base64 | 358,746 / 111,094 / 148,128 bytes |
+| Runtime JavaScript / gzip | 19,196 / 5,439 bytes |
+| Data URIs / encoded bytes | 4 / 17,388 |
+| Images | 4 |
+| External URL references | 109 |
+| External network requests | 0 |
+| `index.html` SHA-256 | `0782dd68b3fb7c56e8bb837ab0147df087bfdd306621ac2c281ea50ea0e9dcc3` |
+
+Generated 52 PNGs: opening, first and middle frames for each of the 5 chapters, and `#demo`, at 1440x900 and 390x844 in color and grayscale, plus the two-card selection pair. The selection pair has distinct canvas hashes `2591116301` and `1104526672`. Captures were generated but not visually reviewed.
+
+- Capture directory: `/home/ubuntu/cineshots/r1d/captures/`
+- Capture manifest: `/home/ubuntu/cineshots/r1d/captures/capture-manifest.json`
+- Verification report: `/home/ubuntu/cineshots/r1d/verification/pass1d-verification.json`
+- Inventory: `/home/ubuntu/cineharness/p1d/inventory.json`
+- Preservation report: `/home/ubuntu/cineharness/p1d/check-final.json`
+- Verifier: `/home/ubuntu/cineharness/p1d/verify.py`
+- Geometry packer: `/home/ubuntu/cineharness/p1d/pack_geometry.py`
+- Allow-list: `/home/ubuntu/cineharness/p1pro/approved-removals.json`
+- Selection captures: `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-0.png`, `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-0-grayscale.png`, `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-1.png`, `/home/ubuntu/cineshots/r1d/captures/1440x900-selection-era-1-grayscale.png`
+- Opening captures: `/home/ubuntu/cineshots/r1d/captures/1440x900-before-opening-color.png`, `/home/ubuntu/cineshots/r1d/captures/390x844-before-opening-color.png`
