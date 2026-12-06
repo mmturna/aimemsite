@@ -1605,3 +1605,232 @@ The capture suite generated 144 PNGs: four full-page entries and 68 viewport ent
 - Hero fit: `/home/ubuntu/cineshots/r1/verification/hero-fit-144.json`
 - 4x CPU performance: `/home/ubuntu/cineshots/r1/perf/full-page-scroll.json`
 - Phone profile: `/home/ubuntu/cineshots/r1/perf/phone-cpu-profile.json`
+
+## Run R Pass 0b: governing brief baseline addendum
+
+- Governing brief: the user's second brief, the PRO prompt at `/home/ubuntu/attachments/22bdd0b2-c15f-475f-8b6c-eb4c0f51bd31/DEVIN-PROMPT-pro-clean.txt`, supersedes the earlier brief. Pass 2a was cancelled before any edit.
+- Branch state at this checkpoint: `design/devin-cinematic`, HEAD `3b7b0f7d263abd9c5cfa00938da4429b5ace5009`. The branch had advanced past the Pass 0 baseline `03c65af709ae60efc8af003e3c1859c214875584` to the Run R Pass 0 log and Pass 1 time bar, built under the superseded brief. That work is kept. Pass 1 will rework the time-bar content model to the PRO brief.
+- Pass 0b measurements use the separate worktree `/home/ubuntu/aimem-base` at `03c65af709ae60efc8af003e3c1859c214875584`, not branch HEAD. Baseline `index.html` SHA-256: `36b5167d64c3c44352c62cefde558864416a9ae28b9d471eff8b4b70a8d0a458`.
+- `SITE-CONTEXT.md` and `current-index-light.html` were not supplied. Only the prompt was attached, so the actual `index.html` and real embedded assets were used.
+- The stale Dreaming count displays `5` at `#related-summaries > summary .records-count`; there are 7 records.
+- The quote audit counts 55 words for `src-3`, above the 50-word limit. Four blockquotes account for 20, 22, 5 and 2 words, and the quoted source title accounts for 6 words. This will be resolved in Pass 1 without changing substance.
+- `#path-artifact` has a path-bearing `aria-label`, but no separate table, list, details or noscript data carrier was found.
+
+### Inventory counts
+
+| Scope | Sources | Citations total (with ID / without ID) | Element IDs (duplicates) | Internal anchors | External URLs (unique / occurrences) | Quotes | Claim blocks | Controls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Source HTML | 50 | 108 (108 / 0) | 291 (0) | 381 | 109 / 176 | 101 | 1,031 | 136 |
+| Live DOM 1440x900 | 50 | 111 (108 / 3) | 294 (0) | 421 | 109 / 173 | 112 | 1,165 | 178 |
+| Live DOM 390x844 | 50 | 111 (108 / 3) | 294 (0) | 421 | 109 / 173 | 112 | 1,165 | 178 |
+
+All inventoried internal anchors resolve. The historical-record selector is `#memory-globe ol.globe-steps > li.globe-step section.globe-beat`. It returns 24 records and matches the expected per-era counts in source and both live viewports.
+
+### Supporting historical records
+
+Source numbers below are `#src-N` links inside each selected record. `none` means that record section contains no such link.
+
+| Record ID | Era | Heading | Source numbers | Text SHA-1 |
+|---|---|---|---|---|
+| `globe-rules-trace` | MYCIN | Two records from one case | none | `1201c8d7a0383a80778738d8b3827ab65ad68919` |
+| `globe-rules-encoding` | MYCIN | From a case discussion to a rule | none | `e9772f5f0b125e1a630088e060c3b4e5adb40720` |
+| `globe-rules-execution` | MYCIN | Which rules does the interpreter run? | none | `c5502768ae60e436ec2d7f2f3320da9da28470b1` |
+| `globe-rules-story` | MYCIN | Earlier sentences stay in the story’s memory | none | `ea3972241edd011436e4aad7b63155239904b529` |
+| `globe-prompts-pattern` | GPT-3 | Examples enter one prompt | none | `7fd143dd6f9f13a5e27e896fdefbafa342026ffc` |
+| `globe-prompts-budget` | GPT-3 | How do worked examples reach the input? | none | `138f58cb08b7667d6e80ba0809ef2ec6e3a9eee4` |
+| `globe-prompts-measurement` | GPT-3 | How GPT-3 scored on WebQuestions | none | `c6a3857d708027b2c43f9935ad762491973b6a8f` |
+| `globe-prompts-realm` | GPT-3 | REALM retrieves a passage during training | none | `b8139b9c9afc7510460e264f52c73d3cf2f17fde` |
+| `globe-prompts-index-swap` | GPT-3 | Change the index, keep the trained RAG model fixed | none | `7a7c1ae28e0eb5fe9d1d39333f0c22dbba13ec99` |
+| `globe-skills-store` | Voyager | Save a program, search the library | none | `32b5c3daacfd0c880a309df31dfbb66405758f93` |
+| `globe-skills-run` | Voyager | What does Voyager read after a program runs? | none | `65e707035631bd75eb598ff038dda0e180988054` |
+| `globe-skills-transfer` | Voyager | Does the library help on unseen Minecraft tasks? | none | `6026bc19ae0b2ce70b2b3a94321bcc2d818bee08` |
+| `globe-skills-reflexion` | Voyager | Where does Reflexion go first on a retry? | none | `51c2d9c96ac4a40f5486167f7d49fe147576c1d1` |
+| `globe-chats-saved-entry` | ChatGPT memory | What reaches a later chat | none | `fcce92081ddcad5e04084fb6b9ad16e09c9acd2c` |
+| `globe-chats-history` | ChatGPT memory | What can a reply use beyond the saved list? | none | `54c3b984899e15807b6c9519e023a33c1f33c7a0` |
+| `globe-chats-paging` | ChatGPT memory | What enters MemGPT’s main context? | none | `85683f22e89e333c5219472a100655796f911cb5` |
+| `globe-chats-claude-app` | ChatGPT memory | Project memory in the Claude app | none | `0ca792506b03977b7ccaa91f540977f7146d1c1b` |
+| `globe-summaries-controls` | Dreaming and maintenance | OpenAI’s published summary | none | `85e9b57afa83ff509d0ef8b474ca35cc218d85df` |
+| `globe-summaries-reply` | Dreaming and maintenance | What changes in a later camera question? | none | `2dc3a30cebb1bcd154feca335ffb2b1c3589a651` |
+| `globe-summaries-dreaming` | Dreaming and maintenance | OpenAI’s factual recall test | none | `ae7c1d0f12ab96962c610323bb62e03f0fb59cea` |
+| `globe-summaries-updated-record` | Dreaming and maintenance | LongMemEval’s two 5K questions | none | `b4ddbcc5e3a5f8b164983b413aa390c09b79aff3` |
+| `globe-summaries-index` | Dreaming and maintenance | What enters a Claude Code session? | none | `bb9aba8cbce76ba1af6812024c1768eb12d43449` |
+| `globe-summaries-correction` | Dreaming and maintenance | Managed Agents checks a stored note | none | `3f62b4eabab012c8e95d864b14f10f60809b2a1f` |
+| `globe-summaries-reasoning` | Dreaming and maintenance | Earlier reasoning is dropped when what came before it changes | 48, 49, 50 | `e9bc4ddac375a8b993d2fcf1e020ea78255f59d9` |
+
+### Extended categories
+
+| Category | Source HTML | Live DOM 1440x900 | Live DOM 390x844 |
+|---|---:|---:|---:|
+| Supporting historical records | 24 | 24 | 24 |
+| Figcaptions | 51 | 55 | 55 |
+| Images | 4 | 4 | 4 |
+| Interactive visuals | 5 | 9 | 9 |
+| Source-entry date strings | 50 | 50 | 50 |
+| Sources at or above 50 quoted words | 1 | 1 | 1 |
+| Repeated quote groups | 4 | 11 | 11 |
+
+The coverage statement is “Coverage through 26 November 2026.” The inventory has all 50 date strings from source entries, every caption with its figure ID or nearest ID, and the `svg`, `canvas` and `[role=img]` aria labels and semantic-carrier candidates.
+
+### Image inventory
+
+| Alt text | `src` SHA-256 | Source attribute bytes | Decoded image bytes |
+|---|---|---:|---:|
+| Memory summary. Updated 2h ago. | `ecbb710d632ec2984f000d8268b508dfcec65cb6886572241a879de69631dc49` | 4,802 | 3,583 |
+| North Atlantic. | `2e051888947429348cab46d4e077596f99652188d0b70d487fb2f19af1385e3c` | 4,158 | 3,102 |
+| Make a correction. Don't mention this again. | `6d122198242e53fabf23faa876b29d583a0c4cb41e144e2aed61b7313bbf8f52` | 5,734 | 4,282 |
+| Add or update. | `3284061b9e8f4d4b3e18aec97f9411b08257c330a56d27017a2869bce940c204` | 2,694 | 2,004 |
+
+### Quote audit
+
+Quoted-word totals are counted across the whole page, including repeated presentations. The source and live totals are:
+
+| Source ID | Source HTML words | Live 1440x900 words | Live 390x844 words |
+|---|---:|---:|---:|
+| `src-1` | 15 | 15 | 15 |
+| `src-2` | 15 | 15 | 15 |
+| `src-3` | 55 | 55 | 55 |
+| `src-4` | 7 | 7 | 7 |
+| `src-5` | 6 | 6 | 6 |
+| `src-6` | 13 | 13 | 13 |
+| `src-7` | 3 | 3 | 3 |
+| `src-8` | 9 | 9 | 9 |
+| `src-9` | 7 | 7 | 7 |
+| `src-10` | 10 | 10 | 10 |
+| `src-11` | 5 | 5 | 5 |
+| `src-12` | 16 | 16 | 16 |
+| `src-13` | 40 | 32 | 32 |
+| `src-14` | 7 | 7 | 7 |
+| `src-15` | 0 | 0 | 0 |
+| `src-16` | 2 | 2 | 2 |
+| `src-17` | 8 | 8 | 8 |
+| `src-18` | 17 | 17 | 17 |
+| `src-19` | 7 | 7 | 7 |
+| `src-20` | 48 | 48 | 48 |
+| `src-21` | 4 | 4 | 4 |
+| `src-22` | 9 | 9 | 9 |
+| `src-23` | 31 | 31 | 31 |
+| `src-24` | 8 | 8 | 8 |
+| `src-25` | 8 | 8 | 8 |
+| `src-26` | 11 | 11 | 11 |
+| `src-27` | 8 | 8 | 8 |
+| `src-28` | 2 | 2 | 2 |
+| `src-29` | 8 | 8 | 8 |
+| `src-30` | 14 | 14 | 14 |
+| `src-31` | 8 | 8 | 8 |
+| `src-32` | 0 | 0 | 0 |
+| `src-33` | 8 | 8 | 8 |
+| `src-34` | 4 | 4 | 4 |
+| `src-35` | 5 | 5 | 5 |
+| `src-36` | 12 | 12 | 12 |
+| `src-37` | 10 | 10 | 10 |
+| `src-38` | 9 | 9 | 9 |
+| `src-39` | 0 | 0 | 0 |
+| `src-40` | 0 | 0 | 0 |
+| `src-41` | 0 | 0 | 0 |
+| `src-42` | 0 | 0 | 0 |
+| `src-43` | 0 | 0 | 0 |
+| `src-44` | 0 | 0 | 0 |
+| `src-45` | 0 | 0 | 0 |
+| `src-46` | 0 | 0 | 0 |
+| `src-47` | 0 | 0 | 0 |
+| `src-48` | 30 | 34 | 34 |
+| `src-49` | 14 | 19 | 19 |
+| `src-50` | 6 | 6 | 6 |
+
+| Source ID | Repeated text | Words per presentation | Presentations: source / live |
+|---|---|---:|---:|
+| `src-1` | `python recalc.py output.xlsx` | 5 | 2 / 2 |
+| `src-2` | `python scripts/recalc.py output.xlsx` | 6 | 2 / 2 |
+| `src-48` | `...` | 0 | 2 / 4 |
+| `src-48` | `signature` | 1 | 0 / 2 |
+| `src-48` | `thinking` | 1 | 2 / 4 |
+| `src-48` | `type` | 1 | 0 / 2 |
+| `src-49` | `id` | 1 | 0 / 2 |
+| `src-49` | `reasoning` | 1 | 0 / 2 |
+| `src-49` | `rs_...` | 1 | 0 / 2 |
+| `src-49` | `summary` | 1 | 0 / 2 |
+| `src-49` | `type` | 1 | 0 / 2 |
+
+The full list of occurrence locations is in `inventory.json`, under each repeated quote's `locations` array.
+
+### Payload
+
+| Measure | Result |
+|---|---:|
+| `index.html` | 1,025,143 bytes |
+| Gzip | 266,218 bytes |
+| Brotli, quality 11 | 207,023 bytes |
+| Embedded data URIs | 6 |
+| Encoded data URI source bytes | 17,398 |
+| Decoded data URI payload bytes | 12,971 |
+| External requests at 1440x900 | 0 |
+| External requests at 390x844 | 0 |
+
+### Baseline verification
+
+| Check | Result |
+|---|---|
+| Native overflow | 0px at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640 and 844x390 |
+| Simulated 200 percent zoom | 0px overflow in six desktop states at 720x450 and six phone states at 195x422. Clipping heuristic: 128 desktop and 166 phone elements per state. Out-of-viewport text outside scrollable ancestors: 0 |
+| Browser diagnostics | 0 console errors, 0 warnings and 0 page errors |
+| Citation round trips | 111 markers and 50 sources at desktop and phone. Three cloned markers have no IDs. 0 failures, duplicate IDs or dangling returns |
+| Direct hashes | 25 of 25 targets after reload |
+| Link targets | 5 of 5 taxonomy grid, 7 of 7 location, 3 of 3 question and 20 of 20 card metadata links |
+| Keyboard | 15 grid, location and question links reached at both viewports. Card metadata keyboard check passed 36 of 36 card and viewport groups |
+| No JavaScript | 5 of 5 era headings and 50 of 50 sources visible at desktop and phone. 24 of 24 supporting records, all 3 exhibit folds, the stack figure and fold, and all 3 question cards visible or open. No duplicate IDs |
+| Replay lanes | 6 of 6 before/after and viewport combinations passed at 1440, 390 and 320 widths, with no overflow and aligned columns |
+| Hero fit | 144 of 144 checks, including 32 chart selections at four desktop widths. 0 intersections with stage titles or thumbnail strips |
+
+The baseline predates `#timebar`, so citation-visibility checks used a 0px top offset when that element was absent.
+
+### Performance reference
+
+These are the existing Pass 0 measurements for the same baseline `index.html` SHA-256, not a new Pass 0b run. Settings: Chromium, 4x CPU throttle, GPU enabled, full-page scroll, three seconds idle after scrolling.
+
+| Viewport | Frames | Over 33.4ms | Max frame | Long tasks | Redraws during scroll | Idle redraws after 3s | JS heap used before / after scroll / after idle |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1440x900 | 300 | 1 | 33.4ms | 0 | 31 | 0 | 3,236,468 / 5,067,488 / 5,070,328 bytes |
+| 390x844 | 314 | 0 | 16.8ms | 0 | 10 | 0 | 3,539,660 / 4,776,464 / 4,779,352 bytes |
+
+### Captures and artifacts
+
+The capture suite generated 144 PNGs: four full-page entries and 68 viewport entries, with color and grayscale images for 17 target scenes per replay state and viewport. Scroll positions are in the manifest. Captures were generated but not visually reviewed.
+
+- Full-page captures: `/home/ubuntu/cineshots/r0b/captures/1440x900-before-full-page-color.png`, `/home/ubuntu/cineshots/r0b/captures/1440x900-before-full-page-grayscale.png`, `/home/ubuntu/cineshots/r0b/captures/1440x900-after-full-page-color.png`, `/home/ubuntu/cineshots/r0b/captures/1440x900-after-full-page-grayscale.png`, `/home/ubuntu/cineshots/r0b/captures/390x844-before-full-page-color.png`, `/home/ubuntu/cineshots/r0b/captures/390x844-before-full-page-grayscale.png`, `/home/ubuntu/cineshots/r0b/captures/390x844-after-full-page-color.png` and `/home/ubuntu/cineshots/r0b/captures/390x844-after-full-page-grayscale.png`.
+- Viewport captures and scroll positions: `/home/ubuntu/cineshots/r0b/captures/` and `/home/ubuntu/cineshots/r0b/captures/capture-manifest.json`.
+- Harness scripts: `/home/ubuntu/cineharness/p0b/inventory.py`, `check.py`, `selftest.py`, `payload.py`, `verify.py`, `hero_fit.py`, `capture.py` and `perf.py`.
+- Inventory and replay baseline: `/home/ubuntu/cineharness/p0b/inventory.json`.
+- Checker self-comparison: `/home/ubuntu/cineharness/p0b/selftest/self-comparison.json`.
+- Negative test inventory and report: `/home/ubuntu/cineharness/p0b/selftest/removed-record-inventory.json`, `/home/ubuntu/cineharness/p0b/selftest/removed-record-report.json`.
+- Payload and network report: `/home/ubuntu/cineshots/r0b/payload/payload-network.json`.
+- Browser verification: `/home/ubuntu/cineshots/r0b/verification/r0b-verification.json`.
+- Hero fit: `/home/ubuntu/cineshots/r0b/verification/hero-fit-144.json`.
+- Zoom and no-JavaScript captures: `/home/ubuntu/cineshots/r0b/verification/zoom-200/` and `/home/ubuntu/cineshots/r0b/verification/javascript-disabled/`.
+
+### Preservation map (verbatim)
+
+The following is copied verbatim from `/home/ubuntu/cineharness/p0b/preservation-map.md`.
+
+```
+## Preservation map for the governing (PRO) brief redesign
+
+The baseline is 03c65af. Planned location means the target reading order in brief section 3. Every listed id stays a live target, either as the element itself or as a mapped alias on the canonical element. check.py (p0b) fails on any lost claim block, quote, citation target, source, URL, caption, alt text or record.
+
+| Baseline block (id or selector) | What it is | Planned location | Treatment |
+|---|---|---|---|
+| h1 #memory-globe-title, definition, coverage line, #survey-scope thesis | Opening | 1. Dark opening | Kept verbatim. Visible immediately, no reveal animation |
+| Brain canvas, hero plate, embedded point-cloud data (#memory-globe stage) | Decorative brain plus presentation copy of the selected record | Retired from the main narrative | The hero plate copies records whose canonical DOM is the example cards and globe-beat sections, so no evidence is lost. The brain has no controls of its own; the example selectors stay. Payload drops by the size of the point cloud |
+| .time-workbench, its 5 .time-panel articles and #opening-*-comparison folds | Era orientation, record/location/reader rows | 1 to 2. Historical overview directly after the opening | Kept. Becomes the "Five eras" orientation |
+| "Overlapping era ranges" fold | Overlap figure | Directly after the opening, and again in the chronology | Made visible as parallel neutral bands. The fold content stays canonical |
+| #opening-proof | Opening command comparison | After the thesis, as a compact cited proof | Kept |
+| 5 era h2s with #globe-rules, -prompts, -skills, -chats, -summaries; all globe-beat sections; #related-*; #globe-*-explanation | The 5 chapters and the 24 supporting records | 2. Five chapters | Ids kept. Stale "5" Dreaming count replaced by the derived count (7) |
+| "More on the eras", "Find a record" (dated-entry index) | Navigation aids | 8. Compare eras and chronology | Moved. Links kept |
+| "Evidence Room": #room-instruction, #room-observation, #room-plan folios; "Compare the two file trees" | Second introduction of the 3 exhibits | Merged into Exhibits B, A and C | Unique witness text moves into the matching exhibit. room-* ids become aliases on the exhibit records. No competing introduction remains |
+| #demo and its fold notes | Replay | 3. Replay | Ids, inputs, policy logic and outputs unchanged. Pre-rendered static results for both states are added |
+| Retention and validity h2, the 9-square .xt grid, "The full table of retention and validity" | Taxonomy | 4. Retention and validity (#taxonomy) | The semantic table becomes the visible canonical form, with "No cited example" written out. The decorative grid is removed, and its claims and locators are already in the table |
+| The stack h2, .xs-stack figure, "Every layer, with its provenance" | Layer stack | 5. The stack (#stack) | Kept. Derived-row labels kept |
+| #exhibits, #exhibit-a, -b, -c, "The records" folds, notes | Exhibits | 6. Exhibits | Ids kept. Records become held compositions in Pass 4 |
+| Open questions h2, .xq-row cards, "The open questions in full" | Questions | 7. Open questions | Cards in ordinary flow. Full discussion and [46], [47] kept |
+| "Compare eras" (.memory-wire, .chronology-case) and "Detailed chronology" (#era1 to #era5, .system-path, .era-compare-record, #cabinet-reader) | Comparison and archive | 8. Compare eras and chronology | Kept. Lenses and controls unchanged |
+| #sources, #src-1 to #src-50 | Sources | 9. Sources | Kept, with static backlinks and the exact-origin return |
+```
