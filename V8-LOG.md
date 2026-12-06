@@ -1201,6 +1201,7 @@ SCORECARD
 
 - Each of the 18 example cards now has one small line under its title giving the date, the kind of record, the credit and the source number, for example "20 March 2023 · Preprint · Shinn and colleagues [18]" and "13 February 2024 · Product test · OpenAI [23]". Every value comes from the matching numbered source entry. The links go to #src-N, with no new citation IDs.
 - Lead checks: 0 overflow at 1440 and 390; 18/18 cards carry the line; 0 page errors; 0 dashes.
+- Full suite on 19236cd: 0 px overflow at 7 sizes and at 200% zoom; 0 console errors, warnings or page errors; 111/111 citation round trips over 50 sources; 25/25 direct hashes; 20/20 card-meta links land on their sources with the fold open, and Tab reaches them; no-JS 24/24 records, 50/50 sources; lanes 6/6; hero fit 144/144 with the taller cards; 4x CPU 0 frames over 33.4 ms.
 - SCORECARD (Pass 87, folds closed): 20 pass, 0 fail, 0 unverified. Test 8 passes: the default stills show the Voyager preprint (25 May 2023 · Preprint · Wang and colleagues [20]) and the 13 February 2024 ChatGPT product test, each with date, type, credit and adjacent citation. The Reflexion v1 card carries the same line, one card along the strip and not inside a fold.
 
 ## Pass 86: open questions as three visible cards
