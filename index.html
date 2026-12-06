@@ -3947,6 +3947,29 @@ table.decision-index{
 #survey-abstract > p{margin:0 0 4px;max-width:62ch}
 
 .scene-frame{min-width:0}
+.p2-motion-layer{
+  position:relative;height:clamp(280px,38svh,430px);margin-top:16px;padding-top:9px;
+  border-top:1px solid var(--rule);font-size:16px;line-height:24px;pointer-events:none
+}
+.p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(12px)}
+.p2-motion-caption{max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
+.p2-motion-source{color:var(--secondary);font-size:12px;line-height:16px}
+.p2-motion-setting{color:var(--secondary);font-size:12px;line-height:16px}
+.p2-motion-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;align-items:start}
+.p2-motion-witness{min-width:0}
+.p2-motion-witness > strong{display:block;font-size:15px;line-height:19px}
+.p2-motion-witness .globe-proof{margin:4px 0;padding:8px;background:var(--paper);border-radius:2px;font-size:13px;line-height:18px}
+.p2-motion-witness .globe-proof figcaption{display:none}
+.p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th){font-size:inherit;line-height:inherit}
+.p2-motion-chat-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+.p2-motion-chat-cell{min-width:0;border-top:1px solid var(--rule);padding-top:7px}
+.p2-motion-chat-cell > :first-child{margin-top:0}
+.p2-motion-chat-cell p{font-size:13px;line-height:18px}
+.p2-motion-chat-cell li{font-size:13px;line-height:18px}
+@media(max-width:959px){
+  .p2-motion-layer{height:auto;min-height:320px}
+  .p2-motion-chat-layout{grid-template-columns:1fr}
+}
 .scene-frame > h2{
   font-size:clamp(38px,4.6vw,67px);line-height:.99;letter-spacing:-.012em;text-wrap:balance;
 }
@@ -8764,6 +8787,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   try {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const compact = matchMedia("(max-width: 959px)");
+  window.brainMotionQueries = {reducedMotion,compact};
   const shadeLevels = 16;
   const interiorShade = Array.from({length:16}, (_, shade) => .16 + .68 * Math.pow(shade / 15, 1.1));
   const interiorDensity = Array.from({length:16}, (_, shade) => .24 + .68 * Math.pow(shade / 15, 1.15));
@@ -9231,7 +9255,18 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   let deferredMeasure = false;
   let measureFrame = 0;
   let motionRefreshFrame = 0;
+  let currentBrainPosition = null;
   let layoutSignature = "";
+  const preserveBrainPosition = () => {
+    if (currentBrainPosition !== null && window.brainMotionQueries) {
+      window.brainMotionQueries.pendingProgress = currentBrainPosition;
+    }
+  };
+  Object.values(window.brainMotionQueries || {})
+    .filter(query => query && typeof query.addEventListener === "function")
+    .forEach(query => query.addEventListener("change", preserveBrainPosition));
+  matchMedia("(min-width: 960px) and (max-height: 700px) and (prefers-reduced-motion: no-preference)")
+    .addEventListener("change", preserveBrainPosition);
 
   function readoutValues(readout) {
     return {
@@ -9280,6 +9315,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       }
       brainPosition = brainBoundaries[i + 1].progress;
     }
+    currentBrainPosition = brainPosition;
     const brainEra = brainPosition >= 1
       ? Math.min(4, Math.floor(brainPosition - 1 + 1e-7))
       : -1;
@@ -9328,6 +9364,21 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     }
     queueUpdate();
   }
+
+  window.timebarNavigation = {
+    getBrainProgress:() => currentBrainPosition,
+    scrollToBrainProgress(progress) {
+      measure();
+      const positions = brainBoundaries.map(boundary => boundary.item?.position);
+      if (positions.some(position => position === null || position === undefined)) return false;
+      const value = Math.max(0,Math.min(5,progress));
+      const index = Math.min(4,Math.floor(value));
+      const target = value >= 5 ? positions[5]
+        : positions[index] + (positions[index + 1] - positions[index]) * (value - index);
+      window.scrollTo({top:Math.max(0,target - barHeight - 16),behavior:"instant"});
+      return true;
+    }
+  };
 
   function scheduleMeasure() {
     if (measureFrame) return;
@@ -9763,6 +9814,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   const sources = document.querySelector("ol.sources");
   let pending = null;
   let current = null;
+  let lastReference = null;
   let generatedCitationId = 0;
 
   function showReturn(reference) {
@@ -9772,6 +9824,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 
     const entry = document.getElementById(reference.source.slice(1));
     if (entry?.parentElement !== sources) return;
+    lastReference = reference;
     const marker = document.getElementById(reference.marker);
     if (!marker) return;
     const links = entry.querySelector(".ret");
@@ -9793,6 +9846,13 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     pending = null;
     const reference = history.state?.sourceReference;
     showReturn(reference?.source === location.hash ? reference : null);
+    const returnMarker = reference?.marker || lastReference?.marker;
+    if (returnMarker && location.hash === "#" + returnMarker) {
+      const marker = document.getElementById(returnMarker);
+      requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(
+        () => marker?.querySelector("a")?.focus({ preventScroll: true })
+      )));
+    }
   }
 
   document.addEventListener("click", event => {
@@ -9813,7 +9873,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     const returnLink = event.target.closest(".source-return-current a");
     if (returnLink) {
       const marker = document.getElementById(returnLink.hash.slice(1));
-      requestAnimationFrame(() => marker?.querySelector("a")?.focus({ preventScroll: true }));
+      let detail = marker?.closest("details");
+      while (detail) {
+        detail.open = true;
+        detail = detail.parentElement?.closest("details") ?? null;
+      }
     }
   });
 
@@ -9825,6 +9889,51 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 <script>
 (() => {
   const root = document.documentElement;
+  const scenes = [
+    {id:"globe-rules",length:2,progress:[0,.18,.38,.58,.78],beats:[
+      {records:[{id:"globe-rules-trace",edition:"all"}]},
+      {records:[{id:"globe-rules-trace",edition:"reevaluate"}]},
+      {records:[{id:"globe-rules-trace",edition:"all"}]},
+      {records:[{id:"globe-rules-trace",edition:"all"},{id:"globe-rules-encoding"}]},
+      {records:[{id:"globe-rules-trace",edition:"all"},{id:"globe-rules-encoding"}]}
+    ]},
+    {id:"globe-prompts",length:3,settle:8,progress:[0,.14,.32,.50,.54,.58,.68,.84],beats:[
+      {records:[{id:"globe-prompts-pattern",edition:"zero"},{id:"globe-rules-trace",edition:"reevaluate"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"zero"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"one"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"one"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"two"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"few"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"few"},{id:"globe-prompts-budget"}]},
+      {records:[{id:"globe-prompts-pattern",edition:"few"}]}
+    ]},
+    {id:"globe-skills",length:6,progress:[0,.12,.25,.40,.54,.66,.80],beats:[
+      {records:[{id:"globe-skills-store",edition:"save"}]},
+      {records:[{id:"globe-skills-store",edition:"save"}]},
+      {records:[{id:"globe-skills-store",edition:"retrieve"}]},
+      {records:[{id:"globe-skills-store",edition:"retrieve"}]},
+      {records:[{id:"globe-skills-run",edition:"error"}]},
+      {records:[{id:"globe-skills-run",edition:"spyglass"},{id:"globe-skills-run",edition:"coal"}]},
+      {records:[{id:"globe-skills-store",edition:"save"},{id:"globe-skills-store",edition:"retrieve"},{id:"globe-skills-run",edition:"all"}]}
+    ]},
+    {id:"globe-chats",length:3.6,progress:[0,.16,.36,.54,.72,.86],beats:[
+      {records:[{id:"globe-chats-saved-entry",edition:"test"}]},
+      {records:[{id:"globe-chats-saved-entry",edition:"test"}],chatPreference:true},
+      {records:[{id:"globe-chats-saved-entry",edition:"test"}]},
+      {records:[{id:"globe-chats-saved-entry",edition:"test",openDetails:true}]},
+      {records:[{id:"globe-chats-saved-entry",edition:"update"},{id:"globe-chats-history"}]},
+      {records:[{id:"globe-chats-saved-entry",edition:"update"},{id:"globe-chats-history"}]}
+    ]},
+    {id:"globe-summaries",length:6.4,progress:[0,.12,.25,.39,.51,.65,.81],beats:[
+      {records:[{id:"globe-summaries-controls",edition:"summary"},{id:"globe-summaries-dreaming"}]},
+      {records:[{id:"globe-summaries-controls",edition:"summary"}]},
+      {records:[{id:"globe-summaries-controls",edition:"selection"}]},
+      {records:[{id:"globe-summaries-controls",edition:"field"}]},
+      {records:[{id:"globe-summaries-reply",edition:"all"}]},
+      {records:[{id:"globe-summaries-correction",edition:"all"}]},
+      {records:[{id:"globe-summaries-correction",edition:"all"}]}
+    ]}
+  ];
   const conditions = {
     desktop: "(min-width: 960px) and (min-height: 701px) and (prefers-reduced-motion: no-preference)",
     mobile: "(max-width: 959px) and (prefers-reduced-motion: no-preference)",
@@ -9833,12 +9942,317 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   };
   let media = null;
   let started = false;
+  let activeCleanup = null;
+  let lastMode = null;
+  let pendingBrainProgress = null;
+  let pendingBrainRestore = null;
+  let pendingBrainRestoreFrame = 0;
 
   function layoutChanged() {
     document.dispatchEvent(new Event("historicalmotionlayout"));
   }
 
+  function readBrainProgress() {
+    const ids = ["opening","rules","prompts","skills","chats","summaries"];
+    const positions = ids.map(id => {
+      const sentinel = document.querySelector(`.tb-sentinel[data-tb="${id}"]`);
+      return sentinel ? sentinel.getBoundingClientRect().top + scrollY : null;
+    });
+    if (positions.some(position => position === null)) return null;
+    const barHeight = document.querySelector("#timebar").getBoundingClientRect().height;
+    const line = scrollY + barHeight + 16;
+    for (let index = 0; index < 5; index++) {
+      if (line < positions[index]) return index;
+      if (line < positions[index + 1]) {
+        return index + (line - positions[index]) /
+          (positions[index + 1] - positions[index]);
+      }
+    }
+    return 5;
+  }
+
+  function scrubMotionClone(node) {
+    [node,...node.querySelectorAll("[id]")].forEach(element => element.removeAttribute("id"));
+    node.setAttribute("aria-hidden","true");
+    node.inert = true;
+    node.querySelectorAll("a,button,input,select,textarea,summary,[tabindex]").forEach(element => {
+      element.tabIndex = -1;
+      element.removeAttribute("name");
+    });
+    return node;
+  }
+
+  function promptEdition(figure, edition) {
+    const workspace = figure.querySelector(".prompt-workspace");
+    if (!workspace) return;
+    const manuscript = workspace.querySelector(".prompt-manuscript");
+    const target = manuscript?.querySelector(".prompt-input-target");
+    const shelf = workspace.querySelector(".prompt-shelf");
+    const shelfItems = workspace.querySelector(".prompt-shelf-items");
+    const inside = workspace.querySelector("[data-prompt-inside]");
+    const outside = workspace.querySelector("[data-prompt-outside]");
+    if (!manuscript || !target || !shelf || !shelfItems || !inside || !outside) return;
+    const order = ["sea otter","peppermint","plush girafe"];
+    const examples = [...workspace.querySelectorAll(
+      ".prompt-manuscript > [data-edition],.prompt-shelf-items > [data-edition]"
+    )].sort((a,b) => {
+      const text = element => element.querySelector("[data-prompt-literal]")?.textContent.trim() || "";
+      return order.indexOf(text(a).split("=>")[0].trim()) - order.indexOf(text(b).split("=>")[0].trim());
+    });
+    const count = {zero:0,one:1,two:2,few:3}[edition] ?? 3;
+    examples.forEach((example,index) => {
+      example.hidden = false;
+      if (index < count) manuscript.insertBefore(example,target);
+      else shelfItems.append(example);
+    });
+    shelf.hidden = count === examples.length;
+    inside.textContent = count + (count === 1 ? " example" : " examples");
+    outside.textContent = examples.length - count +
+      (examples.length - count === 1 ? " example" : " examples");
+  }
+
+  function editionLabel(record, edition) {
+    if (!edition || edition === "all" || edition === "two") return "";
+    const option = [...record.querySelectorAll(".edition-choices input")]
+      .find(input => input.value === edition);
+    return option?.closest("label")?.textContent.trim() || "";
+  }
+
+  function prepareMotionFigure(record, item) {
+    const source = record.querySelector(":scope > figure") ?? record.querySelector("figure");
+    if (!source) return null;
+    const figure = source.cloneNode(true);
+    const edition = item.edition || "all";
+    if (record.id === "globe-prompts-pattern") {
+      promptEdition(figure,edition);
+    } else {
+      const included = edition === "all" ? null : new Set(edition.split(/\s+/));
+      figure.querySelectorAll("[data-edition]").forEach(element => {
+        const values = element.dataset.edition.split(/\s+/);
+        element.hidden = included ? !values.some(value => included.has(value)) : false;
+      });
+    }
+    if (record.id === "globe-rules-trace") {
+      figure.querySelectorAll(".mycin-ledger tbody tr[data-index]").forEach(row => {
+        row.hidden = edition !== "all" && row.dataset.index !== edition;
+      });
+    }
+    if (item.openDetails) figure.querySelectorAll("details").forEach(detail => detail.open = true);
+    figure.querySelectorAll("fieldset,figcaption").forEach(element => element.remove());
+    figure.querySelectorAll("blockquote,q").forEach(element => element.remove());
+    figure.classList.add("p2-motion-evidence");
+    return scrubMotionClone(figure);
+  }
+
+  function chatPreferenceComposition(record) {
+    const label = [...document.querySelectorAll("#system-era4 .system-split > p")]
+      .find(element => element.textContent.trim() === "Earlier chats");
+    const preference = [...document.querySelectorAll("#system-era4 .system-flow > li")]
+      .find(element => element.querySelector("b")?.textContent.trim() === "Reuse the saved detail");
+    const provenance = document.querySelector(
+      '.time-panel[data-time-panel="chatgpt"] [data-chat-example]'
+    );
+    const test = record.querySelector('.edition-reading[data-edition="test"]');
+    const saved = test?.querySelector(".chat-flow-inputs");
+    const later = test?.querySelector(".chat-flow-reply");
+    if (!label || !preference || !provenance || !saved || !later) throw new Error();
+    const layout = document.createElement("div");
+    layout.className = "p2-motion-chat-layout";
+    const earlierCell = document.createElement("div");
+    earlierCell.className = "p2-motion-chat-cell";
+    earlierCell.append(label.cloneNode(true),preference.cloneNode(true),provenance.cloneNode(true));
+    const savedCell = document.createElement("div");
+    savedCell.className = "p2-motion-chat-cell";
+    savedCell.append(saved.cloneNode(true));
+    const laterCell = document.createElement("div");
+    laterCell.className = "p2-motion-chat-cell";
+    laterCell.append(later.cloneNode(true));
+    layout.append(earlierCell,savedCell,laterCell);
+    return scrubMotionClone(layout);
+  }
+
+  function buildMotionBeat(beat) {
+    const node = document.createElement("div");
+    node.className = "p2-motion-beat";
+    const evidence = document.createElement("div");
+    evidence.className = "p2-motion-evidence-grid";
+    beat.records.forEach(item => {
+      const record = document.getElementById(item.id);
+      const heading = record?.querySelector("h3,h4");
+      if (!record || !heading) throw new Error();
+      const witness = document.createElement("section");
+      witness.className = "p2-motion-witness";
+      const title = document.createElement("strong");
+      title.textContent = heading.textContent.trim();
+      witness.append(title);
+      const setting = editionLabel(record,item.edition);
+      if (setting) {
+        const label = document.createElement("span");
+        label.className = "p2-motion-setting";
+        label.textContent = setting;
+        witness.append(label);
+      }
+      if (beat.chatPreference && item.id === "globe-chats-saved-entry") {
+        witness.append(chatPreferenceComposition(record));
+      } else {
+        const figure = prepareMotionFigure(record,item);
+        if (figure) witness.append(figure);
+      }
+      const captionText = [...record.querySelectorAll("p")]
+        .filter(paragraph => paragraph.children.length === 0)
+        .map(paragraph => paragraph.textContent.trim())
+        .find(text => text.length >= 70 && text.length <= 220 && !/[“”"‘’]/.test(text));
+      if (captionText) {
+        const caption = document.createElement("span");
+        caption.className = "p2-motion-caption";
+        caption.textContent = captionText;
+        witness.append(caption);
+      }
+      const source = record.querySelector('a[data-stage-source],a[href^="#src-"],a[href^="https://"],a[href^="http://"]');
+      if (source) {
+        witness.dataset.source = source.getAttribute("href");
+        const locator = document.createElement("span");
+        locator.className = "p2-motion-source";
+        locator.textContent = source.textContent.trim();
+        witness.append(locator);
+      }
+      evidence.append(witness);
+    });
+    node.append(evidence);
+    return node;
+  }
+
+  function restoreBrainAtCurrentLayout() {
+    if (!window.timebarNavigation?.scrollToBrainProgress(pendingBrainProgress)) return false;
+    if (root.dataset.motionMode !== "reduced") {
+      if (pendingBrainRestore) window.ScrollTrigger?.removeEventListener("refresh", pendingBrainRestore);
+      pendingBrainRestore = null;
+      pendingBrainProgress = null;
+      if (window.brainMotionQueries) window.brainMotionQueries.pendingProgress = null;
+    }
+    return true;
+  }
+
+  function restoreBrainAfterRefresh(mode) {
+    if (pendingBrainProgress === null) return;
+    if (pendingBrainRestore) window.ScrollTrigger?.removeEventListener("refresh", pendingBrainRestore);
+    pendingBrainRestore = null;
+    const restore = () => {
+      if (pendingBrainRestoreFrame) return;
+      pendingBrainRestoreFrame = requestAnimationFrame(() => {
+        pendingBrainRestoreFrame = 0;
+        restoreBrainAtCurrentLayout();
+      });
+    };
+    if (mode === "reduced" || mode === "mobile" || mode === "short" || !window.ScrollTrigger) {
+      restore();
+      return;
+    }
+    pendingBrainRestore = restore;
+    window.ScrollTrigger.addEventListener("refresh", pendingBrainRestore);
+  }
+
+  function setupScenes(mode) {
+    const modeChanged = Boolean(lastMode && lastMode !== mode);
+    if (modeChanged) {
+      if (pendingBrainProgress === null) {
+        const saved = window.brainMotionQueries?.pendingProgress;
+        pendingBrainProgress = Number.isFinite(saved) ? saved : readBrainProgress();
+      }
+    }
+    lastMode = mode;
+    if (mode === "reduced") {
+      layoutChanged();
+      if (modeChanged) restoreBrainAfterRefresh(mode);
+      return null;
+    }
+    const desktop = mode === "desktop";
+    const steps = [...document.querySelectorAll("#memory-globe > .brain-chapter-layout .globe-step")];
+    const created = [];
+    try {
+      scenes.forEach((scene, index) => {
+        const step = steps[index];
+        if (!step || step.id !== scene.id) throw new Error();
+        const frame = step.querySelector(".scene-frame");
+        if (!frame || scene.beats.length !== scene.progress.length) throw new Error();
+        const layer = document.createElement("div");
+        layer.className = "p2-motion-layer";
+        layer.setAttribute("aria-hidden", "true");
+        const stateNodes = new Map();
+        const beats = scene.beats.map(beat => {
+          const key = JSON.stringify(beat);
+          if (!stateNodes.has(key)) {
+            const node = buildMotionBeat(beat);
+            stateNodes.set(key,node);
+            layer.append(node);
+          }
+          return stateNodes.get(key);
+        });
+        frame.append(layer);
+        created.push(layer);
+        const timeline = window.gsap.timeline({
+          defaults:{ease:"none"},
+          scrollTrigger:{
+            id:`p2-${scene.id}`,
+            trigger:frame,
+            start:desktop
+              ? () => `top top+=${Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height) + 16}`
+              : "top bottom",
+            end:desktop
+              ? () => {
+                  const instrument = document.querySelector("#timebar").getBoundingClientRect().height;
+                  const H = Math.max(1,innerHeight - instrument - 32);
+                  return `+=${H * scene.length}`;
+                }
+              : "bottom top",
+            pin:desktop ? frame : false,
+            pinSpacing:desktop,
+            scrub:true,
+            anticipatePin:1,
+            invalidateOnRefresh:true
+          }
+        });
+        const settle = scene.settle || 12;
+        const visualStates = new Map([...stateNodes.values()].map(node => [node,{opacity:0,y:settle}]));
+        const painted = new Map();
+        timeline.set([...visualStates.values()],{opacity:0,y:settle},0);
+        timeline.set(visualStates.get(beats[0]),{opacity:1,y:0},0);
+        scene.progress.slice(1).forEach((position,index) => {
+          const current = index + 1;
+          if (beats[current - 1] === beats[current]) return;
+          timeline.to(visualStates.get(beats[current - 1]),{opacity:0,duration:.02},position);
+          timeline.fromTo(visualStates.get(beats[current]),{opacity:0,y:settle},{opacity:1,y:0,duration:.04,ease:"none"},position);
+        });
+        const finalProgress = scene.progress[scene.progress.length - 1];
+        timeline.to(visualStates.get(beats[beats.length - 1]),{y:0,duration:1 - finalProgress},finalProgress);
+        const paint = () => {
+          visualStates.forEach((state,node) => {
+            const active = state.opacity > .001;
+            const previous = painted.get(node);
+            if (!previous || previous.opacity !== state.opacity) node.style.opacity = String(state.opacity);
+            if (!previous || previous.y !== state.y) node.style.transform = `translate3d(0,${state.y}px,0)`;
+            if (!previous || previous.active !== active) node.style.willChange = active ? "opacity, transform" : "";
+            painted.set(node,{opacity:state.opacity,y:state.y,active});
+          });
+        };
+        timeline.eventCallback("onUpdate",paint);
+        paint();
+      });
+      layoutChanged();
+      if (modeChanged) restoreBrainAfterRefresh(mode);
+      return () => {
+        created.forEach(node => node.remove());
+        layoutChanged();
+      };
+    } catch (error) {
+      created.forEach(node => node.remove());
+      throw error;
+    }
+  }
+
   function rollback(context) {
+    try { activeCleanup?.(); } catch {}
+    activeCleanup = null;
     try { context?.revert?.(); } catch {}
     try { media?.revert?.(); } catch {}
     root.removeAttribute("data-motion-ready");
@@ -9854,6 +10268,17 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
 
     try {
       window.gsap.registerPlugin(window.ScrollTrigger);
+      const captureBrainProgress = () => {
+        if (root.hasAttribute("data-motion-ready") &&
+            !root.hasAttribute("data-motion-failed") &&
+            pendingBrainProgress === null) {
+          pendingBrainProgress = readBrainProgress();
+        }
+      };
+      [...Object.values(window.brainMotionQueries || {}),
+        window.matchMedia(conditions.short)].forEach(query => {
+        query.addEventListener("change", captureBrainProgress);
+      });
       media = window.gsap.matchMedia();
       media.add(conditions, context => {
         const matches = context.conditions || {};
@@ -9863,7 +10288,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
           : "desktop";
         try {
           root.dataset.motionMode = mode;
-          window.p2SceneSetup?.(context, mode);
+          activeCleanup = setupScenes(mode);
           root.setAttribute("data-motion-ready", "");
           root.removeAttribute("data-motion-failed");
           layoutChanged();
@@ -9871,6 +10296,14 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
           rollback(context);
         }
         return () => {
+          if (!root.hasAttribute("data-motion-failed") &&
+              root.hasAttribute("data-motion-ready") &&
+              (root.dataset.motionMode !== "reduced" || pendingBrainProgress === null)) {
+            const saved = window.brainMotionQueries?.pendingProgress;
+            pendingBrainProgress = Number.isFinite(saved) ? saved : readBrainProgress();
+          }
+          try { activeCleanup?.(); } catch {}
+          activeCleanup = null;
           root.removeAttribute("data-motion-ready");
           root.removeAttribute("data-motion-mode");
           layoutChanged();

@@ -2097,3 +2097,113 @@ Foundation artifacts:
 - Foundation captures are not included; the complete capture matrix is deferred until the scene commit.
 
 No new site copy was introduced in the foundation. The browser checks were programmatic; the foundation was not visually reviewed.
+
+### Five historical scenes
+
+The second Pass 2 change adds one ordered timeline for each historical scene. `H` is the viewport height minus the measured time-bar height and 32px: 748px at 1440x900 and 652px at 390x844. The timelines use these editorial lengths and beat points:
+
+| Scene | Length | Beat progress |
+|---|---:|---|
+| MYCIN | 2H | 0, .18, .38, .58, .78 |
+| GPT-3 | 3H | 0, .14, .32, .50, .54, .58, .68, .84 |
+| GPT-4 in Voyager | 6H | 0, .12, .25, .40, .54, .66, .80 |
+| ChatGPT memory | 3.6H | 0, .16, .36, .54, .72, .86 |
+| ChatGPT with Dreaming V3 | 6.4H | 0, .12, .25, .39, .51, .65, .81 |
+
+The GPT-3 scene keeps its specified 8% settle. These are reading intervals, not historical duration or importance. On desktop, the sticky ASCII brain remains in columns 1 to 5 and the scene in columns 6 to 12. Phone scenes use the in-flow brain plate. Scene timelines do not animate brain progress.
+
+The scene builder uses the existing record headings, setting labels, figure elements, captions, and source links. It does not author historical narration. This mapping accounts for the visible text introduced by the scenes:
+
+| Scene and progress | Visible scene text and evidence | Existing page source and locator |
+|---|---|---|
+| MYCIN, 0 to 78% | “Two records from one case”; the case trace and encoding labels and the text selected from each record | `globe-rules-trace` and `globe-rules-encoding`; MYCIN chapter pp. 55 to 56, 56, 61, 63, and 65 |
+| GPT-3, 0 to 84% | “Examples enter one prompt”; the existing zero, one, two, and few-example settings; the displayed example counts are computed from the three existing Figure 2.1 examples; budget evidence | `globe-prompts-pattern`, `globe-rules-trace`, and `globe-prompts-budget`; GPT-3 Figure 2.1, §§2.4 and 3.7, and the MYCIN case record |
+| GPT-4 in Voyager, 0 to 80% | “Save a program, search the library” and “What does Voyager read after a program runs?”; save, retrieve, interpreter-error, Spyglass, and Coal examples remain separate; the final beat brings the existing record views together | `globe-skills-store` and `globe-skills-run`; Figure 4 and §2.2, §2.3 and Figures 5 to 6, the released trial2 program, and Table 2 and §3.3 |
+| ChatGPT memory, 0 to 86% | “What reaches a later chat”; the existing “Earlier chats” and “Reuse the saved detail” passage, saved-entry test and update, history record, and the existing “OpenAI’s meeting-note example” provenance link | `globe-chats-saved-entry` and `globe-chats-history`; OpenAI’s February 2024 test and controls, Temporary Chat announcement, April 2025 update, and the existing history source |
+| ChatGPT with Dreaming V3, 0 to 81% | “OpenAI’s published summary,” its existing summary, selection, and field views, “What changes in a later camera question?,” and “Managed Agents checks a stored note” | `globe-summaries-controls`, `globe-summaries-dreaming`, `globe-summaries-reply`, and `globe-summaries-correction`; published screenshot and rollout, factual-recall chart, camera reply, and Managed Agents Figures 7 and 8 |
+
+No quote text is repeated in the animated figure clones. The complete-DOM quote audit counts hidden and repeated presentations, so the original `blockquote` and `q` elements are removed from each scene clone while remaining in the canonical source records. This keeps the source record text and citations intact without exceeding the 50-word per-source limit. The final audit reports 0 sources at or above 50 words in the source HTML and both live viewports. Source 13 remains at 40 words, source 20 at 48, and `src-3` at 49. The static source contains 100 quote presentations and each live viewport contains 111.
+
+For the ChatGPT memory beat from 16 to 36%, the specified preference content is absent from the page. As directed, the scene uses the existing passage verbatim: “Reuse the saved detail” and “ChatGPT can use a saved preference in later conversations.” It also uses the existing “OpenAI’s meeting-note example” link and nothing invented. **“Brief-specified content absent from the page; the existing passage was used” (governing prompt line 807).** The Managed Agents scene uses only the existing record and does not add east-to-west revised-note wording. No other required scene content was absent.
+
+### Preservation and inventory
+
+The final inventory was generated from the final `index.html` SHA-256 `4ccf4505a64d1bc00451af16aac89c4a068a9205838804553df768d341386885`. Compared with the 03c65af Pass 0b baseline, the copied Pass 1 PRO checker and allow-list report 0 failures, 71 approved removal occurrences, and 0 unused entries. The copied allow-list removes two now-unused live empty-placeholder signatures; the source placeholder signature remains. The one approved transformation is the `src-3` title change from 55 to 49 quoted words, with the exact `Chapter-03.pdf#page=3` source URL retained. Checker warning counts are 586 added blocks, 24 changed, 3,087 moved, and 25 removed.
+
+| Measure | Static source HTML | Live 1440x900 | Live 390x844 |
+|---|---:|---:|---:|
+| Sources | 50 | 50 | 50 |
+| Citations, total (with ID / without ID) | 108 (108 / 0) | 111 (108 / 3) | 111 (108 / 3) |
+| IDs, unique / duplicate | 299 / 0 | 309 / 0 | 309 / 0 |
+| Internal anchors | 385 | 426 | 426 |
+| External URLs, unique / occurrences | 111 / 177 | 111 / 196 | 111 / 196 |
+| Quotes / claim blocks / controls | 100 / 1,078 / 129 | 111 / 1,422 / 179 | 111 / 1,422 / 179 |
+| Supporting historical records | 24 | 24 | 24 |
+| Figcaptions | 49 | 53 | 53 |
+| Images / interactive visuals | 4 / 4 | 20 / 15 | 20 / 15 |
+| Source-entry dates | 50 | 50 | 50 |
+| Sources at or above 50 quoted words | 0 | 0 | 0 |
+| Repeated quote groups | 4 | 11 | 11 |
+
+The inventory includes 32 control probes and 168 controller entries. The Before and After replay states each retain one record, three path-presence checks, and the three policy outcomes. The source and live inventories are `/home/ubuntu/cineharness/p2pro/inventory-final.json`; the final comparison is `/home/ubuntu/cineharness/p2pro/check-final.json`.
+
+### Final verification
+
+The corrected full verifier returned `ok: true`. The citation check waits for focus to return and remain stable; all 111 marker-to-source-to-marker round trips then passed at each viewport.
+
+| Gate | Result |
+|---|---|
+| Diagnostics and scene navigation | 0 console errors, 0 warnings, 0 unexpected external requests. All 18 readout contexts cold-link at both sizes with 0 errors and 0 readout mismatches. Each of the 5 chapter links also passed deep-link and time-bar seeking in the scene suite. |
+| Opening, readout, and labels | Opening band width 1,440px desktop and 390px phone. Desktop content and readout align at x=128 on the 1,184px grid; readout alignment delta is 0px at both viewports. Contrast ratios are 11.08, 10.52, 8.34, and 11.08. All 7 taxonomy labels pass; uppercase or tracked-label flags: 0. |
+| Overlap bands | 5 of 5 pass. MYCIN starts at the axis edge with a dashed open start and ends at 2019; the remaining labels are GPT-3 2020 to 2022, Voyager 2023, ChatGPT memory 2023 to 2025, and Dreaming V3 2025 to 26 November 2026. |
+| Citation returns | 111 markers and 50 sources at each size; 3 markers have no ID, with 0 duplicate IDs, 0 dangling returns, and 0 round-trip or focus-return failures. The owning reasoning example was selected 6 times at each viewport. |
+| Native-anchor offsets | 201 of 201 targets clear the time bar at each size: 26 headings, 111 citations, 50 source entries, 2 focused controls, and 12 result rows. 3 cold-fragment checks pass. Minimum clearance is 15.53125px desktop and 15.515625px phone. |
+| Replay, keyboard, and no JavaScript | Before and After pass at both sizes. Tab reaches “Skip to the history” first, then the 5 rail links in chapter order; focus outline is solid 2px. With JavaScript disabled, each viewport has 18 visible readouts, 24 records, 50 sources, 0 replay radios, 0 canvases, and working native Before and After links. |
+| Reduced motion and brain | Reduced motion matches and the time-bar transition is 0s. Progress during the mid-session toggle is 3.500 before, 4.000 reduced, and 3.500 after restoring desktop. All 5 static chapter frames pass. Brain layouts pass at 1440x900, 390x844, 1440x650, and 720x450; each has 7 aria-hidden canvases and 0 demo canvases. The sticky brain is absent on phone and short viewports; desktop sticky top is 136px. |
+| Overflow | 0px at 1440x900, 1280x800, 1024x768, 900x700, 390x844, 320x640, and 844x390. Simulated 200% zoom has 0px at 720x450 and 195x422. |
+
+At 4x CPU, the full-page verifier scroll recorded:
+
+| Viewport | Scroll height | Frames | Over 33.4ms | Max frame | p95 interval | Long tasks / total | Scroll-path layout reads | Heap before / after scroll / after idle |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 1440x900 | 29,737px | 119 | 2 | 66.6ms | 16.8ms | 1 / 79ms | 0 | 10,600,000 / 10,600,000 / 10,600,000 bytes |
+| 390x844 | 17,540px | 69 | 0 | 33.4ms | 16.8ms | 0 / 0ms | 0 | 10,000,000 / 10,000,000 / 10,000,000 bytes |
+
+The verifier also observed 0 brain redraws during each 10-second opening and chapter idle at both sizes. Its one 79ms desktop long task is reported separately from the prescribed segmented trace below.
+
+| 30-second trace, 4x CPU | Frame intervals recorded | p95 | Maximum | Long tasks | 10-second idle DOM writes |
+|---|---:|---:|---:|---:|---:|
+| Desktop 1440x900 | 6,457 | 16.7ms | 166.6ms | 0 | 0 |
+| Phone 390x844 | 6,603 | 16.7ms | 33.4ms | 0 | 0 |
+
+Each trace runs 10 seconds through Voyager, Replay, and Exhibit C. Both p95 values meet the 20ms desktop and 33ms phone thresholds. The trace reports no long tasks over 50ms and no DOM writes during the 10-second held-scene idle.
+
+Fast 4G at 4x CPU uses 150ms latency, 209,715.2 bytes/s download and 96,000 bytes/s upload. LCP is 1,192ms desktop and 1,196ms phone; CLS is 0 at both sizes.
+
+### Payload and captures
+
+| Payload | Bytes |
+|---|---:|
+| `index.html` | 723,735 |
+| Gzip | 246,227 |
+| Brotli quality 11 | 219,886 |
+| Geometry data, decoded / gzip / stored base64 | 358,746 / 111,094 / 148,128 |
+| Runtime JavaScript / gzip | 19,251 / 5,454 |
+| Data URIs / encoded bytes | 4 / 17,388 |
+| Images in the base payload | 4 |
+| External URL references in payload | 109 |
+
+The scene suite passes 5 chapter deep links, 5 time-bar seeks, desktop/mobile/short/reduced-motion setup and cleanup, manual-selection preservation, rapid reverse seeks, blocked-CDN fallback, and seven-size overflow. It produced 268 PNGs across 134 positions: 67 positions at each of 1440x900 and 390x844, each captured in color and grayscale. The matrix records scroll position, requested and actual progress, and readout. The verifier separately produced 52 PNGs, including the opening and selection pair. Captures were generated but not visually reviewed.
+
+- Scene captures: `/home/ubuntu/cineshots/r2pro/captures/`
+- Scene capture manifest: `/home/ubuntu/cineshots/r2pro/captures/capture-manifest.json`
+- Opening into MYCIN video: `/home/ubuntu/cineshots/r2pro/videos/opening-into-mycin.webm` (1,603,611 bytes)
+- GPT-3 into Voyager video: `/home/ubuntu/cineshots/r2pro/videos/gpt3-into-voyager.webm` (1,533,338 bytes)
+- Scene-suite report: `/home/ubuntu/cineshots/r2pro/verification/scene-suite.json`
+- Full verification report: `/home/ubuntu/cineshots/r2pro/verification/pass2-verification.json`
+- 30-second trace report: `/home/ubuntu/cineshots/r2pro/verification/30-second-motion-trace.json`
+- Verifier captures: `/home/ubuntu/cineshots/r2pro/verification-captures/`
+- Verifier capture manifest: `/home/ubuntu/cineshots/r2pro/verification-captures/capture-manifest.json`
+- Final index SHA-256: `4ccf4505a64d1bc00451af16aac89c4a068a9205838804553df768d341386885`
+
+The final site and this record form the second Pass 2 commit on `design/devin-cinematic`, after the foundation commit `2599d5539cbcfea9cdb7ecd0669cdf0ec577718f`. No PR was updated and no CI checks were watched.
