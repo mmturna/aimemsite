@@ -1877,3 +1877,7 @@ The baseline is 03c65af. Planned location means the target reading order in brie
 | "Compare eras" (.memory-wire, .chronology-case) and "Detailed chronology" (#era1 to #era5, .system-path, .era-compare-record, #cabinet-reader) | Comparison and archive | 8. Compare eras and chronology | Kept. Lenses and controls unchanged |
 | #sources, #src-1 to #src-50 | Sources | 9. Sources | Kept, with static backlinks and the exact-origin return |
 ```
+
+## Run R intermediate checkpoint (owner request, Pass 1c in progress)
+
+This is an intermediate checkpoint, not a completed pass. The owner asked for the current working state to be pushed so GitHub Pages serves it. Pass 1c (review fixes and gate closure on top of af7d859) is partly applied in index.html at this commit and has not been verified. Pass 1c will report its own verification in a later section.
