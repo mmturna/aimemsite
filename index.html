@@ -73,6 +73,7 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-command .ev,.replay-command #frozen-command{font-size:26px;line-height:36px}
 .aligned-command{display:grid;grid-template-columns:7ch 8ch 9ch 11ch;column-gap:.12em;width:max-content;max-width:100%;font-size:26px;line-height:36px;white-space:nowrap}
 .replay-command .ev.aligned-command{display:grid;gap:0 .12em}
+#demo-inputs .ev.aligned-command{font-size:26px;line-height:36px;gap:0 .12em}
 .aligned-command > :nth-child(1){grid-column:1;white-space:pre}
 .aligned-command > .command-path{display:contents}
 .aligned-command > .command-path > :nth-child(1){grid-column:2;white-space:pre}
@@ -80,7 +81,8 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .aligned-command > :nth-child(3){grid-column:4;white-space:pre}
 .aligned-command .evm{text-decoration-color:#D99A1E!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
 #demo-results .aligned-command{font-size:inherit;line-height:inherit;grid-template-columns:5ch 6ch 7ch 8ch;column-gap:0}
-.replay-repository{grid-column:2;grid-row:1 / span 2}
+.replay-repository{display:grid;grid-column:2;grid-row:1 / span 2;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.replay-repository-snapshot{min-width:0}
 .replay-repository h3{font-size:16px;line-height:22px;margin:0 0 8px}
 .replay-tree{position:relative;font:18px/24px Arial,sans-serif;margin:0;padding:0;list-style:none}
 .replay-tree ul{margin:0;padding-inline-start:44px;list-style:none}
@@ -89,6 +91,10 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-tree .tree-name{white-space:nowrap}
 .replay-tree .tree-directory>.tree-line>.tree-name{font-weight:700}
 .replay-tree .tree-status{font-size:13px;line-height:19px;color:var(--secondary)}
+@media (max-width:767px){
+  .replay-repository{grid-template-columns:minmax(0,1fr)}
+  .replay-repository-snapshot{grid-area:1/1}
+}
 .replay-moving-file{position:absolute;left:min(280px,calc(100% - 66px));top:72px;width:22px;height:18px;visibility:hidden;border:1px solid var(--secondary);background:var(--paper);pointer-events:none;transform:translate(var(--replay-file-x,0),var(--replay-file-y,0))}
 .replay-moving-file::after{content:"";position:absolute;inset:3px 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .replay-policies{grid-column:1/-1}
@@ -137,6 +143,7 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-controls .rev legend{margin-bottom:4px}
   .replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:27px}
   .replay-command .ev.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
+  #demo-inputs .ev.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
   #demo #frozen-command.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
 }
 @media (min-width:768px) and (max-width:899px){
@@ -145,8 +152,12 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-tree ul{padding-inline-start:12px}
   .replay-tree .tree-name,.replay-tree .tree-status{white-space:normal;overflow-wrap:anywhere}
 }
+@media (min-width:900px) and (max-width:960px){
+  .replay-stage{grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr)}
+}
 @media(max-width:359px){
   .replay-command .ev.aligned-command{font-size:14px;line-height:20px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
+  #demo-inputs .ev.aligned-command{font-size:14px;line-height:20px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
   #demo #frozen-command.aligned-command{font-size:14px;line-height:20px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
   .demo-native-links{flex-wrap:wrap;gap:4px 8px}
   .demo-native-links a{max-width:100%;white-space:normal}
@@ -156,10 +167,12 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 }
 @media(max-width:279px){
   .replay-command .ev.aligned-command{font-size:10px;line-height:14px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
+  #demo-inputs .ev.aligned-command{font-size:10px;line-height:14px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
   #demo #frozen-command.aligned-command{font-size:10px;line-height:14px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
 }
 @media(max-width:219px){
   .replay-command .ev.aligned-command{font-size:8px;line-height:12px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
+  #demo-inputs .ev.aligned-command{font-size:8px;line-height:12px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
   #demo #frozen-command.aligned-command{font-size:8px;line-height:12px;grid-template-columns:6ch 7ch 8ch 10ch;gap:0 .1em}
 }
 @media(min-width:960px){
@@ -217,6 +230,12 @@ table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top
 table.tax{margin-block-start:14px}
 table.tax tbody tr > *{border-top:2px solid transparent}
 table.tax tbody tr[data-r4-focus] > *{border-top-color:var(--ink)}
+.tax-cell-record>summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer}
+.tax-cell-record>summary::-webkit-details-marker{display:none}
+.tax-cell-record>summary::marker{content:""}
+.tax-cell-record>summary::before{content:"+";flex:0 0 auto;color:var(--secondary);font-size:18px;line-height:1}
+.tax-cell-record[open]>summary::before{content:"−"}
+.tax-cell-record>summary .mobile-label{display:inline;margin:0;color:var(--secondary);font-size:13px;line-height:18px;font-style:normal;font-weight:700}
 @media (max-width:767px){
   table.tax td.cell-empty .mobile-label{display:inline;margin:0 8px 0 0;font-style:normal}
 }
@@ -6747,35 +6766,37 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <div class="replay-stage">
             <div class="replay-command">
               <div class="pair">
-                <div class="demo-views" id="demo-frozen-view"></div>
+                <div class="witbox" id="demo-frozen-view" data-reveal-beat="2">
+                  <p class="tag">Frozen instruction</p>
+                  <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
+                  <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
+                </div>
                 <div class="demo-views" id="demo-records"></div>
               </div>
             </div>
-          <div class="replay-repository" data-replay-repository data-reveal-beat="2"></div>
+            <div class="replay-repository" data-replay-repository data-reveal-beat="2"></div>
+            <div class="replay-policies demo-views" id="demo-results"></div>
+          </div>
+          <div id="replay-runtime" hidden>
+            <p aria-hidden="true">python recalc.py output.xlsx</p>
           </div>
         </div>
-        <details class="block-notes replay-witness-source"><summary>Frozen instruction record</summary>
-          <div class="witbox">
-            <p class="tag">Frozen instruction</p>
-            <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
-            <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
-          </div>
-        </details>
-        <details class="block-notes replay-results" hidden>
-          <summary>Results table</summary>
-          <div class="replay-policies demo-views" id="demo-results"></div>
-          <p class="replay-note">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
-        </details>
-        <details class="block-notes replay-source-record"><summary>Repository snapshots</summary>
         <div id="demo-inputs">
-          <details class="block-notes"><summary>Notes</summary>
-            <p class="replay-note"><b>Repository snapshots.</b> JavaScript calculates the replay outputs from these two records.</p>
-          </details>
           <div class="pair">
             <div class="witbox">
               <p class="tag">Before the move</p>
               <p class="withead">Anthropic · 69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">SKILL.md, line 136</a></p>
-              <p class="ev">python recalc.py output.xlsx</p>
+              <p class="ev aligned-command"><span>python </span><span class="command-path"><span></span><span>recalc.py </span></span><span>output.xlsx</span></p>
+              <ul class="replay-tree">
+                <li class="tree-directory"><div class="tree-line"><span class="tree-name">skills/</span></div>
+                  <ul><li class="tree-directory"><div class="tree-line"><span class="tree-name">xlsx/</span></div>
+                    <ul>
+                      <li class="tree-file"><div class="tree-line"><span class="tree-name">SKILL.md</span> <span class="tree-status">in the tree at 69c0b1a</span></div></li>
+                      <li class="tree-file"><div class="tree-line"><span class="tree-name">recalc.py</span> <span class="tree-status">in the tree at 69c0b1a</span></div></li>
+                    </ul>
+                  </li></ul>
+                </li>
+              </ul>
               <ul class="demo-input-facts">
                 <li>The frozen command matches this instruction <sup class="cit" id="cit-1-2"><a href="#src-1">[1]</a></sup>.</li>
                 <li>Reuse input: the frozen command calls the script from the skill root <sup class="cit" id="cit-1-3"><a href="#src-1">[1]</a></sup>.</li>
@@ -6786,7 +6807,20 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             <div class="witbox">
               <p class="tag">After the move</p>
               <p class="withead">Anthropic · 4e6907a · <a href="https://github.com/anthropics/skills/blob/4e6907a33c3c0c9ce7c1836980546aaba78a34b5/skills/xlsx/SKILL.md#L139">SKILL.md, line 139</a></p>
-              <p class="ev">python <u class="evm">scripts/</u>recalc.py output.xlsx</p>
+              <p class="ev aligned-command"><span>python </span><span class="command-path"><u class="evm">scripts/</u><span>recalc.py </span></span><span>output.xlsx</span></p>
+              <ul class="replay-tree">
+                <li class="tree-directory"><div class="tree-line"><span class="tree-name">skills/</span></div>
+                  <ul><li class="tree-directory"><div class="tree-line"><span class="tree-name">xlsx/</span></div>
+                    <ul>
+                      <li class="tree-file"><div class="tree-line"><span class="tree-name">SKILL.md</span> <span class="tree-status">in the tree at 4e6907a</span></div></li>
+                      <li class="tree-file"><div class="tree-line"><span class="tree-name">recalc.py</span> <span class="tree-status">removed at 4e6907a</span></div></li>
+                      <li class="tree-directory"><div class="tree-line"><span class="tree-name">scripts/</span></div>
+                        <ul><li class="tree-file tree-target"><div class="tree-line"><span class="tree-name">recalc.py</span> <span class="tree-status">added at 4e6907a</span></div></li></ul>
+                      </li>
+                    </ul>
+                  </li></ul>
+                </li>
+              </ul>
               <ul class="demo-input-facts">
                 <li>The revised instruction adds scripts/ to the frozen script path <sup class="cit" id="cit-2-2"><a href="#src-2">[2]</a></sup>.</li>
                 <li>Reuse input: the frozen command still names the old location <sup class="cit" id="cit-2-3"><a href="#src-2">[2]</a></sup>.</li>
@@ -6796,6 +6830,18 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </div>
           </div>
         </div>
+        <details class="block-notes replay-witness-source"><summary>Frozen instruction record</summary>
+          <div class="witbox">
+            <p class="tag">Frozen instruction</p>
+            <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
+          </div>
+        </details>
+        <details class="block-notes replay-results" hidden>
+          <summary>Results table</summary>
+          <p class="replay-note">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
+        </details>
+        <details class="block-notes replay-source-record"><summary>Repository snapshots</summary>
+          <p class="replay-note"><b>Repository snapshots.</b> JavaScript calculates the replay outputs from these two records.</p>
         </details>
       </figure>
       <template id="demo-witness">
@@ -6849,21 +6895,21 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <tbody role="rowgroup">
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Working transcript</th>
-        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">= Confirmed</span></summary>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></details></td>
-        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">× Contradicted</span></summary>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></details></td>
-        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">? Unresolved cases</span></summary>No cited example.</details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label">= Confirmed</span></summary>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label">× Contradicted</span></summary>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label">? Unresolved cases</span></summary>No cited example.</details></td>
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
-        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">= Confirmed</span></summary>Both instructions name the same workbook. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></details></td>
-        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">× Contradicted</span></summary>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></details></td>
-        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">? Unresolved cases</span></summary>No cited example.</details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label">= Confirmed</span></summary>Both instructions name the same workbook. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label">× Contradicted</span></summary>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label">? Unresolved cases</span></summary>No cited example.</details></td>
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Agent-written note</th>
-        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">= Confirmed</span></summary>No cited example.</details></td>
-        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">× Contradicted</span></summary>No cited example.</details></td>
-        <td role="cell"><details class="tax-cell-record"><summary aria-label="Open unresolved record"></summary><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label">= Confirmed</span></summary>No cited example.</details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label">× Contradicted</span></summary>No cited example.</details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label">? Unresolved:</span></summary> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></details></td>
       </tr>
     </tbody>
   </table>
@@ -10251,10 +10297,7 @@ function revealReadingTarget(target) {
     target.insertBefore(path, target.lastChild);
   }
 
-  const replayWitbox = cloneReplayDecoration(document.querySelector(".replay-witness-source .witbox"));
-  replayWitbox.dataset.revealBeat = "2";
-  document.querySelector("#demo-frozen-view").append(replayWitbox);
-  showInstruction(replayWitbox.querySelector(".ev"), frozen);
+  showInstruction(document.querySelector("#frozen-command"), frozen);
 
   const demoLive = document.querySelector("#demo-live");
   const replayResultsFold = document.querySelector(".replay-results");
@@ -10294,24 +10337,18 @@ function revealReadingTarget(target) {
     demo.dataset.beat = String(beat);
     for (const node of demo.querySelectorAll("[data-reveal-beat]")) {
       const staged = !showAll && beat < Number(node.dataset.revealBeat);
-      const inactive = node.dataset.replayRecord && node.dataset.replayRecord !== activeKey;
+      const inactive = node.dataset.replayRecord && node.dataset.replayRecord !== activeKey &&
+        (!node.hasAttribute("data-replay-snapshot") || innerWidth < 768);
       const hidden = staged || inactive;
       node.toggleAttribute("data-stage-hidden", Boolean(hidden));
-      node.inert = true;
-      node.setAttribute("aria-hidden", "true");
+      node.inert = Boolean(hidden);
+      if (hidden) node.setAttribute("aria-hidden", "true");
+      else node.removeAttribute("aria-hidden");
     }
   }
 
   function renderRepository(key) {
-    const snapshot = snapshots[key];
-    const before = key === "before";
     repository.replaceChildren();
-    const heading = document.createElement("h3");
-    heading.textContent = before
-      ? "Before the move · " + snapshot.revision
-      : "After the move · " + snapshot.revision + " · 4 February 2026 UTC";
-    const tree = document.createElement("ul");
-    tree.className = "replay-tree";
     const makeItem = (name, status = "", classes = "", revealBeat = null) => {
       const item = document.createElement("li");
       item.className = classes;
@@ -10336,40 +10373,48 @@ function revealReadingTarget(target) {
       item.append(children);
       return children;
     };
-    const skills = makeItem("skills/", "", "tree-directory");
-    const xlsx = makeItem("xlsx/", "", "tree-directory");
-    const skillsChildren = addChildren(skills.item);
-    const xlsxChildren = addChildren(xlsx.item);
-    const skillFile = makeItem(
-      "SKILL.md", "in the tree at " + snapshot.revision, "tree-file"
-    );
-    const rootFile = makeItem(
-      savedScript,
-      before ? "in the tree at " + snapshot.revision : "removed at " + snapshot.revision,
-      "tree-file tree-source"
-    );
-    rootFile.label.dataset.treeSourceName = "";
-    skillsChildren.append(xlsx.item);
-    xlsxChildren.append(skillFile.item, rootFile.item);
-    tree.append(skills.item);
-    if (!before) {
-      const scripts = makeItem("scripts/", "", "tree-directory", 6);
-      const scriptsChildren = addChildren(scripts.item);
-      const nestedFile = makeItem(
-        savedScript, "added at " + snapshot.revision, "tree-file tree-target"
+    for (const revision of ["before", "after"]) {
+      const snapshot = snapshots[revision];
+      const before = revision === "before";
+      const card = document.createElement("section");
+      card.className = "replay-repository-snapshot";
+      card.dataset.replaySnapshot = revision;
+      card.dataset.replayRecord = revision;
+      card.dataset.revealBeat = "2";
+      if (revision === key) card.dataset.current = "";
+      const heading = document.createElement("h3");
+      heading.textContent = before
+        ? "Before the move · " + snapshot.revision
+        : "After the move · " + snapshot.revision + " · 4 February 2026 UTC";
+      const tree = document.createElement("ul");
+      tree.className = "replay-tree";
+      const skills = makeItem("skills/", "", "tree-directory");
+      const xlsx = makeItem("xlsx/", "", "tree-directory");
+      const skillsChildren = addChildren(skills.item);
+      const xlsxChildren = addChildren(xlsx.item);
+      const skillFile = makeItem(
+        "SKILL.md", "in the tree at " + snapshot.revision, "tree-file"
       );
-      nestedFile.label.dataset.treeTargetName = "";
-      scriptsChildren.append(nestedFile.item);
-      xlsxChildren.append(scripts.item);
-      const movement = document.createElement("li");
-      movement.className = "replay-moving-layer";
-      movement.setAttribute("aria-hidden", "true");
-      const specimen = document.createElement("span");
-      specimen.className = "replay-moving-file";
-      movement.append(specimen);
-      tree.append(movement);
+      const rootFile = makeItem(
+        savedScript,
+        before ? "in the tree at " + snapshot.revision : "removed at " + snapshot.revision,
+        "tree-file tree-source"
+      );
+      skillsChildren.append(xlsx.item);
+      xlsxChildren.append(skillFile.item, rootFile.item);
+      tree.append(skills.item);
+      if (!before) {
+        const scripts = makeItem("scripts/", "", "tree-directory", 6);
+        const scriptsChildren = addChildren(scripts.item);
+        const nestedFile = makeItem(
+          savedScript, "added at " + snapshot.revision, "tree-file tree-target"
+        );
+        scriptsChildren.append(nestedFile.item);
+        xlsxChildren.append(scripts.item);
+      }
+      card.append(heading, tree);
+      repository.append(card);
     }
-    repository.append(heading, tree);
   }
 
   const views = Object.entries(snapshots).map(([key, snapshot]) => {
@@ -10535,6 +10580,14 @@ function revealReadingTarget(target) {
     const available = Math.max(1,innerHeight - instrument - 32);
     const fits = stage.getBoundingClientRect().height <= available;
     const pin = mode === "desktop" && fits;
+    const unpinnedFinishStart = .65;
+    const unpinnedFinish = .76;
+    const mapProgress = progress => {
+      if (pin || progress <= unpinnedFinishStart) return progress;
+      return Math.min(1, unpinnedFinishStart +
+        (progress - unpinnedFinishStart) * (1 - unpinnedFinishStart) /
+        (unpinnedFinish - unpinnedFinishStart));
+    };
     demoLive.toggleAttribute("data-fit-fallback",!pin);
     const state = {progress:0};
     const timeline = window.gsap.timeline({
@@ -10542,17 +10595,22 @@ function revealReadingTarget(target) {
         id: "r3-replay",
         trigger: stage,
         start: () => pin ? `top top+=${instrument + 16}` : "top bottom",
-        end: () => pin ? `+=${available * 8}` : "bottom top",
+        end: () => {
+          if (pin) return `+=${available * 8}`;
+          return stage.getBoundingClientRect().height > innerHeight - instrument
+            ? "bottom bottom-=0"
+            : "bottom bottom";
+        },
         pin: pin ? stage : false,
         pinSpacing: pin,
         scrub: true,
-        onUpdate: self => window.updateReplayFromScroll(self.progress),
+        onUpdate: self => window.updateReplayFromScroll(mapProgress(self.progress)),
         anticipatePin: 1,
         invalidateOnRefresh: true
       }
     });
     timeline.to(state, {progress:1,duration:1,ease:"none"});
-    window.updateReplayFromScroll(timeline.progress());
+    window.updateReplayFromScroll(mapProgress(timeline.progress()));
     return () => {
       timeline.scrollTrigger?.kill(true);
       demoLive.removeAttribute("data-fit-fallback");
@@ -10887,14 +10945,12 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     };
     const p2Changed = [...document.querySelectorAll("#memory-globe .globe-step[data-single-slot]")]
       .some(step => pinChanged(step,step.querySelector(".scene-frame"),"data-single-slot-fallback"));
-    const replayStage = document.querySelector("#demo-live .replay-stage");
-    const replayChanged = pinChanged(document.querySelector("#demo-live"),replayStage,"data-fit-fallback");
     const pass4Changed = ["#exhibit-a","#exhibit-b","#exhibit-c","#taxonomy","#stack"]
       .some(selector => {
         const element = document.querySelector(selector);
         return pinChanged(element,element,"data-r4-fit-fallback");
       });
-    if (p2Changed || replayChanged || pass4Changed) refreshFitGuards();
+    if (p2Changed || pass4Changed) refreshFitGuards();
   }
 
   function readBrainProgress() {
@@ -11071,6 +11127,9 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       labelNodes.forEach((element,index) => {
         if (index >= 3 || wordCount(element.textContent) > 4) element.textContent = "";
       });
+      witness.querySelectorAll("li").forEach(element => {
+        if (!element.textContent.trim()) element.remove();
+      });
       let remaining = wordCount(witness.textContent);
       if (remaining > 25) {
         const walker = document.createTreeWalker(witness,NodeFilter.SHOW_TEXT);
@@ -11104,6 +11163,9 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         labelCount += 1;
       }
     });
+    node.querySelectorAll("li").forEach(element => {
+      if (!element.textContent.trim()) element.remove();
+    });
     let remaining = wordCount(node.textContent);
     if (remaining > 10) {
       const walker = document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
@@ -11118,6 +11180,18 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         remaining -= count;
         if (remaining <= 10) break;
       }
+    }
+    const voyagerLibraryHold = beat.records.length === 2 &&
+      beat.records.every(item => item.id === "globe-skills-store") &&
+      beat.records.some(item => item.edition === "save") &&
+      beat.records.some(item => item.edition === "retrieve");
+    if (voyagerLibraryHold) {
+      node.querySelectorAll(".globe-proof").forEach(figure => {
+        if (!figure.textContent.trim()) figure.style.display = "none";
+      });
+      node.querySelectorAll(".skill-envelope").forEach(envelope => {
+        if (!envelope.textContent.trim()) envelope.style.display = "none";
+      });
     }
     return node;
   }

@@ -2795,3 +2795,40 @@ Canonical text stays in the document and was moved into closed folds. Decorative
 | 1440x700 | 651 | 86 / 153 / 190 | 41 / 67 / 94 |
 
 The **390×844 median is 43 words**. Matched section medians for Exhibit B changed from 68 to 60 at 1440x900 and 1330x990; Dreaming summaries changed from 39 to 31 at 1440x900 and 46 to 31 at 1330x990. Full per-section results: `/home/ubuntu/cineshots/p6b/visible-words-matched-comparison-pass6b-final-31fbb.json`. The 57ms desktop Replay trace task from Pass 6a remains open and was not reprofiled in this pass.
+
+## Run R Pass 6c
+
+**Status: complete.** Based on `4836f06a7448c718402d36ebe0aa88dc0a3e1a61`. Candidate `index.html` SHA-256: `901a860bb79c0495ec30db41bc7c2956a85ef21e8d880605d0dc6d0d8fc72c09`.
+
+The decorative Replay-stage overlay and its scroll-sync attempt were dropped after geometry found nine intersections at `r4-stack`. The stage is restored to the `32590c8` DOM placement: both trees and the aligned command grid are inside `.replay-stage`, and `#demo-inputs` is back in its baseline sibling position. The results, limitation, and notes folds remain closed. `applyStage()` removes `aria-hidden` when a canonical node is visible.
+
+For unpinned Replay on phones and the desktop fit fallback, the trigger starts at `top bottom` and ends at `bottom bottom`, using `bottom bottom-=0` when the stage is taller than the viewport minus the timebar. The progress mapping advances the final sequence beats so progress 1 lands by trigger progress `.76`; this keeps the completed beat inside the visible stage instead of leaving it to arrive after the stage scrolls away.
+
+The Voyager final-hold dump found two empty list-item placeholders in the decorative motion clone:
+
+```text
+#globe-skills > div.step-card > div.pin-spacer.pin-spacer-p2-globe-skills > div.scene-frame > div.p2-motion-layer > div.p2-motion-beat > div.p2-motion-evidence-grid > section.p2-motion-witness > figure.globe-proof.edition-reader.skill-library-reader.p2-motion-evidence > div.skill-library-records > section.skill-retrieving > ol.skill-copy-path > li
+```
+
+Each measured 227×13px, with `background-color: rgb(223, 223, 220)`, `display: list-item`, `visibility: hidden`, and opacity `1`. Each had one empty `<b>` child with a zero-size box and hidden visibility. Clone label trimming had emptied the child text but left the padded list item. `buildMotionBeat()` now removes empty list items from the decorative clone after each trimming pass; the canonical library records are unchanged. The final `.85` probe found no empty list items or visible nodes matching the reported box size and background under `.p2-motion-layer`; the former coordinates contained only transparent scene ancestors. The desktop final-hold capture was visually checked after the fix.
+
+- Accepted preservation result: `check.py` reported **0 failures** against both `4836f06` and `534499a` using the unchanged Pass 6b allow-list, `/home/ubuntu/cineshots/p6b/approved-removals-pass6b-evidence-31fbb.json`. No Pass 6c allow-list was generated. Reports: `/home/ubuntu/cineshots/p6c/check-pass6c-final-e8bd04b1-vs-4836f06.json` and `/home/ubuntu/cineshots/p6c/check-pass6c-final-e8bd04b1-vs-534499a.json`. The list has 334 entries; all were unused against `4836f06`, while 764 occurrences were approved against `534499a`.
+- Full verifier, no-JavaScript, and reduced-motion checks last passed on the preceding candidate `e8bd04b1792ae26ec7361d5cd726694ff20efe234fcf7647f3672dccf76b943b`: **18/18 contexts and deep links** at both viewports and **111/111 citation round trips**. They were not rerun after the clone-only empty-row cleanup. Report: `/home/ubuntu/cineshots/p6a/verification/pass6a-verification.json`.
+- Final geometry on this SHA: **8,525 frames**, **0 intersections**, **0 mid-word wraps**, **0 empty-state frames**, **0 empty-run or gap failures**, and **0 page errors**. The **2,302-frame** Replay boundary sweep had **0 intersections and 0 wraps**. Report: `/home/ubuntu/cineshots/p6c/verification/sampled-frames-pass6c-final-901a860b.json`.
+- History on this SHA: **3 citation hops** and **10/10 Back/Forward steps** at both 1440×900 and 390×844. Report: `/home/ubuntu/cineshots/p6c/verification/history-pass6c-final-901a860b.json`.
+- Voyager states were recaptured at both viewports in color and grayscale: **4 states, 8 refreshed PNGs**, no page errors. The manifest retains **202 captures** and names this SHA: `/home/ubuntu/cineshots/p6c/capture-manifest.json`. Final-hold images include `/home/ubuntu/cineshots/p6c/captures/1440x900-era-voyager-final-hold-color.png` and `/home/ubuntu/cineshots/p6c/captures/390x844-era-voyager-final-hold-color.png`.
+- Matched visibleWords against `32590c8`, using scene progress, common normal-flow scroll positions, and Replay boundary offsets. Each cell is median / p90 / maximum words, baseline to candidate:
+
+| Viewport | Matched frames | Baseline | Candidate |
+|---|---:|---:|---:|
+| 1440×900 | 1,124 | 117 / 175 / 231 | 60 / 155 / 226 |
+| 1330×990 | 1,193 | 117 / 189 / 235 | 65 / 162 / 260 |
+| 1280×720 | 682 | 96 / 150 / 190 | 40 / 116 / 200 |
+| 1024×768 | 1,066 | 91 / 143 / 188 | 52 / 137 / 213 |
+| 1920×1080 | 1,259 | 117 / 214 / 269 | 70 / 165 / 286 |
+| 768×1024 | 628 | 106.5 / 165 / 209 | 66 / 108 / 218 |
+| 390×844 | 1,066 | 73 / 104 / 138 | 58 / 87 / 123 |
+| 360×740 | 654 | 65 / 90 / 115 | 40.5 / 64 / 97 |
+| 1440×700 | 654 | 86 / 153 / 190 | 47.5 / 82 / 194 |
+
+The 390×844 median is **58 words**, 13 above the 45-word target recorded in Pass 6b; the Replay main visual is restored here as requested, and Pass 6c set no new threshold. Full comparison: `/home/ubuntu/cineshots/p6c/verification/visible-words-matched-comparison-pass6c-final-901a860b.json`.
