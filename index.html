@@ -80,7 +80,7 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .aligned-command > :nth-child(3){grid-column:4;white-space:pre}
 .aligned-command .evm{text-decoration-color:#D99A1E!important;text-decoration-thickness:2px!important;text-underline-offset:3px}
 #demo-results .aligned-command{font-size:inherit;line-height:inherit;grid-template-columns:5ch 6ch 7ch 8ch;column-gap:0}
-.replay-repository{grid-column:2;grid-row:1 / span 2;min-height:176px}
+.replay-repository{grid-column:2;grid-row:1 / span 2}
 .replay-repository h3{font-size:16px;line-height:22px;margin:0 0 8px}
 .replay-tree{position:relative;font:18px/24px Arial,sans-serif;margin:0;padding:0;list-style:none}
 .replay-tree ul{margin:0;padding-inline-start:44px;list-style:none}
@@ -91,9 +91,8 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 .replay-tree .tree-status{font-size:13px;line-height:19px;color:var(--secondary)}
 .replay-moving-file{position:absolute;left:min(280px,calc(100% - 66px));top:72px;width:22px;height:18px;visibility:hidden;border:1px solid var(--secondary);background:var(--paper);pointer-events:none;transform:translate(var(--replay-file-x,0),var(--replay-file-y,0))}
 .replay-moving-file::after{content:"";position:absolute;inset:3px 4px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.replay-policies{grid-column:1/-1;min-height:216px}
+.replay-policies{grid-column:1/-1}
 .replay-policies .xr-lanes{display:none}
-.replay-policies .demo-t tbody tr{height:72px}
 .replay-follow{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
 .replay-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:8px}
 .replay-controls .rev{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:12px;margin:0;min-width:0}
@@ -131,12 +130,20 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-stage{display:flex;flex-direction:column;gap:12px}
   .replay-command,.replay-repository,.replay-policies{width:100%;min-height:0}
   .replay-policies .demo-t tbody tr{height:auto}
+  .replay-tree ul{padding-inline-start:12px}
+  .replay-tree .tree-name,.replay-tree .tree-status{white-space:normal;overflow-wrap:anywhere}
   .replay-controls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
   .replay-controls .rev{display:block;flex:1 1 100%}
   .replay-controls .rev legend{margin-bottom:4px}
   .replay-command .ev,.replay-command #frozen-command{font-size:18px;line-height:27px}
   .replay-command .ev.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
   #demo #frozen-command.aligned-command{font-size:16px;line-height:24px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
+}
+@media (min-width:768px) and (max-width:899px){
+  .replay-stage{display:flex;flex-direction:column;gap:12px}
+  .replay-command,.replay-repository,.replay-policies{width:100%;min-height:0}
+  .replay-tree ul{padding-inline-start:12px}
+  .replay-tree .tree-name,.replay-tree .tree-status{white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-width:359px){
   .replay-command .ev.aligned-command{font-size:14px;line-height:20px;grid-template-columns:6ch 8ch 9ch 11ch;gap:0 .25em}
@@ -179,10 +186,8 @@ table.demo-t{margin-top:16px}
   #demo table.demo-t th{padding:4px 8px 4px 0;font-size:13px;line-height:18px}
   #demo table.demo-t td{padding:5px 8px 5px 0;font-size:14px;line-height:19px}
   #demo table.demo-t th.strat{padding:5px 8px 5px 0;font-size:14px;line-height:19px}
-  #demo .replay-policies .demo-t tbody tr{height:48px}
   #demo-live table.demo-t{margin-top:0}
   #demo-live table.demo-t td{padding-block:3px}
-  #demo-live .replay-policies .demo-t tbody tr{height:44px}
 }
 table.grid th.strat{font-size:16px;line-height:24px;letter-spacing:normal;text-transform:none;vertical-align:top;border-top:0;padding:12px 12px 12px 0}
 table.demo-t tbody tr:last-child > *{padding-bottom:4px}
@@ -247,6 +252,12 @@ table.tax tbody tr[data-r4-focus] > *{border-top-color:var(--ink)}
   .exhibit-records .judge{margin-top:8px;padding-top:6px}
   .exhibit-records .judge p{font-size:14px;line-height:18px;margin-bottom:4px}
   .exhibit .boundary{font-size:13px;line-height:18px}
+}
+@media (min-width:960px) and (max-width:1100px){
+  .exhibit figure{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .exhibit figure > .exviz{grid-column:1;grid-row:auto}
+  .exhibit figure > .exhibit-records{grid-column:1;grid-row:auto}
+  .exhibit figure > figcaption{grid-column:1}
 }
 .exhibit h3{font-size:22px;line-height:27px;font-weight:700;margin:0 0 4px}
 .exhibit .exsub{font-size:15px;line-height:22px;color:var(--secondary);margin:0 0 16px;max-width:480px}
@@ -651,6 +662,7 @@ header.site-header{padding-top:40px}
 }
 .system-split p,.system-split li {
   position: relative;
+  min-width: 0;
   margin: 0;
   padding: 6px;
   border: 1px solid var(--ink);
@@ -2091,6 +2103,16 @@ table.decision-index{
 .decision-index meter::-webkit-meter-bar{background:none;border:0}
 .decision-index meter::-webkit-meter-optimum-value{background:var(--ink)}
 .decision-index meter::-moz-meter-bar{background:var(--ink)}
+@media(max-width:259px){.decision-index{display:block;max-width:100%;overflow-x:auto}}
+@media(max-width:259px){
+  #history .system-split{grid-template-columns:minmax(0,1fr);gap:8px}
+  #history .system-split p:first-child,#history .system-split p:last-child{text-align:center}
+  #history .system-split p:first-child::after,#history .system-split p:last-child::before,
+  #history .system-split li::before,#history .system-split li::after,
+  #history .system-split ul::before,#history .system-split ul::after{display:none}
+  #stack .lcontent{overflow-wrap:anywhere}
+  .p2-motion-layer .correction-route li{min-width:0;overflow-wrap:anywhere}
+}
 .memory-story .memory-clue{text-decoration:none}
 .memory-story[data-active-edition="milk"] [data-clue="milk"],
 .memory-story[data-active-edition="joe"] [data-clue="joe"]{
@@ -2564,6 +2586,12 @@ table.decision-index{
 .skill-return ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin:3px 0 0;padding:0;list-style:none}
 .skill-return li{padding:3px 0;border-top:1px solid var(--rule);font-size:14px;line-height:18px}
 @media(max-width:370px){.skill-envelope dl>div,.skill-request{grid-template-columns:5em minmax(0,1fr)}}
+@media(max-width:219px){
+  .skill-envelope dl>div,.skill-request{grid-template-columns:minmax(0,1fr);gap:2px}
+  .skill-copy-path{grid-template-columns:minmax(0,1fr)}
+  #memory-globe .globe-table.mycin-ledger{table-layout:fixed}
+  #memory-globe .globe-table.mycin-ledger :is(th,td){overflow-wrap:anywhere}
+}
 
 .chat-editions .edition-options { margin-bottom: 10px }
 .chat-mode {
@@ -4119,21 +4147,21 @@ table.decision-index{
 
 .scene-frame{min-width:0}
 .p2-motion-layer{
-  position:relative;height:clamp(440px,52svh,520px);margin-top:16px;padding-top:9px;
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);height:auto;margin-top:16px;padding-top:9px;
   border-top:1px solid var(--rule);font-size:18px;line-height:28px;pointer-events:none
 }
 .p2-motion-layer[aria-hidden="true"],[data-motion-clone][aria-hidden="true"]{pointer-events:none}
-.p2-motion-beat{position:absolute;inset:9px 0 0;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(12px)}
+.p2-motion-beat{grid-area:1/1;position:relative;inset:auto;display:flex;min-width:0;flex-direction:column;gap:12px;opacity:0;visibility:hidden}
 .p2-motion-caption{display:block;max-width:54ch;color:var(--secondary);font-size:14px;line-height:20px}
 .p2-motion-source{display:block;flex:0 0 auto;margin-top:6px;color:var(--secondary);font-size:12px;line-height:16px}
 .p2-motion-setting{color:var(--secondary);font-size:12px;line-height:16px}
-.p2-motion-evidence-grid{display:grid;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:stretch}
+.p2-motion-evidence-grid{display:grid;grid-auto-rows:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
 .p2-motion-evidence-grid:has(.mycin-ledger){grid-auto-rows:min-content;align-content:start}
 .p2-motion-layer td{padding-block:12px}
 .p2-motion-witness{display:flex;min-width:0;min-height:0;flex-direction:column}
 .p2-motion-witness :is(dt,dd,li,td,th){min-width:0;overflow-wrap:normal;word-break:normal}
 .p2-motion-witness > strong{display:block;font-size:15px;line-height:19px}
-.p2-motion-witness .globe-proof{display:flex;flex:1;min-height:0;flex-direction:column;margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
+.p2-motion-witness .globe-proof{display:flex;flex:0 0 auto;min-height:0;flex-direction:column;margin:4px 0;padding:16px;background:var(--paper);border-radius:2px;font-size:16px;line-height:24px}
 .p2-motion-witness .globe-proof>table{flex:0 1 auto;height:auto}
 .p2-motion-witness .globe-proof:has(.mycin-ledger){flex:0 0 auto}
 .p2-motion-witness .globe-proof .mycin-ledger{font-size:13px;line-height:18px}
@@ -4144,7 +4172,7 @@ table.decision-index{
 .p2-motion-witness .globe-proof figcaption{display:none}
 .p2-motion-witness .globe-proof :is(table,dl,blockquote,p,li,td,th,.p2-motion-quote-clone){font-size:inherit;line-height:inherit}
 .p2-motion-witness .globe-proof .p2-motion-quote-clone:not(.prompt-manuscript){display:block;margin:0;padding:9px 0 9px 15px;border-left:1px solid var(--rule);font-size:inherit;line-height:inherit;overflow-wrap:anywhere}
-.p2-motion-chat-layout{display:grid;flex:1;min-height:0;grid-template-columns:1fr;gap:8px;align-items:stretch}
+.p2-motion-chat-layout{display:grid;grid-template-columns:1fr;gap:8px;align-items:start}
 .p2-motion-chat-layout .globe-proof{font-size:13px;line-height:18px}
 .p2-motion-chat-layout .globe-proof :is(h3,h4,summary,dt,dd,p,li,td,th){font-size:inherit;line-height:inherit}
 #globe-chats .p2-motion-witness .globe-proof{font-size:13px;line-height:18px}
@@ -4153,17 +4181,11 @@ table.decision-index{
 .p2-motion-chat-cell > :first-child{margin-top:0}
 .p2-motion-chat-cell p{font-size:13px;line-height:18px}
 .p2-motion-chat-cell li{font-size:13px;line-height:18px}
-@media(min-width:960px) and (min-height:701px){
-  .p2-motion-layer{height:clamp(560px,calc(85svh - var(--tb-h)),760px)}
-}
 :where(time,[data-numeric],.num,.date,.range,.locator,.commit,code,.loc,.tb-current-range,.overlap-years,.overlap-name span,.overlap-record,.time-axis,.globe-era-range,.citation-locator,.source-locator,.room-nav-number,.year-explorer output){font-variant-numeric:tabular-nums}
 body{font-variant-numeric:tabular-nums}
 :where(.p2-motion-source,.p2-motion-setting,.overlap-name span,.overlap-header>span,.overlap-record,.globe-era-range,.globe-source){font-size:12px;line-height:16px}
 main>:is(section,details,.major,.section-fold):not(.closing-band){border-top:1px solid var(--rule)}
 @media(max-width:959px){
-  .p2-motion-layer{height:auto;min-height:calc(100svh + var(--tb-h))}
-  .p2-motion-beat{position:relative;inset:auto;display:none;opacity:1;transform:none}
-  .p2-motion-beat[data-flow-active]{display:flex}
   .p2-motion-chat-layout{grid-template-columns:1fr}
 }
 .scene-frame > h2{
@@ -4847,6 +4869,10 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xs-cmp{align-self:start;margin:52px 0 0;font-size:15px;font-weight:700;max-width:130px;line-height:20px}
 .xs-x{font-size:30px;display:block;line-height:34px}
 .xs-stack figcaption{grid-column:1/-1;font-size:13px;color:var(--secondary);margin-top:14px}
+@media (min-width:641px) and (max-width:899px){
+  .xs-stack{grid-template-columns:minmax(0,1fr);row-gap:14px}
+  .xs-cmp{margin:0;max-width:none}
+}
 @media (max-width:640px){
   .xs-stack{grid-template-columns:minmax(0,1fr);row-gap:14px;margin-top:40px}
   .xs-cmp{margin:0;max-width:none}.xs-x{display:inline;font-size:22px}
@@ -9930,18 +9956,34 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   };
 
   let pendingHistoryTargetId = null;
+  let locationAlignmentGeneration = 0;
+  document.addEventListener("focusin",() => {
+    locationAlignmentGeneration += 1;
+  },true);
   const alignLocationTarget = (targetId, complete = () => {}) => {
     const addressed = document.getElementById(targetId);
     if (!addressed || decodeURIComponent(location.hash.slice(1)) !== targetId) {
       complete();
       return;
     }
+    const generation = ++locationAlignmentGeneration;
     addressed.scrollIntoView({block:"start"});
+    const placeTarget = (targetTop,barBottom) => {
+      const clearance = targetTop - barBottom;
+      if (clearance >= 16 && clearance <= 18) return;
+      const targetScroll = Math.floor(targetTop + window.scrollY - (barBottom + 16));
+      window.scrollTo({top:targetScroll,behavior:"instant"});
+    };
+    placeTarget(addressed.getBoundingClientRect().top,bar.getBoundingClientRect().bottom);
     let adjustments = 0;
     let stableFrames = 0;
     let lastSignature = "";
     const started = performance.now();
     const align = () => {
+      if (generation !== locationAlignmentGeneration) {
+        complete();
+        return;
+      }
       const currentTarget = document.getElementById(targetId);
       if (!currentTarget || decodeURIComponent(location.hash.slice(1)) !== targetId) {
         complete();
@@ -9949,11 +9991,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       }
       const barBottom = bar.getBoundingClientRect().bottom;
       const targetTop = currentTarget.getBoundingClientRect().top;
-      const delta = targetTop - barBottom - 16;
-      if (Math.abs(delta) > 0.5 && adjustments < 8) {
+      const clearance = targetTop - barBottom;
+      if ((clearance < 16 || clearance > 18) && adjustments < 8) {
         adjustments += 1;
         stableFrames = 0;
-        window.scrollTo({top:window.scrollY + delta, behavior:"instant"});
+        placeTarget(targetTop,barBottom);
       }
       const signature = [
         Math.round(document.documentElement.scrollHeight * 10),
@@ -9994,6 +10036,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     catch { target = null; }
     if (target) {
       openAncestors(target);
+      alignLocationTarget(target.id);
       const historyTraversal = event?.type === "popstate";
       if (historyTraversal) pendingClickTargetId = null;
       if (event?.type === "hashchange" && pendingHistoryTargetId === target.id) return;
@@ -10327,12 +10370,16 @@ function revealReadingTarget(target) {
   });
 
   function selectRevision(key, manual = true) {
+    const scrollTop = window.scrollY;
     if (manual) {
       manualSelection = true;
       demo.dataset.manual = "true";
     }
     if (activeKey === key) {
       applyStage(currentBeat, manualSelection);
+      if (manual && window.scrollY !== scrollTop) {
+        window.scrollTo({top:scrollTop,behavior:"auto"});
+      }
       return;
     }
     activeKey = key;
@@ -10345,6 +10392,9 @@ function revealReadingTarget(target) {
     activeRevision.textContent = "Active revision " + snapshots[key].revision;
     renderRepository(key);
     applyStage(currentBeat, manualSelection);
+    if (manual && window.scrollY !== scrollTop) {
+      window.scrollTo({top:scrollTop,behavior:"auto"});
+    }
   }
 
   function selectCitedRevision(hash, manual = true) {
@@ -10363,6 +10413,7 @@ function revealReadingTarget(target) {
   });
 
   for (const input of radioInputs) {
+    input.addEventListener("click",() => selectRevision(input.value,true));
     input.addEventListener("change", () => selectRevision(input.value, true));
   }
   const follow = document.createElement("button");
@@ -10418,21 +10469,21 @@ function revealReadingTarget(target) {
   if (!window.gsap || !window.ScrollTrigger) applyStage(12, true);
   window.mountReplayTimeline = mode => {
     if (mode === "reduced" || !window.gsap || !window.ScrollTrigger) return null;
-    const pin = mode === "desktop";
+    const stage = demoLive.querySelector(".replay-stage");
+    if (!stage) throw new Error();
+    const instrument = Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height);
+    const available = Math.max(1,innerHeight - instrument - 32);
+    const fits = stage.getBoundingClientRect().height <= available;
+    const pin = mode === "desktop" && fits;
+    demoLive.toggleAttribute("data-fit-fallback",!pin);
     const state = {progress:0};
     const timeline = window.gsap.timeline({
       scrollTrigger: {
         id: "r3-replay",
-        trigger: demoLive,
-        start: () => {
-          const instrument = Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height);
-          return `top top+=${instrument + (pin ? 16 : 56)}`;
-        },
-        end: () => {
-          const distance = Math.max(1, innerHeight - document.querySelector("#timebar").getBoundingClientRect().height - 32);
-          return `+=${distance * (pin ? 8 : 1)}`;
-        },
-        pin: pin ? demoLive : false,
+        trigger: stage,
+        start: () => pin ? `top top+=${instrument + 16}` : "top bottom",
+        end: () => pin ? `+=${available * 8}` : "bottom top",
+        pin: pin ? stage : false,
         pinSpacing: pin,
         scrub: true,
         onUpdate: self => window.updateReplayFromScroll(self.progress),
@@ -10442,7 +10493,10 @@ function revealReadingTarget(target) {
     });
     timeline.to(state, {progress:1,duration:1,ease:"none"});
     window.updateReplayFromScroll(timeline.progress());
-    return () => timeline.scrollTrigger?.kill(true);
+    return () => {
+      timeline.scrollTrigger?.kill(true);
+      demoLive.removeAttribute("data-fit-fallback");
+    };
   };
   document.documentElement.setAttribute("data-replay-ready", "");
 })();
@@ -10732,9 +10786,55 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   let pendingBrainProgress = null;
   let pendingBrainRestore = null;
   let pendingBrainRestoreFrame = 0;
+  let fitRefreshTimer = 0;
 
   function layoutChanged() {
     document.dispatchEvent(new Event("historicalmotionlayout"));
+  }
+
+  function refreshFitGuards() {
+    window.clearTimeout(fitRefreshTimer);
+    fitRefreshTimer = window.setTimeout(() => {
+      fitRefreshTimer = 0;
+      const mode = root.dataset.motionMode;
+      if (!root.hasAttribute("data-motion-ready") || !mode || mode === "reduced") return;
+      const scrollTop = window.scrollY;
+      try {
+        activeCleanup?.();
+        activeCleanup = setupScenes(mode);
+        window.timebarNavigation?.refresh();
+        window.ScrollTrigger?.refresh();
+        if (window.scrollY !== scrollTop) {
+          window.scrollTo({top:scrollTop,behavior:"auto"});
+        }
+      } catch {
+        rollback(media);
+      }
+    },100);
+  }
+
+  function checkFitGuards() {
+    const mode = root.dataset.motionMode;
+    if (!root.hasAttribute("data-motion-ready") || !mode || mode === "reduced") return;
+    const instrument = Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height);
+    const available = Math.max(1,innerHeight - instrument - 32);
+    const shouldPin = element => mode === "desktop" &&
+      element.getBoundingClientRect().height <= available;
+    const pinChanged = (stateNode,measureNode,attribute) => {
+      if (!stateNode || !measureNode) return false;
+      const currentPin = !stateNode.hasAttribute(attribute);
+      return currentPin !== shouldPin(measureNode);
+    };
+    const p2Changed = [...document.querySelectorAll("#memory-globe .globe-step[data-single-slot]")]
+      .some(step => pinChanged(step,step.querySelector(".scene-frame"),"data-single-slot-fallback"));
+    const replayStage = document.querySelector("#demo-live .replay-stage");
+    const replayChanged = pinChanged(document.querySelector("#demo-live"),replayStage,"data-fit-fallback");
+    const pass4Changed = ["#exhibit-a","#exhibit-b","#exhibit-c","#taxonomy","#stack"]
+      .some(selector => {
+        const element = document.querySelector(selector);
+        return pinChanged(element,element,"data-r4-fit-fallback");
+      });
+    if (p2Changed || replayChanged || pass4Changed) refreshFitGuards();
   }
 
   function readBrainProgress() {
@@ -10959,30 +11059,6 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     window.ScrollTrigger.addEventListener("refresh", pendingBrainRestore);
   }
 
-  function reserveFlowHeight(layer, nodes) {
-    if (innerWidth >= 960) return;
-    layer.style.minHeight = "0px";
-    layer.style.height = "auto";
-    let maximum = 0;
-    for (const node of nodes) {
-      const originalStyle = node.getAttribute("style");
-      node.style.display = "flex";
-      node.style.position = "relative";
-      node.style.visibility = "hidden";
-      node.style.transform = "none";
-      node.style.opacity = "0";
-      maximum = Math.max(
-        maximum,
-        layer.getBoundingClientRect().height,
-        layer.scrollHeight
-      );
-      if (originalStyle === null) node.removeAttribute("style");
-      else node.setAttribute("style", originalStyle);
-    }
-    layer.style.height = "auto";
-    layer.style.minHeight = `max(calc(100svh + var(--tb-h)), ${Math.ceil(maximum)}px)`;
-  }
-
   function preparePass4Document(finalState = false) {
     const exhibits = [...document.querySelectorAll("#exhibits > .exhibit")];
     exhibits.forEach(article => {
@@ -11008,6 +11084,8 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   function setupPass4Scenes(mode) {
     document.documentElement.classList.add("r4-motion");
     const desktop = mode === "desktop";
+    const instrument = Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height);
+    const available = Math.max(1,innerHeight - instrument - 32);
     const timelines = [];
     const emphasisNodes = new Set();
     const clean = () => {
@@ -11019,9 +11097,10 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         node.removeAttribute("data-r4-emphasis");
         node.classList.remove("r4-emphasis-active");
       });
-      ["#exhibit-a", "#exhibit-b", "#exhibit-c", "#stack"].forEach(selector => {
+      ["#exhibit-a", "#exhibit-b", "#exhibit-c", "#taxonomy", "#stack"].forEach(selector => {
         const element = document.querySelector(selector);
         element?.classList.remove("r4-current", "r4-compared", "r4-workbook", "r4-link-1", "r4-link-2");
+        element?.removeAttribute("data-r4-fit-fallback");
       });
       document.documentElement.classList.remove("r4-motion");
       document.querySelectorAll("#taxonomy tbody tr").forEach(row => {
@@ -11043,19 +11122,20 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         node.setAttribute("data-r4-emphasis", "");
         emphasisNodes.add(node);
       });
+      const fits = element.getBoundingClientRect().height <= available;
+      const pin = desktop && fits;
+      element.toggleAttribute("data-r4-fit-fallback",!pin);
       const timeline = window.gsap.timeline({
         defaults:{ease:"none"},
         scrollTrigger:{
           id:`r4-${id}`,
           trigger:element,
-          start:desktop
-            ? () => `top top+=${Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height) + 16}`
-            : "top bottom",
-          end:"bottom top",
-          pin:false,
-          pinSpacing:false,
+          start:pin ? () => `top top+=${instrument + 16}` : "top bottom",
+          end:pin ? () => `+=${available}` : "bottom top",
+          pin:pin ? element : false,
+          pinSpacing:pin,
           scrub:true,
-          anticipatePin:1,
+          anticipatePin:0,
           invalidateOnRefresh:true
         }
       });
@@ -11164,8 +11244,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       return null;
     }
     const desktop = mode === "desktop";
+    const instrument = Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height);
+    const available = Math.max(1,innerHeight - instrument - 32);
     const steps = [...document.querySelectorAll("#memory-globe > .brain-chapter-layout .globe-step")];
     const created = [];
+    const markedSteps = [];
     let replayCleanup;
     let pass4Cleanup;
     try {
@@ -11189,58 +11272,50 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         });
         frame.append(layer);
         created.push(layer);
-        reserveFlowHeight(layer, stateNodes.values());
+        const fits = frame.getBoundingClientRect().height <= available;
+        const pin = desktop && fits;
+        step.setAttribute("data-single-slot","");
+        step.toggleAttribute("data-single-slot-fallback",!pin);
+        markedSteps.push(step);
         const timeline = window.gsap.timeline({
           defaults:{ease:"none"},
           scrollTrigger:{
             id:`p2-${scene.id}`,
             trigger:frame,
-            start:desktop
-              ? () => `top top+=${Math.ceil(document.querySelector("#timebar").getBoundingClientRect().height) + 16}`
-              : "top bottom",
-            end:desktop
-              ? () => {
-                  const instrument = document.querySelector("#timebar").getBoundingClientRect().height;
-                  const H = Math.max(1,innerHeight - instrument - 32);
-                  return `+=${H * scene.length}`;
-                }
-              : "bottom top",
-            pin:desktop ? frame : false,
-            pinSpacing:desktop,
+            start:pin ? () => `top top+=${instrument + 16}` : "top bottom",
+            end:pin ? () => `+=${available * scene.length}` : "bottom top",
+            pin:pin ? frame : false,
+            pinSpacing:pin,
             scrub:true,
-            anticipatePin:1,
+            anticipatePin:0,
             invalidateOnRefresh:true
           }
         });
-        const settle = scene.settle || 12;
-        const visualStates = new Map([...stateNodes.values()].map(node => [node,{opacity:0,y:settle}]));
-        const painted = new Map();
-        timeline.set([...visualStates.values()],{opacity:0,y:settle},0);
-        timeline.set(visualStates.get(beats[0]),{opacity:1,y:0},0);
-        scene.progress.slice(1).forEach((position,index) => {
-          const current = index + 1;
-          if (beats[current - 1] === beats[current]) return;
-          timeline.set(visualStates.get(beats[current - 1]),{opacity:0,y:settle},position);
-          timeline.set(visualStates.get(beats[current]),{opacity:1,y:0},position);
-        });
-        const finalProgress = scene.progress[scene.progress.length - 1];
-        timeline.to(visualStates.get(beats[beats.length - 1]),{y:0,duration:1 - finalProgress},finalProgress);
-        const paint = () => {
-          visualStates.forEach((state,node) => {
-            const active = state.opacity > .001;
-            const flowActive = state.opacity > .5;
-            if (node.hasAttribute("data-flow-active") !== flowActive) {
-              node.toggleAttribute("data-flow-active",flowActive);
-            }
-            const previous = painted.get(node);
-            if (!previous || previous.opacity !== state.opacity) node.style.opacity = String(state.opacity);
-            if (!previous || previous.y !== state.y) node.style.transform = `translate3d(0,${state.y}px,0)`;
-            if (!previous || previous.active !== active) node.style.willChange = active ? "opacity, transform" : "";
-            painted.set(node,{opacity:state.opacity,y:state.y,active});
+        const progressState = {value:0};
+        timeline.to(progressState,{value:1,duration:1,ease:"none"});
+        const stateNodesList = [...stateNodes.values()];
+        let activeNode = null;
+        const paint = progress => {
+          let activeIndex = 0;
+          scene.progress.forEach((threshold,index) => {
+            if (threshold <= progress) activeIndex = index;
           });
+          const nextNode = beats[activeIndex];
+          if (nextNode === activeNode) return;
+          stateNodesList.forEach(node => {
+            const active = node === nextNode;
+            const opacity = active ? "1" : "0";
+            const visibility = active ? "visible" : "hidden";
+            if (node.style.opacity !== opacity) node.style.opacity = opacity;
+            if (node.style.visibility !== visibility) node.style.visibility = visibility;
+            if (node.hasAttribute("data-flow-active") !== active) {
+              node.toggleAttribute("data-flow-active",active);
+            }
+          });
+          activeNode = nextNode;
         };
-        timeline.eventCallback("onUpdate",paint);
-        paint();
+        timeline.eventCallback("onUpdate",() => paint(timeline.progress()));
+        paint(timeline.progress());
       });
       replayCleanup = window.mountReplayTimeline?.(mode);
       pass4Cleanup = setupPass4Scenes(mode);
@@ -11250,12 +11325,20 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
         replayCleanup?.();
         pass4Cleanup?.();
         created.forEach(node => node.remove());
+        markedSteps.forEach(step => {
+          step.removeAttribute("data-single-slot");
+          step.removeAttribute("data-single-slot-fallback");
+        });
         layoutChanged();
       };
     } catch (error) {
       replayCleanup?.();
       pass4Cleanup?.();
       created.forEach(node => node.remove());
+      markedSteps.forEach(step => {
+        step.removeAttribute("data-single-slot");
+        step.removeAttribute("data-single-slot-fallback");
+      });
       throw error;
     }
   }
@@ -11275,9 +11358,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     if (started || !root.hasAttribute("data-navigation-ready") ||
         !root.hasAttribute("data-replay-ready") || !window.gsap || !window.ScrollTrigger) return;
     started = true;
+    window.addEventListener("resize",refreshFitGuards,{passive:true});
 
     try {
       window.gsap.registerPlugin(window.ScrollTrigger);
+      window.ScrollTrigger.addEventListener("refresh",checkFitGuards);
       const captureBrainProgress = () => {
         if (root.hasAttribute("data-motion-ready") &&
             !root.hasAttribute("data-motion-failed") &&
