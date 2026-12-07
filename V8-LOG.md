@@ -2832,3 +2832,48 @@ Each measured 227×13px, with `background-color: rgb(223, 223, 220)`, `display: 
 | 1440×700 | 654 | 86 / 153 / 190 | 47.5 / 82 / 194 |
 
 The 390×844 median is **58 words**, 13 above the 45-word target recorded in Pass 6b; the Replay main visual is restored here as requested, and Pass 6c set no new threshold. Full comparison: `/home/ubuntu/cineshots/p6c/verification/visible-words-matched-comparison-pass6c-final-901a860b.json`.
+
+## Run R Pass 6d
+
+**Status: complete.** Based on `c144aa78e8bd1644cb2492fdc7322e2d85a0463a`. Candidate `index.html` SHA-256: `ff1f995753cdfec52048553824a58abd2b87a72639c4983a02f0cdcf0514a389`.
+
+Replay's visible stage contains the two repository trees, aligned command grid, Before/After and Follow scroll controls, and lanes. Canonical provenance remains in the closed Frozen instruction record fold; the results table and verdict remain in their closed folds. The sanitized tree and command clones stay in normal flow and `aria-hidden`. `#demo-witness` remains on the canonical witness records inside the Frozen instruction record fold; no empty anchor was added. A cold `#demo-witness` navigation and citation return opened the fold and aligned at +16.3px in the dedicated probe on the immediately preceding CSS candidate; the final CSS-only change did not touch anchor or fold behavior.
+
+The Replay trigger keeps `anticipatePin: 0`. In the normal-flow diagnostic, a Replay pin spacer was present at scrollY 23625, 63px before the first trigger-progress sample at scrollY 23688. The measured stage remained 563px in all 52 traversal samples, all 12 beats, both revisions, and the 36 controlled automatic/manual revision samples. Reports: `/home/ubuntu/cineshots/p6d/verification/replay-stage-height-diagnostic-pass6d.json` and `/home/ubuntu/cineshots/p6d/verification/replay-stage-height-pass6d-after-grid.json`.
+
+The 6b-to-6c section median increases are attributed to visible DOM nodes in `/home/ubuntu/cineshots/p6d/verification/visible-words-matched-comparison-pass6d-final-ff1f9957.json`. The c144 baseline showed the `.withead` provenance line, three `.demo-t tbody tr` strategy/results rows, and `.replay-policies` verdict and evidence text visibly inside Replay. Those nodes are now absent from the stage. The 6c taxonomy median increase comes from the inline status labels in `#taxonomy` table headers and `.tax-cell-record > summary > .mobile-label` nodes.
+
+The lead accepted these visible-word exceptions:
+
+| Section | Viewport | 6b median | 6d median | 6b-based limit | Accepted because |
+|---|---|---:|---:|---:|---|
+| `demo-live` | 1440×900, 1330×990, 1920×1080 | 23 | 48 | 43 | The owner-required trees, commands, controls, and lanes are visible in the stage. |
+| `demo-live` | 1280×720 | 24 | 53 | 44 | The owner-required trees, commands, controls, and lanes are visible in the stage. |
+| `demo-live` | 1024×768 | 22 | 48 | 42 | The owner-required trees, commands, controls, and lanes are visible in the stage. |
+| `taxonomy` | 1440×900, 1330×990, 1280×720, 1024×768, 1920×1080 | 19 | 30 | 24 | The inline labels are the required Pass 6c taxonomy change and are exempt. |
+| `taxonomy` | 768×1024 | 19 | 27 | 24 | The inline labels are the required Pass 6c taxonomy change and are exempt. |
+| `taxonomy` | 1440×700 | 13 | 24 | 18 | The inline labels are the required Pass 6c taxonomy change and are exempt. |
+
+Matched visibleWords use scene id plus requested progress, common normal-flow scrollY, and Replay boundary plus offset. The per-viewport table uses the common four-way frame intersection across pre-6b, 6b, 6c, and 6d. Pairwise 6b and 6c aggregates reproduce their existing matched reports. Each value is median / p90 / maximum words:
+
+| Viewport | Matched frames | Pre-6b | 6b | 6c | 6d |
+|---|---:|---:|---:|---:|---:|
+| 1440×900 | 1,124 | 117 / 175 / 231 | 31 / 65 / 93 | 60 / 155 / 226 | 48 / 87 / 94 |
+| 1330×990 | 1,193 | 117 / 189 / 235 | 31 / 70 / 120 | 65 / 162 / 260 | 48 / 87 / 120 |
+| 1280×720 | 682 | 96 / 150 / 190 | 34 / 65 / 97 | 40 / 116 / 200 | 39 / 71 / 97 |
+| 1024×768 | 1,066 | 91 / 143 / 188 | 30 / 62 / 82 | 52 / 137 / 213 | 42 / 87 / 90 |
+| 1920×1080 | 1,259 | 117 / 214 / 269 | 32 / 77 / 125 | 70 / 165 / 286 | 48 / 91 / 125 |
+| 768×1024 | 625 | 106 / 165 / 209 | 57 / 85 / 115 | 66 / 108 / 218 | 63 / 93 / 115 |
+| 390×844 | 1,059 | 73 / 104 / 138 | 43 / 60 / 86 | 58 / 87 / 123 | 51 / 74 / 88 |
+| 360×740 | 646 | 65 / 90 / 115 | 38 / 56 / 77 | 41 / 64 / 97 | 39 / 60 / 77 |
+| 1440×700 | 651 | 86 / 153 / 190 | 41 / 67 / 94 | 48 / 82 / 194 | 43 / 72 / 94 |
+
+Gates:
+
+- Geometry: **8,490 frames, 0 intersections, 0 mid-word wraps, 0 empty-state/run/gap failures, 0 page errors**. Replay boundary sweep: **2,302 frames, 0 intersections, 0 wraps**. Report: `/home/ubuntu/cineshots/p6d/verification/sampled-frames-pass6d-final-ff1f9957.json`.
+- Full verifier: **passed**; **18/18** contexts and deep links at both viewports, **111/111** citation round trips. No-JavaScript and reduced-motion checks passed; the static replay record retained both results. Report: `/home/ubuntu/cineshots/p6a/verification/pass6a-verification.json`.
+- Inventory: final candidate has **308 unique source IDs** and **320 unique live IDs** at both viewports, with no duplicates. Candidate report: `/home/ubuntu/cineshots/p6d/inventory-candidate-final-ff1f9957.json`. The c144 baseline inventory was generated using the same serving setup and vendor paths: `/home/ubuntu/cineshots/p6d/inventory-baseline-c144aa7.json`.
+- `check.py`: **0 failures** against c144 and 534499a using the unchanged evidence-gated Pass 6d list, `/home/ubuntu/cineshots/p6d/approved-removals-pass6d-evidence-973dac.json`. Against c144: 14 raw failures, 14 approved, 334 unused entries. Against 534499a: 340 raw failures, 770 approved occurrences, 8 unused entries. Reports: `/home/ubuntu/cineshots/p6d/check-vs-c144aa7-final-ff1f9957.json` and `/home/ubuntu/cineshots/p6d/check-vs-534499a-final-ff1f9957.json`.
+- History: **3 citation hops and 10/10 Back/Forward steps** at both 1440×900 and 390×844. Report: `/home/ubuntu/cineshots/p6d/verification/history-pass6d-final-ff1f9957.json`.
+- Capture matrix: **58 default states, 3 folds-open states, 202 PNGs, 32 geometry states, 0 geometry failures, 0 page errors**. Replay holds assert visible trees and commands. Manifest: `/home/ubuntu/cineshots/p6d/capture-manifest.json`.
+- Matched visibleWords: all viewport maxima are at or below pre-6b maxima. Full per-section median/p90/max comparison and node attribution: `/home/ubuntu/cineshots/p6d/verification/visible-words-matched-comparison-pass6d-final-ff1f9957.json`.
