@@ -2766,3 +2766,32 @@ The sampled-frame baseline exposed P2 Voyager text escaping its scene: `.p2-moti
 - The trace gate remains **open**. Both 30-second attempts had one **57ms desktop Replay** long task, with no attribution yet. Voyager and Exhibit C had no in-segment long tasks, and phone had none in any segment. Both runs had **16.7ms p95** and **0 idle writes**. Reports: `/home/ubuntu/cineshots/p6a/verification/30-second-motion-trace-attempt1.json` and `/home/ubuntu/cineshots/p6a/verification/30-second-motion-trace.json`.
 - The lead reviewed and accepted the six mid-transition captures for Voyager, Replay and Exhibit C at 1330x990 and 390x844 in `/home/ubuntu/cineshots/p6a/captures-6a-v2/`.
 - The earlier no-argument `--help` invocations ran the verifier and trace with their default Pass 5 paths, overwriting the Pass 5 verifier and 30-second trace JSONs in `/home/ubuntu/cineshots/r5b/verification/`. Those original JSONs were not recoverable.
+
+## Run R Pass 6b
+
+**Status: complete.** Pass 6b is based on `32590c8aa09ed28c4fc376a8d8ada034067225ac`. Candidate `index.html` SHA-256: `31fbb28d8d965be81508b4120c2e2eecab9d9b8a5c23e5db5732c8c61c542fba`.
+
+Canonical text stays in the document and was moved into closed folds. Decorative sequence clones remain `aria-hidden`; clone cleanup strips IDs, links and quote markup. The preservation allow-list at `/home/ubuntu/cineshots/p6b/approved-removals-pass6b-evidence-31fbb.json` applies only to baseline aria-hidden clone or sequence-state losses whose same text or URL remains in canonical candidate DOM. Each entry records baseline hidden paths and candidate canonical evidence paths. The supporting per-hash excerpts and paths are in `/home/ubuntu/cineshots/p6b/per-hash-attribution-current-31fbb.json`.
+
+- `check.py` against both `32590c8` and `534499a`, using that allow-list: **0 remaining failures** for each baseline, from **334 raw failure rows** each. The list has **334 entries**: 154 lost claim-block hashes, 170 semantic alternatives, and 10 external URLs. These represent 368 claim occurrences, 366 semantic-alternative occurrences, and 30 URL occurrences, for **764 approved occurrences**. Both reports have **0 source-scope failures**, **0 entries without candidate canonical paths**, and **0 unused entries**. Reports: `/home/ubuntu/cineshots/p6b/check-final-with-allowlist-vs-32590c8.json` and `/home/ubuntu/cineshots/p6b/check-final-with-allowlist-vs-534499a.json`.
+- The four GPT-3 example-count labels are not allow-listed; they remain in the decorative sequence copies. The five `.time-action` alternatives are allow-listed only alongside their canonical paragraph paths. The current quote audit reports **0 sources at or above 50 quoted words**: `/home/ubuntu/cineshots/p6b/inventory-current-pass6b-prompt-counts.json`.
+- Fold moves: the opening definition is in `About this survey`; the four original source figures are in `Original figure` folds; the transcript-to-file-tree handoff is in its handoff fold. Replay source/results material is in `Frozen instruction record`, `Repository snapshots`, `Results table`, and `Notes` folds. The taxonomy explanation is in `About the table`, with each canonical cell record in a closed per-cell fold. Stack provenance is in `File check provenance` and `Every layer, with its provenance`. Exhibit A records and verdicts are in `The records` and `Verdicts`; Exhibit B working-directory, notes, command and record content is in `Working directory`, `Notes`, `Command record`, and `The records`; Exhibit C records and verdict are in `The records` and `Verdict`. Exhibit B's `The records` and `Notes` folds remain closed.
+- The `Static replay record` fold remains open because it is the no-JavaScript fallback. Normal-motion JavaScript closes it when the live Replay is enabled; the reduced-motion branch returns before that close, leaving the static record available.
+- The composition capture harness opened details programmatically and used each page hash plus the site's alignment before capture; `assert_in_scene()` was unchanged. The complete matrix contains **61 states and 196 PNGs**, with **35 geometry states, 0 geometry failures, and 0 page errors**. Manifest: `/home/ubuntu/cineshots/p6b/capture-manifest.json`; images: `/home/ubuntu/cineshots/p6b/captures/`. At the taxonomy hash, the navigation active key was `taxonomy`; the Replay pin spacer ended at -822.86px while the taxonomy heading was at 176.05px in the viewport, so it does not extend past the aligned heading.
+- Full verifier: **passed** with `ok: true`; both viewports have **18/18 contexts and cold deep links**, **111/111 citation round trips**, and clear offsets. Design checks pass; overflow is **0px at all 8 tested sizes**; no-JavaScript and reduced-motion checks pass. Report: `/home/ubuntu/cineshots/p6b/verification/pass6a-verification.json`.
+- Geometry: **8,491 frames**, **0 intersections**, **0 mid-word wraps**, **20 empty-state frames**, **0 empty-run failures**, **0 gap failures**, and maximum gap **0.02 progress**. The Replay boundary sweep covers **2,302 frames** with **0 intersections and 0 wraps**; page errors are **0**. Report: `/home/ubuntu/cineshots/p6b/sampled-frames-pass6b-final-31fbb.json`.
+- Matched visibleWords use scene progress, common normal-flow scroll positions, and Replay boundary offsets from the same baseline frame set. Each cell is median / p90 / maximum words, baseline to candidate:
+
+| Viewport | Matched frames | Baseline | Candidate |
+|---|---:|---:|---:|
+| 1440x900 | 1,124 | 117 / 175 / 231 | 31 / 65 / 93 |
+| 1330x990 | 1,193 | 117 / 189 / 235 | 31 / 70 / 120 |
+| 1280x720 | 682 | 96 / 150 / 190 | 34 / 65 / 97 |
+| 1024x768 | 1,066 | 91 / 143 / 188 | 30 / 62 / 82 |
+| 1920x1080 | 1,259 | 117 / 214 / 269 | 32 / 77 / 125 |
+| 768x1024 | 625 | 106 / 165 / 209 | 57 / 85 / 115 |
+| 390x844 | 1,061 | 73 / 104 / 138 | 43 / 60 / 86 |
+| 360x740 | 647 | 65 / 90 / 115 | 38 / 56 / 77 |
+| 1440x700 | 651 | 86 / 153 / 190 | 41 / 67 / 94 |
+
+The **390×844 median is 43 words**. Matched section medians for Exhibit B changed from 68 to 60 at 1440x900 and 1330x990; Dreaming summaries changed from 39 to 31 at 1440x900 and 46 to 31 at 1330x990. Full per-section results: `/home/ubuntu/cineshots/p6b/visible-words-matched-comparison-pass6b-final-31fbb.json`. The 57ms desktop Replay trace task from Pass 6a remains open and was not reprofiled in this pass.

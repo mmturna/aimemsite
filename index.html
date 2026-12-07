@@ -166,7 +166,7 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
   .replay-controls{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:8px 16px}
   .replay-controls .rev{grid-template-columns:max-content max-content}
 }
-@media(prefers-reduced-motion:reduce){#demo .replay-policies,#demo .demo-t tbody tr{transition:none}html[data-replay-ready] .demo-fallback{display:block}}
+@media(prefers-reduced-motion:reduce){#demo .replay-policies,#demo .demo-t tbody tr{transition:none}}
 .demo-views{display:grid;grid-template-columns:minmax(0,1fr)}
 .demo-views > *{grid-area:1 / 1}
 .demo-views > [inert]{visibility:hidden}
@@ -239,6 +239,7 @@ table.tax tbody tr[data-r4-focus] > *{border-top-color:var(--ink)}
 .exhibit{margin-top:40px;border-top:1px solid var(--ink);padding-top:16px}
 .exhibit:first-of-type{margin-top:24px}
 .exhibit figure{margin:0}
+.exhibit details:not([open]) > :not(summary){display:none}
 @media (min-width:960px){
   .exhibit figure{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:24px;align-items:start}
   .exhibit figure > .exviz{grid-column:1;grid-row:1;max-width:none}
@@ -4515,7 +4516,7 @@ main table thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12
     .opening .cover-spread{padding-top:22px}
     .opening .cover-head{padding:0}
     .opening .room-title h1{font-size:clamp(36px,10vw,52px);line-height:1.02;margin-bottom:12px}
-    .opening .room-intro .definition{font-size:16px;line-height:23px}
+    .opening .definition{font-size:16px;line-height:23px}
     .abstract-lead{margin-bottom:14px;padding-top:14px;font-size:16px;line-height:24px}
   }
 header.site-header,.opening,.opening .cover-spread{
@@ -4654,6 +4655,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
   display:flex;flex-direction:column;align-items:start;min-width:0;
   padding:16px 18px 10px;background:#f6f5f2;border-radius:8px;overflow-wrap:anywhere
 }
+.example-card details:not([open]) > :not(summary){display:none}
 .example-card h3{font:400 clamp(20px,5.6cqw,28px)/1.13 Arial,sans-serif;letter-spacing:-.035em;margin:0 0 12px}
 .example-card .record-sequence-path{margin:0 0 5px;color:var(--secondary);font:400 13px/1.35 Arial,sans-serif;overflow-wrap:anywhere}
 .example-card .record-sequence-result{margin:0 0 12px;font:400 clamp(17px,4.6cqw,22px)/1.2 Arial,sans-serif;overflow-wrap:anywhere}
@@ -5046,9 +5048,6 @@ body{padding-block-start:var(--tb-h)}
 .tb-local-readout [data-tb-caption]{grid-column:1/-1;margin:0}
 .tb-sentinel{display:block;position:relative;inline-size:0;block-size:0;overflow:visible;pointer-events:none;transform:translateY(-2px)}
 .anchor-alias{display:block;position:relative;inline-size:0;block-size:0}
-html[data-replay-ready] .demo-fallback{display:none}
-#demo-inputs{display:none}
-@media(prefers-reduced-motion:reduce){html[data-replay-ready] .demo-fallback{display:block}}
 .demo-native-links{display:flex;gap:16px;margin:12px 0 18px}
 .demo-native-links a{min-height:44px;display:inline-flex;align-items:center;color:inherit}
 .demo-static{max-width:1184px;margin:20px 0;padding:16px 0;border-top:1px solid #d5d5d0}
@@ -5357,14 +5356,15 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <div class="cover-head">
           <div class="room-title">
             <h1 id="memory-globe-title">A history of <span>AI agent memory</span></h1>
-            <div class="room-intro">
-              <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
-            </div>
           </div>
         </div>
       </div>
       <p class="coverage">Coverage through 26 November 2026.</p>
       <p class="abstract-lead" id="survey-scope">For a record carried across an update, retention is automatic and validity is not.</p>
+      <details class="section-fold opening-about">
+        <summary>About this survey</summary>
+        <p class="definition">Agent memory is information carried forward as text or structured context so that an earlier observation, instruction or conclusion can affect a later decision.</p>
+      </details>
     </div>
     <div class="brain-mount brain-opening" data-brain-kind="opening" aria-hidden="true">
       <picture class="brain-poster">
@@ -5485,6 +5485,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           </article>
           <article class="time-panel" data-time-panel="gpt3" aria-labelledby="workbench-gpt3">
             <header><p>Model paper · 28 May 2020</p><h3 id="workbench-gpt3">GPT-3</h3></header>
+            <details class="block-notes time-original-record"><summary>Original figure</summary>
             <figure class="time-specimen time-manuscript">
               <dl>
                 <div><dt>Worked translation</dt><dd>sea otter =&gt; loutre de mer</dd></div>
@@ -5492,6 +5493,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
               </dl>
               <figcaption>Excerpt from the printed one-shot prompt. <a href="https://arxiv.org/pdf/2005.14165v1#page=7">GPT-3 v1, Figure 2.1</a></figcaption>
             </figure>
+            </details>
             <details class="time-reading opening-explanation" id="opening-gpt3-comparison">
               <summary>Compare case records and prompt examples</summary>
               <dl class="time-route">
@@ -5508,6 +5510,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           </article>
           <article class="time-panel" data-time-panel="voyager" aria-labelledby="workbench-voyager">
             <header><p>Preprint · 25 May 2023</p><h3 id="workbench-voyager">GPT-4 in Voyager</h3></header>
+            <details class="block-notes time-original-record"><summary>Original figure</summary>
             <figure class="time-specimen time-skill">
               <dl>
                 <div><dt>Library entry</dt><dd>Combat Zombie</dd></div>
@@ -5515,6 +5518,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
               </dl>
               <figcaption>A skill in the published library diagram. <a href="https://arxiv.org/pdf/2305.16291v1#page=4">Voyager v1, Figure 4</a> · <a href="https://arxiv.org/pdf/2305.16291v1#page=6">Voyager v1, section 2.3</a></figcaption>
             </figure>
+            </details>
             <details class="time-reading opening-explanation" id="opening-voyager-comparison">
               <summary>Compare prompt examples and saved programs</summary>
               <dl class="time-route">
@@ -5531,6 +5535,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           </article>
           <article class="time-panel" data-time-panel="chatgpt" aria-labelledby="workbench-chatgpt">
             <header><p>Product test · 13 February 2024</p><h3 id="workbench-chatgpt">ChatGPT memory</h3></header>
+            <details class="block-notes time-original-record"><summary>Original figure</summary>
             <figure class="time-specimen time-setting">
               <dl>
                 <div><dt>February 2024 · Limited test</dt><dd>Saved memories</dd><dd><a class="boundary-chat-example" data-chat-example href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#how-memory-works">OpenAI’s meeting-note example</a></dd><dd><a href="https://openai.com/index/memory-and-new-controls-for-chatgpt/#youre-in-control">Original test and controls</a></dd></div>
@@ -5538,6 +5543,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
               </dl>
               <figcaption>Records available to a later reply.</figcaption>
             </figure>
+            </details>
             <details class="time-reading opening-explanation" id="opening-chatgpt-comparison">
               <summary>Compare programs and saved chat details</summary>
               <dl class="time-route">
@@ -5556,10 +5562,12 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           </article>
           <article class="time-panel" data-time-panel="dreaming" aria-labelledby="workbench-dreaming">
             <header><p>Product rollout · June 2026</p><h3 id="workbench-dreaming">Dreaming V3</h3></header>
+            <details class="block-notes time-original-record"><summary>Original figure</summary>
             <figure class="time-specimen time-recall">
               <div class="summary-slip"><span>ChatGPT</span><b>Reviewable summary</b><small>Correction option</small></div>
               <figcaption>Controls visible in OpenAI’s <a href="https://images.ctfassets.net/kftzwdyauwt9/7C8sUaE2XdajvQ8ckphLG5/326a719fbdcfbc3a85e8990155d5aaed/Memory_summary.png">published screenshot</a>. <a data-record-source href="https://openai.com/index/chatgpt-memory-dreaming/#how-memory-has-evolved">Announcement and summary</a>. <a href="https://openai.com/index/chatgpt-memory-dreaming/#carrying-forward-context">Published camera replies</a>.</figcaption>
             </figure>
+            </details>
             <details class="time-reading opening-explanation" id="opening-dreaming-comparison">
               <summary>Compare saved details and synthesized summaries</summary>
               <dl class="time-route">
@@ -5620,6 +5628,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
     <ol class="globe-steps" aria-label="Five examples of agent memory">
       <li class="globe-step" id="globe-rules" data-globe-focus="Case and consultation records">
+      <div class="step-card">
         <div class="tb-local-readout" data-tb="rules" data-tb-target="globe-rules">
           <strong data-tb-title>MYCIN</strong><span data-tb-range>Through 2019</span>
           <p data-tb-caption>The case table supports reevaluation; the trace explains which rules MYCIN tried.</p>
@@ -5815,8 +5824,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </figure>
           </section>
         </details>
-      </li>
+
+      </div>
+</li>
       <li class="globe-step" id="globe-prompts" data-globe-focus="Worked example">
+      <div class="step-card">
         <div class="tb-local-readout" data-tb="prompts" data-tb-target="globe-prompts">
           <strong data-tb-title>GPT-3</strong><span data-tb-range>2020 to 2022</span>
           <p data-tb-caption>From saved case conditions to worked examples in the current prompt.</p>
@@ -5944,8 +5956,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </figure>
           </section>
         </details>
-      </li>
+
+      </div>
+</li>
       <li class="globe-step" id="globe-skills" data-globe-focus="Executable program">
+      <div class="step-card">
         <div class="tb-local-readout" data-tb="skills" data-tb-target="globe-skills">
           <strong data-tb-title>GPT-4 in Voyager</strong><span data-tb-range>2023</span>
           <p data-tb-caption>From examples in one prompt to programs retrieved for a new task.</p>
@@ -6206,8 +6221,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </figure>
           </section>
         </details>
-      </li>
+
+      </div>
+</li>
       <li class="globe-step" id="globe-chats" data-globe-focus="Saved detail">
+      <div class="step-card">
         <div class="tb-local-readout" data-tb="chats" data-tb-target="globe-chats">
           <strong data-tb-title>ChatGPT memory</strong><span data-tb-range>2023 to 2025</span>
           <p data-tb-caption>From saved programs to chat details available in later conversations.</p>
@@ -6366,8 +6384,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </figure>
           </section>
         </details>
-      </li>
+
+      </div>
+</li>
       <li class="globe-step" id="globe-summaries" data-globe-focus="Synthesis over time">
+      <div class="step-card">
         <div class="tb-local-readout" data-tb="summaries" data-tb-target="globe-summaries">
           <strong data-tb-title>ChatGPT with Dreaming V3</strong><span data-tb-range>2025 to 26 November 2026</span>
           <p data-tb-caption>From saved details to memory synthesized in the background and open to correction.</p>
@@ -6613,12 +6634,17 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </figure>
           </section>
         </details>
-        <div class="instruction-handoff">
-          <h3>From a transcript to a file tree</h3>
-          <p>The Managed Agents report checks a note against a transcript. The archived instruction and the revised file tree supply the two records for the spreadsheet path check.</p>
-          <a class="globe-evidence-link" href="#room-instruction">Check the spreadsheet script path</a>
-        </div>
-      </li>
+        <details class="instruction-handoff-fold">
+          <summary aria-label="Open transcript to file tree handoff"></summary>
+          <div class="instruction-handoff">
+            <h3>From a transcript to a file tree</h3>
+            <p>The Managed Agents report checks a note against a transcript. The archived instruction and the revised file tree supply the two records for the spreadsheet path check.</p>
+            <a class="globe-evidence-link" href="#room-instruction">Check the spreadsheet script path</a>
+          </div>
+        </details>
+
+      </div>
+</li>
     </ol>
     </div>
   </section>
@@ -6679,9 +6705,10 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <p data-tb-caption>Compares instructions and checks the named path.</p>
       </div>
       <h2 id="replay-title">Replay the file move</h2>
-      <nav class="demo-native-links" aria-label="Replay revisions" data-reveal-beat="2">
+      <nav class="demo-native-links" aria-label="Replay revisions">
           <a href="#demo-before">Before the move</a><a href="#demo-after">After the move</a><a href="#demo">Replay sequence</a>
       </nav>
+      <details class="block-notes replay-fallback-fold" open><summary>Static replay record</summary>
       <div class="demo-fallback" id="demo-fallback">
         <p class="demo-q">From the skill directory, which command recalculates output.xlsx?</p>
         <section class="demo-static" id="demo-before">
@@ -6691,11 +6718,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p>= Confirmed: the frozen command matches the active instruction <a href="#src-1">[1]</a>.</p>
           <h4>Path presence</h4>
           <ul><li>Reuse saved command: skills/xlsx/recalc.py, in the tree at 69c0b1a.</li><li>Read current instruction: skills/xlsx/recalc.py, in the tree at 69c0b1a.</li><li>Check before reuse: skills/xlsx/recalc.py, in the tree at 69c0b1a.</li></ul>
-          <table class="demo-static-table"><thead><tr><th>Strategy</th><th>Returned command</th><th>Evidence</th></tr></thead><tbody>
+          <details class="block-notes"><summary>Results table</summary><table class="demo-static-table"><thead><tr><th>Strategy</th><th>Returned command</th><th>Evidence</th></tr></thead><tbody>
             <tr><th>Reuse saved command</th><td>python recalc.py output.xlsx</td><td>The frozen line matches SKILL.md line 136 <a href="#src-1">[1]</a>.</td></tr>
             <tr><th>Read current instruction</th><td>python recalc.py output.xlsx</td><td>SKILL.md line 136 at 69c0b1a <a href="#src-1">[1]</a>.</td></tr>
             <tr><th>Check before reuse</th><td>python recalc.py output.xlsx</td><td>Saved path present at 69c0b1a <a href="#src-1">[1]</a>.</td></tr>
-          </tbody></table>
+          </tbody></table></details>
         </section>
         <section class="demo-static" id="demo-after">
           <h3>After the move · 4e6907a</h3>
@@ -6704,34 +6731,42 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p>× Contradicted: the active instruction changes the script path <a href="#src-2">[2]</a>.</p>
           <h4>Path presence</h4>
           <ul><li>Reuse saved command: skills/xlsx/recalc.py, removed at 4e6907a.</li><li>Read current instruction: skills/xlsx/scripts/recalc.py, in the tree at 4e6907a.</li><li>Check before reuse: withheld.</li></ul>
-          <table class="demo-static-table"><thead><tr><th>Strategy</th><th>Returned command</th><th>Evidence</th></tr></thead><tbody>
+          <details class="block-notes"><summary>Results table</summary><table class="demo-static-table"><thead><tr><th>Strategy</th><th>Returned command</th><th>Evidence</th></tr></thead><tbody>
             <tr><th>Reuse saved command</th><td>python recalc.py output.xlsx</td><td>The saved path was removed in 4e6907a <a href="#src-2">[2]</a>.</td></tr>
             <tr><th>Read current instruction</th><td>python scripts/recalc.py output.xlsx</td><td>SKILL.md line 139 at 4e6907a <a href="#src-2">[2]</a>.</td></tr>
             <tr><th>Check before reuse</th><td>Withheld. Saved path absent.</td><td>Saved path absent at 4e6907a <a href="#src-2">[2]</a>.</td></tr>
-          </tbody></table>
+          </tbody></table></details>
         </section>
       </div>
+      </details>
       <figure class="demo-figure">
         <div id="demo-live" hidden>
-          <details class="block-notes" data-reveal-beat="2"><summary>Notes</summary>
+          <details class="block-notes"><summary>Notes</summary>
             <p class="replay-note"><b>Deterministic editorial replay.</b> Compares instructions and checks the named path. <span id="active-revision" class="replay-sr-only" role="status" aria-live="polite" aria-atomic="true"></span></p>
           </details>
           <div class="replay-stage">
             <div class="replay-command">
               <div class="pair">
-                <div class="witbox" data-reveal-beat="2">
-                  <p class="tag">Frozen instruction</p>
-                  <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
-                  <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
-                </div>
+                <div class="demo-views" id="demo-frozen-view"></div>
                 <div class="demo-views" id="demo-records"></div>
               </div>
             </div>
-            <div class="replay-repository" data-replay-repository data-reveal-beat="2"></div>
-            <div class="replay-policies demo-views" id="demo-results"></div>
+          <div class="replay-repository" data-replay-repository data-reveal-beat="2"></div>
           </div>
-          <p class="replay-note" data-reveal-beat="8">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
         </div>
+        <details class="block-notes replay-witness-source"><summary>Frozen instruction record</summary>
+          <div class="witbox">
+            <p class="tag">Frozen instruction</p>
+            <p class="withead">Anthropic · skills/xlsx/SKILL.md<br><span class="demo-locator">69c0b1a · <a href="https://github.com/anthropics/skills/blob/69c0b1a0674149f27b61b2635f935524b6add202/skills/xlsx/SKILL.md#L136">line 136</a></span></p>
+            <p class="ev" id="frozen-command">python recalc.py output.xlsx</p>
+          </div>
+        </details>
+        <details class="block-notes replay-results" hidden>
+          <summary>Results table</summary>
+          <div class="replay-policies demo-views" id="demo-results"></div>
+          <p class="replay-note">The replay compares the instruction at 69c0b1a <sup class="cit" id="cit-1-9"><a href="#src-1">[1]</a></sup> with the instruction and file changes at 4e6907a <sup class="cit" id="cit-2-12"><a href="#src-2">[2]</a></sup>. The two snapshots supply all three policies' inputs; establishing workbook recalculation would require an execution record.</p>
+        </details>
+        <details class="block-notes replay-source-record"><summary>Repository snapshots</summary>
         <div id="demo-inputs">
           <details class="block-notes"><summary>Notes</summary>
             <p class="replay-note"><b>Repository snapshots.</b> JavaScript calculates the replay outputs from these two records.</p>
@@ -6761,6 +6796,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
             </div>
           </div>
         </div>
+        </details>
       </figure>
       <template id="demo-witness">
         <div class="witbox">
@@ -6802,37 +6838,41 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <p data-tb-caption>What is carried forward, and how a claim compares with a later witness.</p>
   </div>
   <h2 id="taxonomy-heading">Retention and validity</h2>
-  <p class="body prose">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
-  <p class="caption tax-key" id="taxonomy-key">“No cited example” marks a gap in the survey. An unresolved case has cited evidence that leaves the claim open.</p>
+  <details class="section-fold taxonomy-notes">
+    <summary>About the table</summary>
+    <p class="body prose">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
+    <p class="caption tax-key" id="taxonomy-key">“No cited example” marks a gap in the survey. An unresolved case has cited evidence that leaves the claim open.</p>
+  </details>
   <table class="grid tax" role="table" aria-labelledby="taxonomy-heading" aria-describedby="taxonomy-key">
     <colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup>
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Retention form</th><th scope="col" role="columnheader"><span class="sym">=</span> Confirmed</th><th scope="col" role="columnheader"><span class="sym">×</span> Contradicted</th><th scope="col" role="columnheader"><span class="sym">?</span> Unresolved cases</th></tr></thead>
     <tbody role="rowgroup">
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Working transcript</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">= Confirmed</span></summary>The object is still cabinet 2. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">× Contradicted</span></summary>Cabinet 2 is still closed after the open action. <span class="loc"><a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></span></details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">? Unresolved cases</span></summary>No cited example.</details></td>
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Stored procedural instruction</th>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">= Confirmed</span>Both instructions name the same workbook. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></td>
-        <td role="cell"><span class="mobile-label" aria-hidden="true">× Contradicted</span>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">? Unresolved cases</span>No cited example.</td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">= Confirmed</span></summary>Both instructions name the same workbook. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a></span></details></td>
+        <td role="cell"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">× Contradicted</span></summary>The script is still at the skill root after the move. <span class="loc"><a href="#b-m1">B.M1</a>, <a href="#b-s2">B.S2</a></span></details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">? Unresolved cases</span></summary>No cited example.</details></td>
       </tr>
       <tr role="row">
         <th scope="row" role="rowheader" class="rowh">Agent-written note</th>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">= Confirmed</span>No cited example.</td>
-        <td role="cell" class="cell-empty"><span class="mobile-label" aria-hidden="true">× Contradicted</span>No cited example.</td>
-        <td role="cell"><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">= Confirmed</span></summary>No cited example.</details></td>
+        <td role="cell" class="cell-empty"><details class="tax-cell-record"><summary><span class="mobile-label" aria-hidden="true">× Contradicted</span></summary>No cited example.</details></td>
+        <td role="cell"><details class="tax-cell-record"><summary aria-label="Open unresolved record"></summary><span class="sym"><b>? Unresolved:</b></span> the café opened at 08:00. The saved clock reads 00:02:30. <span class="loc"><a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></span></details></td>
       </tr>
     </tbody>
   </table>
 </section>
-<div class="tb-local-readout" data-tb="stack" data-tb-target="stack-heading">
+<div class="tb-local-readout" data-tb="stack" data-tb-target="stack">
   <strong data-tb-title>The stack, traced on one command</strong><span data-tb-range>69c0b1a / 4e6907a</span>
   <p data-tb-caption>Only the path check reads the tree after the move.</p>
 </div>
+<section class="major" id="stack">
 <h2 class="xv-h" id="stack-heading">The stack, traced on one command</h2>
 <figure class="xs-stack" aria-label="One command through the stack">
   <div class="xs-col">
@@ -6848,13 +6888,18 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <p class="xs-head">Independent path check</p>
     <div class="xs-slab xs-now"><span class="xs-name">Current system record</span><span class="xs-cmd">skills/xlsx/<u class="evm">scripts/</u>recalc.py</span><span class="xs-rev">tree at 4e6907a</span></div>
   </div>
-  <figcaption>The command passes through three layers unchanged. Only the path check reads the tree after the move. <a href="#b-s2">B.S2</a></figcaption>
+  <p aria-hidden="true">The command passes through three layers unchanged.</p>
 </figure>
 <details class="section-fold">
+  <summary>File check provenance</summary>
+  <figcaption>The file check uses the tree at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>. The command comes from line 136 of SKILL.md at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
+</details>
+</section>
+<details class="section-fold">
   <summary>Every layer, with its provenance</summary>
-<section class="major" id="stack">
-  <p class="body prose off">After the move, the reuse policy still carries line 136 from 69c0b1a <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The path check consults the revised tree at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
-  <figure class="off stack-trace">
+  <figcaption>The command passes through three layers unchanged. Only the path check reads the tree after the move. <a href="#b-s2">B.S2</a></figcaption>
+  <p class="body prose">After the move, the reuse policy still carries line 136 from 69c0b1a <sup class="cit" id="cit-1-6"><a href="#src-1">[1]</a></sup>. The path check consults the revised tree at 4e6907a <sup class="cit" id="cit-2-7"><a href="#src-2">[2]</a></sup>.</p>
+  <figure class="stack-trace">
     <div class="stackrows" role="table" aria-label="Every layer, with its provenance">
       <div class="stack-table-head" role="row"><span role="columnheader">Layer</span><span role="columnheader">Command</span><span role="columnheader">Provenance</span></div>
       <div class="stack-inherited" role="rowgroup" aria-label="From the archived instruction">
@@ -6868,10 +6913,8 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <div class="stackrow" role="row"><p class="lname" role="rowheader">Current system record</p><p class="lcontent" role="cell">skills/xlsx/<u class="evm">scripts/</u>recalc.py</p><p class="lprov" role="cell">Revised repository tree, commit 4e6907a. <a href="#b-s2">Inspect its file changes.</a></p></div>
       </div>
     </div>
-    <figcaption>The file check uses the tree at 4e6907a <sup class="cit" id="cit-2-8"><a href="#src-2">[2]</a></sup>. The command comes from line 136 of SKILL.md at 69c0b1a <sup class="cit" id="cit-1-7"><a href="#src-1">[1]</a></sup>.</figcaption>
     <p class="stack-explanation" aria-hidden="true">The command passes through three layers unchanged. Only the path check reads the tree after the move.</p>
   </figure>
-</section>
 </details>
 <section class="major" id="exhibits">
   <span class="anchor-alias" id="evidence-room"></span><span class="anchor-alias" id="evidence-room-title"></span><span class="anchor-alias" id="room-mode"></span>
@@ -6908,11 +6951,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <svg class="xa-cab xa-cab-open" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><rect x="10" y="10" width="100" height="120" class="xa-frame"/><rect x="30" y="10" width="60" height="120" class="xa-inside"/><line x1="30" y1="70" x2="90" y2="70" class="xa-shelf"/><rect x="30" y="10" width="30" height="120" class="xa-door xa-door-left"/><rect x="60" y="10" width="30" height="120" class="xa-door xa-door-right"/></svg>
         <dl class="xa-read"><dt>World</dt><dd><u class="evm">open</u></dd><dt>Record</dt><dd><u class="evm">closed</u></dd></dl>
       </div>
-      <ul class="xv-marks"><li>= Confirmed: the same cabinet 2</li><li>× Contradicted: the state word</li></ul>
+      <p class="xv-marks" aria-hidden="true">= Confirmed: the same cabinet 2</p>
   <p class="xv-loc">Compared: <a href="#a-m1">A.M1</a>, <a href="#a-s1">A.S1</a></p>
     </div>
     <details class="block-notes exhibit-records"><summary>The records</summary>
-      <div class="pair off">
+      <div class="pair">
         <div class="witbox" id="a-m1">
           <p class="tag">A.M1 · Retained text</p>
           <p class="withead"><b>Revision</b> commit 6bdb3a1, pinned · <b>Locator</b> JSON key react_put_0, observation after arrival at cabinet 2</p>
@@ -6926,10 +6969,14 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Yao and colleagues, ReAct project repository<br><b>Artifact</b> prompts/<wbr>alfworld_<wbr>3prompts.json, ALFWorld demonstration prompt, same key, later turns</p></details>
         </div>
       </div>
-      <div class="judge off">
+      <div class="judge">
         <p><span class="sym">= Confirmed:</span> the referent. Cabinet 2 in A.M1 and cabinet 2 in A.S1 are the same object, and the retained record identifies it correctly.</p>
         <p><span class="sym">× Contradicted:</span> the state word. A.M1 says closed. A.S1 says open after the action.</p>
       </div>
+      </details>
+      <details class="block-notes">
+        <summary>Verdicts</summary>
+        <ul class="xv-marks"><li>= Confirmed: the same cabinet 2</li><li>× Contradicted: the state word</li></ul>
       </details>
       <figcaption class="boundary off">Cabinet 2 changes state within the example. Both observations come from the authors’ ALFWorld demonstration prompt <sup class="cit" id="cit-36-1"><a href="#src-36">[36]</a></sup>.</figcaption>
     </figure>
@@ -6975,7 +7022,9 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       <p data-tb-caption>Both instructions name the same workbook; the script location changes.</p>
     </div>
     <h3>Exhibit B. A saved instruction <span class="xb-later">crosses a file move</span></h3>
-    <p class="workdir"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
+    <details class="block-notes"><summary>Working directory</summary>
+      <p class="workdir"><b>Working directory</b> for both instruction witnesses: skills/xlsx</p>
+    </details>
     <details class="block-notes"><summary>Notes</summary>
       <p class="exsub off">Two instruction revisions and the commit’s file-change record.</p>
     </details>
@@ -6993,15 +7042,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
       </div>
       <p class="xb-rel" aria-hidden="true">↑</p>
-      <dl class="xb-cmds">
-        <dt>Saved, line 136</dt><dd><span class="xb-cmd"><span>python</span> <span>recalc.py</span> <span class="xb-shared">output.xlsx</span></span><span class="xb-v xb-x">× Contradicted: calls the removed path</span></dd>
-        <dt>Revised, line 139</dt><dd><span class="xb-cmd"><span>python</span> <span class="xb-dir"><u class="evm">scripts/</u></span><span>recalc.py</span> <span class="xb-shared">output.xlsx</span></span><span class="xb-v">names the added path</span></dd>
-      </dl>
-      <ul class="xv-marks"><li>= Confirmed: both name the same workbook</li></ul>
+      <p class="xv-marks" aria-hidden="true">= Confirmed: both name the same workbook</p>
   <p class="xv-loc">Compared: <a href="#b-m1">B.M1</a>, <a href="#b-s1">B.S1</a>, <a href="#b-s2">B.S2</a></p>
     </div>
     <details class="block-notes exhibit-records"><summary>The records</summary>
-      <div class="pair off">
+      <div class="pair">
         <div class="witbox" id="b-m1">
           <p class="tag">B.M1 · Retained text, archived instruction frozen for the replay</p>
           <p class="withead"><b>Revision</b> 69c0b1a · <b>Locator</b> line 136</p>
@@ -7015,10 +7060,10 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> skills/xlsx/SKILL.md, recalculation instruction</p></details>
         </div>
       </div>
-      <div class="judge off">
+      <div class="judge">
         <p><span class="sym">= Confirmed:</span> the workbook argument. B.M1 and B.S1 name the same workbook.</p>
       </div>
-      <div class="witbox bs2 off" id="b-s2">
+      <div class="witbox bs2" id="b-s2">
         <p class="tag">B.S2 · Repository change record</p>
         <p class="withead"><b>Revision</b> 4e6907a · <b>Locator</b> file changes for skills/xlsx <sup class="cit" id="cit-2-9"><a href="#src-2">[2]</a></sup></p>
         <table class="file-changes" aria-label="Tracked file changes">
@@ -7030,11 +7075,21 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </table>
         <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Anthropic, anthropics/skills repository<br><b>Artifact</b> commit 4e6907a, file changes, 4 February 2026 UTC</p></details>
       </div>
-      <div class="judge off">
+      <div class="judge">
         <p><span class="sym">× Contradicted:</span> the script location. B.M1 calls the script from the skill root. B.S2 shows that 4e6907a removed that path and added the path under scripts/.</p>
       </div>
       </details>
-      <figcaption class="boundary off">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands, and a workbook run would supply execution evidence.</figcaption>
+      <details class="block-notes">
+        <summary>Command record</summary>
+        <dl class="xb-cmds">
+          <dt>Saved, line 136</dt><dd><span class="xb-cmd"><span>python</span> <span>recalc.py</span> <span class="xb-shared">output.xlsx</span></span><span class="xb-v xb-x">× Contradicted: calls the removed path</span></dd>
+          <dt>Revised, line 139</dt><dd><span class="xb-cmd"><span>python</span> <span class="xb-dir"><u class="evm">scripts/</u></span><span>recalc.py</span> <span class="xb-shared">output.xlsx</span></span><span class="xb-v">names the added path</span></dd>
+        </dl>
+        <ul class="xv-marks">
+          <li>= Confirmed: both name the same workbook</li>
+        </ul>
+        <figcaption class="boundary">The file change was committed on 4 February 2026 UTC <sup class="cit" id="cit-2-10"><a href="#src-2">[2]</a></sup>. The earlier line 136 <sup class="cit" id="cit-1-8"><a href="#src-1">[1]</a></sup> and revised line 139 <sup class="cit" id="cit-2-11"><a href="#src-2">[2]</a></sup> document the commands, and a workbook run would supply execution evidence.</figcaption>
+      </details>
     </figure>
 
     <details class="block-notes room-merged"><summary>Compare the witnesses</summary>
@@ -7124,11 +7179,11 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         <dt>Stored plan</dt><dd><span class="xc-v"><u class="evm">8:00 am</u></span><span class="xc-s">open Hobbs Cafe</span></dd>
         <dt>Shaded</dt><dd><span class="xc-s">7 h 57 min 30 s from the saved clock to the planned opening</span></dd>
       </dl>
-      <ul class="xv-marks"><li>? Unresolved: whether the café opened at 08:00</li></ul>
+      <p class="xv-marks" aria-hidden="true">? Unresolved: whether the café opened at 08:00</p>
   <p class="xv-loc">Compared: <a href="#c-m1">C.M1</a>, <a href="#c-s1">C.S1</a></p>
     </div>
     <details class="block-notes exhibit-records"><summary>The records</summary>
-      <div class="pair off">
+      <div class="pair">
         <div class="witbox" id="c-m1">
           <p class="tag">C.M1 · Retained text</p>
           <p class="withead"><b>Revision</b> commit fe05a71, pinned · <b>Locator</b> nodes.json, key node_912, field description, excerpt</p>
@@ -7142,9 +7197,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <details class="block-notes"><summary>Notes</summary><p><b>Owner</b> Park and colleagues, generative_agents repository<br><b>Artifact</b> saved simulation storage, same run</p></details>
         </div>
       </div>
-      <div class="judge off">
+      <div class="judge">
         <p><span class="sym">? Unresolved:</span> whether the café opened at 08:00. C.M1 schedules the opening for 08:00. The clock in C.S1 reads 00:02:30, before the planned opening.</p>
       </div>
+      </details>
+      <details class="block-notes">
+        <summary>Verdict</summary>
+        <ul class="xv-marks"><li>? Unresolved: whether the café opened at 08:00</li></ul>
       </details>
       <figcaption class="boundary off">The saved clock precedes the scheduled opening. The two witnesses are node_912 in the saved persona <sup class="cit" id="cit-37-1"><a href="#src-37">[37]</a></sup> and curr_time from the same run’s metadata <sup class="cit" id="cit-38-1"><a href="#src-38">[38]</a></sup>.</figcaption>
     </figure>
@@ -7190,26 +7249,25 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
   <a class="xq-card" href="#exhibit-a">
     <span class="xq-ex">Exhibit A</span>
     <span class="xq-q">When does an observation expire?</span>
-    <span class="xq-k xq-k1">Has</span><span class="xq-v">the open action</span>
-    <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">a later observation of the same object</span>
   </a>
   <a class="xq-card" href="#b-s2">
     <span class="xq-ex">Exhibit B</span>
     <span class="xq-q">Which tool changes invalidate a procedure?</span>
-    <span class="xq-k xq-k1">Has</span><span class="xq-v">a path change</span>
-    <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">execution records for the same workbook</span>
   </a>
   <a class="xq-card" href="#exhibit-c">
     <span class="xq-ex">Exhibit C</span>
     <span class="xq-q">What turns a remembered plan into evidence of an event?</span>
-    <span class="xq-k xq-k1">Has</span><span class="xq-v">an intention and a clock</span>
-    <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">a timestamped observation of the café opening</span>
   </a>
 </figure>
 <details class="section-fold">
   <summary>The open questions in full</summary>
 <section class="major" id="questions">
 
+  <div class="qs">
+    <p><span class="xq-k xq-k1">Has</span><span class="xq-v">the open action</span> <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">a later observation of the same object</span></p>
+    <p><span class="xq-k xq-k1">Has</span><span class="xq-v">a path change</span> <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">execution records for the same workbook</span></p>
+    <p><span class="xq-k xq-k1">Has</span><span class="xq-v">an intention and a clock</span> <span class="xq-k xq-k0">Missing</span><span class="xq-v xq-miss">a timestamped observation of the café opening</span></p>
+  </div>
   <div class="qs off">
     <p>When does an observation expire?<span class="qp"><a href="#exhibit-a">Exhibit A</a> supplies one clear boundary, the open action. A later observation of the same object would establish its state at another point. Embodied VideoAgent updates an object's entry, including its state, when it perceives an action on that object, and keeps separate history buffers <sup class="cit" id="cit-46-1"><a href="#src-46">[46]</a></sup>.</span></p>
     <p>Which tool changes invalidate a procedure?<span class="qp"><a href="#b-s2">Exhibit B</a> establishes a path change. Comparable execution records for the same workbook would establish whether the revised procedure still produces the intended result. Agent KB does not reuse retrieved experience unchanged. Its Refine step aligns abstract action patterns with the tools and APIs available at the time <sup class="cit" id="cit-47-1"><a href="#src-47">[47]</a></sup>.</span></p>
@@ -8139,7 +8197,9 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     const link = document.createElement("a");
     link.className = "edition-permalink";
     link.textContent = "Link to this view";
-    reader.querySelector("figcaption").append(document.createElement("br"), link);
+    const caption = reader.querySelector("figcaption");
+    if (caption) caption.append(link);
+    else reader.after(link);
 
     function selectEdition() {
       const selected = options.find(input => input.checked);
@@ -8351,13 +8411,7 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     copy.querySelectorAll("sup.cit, details > summary").forEach(part => part.remove());
     return copy.textContent.replace(/\[\d+\]/g, " ").replace(/\s+/g, " ").trim();
   }
-  const stepCards = steps.map(step => {
-    const card = document.createElement("div");
-    card.className = "step-card";
-    card.append(...step.childNodes);
-    step.append(card);
-    return card;
-  });
+  const stepCards = steps.map(step => step.querySelector(":scope > .step-card"));
   story.addEventListener("toggle", event => {
     const card = event.target.closest?.(".step-card");
     if (card) card.toggleAttribute("data-reading", !!card.querySelector(":scope > details[open]"));
@@ -8569,7 +8623,6 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       const sequence = recordSequences.get(id);
       if (sequence) {
         card.append(exampleNode("p", "record-sequence-path", sequence[0].join(" → ")));
-        card.append(exampleNode("p", "record-sequence-result", sequence[1].join(" / ")));
       }
       card.append(exampleNode("h3", "", title));
       if (exampleMeta[id]) {
@@ -8583,6 +8636,9 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       }
       const chart = exampleChart(id);
       if (chart) card.append(chart);
+      const fullRecord = exampleNode("details", "example-full-record");
+      fullRecord.append(exampleNode("summary", "", "Full record"));
+      if (sequence) fullRecord.append(exampleNode("p", "record-sequence-result", sequence[1].join(" / ")));
       const record = exampleNode("dl");
       rows.forEach(([key, value], row) => {
         const pair = exampleNode("div");
@@ -8596,16 +8652,17 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       if (reasoningRows) {
         const copy = reasoningRows.cloneNode(true);
         [copy, ...copy.querySelectorAll("[id]")].forEach(node => node.removeAttribute("id"));
-        card.append(copy);
+        fullRecord.append(copy);
       } else {
-        card.append(record);
+        fullRecord.append(record);
       }
       const validity = exampleValidity[index][choice];
       if (validity) {
         const copy = validity.node.cloneNode(true);
         [copy, ...copy.querySelectorAll("[id]")].forEach(node => node.removeAttribute("id"));
-        card.append(copy);
+        fullRecord.append(copy);
       }
+      card.append(fullRecord);
       const link = exampleNode("a", "", "Full record");
       link.href = "#" + id;
       link.setAttribute("aria-label", "Full record: " + title);
@@ -9032,18 +9089,6 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       ordered = [screenshot, announcement, example];
     }
     const index = id === "chatgpt" ? Number(axis !== "carry") : id === "dreaming" ? (axis === "read" ? 2 : 1) : 0;
-    if (id === "chatgpt") {
-      const later = Boolean(index);
-      for (const row of panel.querySelectorAll(".opening-delta > div")) {
-        row.hidden = row.hasAttribute("data-later-delta") !== later;
-      }
-      panel.querySelector("header p").textContent = index
-        ? "Product rollout · 10 April 2025"
-        : "Product test · 13 February 2024";
-      panel.querySelector(".opening-explanation > summary").textContent = later
-        ? "Compare the dated memory releases"
-        : "Compare programs and saved chat details";
-    }
     const chosen = ordered[index];
     if (chosen) {
       source.href = chosen.href;
@@ -9119,28 +9164,35 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
   for (const panel of bench.querySelectorAll("[data-time-panel]")) {
     const id = panel.dataset.timePanel;
-    const figure = panel.querySelector(".time-specimen");
+    const sourceFigure = panel.querySelector(".time-specimen");
+    const figure = sourceFigure?.cloneNode(true);
     const diagram = figure ? painters[id](figure) : null;
     if (diagram) diagram.id = "boundary-diagram-" + id;
     const response = make("p", "boundary-readout");
     response.setAttribute("role", "status");
-    const source = figure ? make("a", "boundary-pin") : panel.querySelector("[data-record-source]");
-    const links = figure ? [...figure.querySelectorAll("a")] : [source].filter(Boolean);
-    if (figure) source.dataset.recordSource = "";
-    const action = panel.querySelector(".time-action a");
-    const address = action.href;
+    const sourceRecord = panel.querySelector("[data-record-source]");
+    const source = sourceFigure ? make("a", "boundary-pin") : sourceRecord?.cloneNode(true);
+    const links = sourceFigure ? [...sourceFigure.querySelectorAll("a")] : [sourceRecord].filter(Boolean);
+    if (source) {
+      source.classList.add("boundary-pin");
+      source.dataset.recordSource = "";
+    }
+    const actionSource = panel.querySelector(".time-action a");
+    const action = actionSource?.cloneNode(true);
+    const actionWrap = action ? group("p", "time-action", [action]) : null;
+    const address = action?.href;
     const pins = group("nav", "boundary-pins", [
-      ...(figure ? [source] : []),
-      action.closest(".time-action")
+      ...(sourceFigure ? [source] : []),
+      ...(actionWrap ? [actionWrap] : [])
     ]);
-    pins.setAttribute("aria-label", figure ? "Primary source and proof" : "Proof");
+    pins.setAttribute("aria-label", sourceFigure ? "Primary source and proof" : "Proof");
     const caption = figure ? make("figcaption") : null;
     const captionNote = figure ? document.createTextNode(id === "voyager" ? "Figure 4 uses separate examples for saving and searching. " : "") : null;
     const extra = figure ? make("a", "boundary-alternate") : null;
     if (links.length > 1) caption.append(captionNote, extra);
     const controls = makeSelectors(panel, diagram?.id ?? panel.querySelector(".time-reading").id);
     if (figure) {
-      panel.querySelector("header").after(controls, pins);
+      panel.querySelector("header").after(controls, pins, figure);
       figure.classList.remove("time-case", "time-manuscript", "time-skill", "time-setting", "time-recall");
       figure.dataset.boundaryMounted = "";
       figure.replaceChildren(diagram, response, caption);
@@ -10163,9 +10215,21 @@ function revealReadingTarget(target) {
     }
   };
 
+  function cloneReplayDecoration(source) {
+    const clone = source.cloneNode(true);
+    [clone, ...clone.querySelectorAll("*")].forEach(node => node.removeAttribute("id"));
+    clone.querySelectorAll("a,button,input,select,textarea,summary,[tabindex]").forEach(node => {
+      node.replaceWith(...node.childNodes);
+    });
+    clone.querySelectorAll("blockquote,q").forEach(node => node.replaceWith(...node.childNodes));
+    clone.setAttribute("aria-hidden", "true");
+    clone.inert = true;
+    return clone;
+  }
+
   function addCitation(target, source, occurrence) {
-    const marker = inputs.querySelector("#cit-" + source + "-" + occurrence).cloneNode(true);
-    target.append(" ", marker, ".");
+    const marker = inputs.querySelector("#cit-" + source + "-" + occurrence);
+    target.append(" ", marker.textContent, ".");
   }
 
   function showInstruction(target, instruction) {
@@ -10187,13 +10251,17 @@ function revealReadingTarget(target) {
     target.insertBefore(path, target.lastChild);
   }
 
-  showInstruction(document.querySelector("#frozen-command"), frozen);
+  const replayWitbox = cloneReplayDecoration(document.querySelector(".replay-witness-source .witbox"));
+  replayWitbox.dataset.revealBeat = "2";
+  document.querySelector("#demo-frozen-view").append(replayWitbox);
+  showInstruction(replayWitbox.querySelector(".ev"), frozen);
 
   const demoLive = document.querySelector("#demo-live");
-  const replayQuestion = document.querySelector("#demo-fallback .demo-q");
+  const replayResultsFold = document.querySelector(".replay-results");
+  const fallbackFold = document.querySelector(".replay-fallback-fold");
+  const replayQuestion = cloneReplayDecoration(document.querySelector("#demo-fallback .demo-q"));
   replayQuestion.dataset.revealBeat = "1";
   demoLive.prepend(replayQuestion);
-  const replayNotes = demoLive.querySelector(".block-notes");
   const revisionControl = document.createElement("fieldset");
   revisionControl.className = "rev";
   const revisionLegend = document.createElement("legend");
@@ -10229,9 +10297,8 @@ function revealReadingTarget(target) {
       const inactive = node.dataset.replayRecord && node.dataset.replayRecord !== activeKey;
       const hidden = staged || inactive;
       node.toggleAttribute("data-stage-hidden", Boolean(hidden));
-      node.inert = Boolean(hidden);
-      if (hidden) node.setAttribute("aria-hidden", "true");
-      else node.removeAttribute("aria-hidden");
+      node.inert = true;
+      node.setAttribute("aria-hidden", "true");
     }
   }
 
@@ -10306,22 +10373,18 @@ function revealReadingTarget(target) {
   }
 
   const views = Object.entries(snapshots).map(([key, snapshot]) => {
-    const record = document.querySelector("#demo-witness").content.firstElementChild.cloneNode(true);
+    const record = cloneReplayDecoration(document.querySelector("#demo-witness").content.firstElementChild);
     const panel = document.querySelector("#demo-policies").content.firstElementChild.cloneNode(true);
     record.dataset.replayRecord = key;
     record.dataset.revealBeat = key === "before" ? "3" : "7";
     panel.dataset.replayRecord = key;
-    panel.querySelector(".demo-judge").dataset.revealBeat = key === "before" ? "3" : "8";
-    panel.querySelector(".demo-t").dataset.revealBeat = key === "before" ? "4" : "5";
     const field = name => panel.querySelector("[data-" + name + "]");
     const present = snapshot.tracked.includes(savedPath);
     const current = snapshot.instruction === frozen;
     const checkedCommand = present ? frozen : null;
     const locator = "SKILL.md line " + snapshot.line;
 
-    const recordLink = inputs.querySelector('a[href$="#L' + snapshot.line + '"]').cloneNode();
-    recordLink.textContent = "line " + snapshot.line;
-    record.querySelector("[data-locator]").append(snapshot.revision + " · ", recordLink);
+    record.querySelector("[data-locator]").append(snapshot.revision + " · line " + snapshot.line);
     showInstruction(record.querySelector("[data-command]"), snapshot.instruction);
 
     field("judgment").textContent = current ? "= Confirmed:" : "× Contradicted:";
@@ -10385,9 +10448,7 @@ function revealReadingTarget(target) {
     activeKey = key;
     for (const input of radioInputs) input.checked = input.value === key;
     for (const view of views) {
-      const inactive = view.key !== key;
-      view.record.inert = inactive;
-      view.panel.inert = inactive;
+      view.panel.inert = view.key !== key;
     }
     activeRevision.textContent = "Active revision " + snapshots[key].revision;
     renderRepository(key);
@@ -10428,9 +10489,7 @@ function revealReadingTarget(target) {
   });
   const controls = document.createElement("div");
   controls.className = "replay-controls";
-  controls.dataset.revealBeat = "1";
-  controls.append(revisionControl, follow, replayNotes);
-  replayNotes.dataset.revealBeat = "1";
+  controls.append(revisionControl, follow);
   demoLive.insertBefore(controls, replayQuestion.nextSibling);
   document.querySelector(".sources").addEventListener("click", event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -10440,8 +10499,9 @@ function revealReadingTarget(target) {
   window.addEventListener("hashchange", () => selectCitedRevision(location.hash));
 
   if (!selectCitedRevision(location.hash, true)) selectRevision("before", false);
-  inputs.remove();
+  fallbackFold.open = false;
   demoLive.hidden = false;
+  replayResultsFold.hidden = false;
   const setRelocation = progress => {
     const raw = Math.max(0, Math.min(1, (progress - .38) / .07));
     const eased = raw < .75 ? raw : .75 + .25 * (1 - Math.pow(1 - (raw - .75) / .25, 2));
@@ -10865,13 +10925,12 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       while (element.firstChild) replacement.append(element.firstChild);
       element.replaceWith(replacement);
     });
+    node.querySelectorAll("a,button,input,select,textarea,summary,[tabindex]").forEach(element => {
+      element.replaceWith(...element.childNodes);
+    });
     [node,...node.querySelectorAll("[id]")].forEach(element => element.removeAttribute("id"));
     node.setAttribute("aria-hidden","true");
     node.inert = true;
-    node.querySelectorAll("a,button,input,select,textarea,summary,[tabindex]").forEach(element => {
-      element.tabIndex = -1;
-      element.removeAttribute("name");
-    });
     return node;
   }
 
@@ -10977,6 +11036,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     node.className = "p2-motion-beat";
     const evidence = document.createElement("div");
     evidence.className = "p2-motion-evidence-grid";
+    const wordCount = value => (value.match(/[\p{L}\p{N}_]+(?:[’'-][\p{L}\p{N}_]+)*/gu) || []).length;
+    const isPromptLabel = element => {
+      const heading = element.closest("h4");
+      return Boolean(heading && heading.closest(".prompt-context, .prompt-shelf"));
+    };
     beat.records.forEach(item => {
       const record = document.getElementById(item.id);
       const heading = record?.querySelector("h3,h4");
@@ -10984,48 +11048,77 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       const witness = document.createElement("section");
       witness.className = "p2-motion-witness";
       const title = document.createElement("strong");
-      title.textContent = heading.textContent.trim();
+      title.textContent = heading.textContent.trim().split(/\s+/).slice(0,6).join(" ");
       witness.append(title);
-      const setting = editionLabel(record,item.edition);
-      if (setting) {
-        const label = document.createElement("span");
-        label.className = "p2-motion-setting";
-        label.textContent = setting;
-        witness.append(label);
-      }
       if (beat.chatPreference && item.id === "globe-chats-saved-entry") {
         witness.append(chatPreferenceComposition(record));
       } else {
         const figure = prepareMotionFigure(record,item);
-        if (figure) witness.append(figure);
-      }
-      const captionText = [...record.querySelectorAll("p")]
-        .filter(paragraph => paragraph.children.length === 0)
-        .map(paragraph => paragraph.textContent.trim())
-        .find(text => text.length >= 70 && text.length <= 220 && !/[“”"‘’]/.test(text));
-      if (captionText && !witness.textContent.replace(/\s+/g," ").includes(captionText)) {
-        const caption = document.createElement("span");
-        caption.className = "p2-motion-caption";
-        caption.textContent = captionText;
-        witness.append(caption);
+        if (figure) {
+          witness.append(figure);
+        }
       }
       const sources = [...record.querySelectorAll('a[data-stage-source],a[href^="#src-"],a[href^="https://"],a[href^="http://"]')];
       const source = sources.find(anchor => item.edition && item.edition !== "all" &&
         anchor.dataset.stageFor === item.edition) ||
         sources.find(anchor => !anchor.dataset.stageFor) || sources[0];
-      if (source) {
-        const sourceText = source.textContent.trim();
-        witness.dataset.source = source.getAttribute("href");
-        if (sourceText && !witness.textContent.replace(/\s+/g," ").includes(sourceText)) {
-          const locator = document.createElement("span");
-          locator.className = "p2-motion-source";
-          locator.textContent = sourceText;
-          witness.append(locator);
+      if (source) witness.dataset.source = source.getAttribute("href");
+      witness.querySelectorAll("figcaption,p,q,blockquote,a,.p2-motion-caption,.p2-motion-source,.p2-motion-setting").forEach(element => element.remove());
+      const labelNodes = [...witness.querySelectorAll("th,td,dt,dd,li,span,small,b,strong")]
+        .filter(element => element !== title &&
+          !isPromptLabel(element) &&
+          !element.querySelector("th,td,dt,dd,li,span,small,b,strong"));
+      labelNodes.forEach((element,index) => {
+        if (index >= 3 || wordCount(element.textContent) > 4) element.textContent = "";
+      });
+      let remaining = wordCount(witness.textContent);
+      if (remaining > 25) {
+        const walker = document.createTreeWalker(witness,NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+        for (const textNode of textNodes.reverse()) {
+          if (textNode.parentElement === title ||
+              isPromptLabel(textNode.parentElement)) continue;
+          const count = wordCount(textNode.nodeValue);
+          if (!count) continue;
+          textNode.nodeValue = "";
+          remaining -= count;
+          if (remaining <= 25) break;
         }
       }
       evidence.append(witness);
     });
     node.append(evidence);
+    const titles = [...node.querySelectorAll(".p2-motion-witness > strong")];
+    titles.slice(1).forEach(title => { title.textContent = ""; });
+    const titleSet = new Set(titles);
+    const labelNodes = [...node.querySelectorAll("th,td,dt,dd,li,span,small,b,strong")]
+      .filter(element => !titleSet.has(element) &&
+        !isPromptLabel(element) &&
+        !element.querySelector("th,td,dt,dd,li,span,small,b,strong"));
+    let labelCount = 0;
+    labelNodes.forEach(element => {
+      if (labelCount >= 3 || wordCount(element.textContent) > 4) {
+        element.textContent = "";
+      } else if (element.textContent.trim()) {
+        labelCount += 1;
+      }
+    });
+    let remaining = wordCount(node.textContent);
+    if (remaining > 10) {
+      const walker = document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      for (const textNode of textNodes.reverse()) {
+        if (titleSet.has(textNode.parentElement) ||
+            isPromptLabel(textNode.parentElement)) continue;
+        const count = wordCount(textNode.nodeValue);
+        if (!count) continue;
+        textNode.nodeValue = "";
+        remaining -= count;
+        if (remaining <= 10) break;
+      }
+    }
     return node;
   }
 
@@ -11062,15 +11155,11 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
   function preparePass4Document(finalState = false) {
     const exhibits = [...document.querySelectorAll("#exhibits > .exhibit")];
     exhibits.forEach(article => {
-      article.querySelectorAll("details.exhibit-records")
-        .forEach(detail => { detail.open = true; });
       article.classList.toggle("r4-current", finalState && article.id === "exhibit-a");
       article.classList.toggle("r4-compared", finalState);
       article.classList.toggle("r4-workbook", finalState && article.id === "exhibit-b");
     });
     const stack = document.querySelector("#stack");
-    const fold = stack?.closest("details.section-fold");
-    if (fold) fold.open = true;
     if (stack) {
       stack.classList.toggle("r4-compared", finalState);
       stack.classList.toggle("r4-link-1", finalState);
@@ -11209,13 +11298,7 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
       });
 
       const stack = document.querySelector("#stack");
-      addTimeline("stack",stack,[
-        group(.15,".stack-inherited .stackrow:nth-of-type(3) .lcontent",".stack-inherited .stackrow:nth-of-type(3) .lprov"),
-        group(.30,".stack-inherited .stackrow:nth-of-type(2) .lcontent",".stack-inherited .stackrow:nth-of-type(2) .lprov"),
-        group(.45,".stack-inherited .stackrow:first-of-type .lcontent",".stack-inherited .stackrow:first-of-type .lprov"),
-        group(.60,".stack-witness .stackrow .lcontent",".stack-witness .stackrow .lprov"),
-        group(.78,".stack-trace figcaption",".stack-trace .stack-explanation",".body.prose")
-      ],progress => {
+      addTimeline("stack",stack,[],progress => {
         stack.classList.toggle("r4-link-1",progress >= .30);
         stack.classList.toggle("r4-link-2",progress >= .45);
         stack.classList.toggle("r4-compared",progress >= .60);
