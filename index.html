@@ -5171,6 +5171,7 @@ header.site-header a{color:var(--ink);text-decoration-color:rgba(29,31,35,.3)}
 .xs-cmp{position:relative;align-self:start;margin:54.5px 0 0;font-size:15px;font-weight:700;max-width:130px;line-height:20px}
 .xs-cmp::before{content:"";position:absolute;z-index:0;left:-28px;right:-28px;top:11.5px;height:1px;background:var(--ink);transform:scaleX(clamp(0,calc(var(--xs-draw)*3 - 2),1));transform-origin:left center}
 .xs-x{position:relative;z-index:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 auto 4px;border:1.5px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:16px;line-height:1}
+.xs-stack .xs-x,.xs-stack .xs-carry::after{border-color:var(--ink)!important}
 .xs-token{position:absolute;z-index:2;left:0;top:0;width:12px;height:12px;overflow:visible;opacity:0;pointer-events:none}
 .xs-token circle{fill:var(--ink);stroke:var(--paper);stroke-width:2}
 .xs-stack figcaption{grid-column:1/-1;font-size:13px;color:var(--secondary);margin-top:14px}
