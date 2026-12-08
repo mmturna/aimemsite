@@ -3135,3 +3135,69 @@ The requested 2× token crops are saved at p25, p50, and p75 for era3 at both vi
 | Phone era3 connector midpoint, 2× | `/home/ubuntu/cineshots/p8c/captures/390x844-arch-era3-connector-token-2x.png` |
 | Desktop transcript-fold summary | `/home/ubuntu/cineshots/p8c/captures/1440x900-instruction-handoff-summary.png` |
 | Phone transcript-fold summary | `/home/ubuntu/cineshots/p8c/captures/390x844-instruction-handoff-summary.png` |
+
+## Run R Pass 9a
+
+**Status: complete.** Based on `e4fc61b25b6f13ad84ccada0d7fb8a18f9563f1d`. Candidate `index.html` SHA-256: `f540b096b72bc3fb76692e1b6dba1fd4002c8e22ebfc8f73b6fbfbdb16dd5538`.
+
+The taxonomy now opens with a wordless architecture drawing: a record store feeds a check point, a later witness enters the check point, and confirmed, contradicted, and unresolved outcomes leave it. The 720×230 horizontal and 360×560 vertical SVG variants contain no IDs; their only text glyphs are `=`, `×`, and `?`. Three isometric objects sit on `#iso-tile`; the unresolved route ends in a dashed holding bay. The drawing uses the existing symbols, ink and paper colors, and no gradients or filters.
+
+The active variant builds with a scrubbed timeline from `top 85%` to `top 25%`. Objects open with the Pass 8a motion, the witness connector draws, and a single 10px ink token with a 2px paper ring travels intake then exits in table-column order. Tokens are hidden on objects, at timeline endpoints, and in no-JavaScript, reduced-motion, and blocked-GSAP modes. The CSS default remains the finished static drawing with full-opacity rest marks.
+
+The lead is capped at 696px with no extra margin, and more-specific variant selectors ensure only one SVG is displayed. At 1280×720 the horizontal lead and taxonomy section measure 222.328px and 567.141px, respectively, fitting the 568px pin height and preserving the pinned trigger. `#stack`, taxonomy table text, fold, locators, citation markers, research claims, and era scenes were not changed.
+
+### Gates
+
+1. **Geometry:** passed at all 9 viewports with **8,648 sampled frames**: 5,049 scene, 1,297 normal-flow, and 2,302 Replay boundary frames. Text intersections, mid-word wraps, empty-state failures, Replay-boundary intersections and wraps, and page errors were all **0**. Report: `/home/ubuntu/cineshots/p9a/verification/geometry-pass9a.json`.
+2. **Full verifier:** passed. Both viewports had **18/18** navigation contexts, **18/18** cold deep links, and **111/111** citation markers with 0 round-trip failures; there were 0 console errors or warnings. Report: `/home/ubuntu/cineshots/p9a/verification/pass6a-verification.json`.
+3. **Preservation checks:** `check.py` against `ded0359` and `534499a` finished with **0 failures** after the Pass 7c `.arch-map` normalization. Against `534499a`, the candidate had 340 raw failure rows; their exact multiset matched the 340 rows approved by Pass 7c, covering 770 occurrences. The repository default allowlist did not match this historical baseline, so the exact Pass 7c applied rows were replayed from `/home/ubuntu/cineshots/p7c/verification/check-pass7c-vs-534499a-normalized.json`. The ded0359 check and final 534499a check are `/home/ubuntu/cineshots/p9a/verification/check-pass9a-vs-ded0359.json` and `/home/ubuntu/cineshots/p9a/verification/check-pass9a-vs-534499a-pass7c-replay.json`.
+4. **No-JavaScript, reduced motion, and blocked GSAP:** all **6/6** viewport/mode checks passed. The visible variant was present, token opacity was 0, and the three rest marks remained at opacity 1. The no-JavaScript mode's CSS defaults were source-checked, and the static captures were visually reviewed. Report: `/home/ubuntu/cineshots/p9a/verification/taxonomy-pass9a-browser.json`.
+5. **History:** passed at both viewports with 3 citation hops and 10 Back/Forward pairs each; maximum alignment error was 1.609px desktop and 0.078px phone, with 0 page errors. The three actual `sup.cit` anchors were activated through the DOM because Playwright pointer checks rejected the initial scroll-flow marker; hash navigation and browser history still ran through the real citation hrefs. Report: `/home/ubuntu/cineshots/p9a/verification/history-pass9a.json`.
+6. **Token collisions:** all **40** samples at each viewport passed; the token was visible at 24 samples per viewport and intersected no text or object boxes. It was hidden at progress 0 and 1. Report: `/home/ubuntu/cineshots/p9a/verification/taxonomy-pass9a-browser.json`.
+7. **Matched visibleWords:** all maximum deltas were 0; median deltas did not rise at any viewport. Values are median / p90 / maximum words.
+
+| Viewport | Frames | `e4fc61b` | Pass 9a | Delta |
+|---|---:|---:|---:|---:|
+| 1440×900 | 1,199 | 48 / 89 / 120 | 48 / 89 / 120 | 0 / 0 / 0 |
+| 1330×990 | 1,239 | 52 / 91 / 133 | 48 / 91 / 133 | -4 / 0 / 0 |
+| 1280×720 | 729 | 42 / 78 / 108 | 41 / 78 / 108 | -1 / 0 / 0 |
+| 1024×768 | 1,132 | 45 / 87 / 111 | 41 / 87 / 111 | -4 / 0 / 0 |
+| 1920×1080 | 1,280 | 53 / 94 / 147 | 50.5 / 92 / 147 | -2.5 / -2 / 0 |
+| 768×1024 | 638 | 71 / 99 / 115 | 71 / 99 / 115 | 0 / 0 / 0 |
+| 390×844 | 1,075 | 55 / 74 / 91 | 55 / 74 / 91 | 0 / 0 / 0 |
+| 360×740 | 664 | 47 / 65 / 77 | 47 / 65 / 77 | 0 / 0 / 0 |
+| 1440×700 | 671 | 50 / 76 / 111 | 50 / 76 / 111 | 0 / 0 / 0 |
+
+Comparison: `/home/ubuntu/cineshots/p9a/verification/visible-words-matched-pass9a.json`.
+
+8. **4× CPU animation quality:** the matched probe used 96 scroll steps and 99 frames per viewport. Values are p95 frame time / frames over 33.4ms.
+
+| Viewport | `e4fc61b` | Pass 9a |
+|---|---:|---:|
+| 1440×900 | 16.8ms / 0 | 16.7ms / 0 |
+| 390×844 | 16.8ms / 0 | 16.8ms / 0 |
+
+Both runs had 0 page errors; the 0.1ms desktop difference is within measurement resolution. Report: `/home/ubuntu/cineshots/p9a/verification/animation-quality-pass9a.json`.
+
+### Captures
+
+The two progress contact strips and both no-JavaScript captures were visually reviewed.
+
+| Capture | Path |
+|---|---|
+| Desktop p00 | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-p00.png` |
+| Desktop p25 | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-p25.png` |
+| Desktop p50 | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-p50.png` |
+| Desktop p75 | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-p75.png` |
+| Desktop p100 | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-p100.png` |
+| Desktop contact strip | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-contact-strip.png` |
+| Desktop no-JavaScript | `/home/ubuntu/cineshots/p9a/captures/1440x900-tax-lead-no-js.png` |
+| Phone p00 | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-p00.png` |
+| Phone p25 | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-p25.png` |
+| Phone p50 | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-p50.png` |
+| Phone p75 | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-p75.png` |
+| Phone p100 | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-p100.png` |
+| Phone contact strip | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-contact-strip.png` |
+| Phone no-JavaScript | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-no-js.png` |
+
+Full gate reports are under `/home/ubuntu/cineshots/p9a/verification/`.

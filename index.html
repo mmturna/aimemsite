@@ -227,6 +227,22 @@ table.tax td .loc, table.tax th .loc{color:var(--secondary);white-space:nowrap}
 table.tax th .sym{font-weight:700}
 table.tax th,table.tax td{padding:12px}
 table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top:0}
+#taxonomy{container-type:inline-size;container-name:taxonomy}
+.tax-lead{width:100%;max-width:696px;margin:0}
+.tax-lead>svg{display:block;width:100%;height:auto;overflow:visible}
+.tax-lead>.tax-lead-h{display:none}
+.tax-lead>.tax-lead-v{display:block}
+.tax-lead .tax-object{--iso-top:var(--paper);--iso-left:var(--paper);--iso-right:var(--paper);--iso-dash:none}
+.tax-lead .tax-line,.tax-lead .tax-arrow{fill:none;stroke:var(--ink);stroke-width:1}
+.tax-lead .tax-arrow{stroke-linecap:round;stroke-linejoin:round}
+.tax-lead .tax-stop{stroke:var(--ink);stroke-width:3}
+.tax-lead .tax-rest circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.tax-lead .tax-glyph{font-family:Arial,sans-serif;font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.tax-lead .tax-token{opacity:0;fill:var(--ink);stroke:var(--paper);stroke-width:2;pointer-events:none}
+@container taxonomy (min-width:640px){
+  .tax-lead>.tax-lead-h{display:block}
+  .tax-lead>.tax-lead-v{display:none}
+}
 .tax-key{margin-block:9px 0}
 table.tax{margin-block-start:14px}
 table.tax tbody tr > *{border-top:2px solid transparent}
@@ -7371,6 +7387,86 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
     <p data-tb-caption>What is carried forward, and how a claim compares with a later witness.</p>
   </div>
   <h2 id="taxonomy-heading">Retention and validity</h2>
+  <div class="tax-lead" aria-hidden="true">
+    <svg class="tax-lead-h" viewBox="0 0 720 230" focusable="false">
+      <use class="tax-bay" href="#iso-tile" x="470" y="160" width="64" height="64" stroke-dasharray="3 3"></use>
+      <g class="tax-connectors">
+        <path class="tax-line" d="M104 112H300"></path>
+        <path class="tax-arrow" d="m294 108 6 4-6 4"></path>
+        <path class="tax-witness-shaft tax-line" d="M332 64V80" pathLength="1" stroke-dasharray="1"></path>
+        <path class="tax-witness-arrow tax-arrow" d="m328 74 4 6 4-6" pathLength="1" stroke-dasharray="1"></path>
+        <path class="tax-line" d="M364 112H640"></path>
+        <path class="tax-arrow" d="m634 108 6 4-6 4"></path>
+        <path class="tax-line" d="m364 112 106-68"></path>
+        <path class="tax-line" d="m364 112 106 72 22 8"></path>
+        <path class="tax-stop" d="m463.5 33.9 13 20.2"></path>
+      </g>
+      <g class="tax-object" data-tax-object="store">
+        <use href="#iso-tile" x="40" y="80" width="64" height="64"></use>
+        <use class="tax-iso" href="#iso-stored" x="40" y="80" width="64" height="64"></use>
+      </g>
+      <g class="tax-object" data-tax-object="checkpoint">
+        <use href="#iso-tile" x="300" y="80" width="64" height="64"></use>
+        <use class="tax-iso" href="#iso-checked" x="300" y="80" width="64" height="64"></use>
+      </g>
+      <g class="tax-object" data-tax-object="witness">
+        <use href="#iso-tile" x="300" y="0" width="64" height="64"></use>
+        <use class="tax-iso" href="#iso-answer" x="300" y="0" width="64" height="64"></use>
+      </g>
+      <g class="tax-rest" data-tax-rest="confirmed">
+        <circle cx="590" cy="112" r="10"></circle>
+        <text class="tax-glyph" x="590" y="112">=</text>
+      </g>
+      <g class="tax-rest" data-tax-rest="contradicted">
+        <circle cx="461.6" cy="49.4" r="10"></circle>
+        <text class="tax-glyph" x="461.6" y="49.4">×</text>
+      </g>
+      <g class="tax-rest" data-tax-rest="unresolved">
+        <circle cx="502" cy="192" r="10"></circle>
+        <text class="tax-glyph" x="502" y="192">?</text>
+      </g>
+      <circle class="tax-token" cx="110" cy="112" r="5"></circle>
+    </svg>
+    <svg class="tax-lead-v" viewBox="0 0 360 560" focusable="false">
+      <use class="tax-bay" href="#iso-tile" x="236" y="380" width="64" height="64" stroke-dasharray="3 3"></use>
+      <g class="tax-connectors">
+        <path class="tax-line" d="M180 88V160"></path>
+        <path class="tax-arrow" d="m176 154 4 6 4-6"></path>
+        <path class="tax-witness-shaft tax-line" d="M264 192H212" pathLength="1" stroke-dasharray="1"></path>
+        <path class="tax-witness-arrow tax-arrow" d="m218 188-6 4 6 4" pathLength="1" stroke-dasharray="1"></path>
+        <path class="tax-line" d="m180 224-84 116"></path>
+        <path class="tax-stop" d="m86.3 333.1 19.4 13.8"></path>
+        <path class="tax-line" d="M180 224V520"></path>
+        <path class="tax-arrow" d="m176 514 4 6 4-6"></path>
+        <path class="tax-line" d="m180 224 56 116v72h22"></path>
+      </g>
+      <g class="tax-object" data-tax-object="store">
+        <use href="#iso-tile" x="148" y="24" width="64" height="64"></use>
+        <use class="tax-iso" href="#iso-stored" x="148" y="24" width="64" height="64"></use>
+      </g>
+      <g class="tax-object" data-tax-object="checkpoint">
+        <use href="#iso-tile" x="148" y="160" width="64" height="64"></use>
+        <use class="tax-iso" href="#iso-checked" x="148" y="160" width="64" height="64"></use>
+      </g>
+      <g class="tax-object" data-tax-object="witness">
+        <use href="#iso-tile" x="264" y="160" width="64" height="64"></use>
+        <use class="tax-iso" href="#iso-answer" x="264" y="160" width="64" height="64"></use>
+      </g>
+      <g class="tax-rest" data-tax-rest="contradicted">
+        <circle cx="101.9" cy="331.9" r="10"></circle>
+        <text class="tax-glyph" x="101.9" y="331.9">×</text>
+      </g>
+      <g class="tax-rest" data-tax-rest="confirmed">
+        <circle cx="180" cy="430" r="10"></circle>
+        <text class="tax-glyph" x="180" y="430">=</text>
+      </g>
+      <g class="tax-rest" data-tax-rest="unresolved">
+        <circle cx="268" cy="412" r="10"></circle>
+        <text class="tax-glyph" x="268" y="412">?</text>
+      </g>
+      <circle class="tax-token" cx="180" cy="94" r="5"></circle>
+    </svg>
+  </div>
   <details class="section-fold taxonomy-notes">
     <summary>About the table</summary>
     <p class="body prose">Retention form describes what the system carries forward. Validity describes how a specific claim in that record compares with a later witness.</p>
@@ -11945,6 +12041,141 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
           killTimeline(timeline);
         });
       });
+
+      const taxonomyLead = document.querySelector("#taxonomy .tax-lead");
+      if (taxonomyLead) {
+        let activeVariant = null;
+        let leadTimeline = null;
+        let leadResizeObserver = null;
+        let leadRefreshFrame = 0;
+        const resetLead = (svg,objects,restMarks,witnessParts,token,initialPoint) => {
+          window.gsap.set(objects,{clearProps:"transform,opacity"});
+          window.gsap.set(restMarks,{clearProps:"opacity"});
+          window.gsap.set(witnessParts,{clearProps:"strokeDashoffset"});
+          window.gsap.set(token,{clearProps:"opacity"});
+          token.setAttribute("cx",initialPoint[0]);
+          token.setAttribute("cy",initialPoint[1]);
+        };
+        const rebuildTaxonomyLead = () => {
+          const variant = taxonomyLead.getBoundingClientRect().width >= 640 ? "h" : "v";
+          if (variant === activeVariant) return;
+          const hadVariant = activeVariant !== null;
+          killTimeline(leadTimeline);
+          leadTimeline = null;
+          activeVariant = variant;
+          const svg = taxonomyLead.querySelector(`.tax-lead-${variant}`);
+          if (!svg || getComputedStyle(svg).display === "none") return;
+          const objects = [...svg.querySelectorAll(".tax-object")];
+          const restMarks = [...svg.querySelectorAll(".tax-rest")];
+          const witnessParts = [...svg.querySelectorAll(".tax-witness-shaft,.tax-witness-arrow")];
+          const token = svg.querySelector(".tax-token");
+          if (objects.length !== 3 || restMarks.length !== 3 || !token) return;
+          const horizontal = variant === "h";
+          const intakeStart = horizontal ? [110,112] : [180,94];
+          const intakeEnd = horizontal ? [294,112] : [180,154];
+          const routes = horizontal ? [
+            {key:"confirmed",entry:[370,112],legs:[[574,112]]},
+            {key:"contradicted",entry:[369.05,108.76],legs:[[448.12,58.04]]},
+            {key:"unresolved",entry:[368.96,115.37],legs:[[470,184],[486.48,188.12]]}
+          ] : [
+            {key:"confirmed",entry:[180,230],legs:[[180,414]]},
+            {key:"contradicted",entry:[176.48,228.86],legs:[[111.25,318.94]]},
+            {key:"unresolved",entry:[182.61,229.4],legs:[[236,340],[236,412],[252,412]]}
+          ];
+          const timeline = window.gsap.timeline({
+            defaults:{ease:"none",lazy:false},
+            scrollTrigger:{
+              id:"taxonomy-lead",
+              trigger:svg,
+              start:"top 85%",
+              end:"top 25%",
+              scrub:true
+            }
+          });
+          leadTimeline = timeline;
+          timeline.set(restMarks,{opacity:.25},0);
+          timeline.set(token,{opacity:0},0);
+          timeline.fromTo(objects,{y:-12,opacity:.25},{
+            y:0,opacity:1,duration:.72,stagger:.08,ease:"none"
+          },0);
+          timeline.fromTo(witnessParts,{strokeDashoffset:1},{
+            strokeDashoffset:0,duration:.32,ease:"none"
+          },.56);
+          const intakeDuration = .46;
+          const exitDuration = .7;
+          const interlude = .08;
+          routes.forEach((route,index) => {
+            const runStart = 1.05 + index * 1.62;
+            const intakeEndTime = runStart + intakeDuration;
+            const exitStartTime = intakeEndTime + interlude;
+            const exitEndTime = exitStartTime + exitDuration;
+            const restMark = svg.querySelector(`[data-tax-rest="${route.key}"]`);
+            timeline.set(token,{
+              attr:{cx:intakeStart[0],cy:intakeStart[1]},
+              opacity:1
+            },runStart);
+            timeline.to(token,{
+              attr:{cx:intakeEnd[0],cy:intakeEnd[1]},
+              duration:intakeDuration,ease:"none"
+            },runStart);
+            timeline.set(token,{opacity:0},intakeEndTime);
+            timeline.set(token,{
+              attr:{cx:route.entry[0],cy:route.entry[1]},
+              opacity:1
+            },exitStartTime);
+            const points = [route.entry,...route.legs];
+            const lengths = points.slice(1).map((point,pointIndex) =>
+              Math.hypot(
+                point[0] - points[pointIndex][0],
+                point[1] - points[pointIndex][1]
+              )
+            );
+            const totalLength = lengths.reduce((sum,length) => sum + length,0);
+            let elapsed = 0;
+            points.slice(1).forEach((point,pointIndex) => {
+              const duration = exitDuration * lengths[pointIndex] / totalLength;
+              timeline.to(token,{
+                attr:{cx:point[0],cy:point[1]},
+                duration,ease:"none"
+              },exitStartTime + elapsed);
+              elapsed += duration;
+            });
+            timeline.fromTo(restMark,{opacity:.25},{
+              opacity:1,duration:.22,ease:"none"
+            },exitEndTime - .22);
+            timeline.set(token,{opacity:0},exitEndTime);
+          });
+          timeline.progress(1,true).progress(0,true);
+          if (hadVariant) {
+            leadRefreshFrame = requestAnimationFrame(() => {
+              leadRefreshFrame = 0;
+              window.ScrollTrigger.refresh();
+            });
+          }
+        };
+        rebuildTaxonomyLead();
+        if (window.ResizeObserver) {
+          leadResizeObserver = new ResizeObserver(rebuildTaxonomyLead);
+          leadResizeObserver.observe(taxonomyLead);
+        } else {
+          window.addEventListener("resize",rebuildTaxonomyLead);
+        }
+        cleanups.push(() => {
+          leadResizeObserver?.disconnect();
+          window.removeEventListener("resize",rebuildTaxonomyLead);
+          if (leadRefreshFrame) cancelAnimationFrame(leadRefreshFrame);
+          const svg = taxonomyLead.querySelector(`.tax-lead-${activeVariant || "v"}`);
+          const objects = [...(svg?.querySelectorAll(".tax-object") || [])];
+          const restMarks = [...(svg?.querySelectorAll(".tax-rest") || [])];
+          const witnessParts = [...(svg?.querySelectorAll(".tax-witness-shaft,.tax-witness-arrow") || [])];
+          const token = svg?.querySelector(".tax-token");
+          const initialPoint = activeVariant === "h" ? [110,112] : [180,94];
+          killTimeline(leadTimeline);
+          if (svg && token) resetLead(svg,objects,restMarks,witnessParts,token,initialPoint);
+          leadTimeline = null;
+          activeVariant = null;
+        });
+      }
 
       const overview = document.querySelector("#arch-overview");
       const rows = [...(overview?.querySelectorAll("tbody tr") || [])];
