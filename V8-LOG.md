@@ -3079,3 +3079,59 @@ The phone target passed: p95 **16.8ms**, 0 frames over 33.4ms. The desktop overv
 | Phone disclosure crop | `/home/ubuntu/cineshots/p8b/captures/390x844-instruction-handoff-summary.png` |
 | Desktop disclosure crop | `/home/ubuntu/cineshots/p8b/captures/1440x900-instruction-handoff-summary.png` |
 | Desktop era3 token crop, 2× | `/home/ubuntu/cineshots/p8b/captures/1440x900-arch-era3-p50-token-2x.png` |
+
+## Run R Pass 8c
+
+**Status: complete.** Based on `61d5aee51cf444be7b52be00d039e98df1bf5caf`. Candidate `index.html` SHA-256: `aa4aaa0498de93c4680e3a6b00e686127620699f905d50dd1f542b5a01331d1d`.
+
+Each era-map token is now a 10px ink dot with a 2px paper ring. During connector traversal it moves from the bottom edge of one object to the top edge of the next in stacked layouts, or right-to-left in the 760px horizontal layout. It remains hidden over objects, at timeline endpoints, and in no-JavaScript, reduced-motion, and blocked-GSAP modes. Object geometry is measured with `getBoundingClientRect` on refresh. The transcript-fold sheet and line strokes now use `var(--secondary)`; the tree remains `var(--ink)`. No copy, citations, research claims, or era scenes changed.
+
+### Gates
+
+1. **Geometry:** passed at all 9 viewports with **8,636 sampled frames**: 5,049 scene frames, 1,285 normal-flow frames, and a **2,302-frame** Replay boundary sweep. Intersections, mid-word wraps, empty-state failures, and page errors were all **0**. Report: `/home/ubuntu/cineshots/p8c/verification/geometry-pass8c.json`.
+2. **Matched visibleWords:** all nine viewports had zero median, p90, and maximum delta against `61d5aee`. The baseline `index.html` SHA-256, `68d9ee3e1c3596f00cd4df683750690f3371561405ff5886682889f9a5d3e224`, matches the `61d5aee` source. Values are median / p90 / maximum words.
+
+| Viewport | Matched frames | `61d5aee` content | Pass 8c | Delta |
+|---|---:|---:|---:|---:|
+| 1440×900 | 1,200 | 48 / 89 / 120 | 48 / 89 / 120 | 0 / 0 / 0 |
+| 1330×990 | 1,240 | 51.5 / 91 / 133 | 51.5 / 91 / 133 | 0 / 0 / 0 |
+| 1280×720 | 730 | 42 / 78 / 108 | 42 / 78 / 108 | 0 / 0 / 0 |
+| 1024×768 | 1,133 | 45 / 87 / 111 | 45 / 87 / 111 | 0 / 0 / 0 |
+| 1920×1080 | 1,281 | 53 / 94 / 147 | 53 / 94 / 147 | 0 / 0 / 0 |
+| 768×1024 | 639 | 71 / 99 / 115 | 71 / 99 / 115 | 0 / 0 / 0 |
+| 390×844 | 1,076 | 55 / 74 / 91 | 55 / 74 / 91 | 0 / 0 / 0 |
+| 360×740 | 665 | 47 / 65 / 77 | 47 / 65 / 77 | 0 / 0 / 0 |
+| 1440×700 | 672 | 50 / 76 / 111 | 50 / 76 / 111 | 0 / 0 / 0 |
+
+Comparison: `/home/ubuntu/cineshots/p8c/verification/visible-words-matched-pass8c.json`.
+
+3. **Full verifier:** passed with 18/18 navigation contexts and 18/18 deep links at both viewports, plus 111/111 citation round trips at both viewports; no verifier errors. Report: `/home/ubuntu/cineshots/p8c/verification/pass6a-verification.json`.
+4. **No-JavaScript and reduced motion:** passed at 1440×900 and 390×844. All five maps and the overview remained visible with 0px overflow. A separate mode check confirmed all five tokens stayed hidden in no-JavaScript, reduced-motion, and blocked-GSAP modes at both viewports; both GSAP scripts were blocked in that mode. Reports: `/home/ubuntu/cineshots/p8c/verification/arch-static-modes-pass8c.json` and `/home/ubuntu/cineshots/p8c/verification/captures-pass8c.json`.
+5. **Token collisions and travel:** at p25, p50, and p75 on every map at both viewports, all **30/30** checks found 0 text-box and 0 object-box intersections; the token was hidden at those sampled points. A separate midpoint check verified visible travel on all **50/50** measured connector segments, with 0 text-box or `.arch-iso` intersections. Report: `/home/ubuntu/cineshots/p8c/verification/captures-pass8c.json`.
+6. **4× CPU animation quality:** the matched probe compared `61d5aee` with Pass 8c over 99 frames per viewport. Values are p95 / frames over 33.4ms.
+
+| Viewport | Target | `61d5aee` | Pass 8c |
+|---|---|---:|---:|
+| 1440×900 | `arch-era3` | 16.7ms / 0 | 16.8ms / 0 |
+| 390×844 | `arch-era3` | 16.7ms / 0 | 16.7ms / 0 |
+
+The desktop p95 difference is 0.1ms, within the probe's measurement resolution; neither viewport had frames over 33.4ms or page errors. Report: `/home/ubuntu/cineshots/p8c/verification/animation-quality-pass8c.json`.
+7. **Disclosure glyph:** at both viewports the summary retained its accessible label, the inline SVG was hidden from assistive technology, the focus ring was 2px, and Space opened and closed it. Sheet and line strokes were `var(--secondary)` and tree strokes were `var(--ink)`. The two crops were visually reviewed.
+
+### Captures
+
+The requested 2× token crops are saved at p25, p50, and p75 for era3 at both viewports, plus era1 p50 on desktop. The token is intentionally hidden at the sampled points; additional connector-midpoint crops show its visible route.
+
+| Capture | Path |
+|---|---|
+| Desktop era3 p25, 2× | `/home/ubuntu/cineshots/p8c/captures/1440x900-arch-era3-p25-token-2x.png` |
+| Desktop era3 p50, 2× | `/home/ubuntu/cineshots/p8c/captures/1440x900-arch-era3-p50-token-2x.png` |
+| Desktop era3 p75, 2× | `/home/ubuntu/cineshots/p8c/captures/1440x900-arch-era3-p75-token-2x.png` |
+| Phone era3 p25, 2× | `/home/ubuntu/cineshots/p8c/captures/390x844-arch-era3-p25-token-2x.png` |
+| Phone era3 p50, 2× | `/home/ubuntu/cineshots/p8c/captures/390x844-arch-era3-p50-token-2x.png` |
+| Phone era3 p75, 2× | `/home/ubuntu/cineshots/p8c/captures/390x844-arch-era3-p75-token-2x.png` |
+| Desktop era1 p50, 2× | `/home/ubuntu/cineshots/p8c/captures/1440x900-arch-era1-p50-token-2x.png` |
+| Desktop era3 connector midpoint, 2× | `/home/ubuntu/cineshots/p8c/captures/1440x900-arch-era3-connector-token-2x.png` |
+| Phone era3 connector midpoint, 2× | `/home/ubuntu/cineshots/p8c/captures/390x844-arch-era3-connector-token-2x.png` |
+| Desktop transcript-fold summary | `/home/ubuntu/cineshots/p8c/captures/1440x900-instruction-handoff-summary.png` |
+| Phone transcript-fold summary | `/home/ubuntu/cineshots/p8c/captures/390x844-instruction-handoff-summary.png` |
