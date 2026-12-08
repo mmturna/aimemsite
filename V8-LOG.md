@@ -3201,3 +3201,77 @@ The two progress contact strips and both no-JavaScript captures were visually re
 | Phone no-JavaScript | `/home/ubuntu/cineshots/p9a/captures/390x844-tax-lead-no-js.png` |
 
 Full gate reports are under `/home/ubuntu/cineshots/p9a/verification/`.
+
+## Run R Pass 9b
+
+**Status: complete.** Based on `a0b40ee5f4b7849af0cdf93770fa5c46c4ac9b60`. Candidate `index.html` SHA-256: `eac8ee1cbb490b3e4cf713880750c6bddb0fe11ea9149ef5c45b08b23d99af34`.
+
+The stack now draws its carry shafts and path-check connector in CSS. The one `--xs-draw` variable defaults to the complete static drawing. On desktop, the command rows retain their authored order and carry arrows point up; below 960px, CSS order follows Durable instruction, Supplied context, and Returned answer, with the carries and path-check line aligned at the `×` circle's center. The circle stays in the slab inset gap. The existing `↑` nodes remain, but have zero-area text rectangles.
+
+A single 10px ink token with a 2px paper ring travels edge to edge on the three command-row connectors and the path-check connector, stopping before the `×`. The scrubbed timeline is attached to `.xs-stack`, measures slab edges on refresh and resize, and rebuilds at the 960px breakpoint. The timeline tweens plain objects and writes the draw variable and token transform directly; the full verifier recorded zero layout reads during scroll. Pass 4 continues to toggle only its existing emphasis classes, separate from the draw variable and token styles.
+
+Existing stack text, citations, locator, provenance fold, and figure child order are unchanged.
+
+### Gates
+
+1. **Geometry:** passed at all 9 viewports with **8,648 samples**: 5,049 scene, 1,297 normal-flow, and 2,302 Replay boundary frames. Text intersections, wraps, empty-state failures, Replay intersections and wraps, and page errors were all **0**. Report: `/home/ubuntu/cineshots/p9b/verification/geometry-pass9b.json`.
+2. **Full verifier:** passed with **18/18** navigation contexts and **18/18** deep links at both viewports, **111/111** citation markers and no round-trip failures at each viewport, 0 console errors or warnings, and 0 layout reads during scroll. Report: `/home/ubuntu/cineshots/p9b/verification/pass6a-verification.json`.
+3. **Preservation:** `check.py` passed against `ded0359` with 0 raw failures and against `534499a` with the exact Pass 7c replay: 340 raw rows, 770 approved occurrences, and 0 remaining failures. No approval list was changed. Reports: `/home/ubuntu/cineshots/p9b/verification/check-pass9b-vs-ded0359.json` and `/home/ubuntu/cineshots/p9b/verification/check-pass9b-vs-534499a-pass7c-replay.json`.
+4. **No-JS, reduced motion, and blocked GSAP:** all **6/6** viewport/mode checks passed. The token stays hidden and the drawing is complete in each static mode; the CSS default is `--xs-draw:1`. The carry shafts and vertical path-check line align with the circle, and the retained `↑` text has 0 positive-area rectangles. Report: `/home/ubuntu/cineshots/p9b/verification/stack-pass9b-browser.json`.
+5. **History:** passed at both viewports with 3 citation hops and 10 Back/Forward pairs each. Maximum alignment error was 1.609px desktop and 0.078px phone; there were 0 page errors. Report: `/home/ubuntu/cineshots/p9b/verification/history-pass9b.json`.
+6. **Token collisions:** all **40** samples per viewport passed; the token was visible at 24 samples and hidden at progress 0 and 1. There were 0 intersections with text, slabs, or the `×` circle at visible samples. Report: `/home/ubuntu/cineshots/p9b/verification/stack-pass9b-browser.json`.
+7. **Matched visibleWords:** compared with `a0b40ee`, median, p90, and maximum deltas were 0 at all viewports.
+
+| Viewport | Frames | `a0b40ee` | Pass 9b | Delta |
+|---|---:|---:|---:|---:|
+| 1440×900 | 1,201 | 48 / 89 / 120 | 48 / 89 / 120 | 0 / 0 / 0 |
+| 1330×990 | 1,241 | 48 / 91 / 133 | 48 / 91 / 133 | 0 / 0 / 0 |
+| 1280×720 | 731 | 40 / 78 / 108 | 40 / 78 / 108 | 0 / 0 / 0 |
+| 1024×768 | 1,134 | 41 / 87 / 111 | 41 / 87 / 111 | 0 / 0 / 0 |
+| 1920×1080 | 1,282 | 50 / 92 / 147 | 50 / 92 / 147 | 0 / 0 / 0 |
+| 768×1024 | 639 | 71 / 99 / 115 | 71 / 99 / 115 | 0 / 0 / 0 |
+| 390×844 | 1,078 | 55 / 74 / 91 | 55 / 74 / 91 | 0 / 0 / 0 |
+| 360×740 | 666 | 47 / 65 / 77 | 47 / 65 / 77 | 0 / 0 / 0 |
+| 1440×700 | 673 | 50 / 76 / 111 | 50 / 76 / 111 | 0 / 0 / 0 |
+
+Comparison: `/home/ubuntu/cineshots/p9b/verification/visible-words-matched-pass9b.json`.
+
+8. **4× CPU animation probe:** 96 scroll steps and 99 sampled frames per viewport. Values are p95 frame interval / frames over 33.4ms. Both runs had 0 page errors; the final phone candidate had no frames over 33.4ms.
+
+| Viewport | `a0b40ee` | Pass 9b |
+|---|---:|---:|
+| 1440×900 | 16.8ms / 0 | 16.7ms / 0 |
+| 390×844 | 16.8ms / 1 | 16.8ms / 0 |
+
+Report: `/home/ubuntu/cineshots/p9b/verification/animation-quality-pass9b.json`.
+
+### Captures
+
+The progress captures, contact strips, no-JavaScript captures, and both path-check token close-ups were visually reviewed.
+
+| Capture | Path |
+|---|---|
+| Desktop p00 | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-p00.png` |
+| Desktop p25 | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-p25.png` |
+| Desktop p50 | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-p50.png` |
+| Desktop p75 | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-p75.png` |
+| Desktop p100 | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-p100.png` |
+| Desktop contact strip | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-contact-strip.png` |
+| Desktop no-JavaScript | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-no-js.png` |
+| Desktop path-check token, 2× | `/home/ubuntu/cineshots/p9b/captures/1440x900-stack-pathcheck-token-midleg-2x.png` |
+| Phone p00 | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-p00.png` |
+| Phone p25 | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-p25.png` |
+| Phone p50 | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-p50.png` |
+| Phone p75 | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-p75.png` |
+| Phone p100 | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-p100.png` |
+| Phone contact strip | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-contact-strip.png` |
+| Phone no-JavaScript | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-no-js.png` |
+| Phone path-check token, 2× | `/home/ubuntu/cineshots/p9b/captures/390x844-stack-pathcheck-token-midleg-2x.png` |
+
+Full verifier captures: `/home/ubuntu/cineshots/p9b/verification-captures/capture-manifest.json`.
+
+## Pass 9 closing summary
+
+Pass 9a added a responsive, wordless taxonomy drawing that makes the record-check outcomes visible and animates a token through the connectors. Pass 9b extends that drawing language to the stack: the same command is traced through Durable instruction, Supplied context, Returned answer, and the path-check connector. The taxonomy shows how a record is checked; the stack shows the layers a command passes through and the external path check. Both sections build with scroll and retain a complete static drawing in no-JS, reduced-motion, and blocked-GSAP modes.
+
+Together, Passes 9a and 9b visualize the analytical sections without changing their existing text, citations, or provenance. The Pass 9a and Pass 9b gate reports are under `/home/ubuntu/cineshots/p9a/verification/` and `/home/ubuntu/cineshots/p9b/verification/`.
