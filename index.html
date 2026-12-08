@@ -976,33 +976,29 @@ header.site-header{padding-top:40px}
 }
 .arch-table {
   position:relative;z-index:1;width:100%;min-width:0;padding-left:112px;
-  table-layout:fixed;border-collapse:separate;border-spacing:5px;
+  table-layout:fixed;border-collapse:separate;border-spacing:0 5px;
   font:400 15px/20px Arial,sans-serif;
 }
 .arch-table .arch-stage-cell {width:152px}
 .arch-table th,.arch-table td {
-  min-width:0;padding:7px 8px;border:1px solid var(--rule);background:transparent;
-  color:var(--ink);text-align:center;vertical-align:top;
+  min-width:0;padding:4px 8px;border:0;background:transparent;
+  color:var(--ink);text-align:left;vertical-align:middle;
 }
 .arch-table thead th {
-  height:60px;font:400 12px/16px Arial,sans-serif;vertical-align:bottom;
+  height:36px;padding:0 8px 6px;color:var(--secondary);
+  font:400 12px/16px Arial,sans-serif;text-align:left;vertical-align:bottom;
 }
-.arch-table thead th:first-child {background:transparent}
-.arch-table .arch-table-head {
-  display:grid;grid-template-rows:24px auto;justify-items:center;gap:4px;
-}
-.arch-table .arch-table-head-iso {
-  width:24px;height:24px;
-  --iso-top:var(--lifted-proof);--iso-left:#D0D0CC;--iso-right:#B4B4B0;--iso-dash:none;
-}
+.arch-table thead th:first-child {padding:0;background:transparent}
+.arch-table thead .arch-lane {color:var(--secondary);font:400 12px/16px Arial,sans-serif}
 .arch-table tbody tr > :is(th,td) {
   transform:translateX(calc(var(--i) * -28px));
+  border-bottom:1px solid var(--rule);
 }
 .arch-table th[scope="row"] {
-  font:400 15px/20px Arial,sans-serif;text-align:left;vertical-align:middle;
+  padding:4px 8px;color:var(--ink);font:400 16px/20px Arial,sans-serif;text-align:left;
 }
 .arch-table td {
-  height:120px;
+  height:96px;
   --iso-top:var(--lifted-proof);--iso-left:#D0D0CC;--iso-right:#B4B4B0;--iso-dash:none;
 }
 .arch-table td[data-changed] {
@@ -1012,19 +1008,22 @@ header.site-header{padding-top:40px}
   --iso-top:none;--iso-left:none;--iso-right:none;--iso-dash:3 3;color:var(--secondary);
 }
 .arch-cell-content {
-  display:grid;grid-template-rows:40px auto;justify-items:center;align-content:start;
-  gap:4px;min-width:0;height:100%;
+  display:flex;align-items:center;gap:8px;min-width:0;height:100%;
 }
 .arch-cell-content > .arch-iso {
-  width:40px;height:40px;position:relative;z-index:1;
+  width:40px;height:40px;flex:0 0 40px;position:relative;z-index:1;
 }
 .arch-cell-content > .arch-label {
-  font:400 14px/18px Arial,sans-serif;text-align:center;
+  min-width:0;flex:1 1 0;font:400 14px/18px Arial,sans-serif;text-align:left;
 }
-@media(max-width:960px) {
-  .arch-table-stage {width:960px}
-  .arch-table {width:960px;min-width:960px}
+@media(max-width:959px) {
+  .arch-table-stage {width:1216px}
+  .arch-table {width:1216px;min-width:1216px}
   .arch-table tbody tr > :is(th,td) {transform:translateX(calc(var(--i) * -12px))}
+  .arch-table .arch-stage-cell {width:96px;max-width:96px}
+  .arch-table th[scope="row"] {padding:2px 0}
+  .arch-table td {width:168px;height:64px}
+  .arch-cell-content > .arch-iso {width:28px;height:28px;flex-basis:28px}
   .arch-table :is(th,td):first-child {
     position:sticky;left:calc(var(--i) * 12px);z-index:2;background:var(--paper);
   }
@@ -7031,13 +7030,13 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
       <table class="arch-table" aria-labelledby="arch-overview-title">
         <thead>
           <tr>
-            <th scope="col" class="arch-stage-cell" aria-hidden="true"></th>
-            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-lane">Written by</span></span></th>
-            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored"></use></svg><span class="arch-lane">Stored in</span></span></th>
-            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-lane">Selected by</span></span></th>
-            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-lane">Reasoner</span></span></th>
-            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-lane">Answer</span></span></th>
-            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-lane">Checked by</span></span></th>
+            <th scope="col" class="arch-stage-cell"></th>
+            <th scope="col"><span class="arch-lane">Written by</span></th>
+            <th scope="col"><span class="arch-lane">Stored in</span></th>
+            <th scope="col"><span class="arch-lane">Selected by</span></th>
+            <th scope="col"><span class="arch-lane">Reasoner</span></th>
+            <th scope="col"><span class="arch-lane">Answer</span></th>
+            <th scope="col"><span class="arch-lane">Checked by</span></th>
           </tr>
         </thead>
         <tbody>

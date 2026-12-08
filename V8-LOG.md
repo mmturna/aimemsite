@@ -2953,3 +2953,43 @@ Color captures:
 | `arch-era4` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era4-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era4-color.png` |
 | `arch-era5` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era5-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era5-color.png` |
 | `arch-overview` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-overview-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-overview-color.png` |
+
+## Run R Pass 7c
+
+**Status: complete.** Based on `32d50c26dc58f4b357a37682d797a15c8eae51d0`. Candidate `index.html` SHA-256: `ac5aae2470c68fe3c5411fa66fa6c93df6f58037400a89083a3acc80790117d8`.
+
+Only `#arch-overview` changed. Data cells put the isometric object before its left-aligned label, with an 8px gap and vertical centering. The desktop object is 40px; phone cells are 168px wide with 28px objects, 12px row offsets, and a 64px CSS height. The measured phone row heights are 64 to 65px. The table has no cell boxes; each row's cells carry a 1px `var(--rule)` bottom line. Lane headers are text-only at 12px and aligned to the first data row's object column. Stage names are 16px, and the sticky phone column is 96px. Rails are measured from the first and last object centers.
+
+The five per-era maps were not changed. All 20 per-era color and grayscale captures at both viewports are byte-identical to Pass 7b.
+
+### Gates
+
+1. **Geometry:** passed on all 9 viewports with **8,636 sampled frames**, 0 intersections, 0 mid-word wraps, 0 empty-state frames or failures, and 0 page errors. The **2,302-frame** Replay boundary sweep had 0 intersections and 0 wraps. Report: `/home/ubuntu/cineshots/p7c/verification/geometry-pass7c-attempt1.json`.
+2. **Full verifier and architecture links:** passed. The full verifier had **18/18** contexts and deep links and **111/111** citation round trips at both viewports, with 0 console errors or warnings. Architecture links passed **10/10** cold targets and **5/5** round trips per viewport; maximum offset errors were **1.922px** desktop and **1.891px** phone. Reports: `/home/ubuntu/cineshots/p7c/verification/pass6a-verification.json` and `/home/ubuntu/cineshots/p7c/verification/arch-links-pass7c.json`.
+3. **`check.py`:** 0 remaining failures against `ded0359` and `534499a`. Against `ded0359`, raw failures were 0 and the allow-list was empty. Against `534499a`, **340** raw failures were covered by **770** approved occurrences, leaving 0 failures. Before comparison, only `.arch-map` descendants were removed from the existing `#memory-globe ol.globe-steps` semantic-alternative carrier; its source and live hashes matched the `ded0359` baseline. The overview was not normalized. Reports: `/home/ubuntu/cineshots/p7c/verification/check-pass7c-vs-ded0359.json`, `/home/ubuntu/cineshots/p7c/verification/check-pass7c-vs-534499a-normalized.json`, and `/home/ubuntu/cineshots/p7c/verification/normalize-inventory-pass7c.py`.
+4. **No-JavaScript and reduced motion:** passed at both viewports. All five maps and the overview were visible with 0px page overflow. Rails were absent without JavaScript and all six rendered with JavaScript in reduced-motion mode. The overview had no header icons, no side borders, and a row baseline; the six header labels aligned to their objects within 1px. Its 30 phone data cells measured 168px wide with 28px objects and 64 to 65px row heights. Report: `/home/ubuntu/cineshots/p7c/verification/arch-static-modes-pass7c.json`.
+5. **History:** 3 citation hops and **10/10** Back/Forward steps passed at both viewports. Maximum offset errors were **1.781px** at 1440x900 and **1.984px** at 390x844. Report: `/home/ubuntu/cineshots/p7c/verification/history-pass7c.json`.
+6. **Matched visibleWords:** passed using the Pass 7b geometry report as the baseline. Its runner recorded `HEAD=23bd793` because it ran before the Pass 7b commit; the Pass 7b capture manifest's `index.html` SHA-256, `ebd69efc06952300f269ca05c3d105a22b85de39aa93b3c132e6725d20b20e06`, matches `32d50c2:index.html`. Values are median / p90 / max words, and the delta is Pass 7c minus the `32d50c2` content.
+
+| Viewport | Matched frames | `32d50c2` content | Pass 7c | Delta |
+|---|---:|---:|---:|---:|
+| 1440x900 | 1,199 | 48 / 87 / 111 | 48 / 89 / 120 | 0 / +2 / +9 |
+| 1330x990 | 1,239 | 52 / 91 / 121 | 52 / 91 / 133 | 0 / 0 / +12 |
+| 1280x720 | 729 | 42 / 78 / 101 | 42 / 78 / 108 | 0 / 0 / +7 |
+| 1024x768 | 1,132 | 44.5 / 87 / 94 | 45 / 87 / 111 | +0.5 / 0 / +17 |
+| 1920x1080 | 1,280 | 53 / 94 / 127 | 53 / 94 / 147 | 0 / 0 / +20 |
+| 768x1024 | 638 | 71 / 96 / 115 | 71 / 99 / 115 | 0 / +3 / 0 |
+| 390x844 | 1,075 | 53 / 74 / 91 | 55 / 74 / 91 | +2 / 0 / 0 |
+| 360x740 | 664 | 47 / 65 / 77 | 47 / 65 / 77 | 0 / 0 / 0 |
+| 1440x700 | 671 | 50 / 76 / 94 | 50 / 76 / 111 | 0 / 0 / +17 |
+
+Comparison: `/home/ubuntu/cineshots/p7c/verification/visible-words-matched-pass7c.json`.
+
+7. **Captures:** the base matrix had 202 PNGs; the six architecture targets were captured in color and grayscale at both viewports, for **226 PNGs** total. There were 0 page errors. At each viewport, **42/42** overview-cell center-hit checks and **42/42** per-era node center-hit checks passed; all **90/90** isometric objects passed bounds and top-fill checks. Each viewport tested all 6 rails against all 30 `.arch-label` rectangles (**180 segment-label pairs**) with **0 intersections**. All rail endpoints matched object centers; maximum center deviation was 0px desktop and 0.065px phone. All rails ran down and to the left. The desktop and phone overview captures were visually reviewed. Manifest: `/home/ubuntu/cineshots/p7c/capture-manifest.json`. Details: `/home/ubuntu/cineshots/p7c/verification/arch-capture-details-pass7c.json`.
+
+Overview color captures:
+
+- 1440x900: `/home/ubuntu/cineshots/p7c/captures/1440x900-arch-overview-color.png`
+- 390x844: `/home/ubuntu/cineshots/p7c/captures/390x844-arch-overview-color.png`
+
+No per-era capture paths changed.
