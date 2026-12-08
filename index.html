@@ -810,6 +810,129 @@ header.site-header{padding-top:40px}
 .system-map figcaption {
   max-width: 62ch;
 }
+.arch-map {
+  container-type:inline-size;container-name:arch-map;
+  width:100%;max-width:100%;min-width:0;margin:0 0 15px;text-align:left;
+}
+.arch-map h4,.arch-overview h3 {
+  margin:0 0 8px;font:400 18px/23px Arial,sans-serif;color:var(--ink);
+}
+.arch-lanes {
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr);
+  gap:1.25em;margin:0;padding:0;list-style:none;
+}
+.arch-node {
+  position:relative;display:grid;grid-template-columns:7.5em minmax(0,1fr);
+  align-items:start;column-gap:8px;min-width:0;
+  padding:5px 7px;border:1px solid var(--ink);background:var(--paper);
+}
+.arch-node[data-changed]:not([data-state="none"]) {
+  padding:4px 6px;border:2px solid var(--ink);
+}
+.arch-node[data-state="none"] {
+  border:1px dashed var(--secondary);color:var(--secondary);
+}
+.arch-lane {
+  color:var(--secondary);font:400 12px/16px Arial,sans-serif;
+}
+.arch-label {
+  color:var(--ink);font:400 16px/21px Arial,sans-serif;
+}
+.arch-node[data-state="none"] .arch-label,.arch-note {
+  color:var(--secondary);
+}
+.arch-note {
+  grid-column:2;
+  font:400 12px/16px Arial,sans-serif;
+}
+.arch-map .arch-node:not(:first-child)::before {
+  position:absolute;top:-.625em;left:50%;transform:translate(-50%,-50%);
+  color:var(--ink);font:400 16px/16px Arial,sans-serif;content:"↓";
+}
+.arch-witness-set {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0 0 1.5em;
+}
+.arch-witness-block {min-width:0}
+.arch-witness-block h5 {
+  margin:0 0 6px;color:var(--secondary);font:400 12px/16px Arial,sans-serif;
+}
+.arch-witness .arch-node:not([data-state="none"]):not([data-changed]) {border-color:var(--rule)}
+.arch-witness .arch-node[data-changed]:not([data-state="none"]) {
+  padding:4px 6px;border-width:2px;border-color:var(--ink);
+}
+.arch-witness .arch-node[data-state="none"] {border-color:var(--secondary)}
+.arch-map figcaption {
+  margin-top:8px;color:var(--secondary);font:400 12px/16px Arial,sans-serif;
+}
+.arch-overview {
+  grid-column:1/-1;width:100%;max-width:100%;min-width:0;margin:36px 0 0;
+}
+.arch-overview h3 {
+  margin:0 0 12px;font-size:24px;line-height:30px;
+}
+.arch-table-wrap {
+  max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+}
+.arch-table {
+  width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:5px;
+  font:400 15px/20px Arial,sans-serif;
+}
+.arch-table th,.arch-table td {
+  min-width:0;padding:7px 8px;border:1px solid var(--ink);background:var(--paper);
+  color:var(--ink);text-align:left;vertical-align:top;
+}
+.arch-table thead th {
+  font:400 14px/18px Arial,sans-serif;
+}
+.arch-table th[scope="row"] {font-weight:400}
+.arch-table td[data-changed]:not([data-state="none"]) {
+  padding:6px 7px;border:2px solid var(--ink);
+}
+.arch-table td[data-state="none"] {
+  border:1px dashed var(--secondary);color:var(--secondary);
+}
+@media(max-width:960px) {
+  .arch-table {width:960px;min-width:960px}
+  .arch-table :is(th,td):first-child {
+    position:sticky;left:0;z-index:2;background:var(--paper);
+  }
+  .arch-table thead th:first-child {z-index:3}
+}
+@container arch-map (min-width:760px) {
+  .arch-lanes:not(.arch-witness) {
+    grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25em;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node:not(:first-child):not([data-lane="checked"])::before {
+    top:50%;left:-.625em;transform:translate(-50%,-50%);content:"→";
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node[data-lane="checked"] {
+    grid-column:1/-1;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node .arch-note {
+    grid-column:auto;
+  }
+}
+@container arch-map (min-width:520px) {
+  .arch-lanes.arch-witness {
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25em;
+  }
+  .arch-lanes.arch-witness > .arch-node {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .arch-lanes.arch-witness > .arch-node:not(:first-child):not([data-lane="checked"])::before {
+    top:50%;left:-.625em;transform:translate(-50%,-50%);content:"→";
+  }
+  .arch-lanes.arch-witness > .arch-node[data-lane="checked"] {
+    grid-column:1/-1;
+  }
+}
+@container arch-map (max-width:280px) {
+  .arch-node {grid-template-columns:minmax(0,1fr)}
+  .arch-node .arch-note {grid-column:auto}
+}
 @media (max-width: 767px) {
   .memory-circuit {margin-bottom: 17px;padding: 12px}
   .circuit-flow {gap: 14px}
@@ -4419,9 +4542,9 @@ hr{display:none!important}
 .globe-intro .cover-conclusion > div{border-block-start:0!important}
 .globe-steps > .globe-step{border-top:0!important;border-block-start:0!important}
 .time-axis label:has(:checked) > :is(time,.time-axis-date,b){color:var(--ink)}
-main table :is(tr,th,td){border-block-start:0!important;border-block-end:0!important}
-main table :is(th,td){padding-block:12px!important}
-main table thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12)!important}
+main table:not(.arch-table) :is(tr,th,td){border-block-start:0!important;border-block-end:0!important}
+main table:not(.arch-table) :is(th,td){padding-block:12px!important}
+main table:not(.arch-table) thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12)!important}
 .stackrow{border-block-end:0!important;padding-block:12px}
 .skill-envelope{border:0!important}
 .skill-envelope dl > div{border-block-end:0!important;padding-block:12px}
@@ -4473,12 +4596,12 @@ a:hover,a:focus-visible{text-decoration-color:currentColor!important}
     position:relative;isolation:isolate;background:transparent;box-shadow:none!important;clip-path:none
   }
 }
-:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible)),
-:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible))::before,
-:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible))::after{
+:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible):not(.arch-map *):not(#arch-overview *)),
+:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible):not(.arch-map *):not(#arch-overview *))::before,
+:where(body :not(canvas,u.evm,button,input,select,textarea,option,fieldset,legend,progress,meter):not(:focus-visible):not(.arch-map *):not(#arch-overview *))::after{
   border-color:transparent!important;box-shadow:none!important
 }
-main table thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12)!important}
+main table:not(.arch-table) thead tr:first-child > th{border-block-start:1px solid rgba(0,0,0,.12)!important}
 
   /* Pass 74: visual-first opening and one fold style */
   header.site-header,.opening{
@@ -5459,10 +5582,10 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
               <span class="overlap-range"><span class="overlap-track" aria-hidden="true"><span class="overlap-span"></span></span></span>
             </a>
             <a class="overlap-record" href="#globe-summaries-controls" aria-label="Dreaming’s published summary"><span class="overlap-record-wide">Dreaming’s published summary</span><span class="overlap-record-short">Summary</span></a>
-          </li>
-        </ol>
-      </div>
-      </section>
+    </li>
+    </ol>
+    </div>
+  </section>
 <section class="globe-story" id="memory-globe" aria-labelledby="overlap-title">
 
     <div class="globe-stage" hidden aria-hidden="true"></div>
@@ -5653,6 +5776,28 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p data-tb-caption>The case table supports reevaluation; the trace explains which rules MYCIN tried.</p>
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="0" aria-hidden="true"></div>
+        <figure class="arch-map" id="arch-era1" aria-labelledby="arch-era1-title">
+          <h4 id="arch-era1-title">Where memory lives in MYCIN</h4>
+          <ol class="arch-lanes">
+            <li class="arch-node" data-lane="written"><span class="arch-lane">Written by</span><span class="arch-label">Experts and developers</span></li>
+            <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Rule base · Case table · History tree</span></li>
+            <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Monitor tries rules</span></li>
+            <li class="arch-node" data-lane="reasoner"><span class="arch-lane">Reasoner</span><span class="arch-label">Rule monitor</span></li>
+            <li class="arch-node" data-lane="answer"><span class="arch-lane">Answer</span><span class="arch-label">Conclusion with explanation</span></li>
+            <li class="arch-node" data-lane="checked"><span class="arch-lane">Checked by</span><span class="arch-label">Case reevaluation</span></li>
+          </ol>
+          <div class="arch-witness-set">
+            <section class="arch-witness-block">
+              <h5>Same period: Memory Networks</h5>
+              <ol class="arch-lanes arch-witness">
+                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Next free slot</span></li>
+                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Two scoring passes</span></li>
+                <li class="arch-node" data-lane="answer"><span class="arch-lane">Answer</span><span class="arch-label">Response module</span></li>
+              </ol>
+            </section>
+          </div>
+          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era1">Full system map</a></figcaption>
+        </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 1 of 5</span> · Through 2019</p>
         <h2>MYCIN</h2>
@@ -5853,6 +5998,28 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p data-tb-caption>From saved case conditions to worked examples in the current prompt.</p>
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="1" aria-hidden="true"></div>
+        <figure class="arch-map" id="arch-era2" aria-labelledby="arch-era2-title">
+          <h4 id="arch-era2-title">Where memory lives in GPT-3</h4>
+          <ol class="arch-lanes">
+            <li class="arch-node" data-lane="written" data-changed data-state="none"><span class="arch-lane">Written by</span><span class="arch-label">Nothing written</span></li>
+            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Task training set</span></li>
+            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Random draw per item</span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><span class="arch-lane">Reasoner</span><span class="arch-label">GPT-3, weights fixed</span></li>
+            <li class="arch-node" data-lane="answer" data-changed><span class="arch-lane">Answer</span><span class="arch-label">Completion</span></li>
+            <li class="arch-node" data-lane="checked" data-changed data-state="none"><span class="arch-lane">Checked by</span><span class="arch-label">No check</span></li>
+          </ol>
+          <div class="arch-witness-set">
+            <section class="arch-witness-block">
+              <h5>Same period: retrieval-augmented generation</h5>
+              <ol class="arch-lanes arch-witness">
+                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Wikipedia index, 2016 or 2018</span></li>
+                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Retriever, per question</span></li>
+                <li class="arch-node" data-lane="reasoner"><span class="arch-lane">Reasoner</span><span class="arch-label">Generator</span></li>
+              </ol>
+            </section>
+          </div>
+          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era2">Full system map</a></figcaption>
+        </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 2 of 5</span> · 2020 to 2022</p>
         <h2>GPT-3</h2>
@@ -5985,6 +6152,18 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p data-tb-caption>From examples in one prompt to programs retrieved for a new task.</p>
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="2" aria-hidden="true"></div>
+        <figure class="arch-map" id="arch-era3" aria-labelledby="arch-era3-title">
+          <h4 id="arch-era3-title">Where memory lives in Voyager</h4>
+          <ol class="arch-lanes">
+            <li class="arch-node" data-lane="written" data-changed><span class="arch-lane">Written by</span><span class="arch-label">GPT-4 writes a program</span></li>
+            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Skill library</span></li>
+            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Embedding search, top five</span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><span class="arch-lane">Reasoner</span><span class="arch-label">GPT-4, weights fixed</span></li>
+            <li class="arch-node" data-lane="answer" data-changed><span class="arch-lane">Answer</span><span class="arch-label">Next action program</span></li>
+            <li class="arch-node" data-lane="checked" data-changed><span class="arch-lane">Checked by</span><span class="arch-label">GPT-4 critic, before saving</span></li>
+          </ol>
+          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era3">Full system map</a></figcaption>
+        </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 3 of 5</span> · 2023</p>
         <h2>GPT-4 in Voyager</h2>
@@ -6250,6 +6429,18 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p data-tb-caption>From saved programs to chat details available in later conversations.</p>
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="3" aria-hidden="true"></div>
+        <figure class="arch-map" id="arch-era4" aria-labelledby="arch-era4-title">
+          <h4 id="arch-era4-title">Where memory lives in ChatGPT memory</h4>
+          <ol class="arch-lanes">
+            <li class="arch-node" data-lane="written" data-changed><span class="arch-lane">Written by</span><span class="arch-label">User or ChatGPT</span></li>
+            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Saved memories · Chat history</span></li>
+            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Reference in later replies</span><span class="arch-note">Temporary Chat: not used</span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><span class="arch-lane">Reasoner</span><span class="arch-label">ChatGPT</span></li>
+            <li class="arch-node" data-lane="answer" data-changed><span class="arch-lane">Answer</span><span class="arch-label">Later reply</span></li>
+            <li class="arch-node" data-lane="checked" data-changed><span class="arch-lane">Checked by</span><span class="arch-label">User views and deletes</span></li>
+          </ol>
+          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era4">Full system map</a></figcaption>
+        </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 4 of 5</span> · 2023 to 2025</p>
         <h2>ChatGPT memory</h2>
@@ -6413,6 +6604,36 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
           <p data-tb-caption>From saved details to memory synthesized in the background and open to correction.</p>
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="4" aria-hidden="true"></div>
+        <figure class="arch-map" id="arch-era5" aria-labelledby="arch-era5-title">
+          <h4 id="arch-era5-title">Where memory lives in ChatGPT with Dreaming V3</h4>
+          <ol class="arch-lanes">
+            <li class="arch-node" data-lane="written" data-changed><span class="arch-lane">Written by</span><span class="arch-label">Background synthesis</span></li>
+            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Memory summary</span></li>
+            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Read in later chats</span></li>
+            <li class="arch-node" data-lane="reasoner"><span class="arch-lane">Reasoner</span><span class="arch-label">ChatGPT</span></li>
+            <li class="arch-node" data-lane="answer"><span class="arch-lane">Answer</span><span class="arch-label">Later reply</span></li>
+            <li class="arch-node" data-lane="checked" data-changed><span class="arch-lane">Checked by</span><span class="arch-label">User review and correction</span></li>
+          </ol>
+          <div class="arch-witness-set">
+            <section class="arch-witness-block">
+              <h5>Claude Code auto memory</h5>
+              <ol class="arch-lanes arch-witness">
+                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Memory folder</span></li>
+                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">MEMORY.md index, first 200 lines or 25 KB</span></li>
+                <li class="arch-node" data-lane="checked"><span class="arch-lane">Checked by</span><span class="arch-label">Dreaming pass against transcript</span></li>
+              </ol>
+            </section>
+            <section class="arch-witness-block">
+              <h5>Reasoning model APIs</h5>
+              <ol class="arch-lanes arch-witness">
+                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Reasoning block in the conversation</span></li>
+                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Reused only with an unchanged prefix</span></li>
+                <li class="arch-node" data-lane="checked"><span class="arch-lane">Checked by</span><span class="arch-label">Prefix check drops or rejects it</span></li>
+              </ol>
+            </section>
+          </div>
+          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era5">Full system map</a></figcaption>
+        </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 5 of 5</span> · 2025 to 26 November 2026</p>
         <h2>ChatGPT with Dreaming V3</h2>
@@ -6666,6 +6887,23 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 </li>
     </ol>
     </div>
+  <figure class="arch-overview" id="arch-overview" aria-labelledby="arch-overview-title">
+    <h3 id="arch-overview-title">Five architectures, side by side</h3>
+    <div class="arch-table-wrap" role="region" aria-labelledby="arch-overview-title" tabindex="0">
+      <table class="arch-table">
+        <thead><tr><th scope="col">Lane</th><th scope="col">MYCIN</th><th scope="col">GPT-3</th><th scope="col">GPT-4 in Voyager</th><th scope="col">ChatGPT memory</th><th scope="col">ChatGPT with Dreaming V3</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Written by</th><td>Experts and developers</td><td data-changed data-state="none">Nothing written</td><td data-changed>GPT-4 writes a program</td><td data-changed>User or ChatGPT</td><td data-changed>Background synthesis</td></tr>
+          <tr><th scope="row">Stored in</th><td>Rule base · Case table · History tree</td><td data-changed>Task training set</td><td data-changed>Skill library</td><td data-changed>Saved memories · Chat history</td><td data-changed>Memory summary</td></tr>
+          <tr><th scope="row">Selected by</th><td>Monitor tries rules</td><td data-changed>Random draw per item</td><td data-changed>Embedding search, top five</td><td data-changed>Reference in later replies</td><td data-changed>Read in later chats</td></tr>
+          <tr><th scope="row">Reasoner</th><td>Rule monitor</td><td data-changed>GPT-3, weights fixed</td><td data-changed>GPT-4, weights fixed</td><td data-changed>ChatGPT</td><td>ChatGPT</td></tr>
+          <tr><th scope="row">Answer</th><td>Conclusion with explanation</td><td data-changed>Completion</td><td data-changed>Next action program</td><td data-changed>Later reply</td><td>Later reply</td></tr>
+          <tr><th scope="row">Checked by</th><td>Case reevaluation</td><td data-changed data-state="none">No check</td><td data-changed>GPT-4 critic, before saving</td><td data-changed>User views and deletes</td><td data-changed>User review and correction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Each column is one stage. Dashed: absent. Heavier outline: changed.</figcaption>
+  </figure>
   </section>
   <details class="section-fold more-on-eras">
     <summary>More on the eras</summary>

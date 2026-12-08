@@ -2877,3 +2877,36 @@ Gates:
 - History: **3 citation hops and 10/10 Back/Forward steps** at both 1440×900 and 390×844. Report: `/home/ubuntu/cineshots/p6d/verification/history-pass6d-final-ff1f9957.json`.
 - Capture matrix: **58 default states, 3 folds-open states, 202 PNGs, 32 geometry states, 0 geometry failures, 0 page errors**. Replay holds assert visible trees and commands. Manifest: `/home/ubuntu/cineshots/p6d/capture-manifest.json`.
 - Matched visibleWords: all viewport maxima are at or below pre-6b maxima. Full per-section median/p90/max comparison and node attribution: `/home/ubuntu/cineshots/p6d/verification/visible-words-matched-comparison-pass6d-final-ff1f9957.json`.
+
+## Run R Pass 7a
+
+**Status: complete.** Based on `ded0359d767ba553a5ecd3565f171353d709bc84`. Candidate `index.html` SHA-256: `70049be717ab485c09a367666fd2d731971ecd1f75292fcc0053da66b7505517`.
+
+Each of the five era stages now has a compact architecture map. Container queries switch the map and witness lane layouts based on their own widths. Normal nodes have 1px line borders, changed nodes have 2px ink borders, and absent states have 1px dashed borders with secondary text. The witness inset uses a lighter line. The overview table uses the same border vocabulary, including top and bottom cell borders.
+
+The global transparent-border reset now excludes `.arch-map` and `#arch-overview` descendants, and the broad table border resets exclude `.arch-table`. The overview was moved outside the sticky brain container, full width in the chapter grid, immediately before the “More on the eras” fold. This removes sticky-brain occlusion without changing its ID or links.
+
+- Geometry: **8,626 frames**, 0 intersections, 0 mid-word wraps, 0 empty-state frames or failures, and 0 page errors. The **2,302-frame** Replay boundary sweep had 0 intersections and 0 wraps. Report: `/home/ubuntu/cineshots/p7a/verification/geometry-pass7a-correction-attempt1.json`.
+- Full verifier: **passed**. Both viewports had **18/18 contexts and deep links** and **111/111 citation round trips**; console errors and warnings were 0. Report: `/home/ubuntu/cineshots/p6a/verification/pass6a-verification.json`.
+- Architecture links: **10/10 cold targets and 5/5 round trips** at both viewports. Maximum offset error was **1.922px** at 1440×900 and **1.891px** at 390×844. Report: `/home/ubuntu/cineshots/p7a/verification/arch-links-correction.json`.
+- `check.py`: **0 remaining failures** against both `ded0359` and `534499a`, using the unchanged evidence-gated Pass 6d allow-list for the latter. The candidate inventory comparison removes only `.arch-map` descendants from the existing semantic-alternative carrier before hashing; the normalized hash matches the `ded0359` baseline. Against `534499a`, 340 raw failure rows were covered by 770 approved occurrences, with 0 remaining failures. An initial unnormalized comparison against `534499a` showed the single expected semantic-alternative hash difference; the normalized comparison passed. Reports: `/home/ubuntu/cineshots/p7a/verification/check-pass7a-correction-vs-ded0359.json` and `/home/ubuntu/cineshots/p7a/verification/check-pass7a-correction-vs-534499a-normalized.json`. Normalization evidence: `/home/ubuntu/cineshots/p7a/verification/normalize-p7a-inventory.py`.
+- No-JavaScript and reduced-motion: all five maps and the overview were visible at both viewports, with **0px page overflow**. Report: `/home/ubuntu/cineshots/p7a/verification/arch-static-modes-correction.json`.
+- History: **3 citation hops and 10/10 Back/Forward steps** at both viewports. Maximum alignment error was **1.781px** at 1440×900 and **1.984px** at 390×844. Report: `/home/ubuntu/cineshots/p7a/verification/history-pass7a-correction.json`.
+- Inventory quote audit: **0 sources at or above 50 quoted words**; the maximum was **49 words** for `src-3`. Report: `/home/ubuntu/cineshots/p7a/verification/inventory-pass7a.json`.
+- Capture gate: the base matrix had **58 default states, 3 folds-open states, 202 PNGs, 32 geometry states, 0 geometry failures, and 0 page errors**. The final manifest includes all six architecture targets at both viewports, with color and grayscale captures, for **226 PNGs** total. For each viewport the capture checks recorded **84/84 center-hit occlusion checks and 84/84 computed-border checks with 0 failures** across the five maps and overview cells. The overview remains horizontally scrollable on phones. Manifest: `/home/ubuntu/cineshots/p7a/capture-manifest.json`; check details: `/home/ubuntu/cineshots/p7a/verification/arch-capture-details-correction.json`.
+
+Matched visibleWords use the same matched frames as the Pass 6d baseline. Each value is median / p90 / maximum words; delta is candidate minus baseline:
+
+| Viewport | Matched frames | Baseline | Pass 7a | Delta |
+|---|---:|---:|---:|---:|
+| 1440×900 | 1,183 | 48 / 87 / 106 | 48 / 91 / 147 | 0 / +4 / +41 |
+| 1330×990 | 1,226 | 48 / 88 / 120 | 53 / 91 / 167 | +5 / +3 / +47 |
+| 1280×720 | 710 | 39 / 71 / 97 | 42 / 79 / 128 | +3 / +8 / +31 |
+| 1024×768 | 1,114 | 43 / 87 / 90 | 45 / 87 / 128 | +2 / 0 / +38 |
+| 1920×1080 | 1,267 | 48 / 91 / 125 | 53 / 95 / 164 | +5 / +4 / +39 |
+| 768×1024 | 625 | 63 / 93 / 115 | 74 / 106 / 129 | +11 / +13 / +14 |
+| 390×844 | 1,059 | 51 / 74 / 88 | 59 / 76 / 92 | +8 / +2 / +4 |
+| 360×740 | 646 | 39 / 60 / 77 | 48 / 66 / 77 | +9 / +6 / 0 |
+| 1440×700 | 651 | 43 / 72 / 94 | 55 / 78 / 128 | +12 / +6 / +34 |
+
+The desktop maximum increases range from **+31 to +47 words**. They are accepted because the owner requested architecture to be visible at every stage. Full comparison: `/home/ubuntu/cineshots/p7a/verification/visible-words-matched-pass7a-correction.json`.
