@@ -132,6 +132,7 @@ fieldset.rev legend{font-size:16px;line-height:24px;font-weight:700;letter-spaci
 #demo[data-manual="true"] [data-tree-source-name],
 #demo[data-manual="true"] [data-tree-target-name]{visibility:visible}
 .replay-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:767px){
   .replay-stage{display:flex;flex-direction:column;gap:8px;align-items:stretch}
   .replay-command,.replay-repository,.replay-policies{width:100%;min-height:0}
@@ -814,23 +815,41 @@ header.site-header{padding-top:40px}
   container-type:inline-size;container-name:arch-map;
   width:100%;max-width:100%;min-width:0;margin:0 0 15px;text-align:left;
 }
-.arch-map h4,.arch-overview h3 {
-  margin:0 0 8px;font:400 18px/23px Arial,sans-serif;color:var(--ink);
-}
 .arch-lanes {
+  --arch-flow:var(--ink);
   position:relative;display:grid;grid-template-columns:minmax(0,1fr);
   gap:1.25em;margin:0;padding:0;list-style:none;
 }
 .arch-node {
-  position:relative;display:grid;grid-template-columns:7.5em minmax(0,1fr);
-  align-items:start;column-gap:8px;min-width:0;
-  padding:5px 7px;border:1px solid var(--ink);background:var(--paper);
+  --iso-top:var(--lifted-proof);
+  --iso-left:#D0D0CC;
+  --iso-right:#B4B4B0;
+  --iso-dash:none;
+  --arch-obj-size:44px;
+  --arch-center:22px;
+  position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);
+  align-items:center;column-gap:12px;min-width:0;
 }
-.arch-node[data-changed]:not([data-state="none"]) {
-  padding:4px 6px;border:2px solid var(--ink);
+.arch-node[data-changed] {
+  --iso-top:var(--ink);
+  --iso-left:#777777;
+  --iso-right:#4B4B4B;
 }
 .arch-node[data-state="none"] {
-  border:1px dashed var(--secondary);color:var(--secondary);
+  --iso-top:none;
+  --iso-left:none;
+  --iso-right:none;
+  --iso-dash:3 3;
+  color:var(--secondary);
+}
+.arch-iso {
+  display:block;width:44px;height:44px;overflow:visible;
+}
+.arch-node > .arch-iso {
+  grid-column:1;grid-row:1;justify-self:center;position:relative;z-index:1;
+}
+.arch-copy {
+  display:grid;gap:1px;min-width:0;
 }
 .arch-lane {
   color:var(--secondary);font:400 12px/16px Arial,sans-serif;
@@ -841,13 +860,20 @@ header.site-header{padding-top:40px}
 .arch-node[data-state="none"] .arch-label,.arch-note {
   color:var(--secondary);
 }
+.arch-node[data-state="none"] .arch-copy {color:var(--secondary)}
 .arch-note {
-  grid-column:2;
   font:400 12px/16px Arial,sans-serif;
 }
-.arch-map .arch-node:not(:first-child)::before {
-  position:absolute;top:-.625em;left:50%;transform:translate(-50%,-50%);
-  color:var(--ink);font:400 16px/16px Arial,sans-serif;content:"↓";
+.arch-lanes:not(.arch-witness) > .arch-node:not(:first-child)::before,
+.arch-lanes.arch-witness > .arch-node:not(:first-child)::before {
+  content:"";position:absolute;top:-1.25em;left:calc(var(--arch-center) - .5px);
+  width:1px;height:1.25em;background:var(--arch-flow);
+}
+.arch-lanes:not(.arch-witness) > .arch-node:not(:first-child)::after,
+.arch-lanes.arch-witness > .arch-node:not(:first-child)::after {
+  content:"";position:absolute;top:-6px;left:calc(var(--arch-center) - 4px);
+  width:0;height:0;border:4px solid transparent;border-top:6px solid var(--arch-flow);
+  border-bottom:0;z-index:2;
 }
 .arch-witness-set {
   display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0 0 1.5em;
@@ -856,82 +882,153 @@ header.site-header{padding-top:40px}
 .arch-witness-block h5 {
   margin:0 0 6px;color:var(--secondary);font:400 12px/16px Arial,sans-serif;
 }
-.arch-witness .arch-node:not([data-state="none"]):not([data-changed]) {border-color:var(--rule)}
-.arch-witness .arch-node[data-changed]:not([data-state="none"]) {
-  padding:4px 6px;border-width:2px;border-color:var(--ink);
+.arch-lanes.arch-witness {
+  --arch-flow:var(--rule);
 }
-.arch-witness .arch-node[data-state="none"] {border-color:var(--secondary)}
-.arch-map figcaption {
-  margin-top:8px;color:var(--secondary);font:400 12px/16px Arial,sans-serif;
+.arch-lanes.arch-witness > .arch-node {
+  --arch-obj-size:36px;
+  --arch-center:18px;
+  grid-template-columns:36px minmax(0,1fr);
+}
+.arch-lanes.arch-witness > .arch-node > .arch-iso {
+  width:36px;height:36px;
+}
+.arch-legend {
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  margin:10px 0 0;color:var(--secondary);font:400 12px/18px Arial,sans-serif;
+}
+.arch-legend-item {
+  display:inline-flex;align-items:center;gap:4px;
+}
+.arch-legend-iso {
+  width:18px;height:18px;
+}
+.arch-legend-iso[data-state="new"] {
+  --iso-top:var(--ink);--iso-left:#777777;--iso-right:#4B4B4B;--iso-dash:none;
+}
+.arch-legend-iso[data-state="carried"] {
+  --iso-top:var(--lifted-proof);--iso-left:#D0D0CC;--iso-right:#B4B4B0;--iso-dash:none;
+}
+.arch-legend-iso[data-state="none"] {
+  --iso-top:none;--iso-left:none;--iso-right:none;--iso-dash:3 3;
+}
+.arch-legend > a {margin-left:4px}
+.arch-lanes > .arch-node > .arch-copy {grid-column:2;grid-row:1}
+.arch-lanes > .arch-node > .arch-iso {grid-column:1;grid-row:1}
+@container arch-map (min-width:760px) {
+  .arch-lanes:not(.arch-witness) {
+    grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node {
+    --arch-obj-size:56px;
+    --arch-center:28px;
+    grid-template-columns:minmax(0,1fr);grid-template-rows:56px auto;
+    justify-items:center;align-items:start;row-gap:4px;text-align:center;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node > .arch-iso {
+    width:56px;height:56px;grid-column:1;grid-row:1;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node > .arch-copy {
+    grid-column:1;grid-row:2;justify-items:center;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node:not(:first-child)::before {
+    top:28px;left:calc(-50% - 6px);width:calc(100% + 12px);height:1px;
+  }
+  .arch-lanes:not(.arch-witness) > .arch-node:not(:first-child)::after {
+    top:28px;left:calc(50% - 28px);width:0;height:0;
+    border:4px solid transparent;border-left:5px solid var(--arch-flow);
+    border-right:0;transform:translateY(-50%);
+  }
+  .arch-lanes.arch-witness {
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  }
+  .arch-lanes.arch-witness > .arch-node {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:36px auto;
+    justify-items:center;align-items:start;row-gap:4px;text-align:center;
+  }
+  .arch-lanes.arch-witness > .arch-node > .arch-iso {
+    grid-column:1;grid-row:1;
+  }
+  .arch-lanes.arch-witness > .arch-node > .arch-copy {
+    grid-column:1;grid-row:2;justify-items:center;
+  }
+  .arch-lanes.arch-witness > .arch-node:not(:first-child)::before {
+    top:18px;left:calc(-50% - 6px);width:calc(100% + 12px);height:1px;
+  }
+  .arch-lanes.arch-witness > .arch-node:not(:first-child)::after {
+    top:18px;left:calc(50% - 18px);width:0;height:0;
+    border:4px solid transparent;border-left:5px solid var(--arch-flow);
+    border-right:0;transform:translateY(-50%);
+  }
 }
 .arch-overview {
   grid-column:1/-1;width:100%;max-width:100%;min-width:0;margin:36px 0 0;
 }
-.arch-overview h3 {
-  margin:0 0 12px;font-size:24px;line-height:30px;
-}
 .arch-table-wrap {
-  max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+  position:relative;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+}
+.arch-table-stage {
+  position:relative;width:100%;min-width:0;
+}
+.arch-rails {
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;
+  overflow:visible;pointer-events:none;
 }
 .arch-table {
-  width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:5px;
+  position:relative;z-index:1;width:100%;min-width:0;padding-left:112px;
+  table-layout:fixed;border-collapse:separate;border-spacing:5px;
   font:400 15px/20px Arial,sans-serif;
 }
+.arch-table .arch-stage-cell {width:152px}
 .arch-table th,.arch-table td {
-  min-width:0;padding:7px 8px;border:1px solid var(--ink);background:var(--paper);
-  color:var(--ink);text-align:left;vertical-align:top;
+  min-width:0;padding:7px 8px;border:1px solid var(--rule);background:transparent;
+  color:var(--ink);text-align:center;vertical-align:top;
 }
 .arch-table thead th {
-  font:400 14px/18px Arial,sans-serif;
+  height:60px;font:400 12px/16px Arial,sans-serif;vertical-align:bottom;
 }
-.arch-table th[scope="row"] {font-weight:400}
-.arch-table td[data-changed]:not([data-state="none"]) {
-  padding:6px 7px;border:2px solid var(--ink);
+.arch-table thead th:first-child {background:transparent}
+.arch-table .arch-table-head {
+  display:grid;grid-template-rows:24px auto;justify-items:center;gap:4px;
+}
+.arch-table .arch-table-head-iso {
+  width:24px;height:24px;
+  --iso-top:var(--lifted-proof);--iso-left:#D0D0CC;--iso-right:#B4B4B0;--iso-dash:none;
+}
+.arch-table tbody tr > :is(th,td) {
+  transform:translateX(calc(var(--i) * -28px));
+}
+.arch-table th[scope="row"] {
+  font:400 15px/20px Arial,sans-serif;text-align:left;vertical-align:middle;
+}
+.arch-table td {
+  height:120px;
+  --iso-top:var(--lifted-proof);--iso-left:#D0D0CC;--iso-right:#B4B4B0;--iso-dash:none;
+}
+.arch-table td[data-changed] {
+  --iso-top:var(--ink);--iso-left:#777777;--iso-right:#4B4B4B;
 }
 .arch-table td[data-state="none"] {
-  border:1px dashed var(--secondary);color:var(--secondary);
+  --iso-top:none;--iso-left:none;--iso-right:none;--iso-dash:3 3;color:var(--secondary);
+}
+.arch-cell-content {
+  display:grid;grid-template-rows:40px auto;justify-items:center;align-content:start;
+  gap:4px;min-width:0;height:100%;
+}
+.arch-cell-content > .arch-iso {
+  width:40px;height:40px;position:relative;z-index:1;
+}
+.arch-cell-content > .arch-label {
+  font:400 14px/18px Arial,sans-serif;text-align:center;
 }
 @media(max-width:960px) {
+  .arch-table-stage {width:960px}
   .arch-table {width:960px;min-width:960px}
+  .arch-table tbody tr > :is(th,td) {transform:translateX(calc(var(--i) * -12px))}
   .arch-table :is(th,td):first-child {
-    position:sticky;left:0;z-index:2;background:var(--paper);
+    position:sticky;left:calc(var(--i) * 12px);z-index:2;background:var(--paper);
   }
-  .arch-table thead th:first-child {z-index:3}
-}
-@container arch-map (min-width:760px) {
-  .arch-lanes:not(.arch-witness) {
-    grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25em;
-  }
-  .arch-lanes:not(.arch-witness) > .arch-node {
-    grid-template-columns:minmax(0,1fr);
-  }
-  .arch-lanes:not(.arch-witness) > .arch-node:not(:first-child):not([data-lane="checked"])::before {
-    top:50%;left:-.625em;transform:translate(-50%,-50%);content:"→";
-  }
-  .arch-lanes:not(.arch-witness) > .arch-node[data-lane="checked"] {
-    grid-column:1/-1;
-  }
-  .arch-lanes:not(.arch-witness) > .arch-node .arch-note {
-    grid-column:auto;
-  }
-}
-@container arch-map (min-width:520px) {
-  .arch-lanes.arch-witness {
-    grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25em;
-  }
-  .arch-lanes.arch-witness > .arch-node {
-    grid-template-columns:minmax(0,1fr);
-  }
-  .arch-lanes.arch-witness > .arch-node:not(:first-child):not([data-lane="checked"])::before {
-    top:50%;left:-.625em;transform:translate(-50%,-50%);content:"→";
-  }
-  .arch-lanes.arch-witness > .arch-node[data-lane="checked"] {
-    grid-column:1/-1;
-  }
-}
-@container arch-map (max-width:280px) {
-  .arch-node {grid-template-columns:minmax(0,1fr)}
-  .arch-node .arch-note {grid-column:auto}
+  .arch-table thead th:first-child {left:0;z-index:3}
 }
 @media (max-width: 767px) {
   .memory-circuit {margin-bottom: 17px;padding: 12px}
@@ -5428,6 +5525,45 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="iso-written" viewBox="0 0 64 64">
+    <path d="M15 28 33 18 50 27 32 37Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m15 28 17 9v5l-17-9Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m32 37 18-10v5L32 42Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m25 25 10-6 2 1-10 6-3 1Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="iso-stored" viewBox="0 0 64 64">
+    <path d="M16 22c0-4 7-7 16-7s16 3 16 7v8c0 4-7 7-16 7s-16-3-16-7Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)"/>
+    <path d="M32 15c9 0 16 3 16 7v8c0 4-7 7-16 7Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)"/>
+    <ellipse cx="32" cy="22" rx="16" ry="7" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)"/>
+    <path d="M16 30c0 4 7 7 16 7s16-3 16-7" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)"/>
+  </symbol>
+  <symbol id="iso-selected" viewBox="0 0 64 64">
+    <path d="m15 20 17-9 17 9-17 10Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m15 20 17 10v19L20 42Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m32 30 17-10-5 22-12 7Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m20 42 12 7 12-7" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="iso-reasoner" viewBox="0 0 64 64">
+    <path d="m14 24 18-10 18 10-18 10Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m14 24 18 10v21L14 45Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m32 34 18-10v21L32 55Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="iso-answer" viewBox="0 0 64 64">
+    <path d="m19 16 25 0 7 6-25 0Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m19 16 7 6v31l-7-7Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="M26 22h25v31H26Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="M31 31h15M31 37h15M31 43h11" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="var(--iso-dash,none)"/>
+  </symbol>
+  <symbol id="iso-checked" viewBox="0 0 64 64">
+    <path d="m16 45 16-9 16 9-16 9Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m16 45 16 9v4l-16-9Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m32 54 16-9v4l-16 9Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="M21 24h5v21h-5ZM38 24h5v21h-5Z" fill="var(--iso-right)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="m19 22 4-3 5 3-4 3ZM36 22l4-3 5 3-4 3Z" fill="var(--iso-top)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+    <path d="M23 23 41 23 41 28 23 28Z" fill="var(--iso-left)" stroke="var(--ink)" stroke-width="1" stroke-dasharray="var(--iso-dash,none)" stroke-linejoin="round"/>
+  </symbol>
+</svg>
 <a class="skip-link" href="#main-content">Skip to the history</a>
 <span id="globe-era-navigation" aria-hidden="true"></span>
 <nav class="tb" id="timebar" aria-label="Reading contexts">
@@ -5777,26 +5913,26 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="0" aria-hidden="true"></div>
         <figure class="arch-map" id="arch-era1" aria-labelledby="arch-era1-title">
-          <h4 id="arch-era1-title">Where memory lives in MYCIN</h4>
+          <span class="vh" id="arch-era1-title">Architecture: MYCIN</span>
           <ol class="arch-lanes">
-            <li class="arch-node" data-lane="written"><span class="arch-lane">Written by</span><span class="arch-label">Experts and developers</span></li>
-            <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Rule base · Case table · History tree</span></li>
-            <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Monitor tries rules</span></li>
-            <li class="arch-node" data-lane="reasoner"><span class="arch-lane">Reasoner</span><span class="arch-label">Rule monitor</span></li>
-            <li class="arch-node" data-lane="answer"><span class="arch-lane">Answer</span><span class="arch-label">Conclusion with explanation</span></li>
-            <li class="arch-node" data-lane="checked"><span class="arch-lane">Checked by</span><span class="arch-label">Case reevaluation</span></li>
+            <li class="arch-node" data-lane="written" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Written by</span><span class="arch-label">Experts and developers</span></span></li>
+            <li class="arch-node" data-lane="stored" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use><use fill="var(--iso-top)" href="#iso-stored" x="0" y="9" width="64" height="64"></use><use fill="var(--iso-top)" href="#iso-stored" x="0" y="18" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Rule base · Case table · History tree</span></span></li>
+            <li class="arch-node" data-lane="selected" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Monitor tries rules</span></span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Reasoner</span><span class="arch-label">Rule monitor</span></span></li>
+            <li class="arch-node" data-lane="answer" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Answer</span><span class="arch-label">Conclusion with explanation</span></span></li>
+            <li class="arch-node" data-lane="checked" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">Case reevaluation</span></span></li>
           </ol>
           <div class="arch-witness-set">
             <section class="arch-witness-block">
-              <h5>Same period: Memory Networks</h5>
+              <h5>Memory Networks</h5>
               <ol class="arch-lanes arch-witness">
-                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Next free slot</span></li>
-                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Two scoring passes</span></li>
-                <li class="arch-node" data-lane="answer"><span class="arch-lane">Answer</span><span class="arch-label">Response module</span></li>
+                <li class="arch-node" data-lane="stored"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Next free slot</span></span></li>
+                <li class="arch-node" data-lane="selected"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Two scoring passes</span></span></li>
+                <li class="arch-node" data-lane="answer"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Answer</span><span class="arch-label">Response module</span></span></li>
               </ol>
             </section>
           </div>
-          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era1">Full system map</a></figcaption>
+          <p class="arch-legend"><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="new" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>new</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="carried" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>carried</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="none" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>absent</span></span><a href="#system-era1">Full system map</a></p>
         </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 1 of 5</span> · Through 2019</p>
@@ -5999,26 +6135,26 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="1" aria-hidden="true"></div>
         <figure class="arch-map" id="arch-era2" aria-labelledby="arch-era2-title">
-          <h4 id="arch-era2-title">Where memory lives in GPT-3</h4>
+          <span class="vh" id="arch-era2-title">Architecture: GPT-3</span>
           <ol class="arch-lanes">
-            <li class="arch-node" data-lane="written" data-changed data-state="none"><span class="arch-lane">Written by</span><span class="arch-label">Nothing written</span></li>
-            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Task training set</span></li>
-            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Random draw per item</span></li>
-            <li class="arch-node" data-lane="reasoner" data-changed><span class="arch-lane">Reasoner</span><span class="arch-label">GPT-3, weights fixed</span></li>
-            <li class="arch-node" data-lane="answer" data-changed><span class="arch-lane">Answer</span><span class="arch-label">Completion</span></li>
-            <li class="arch-node" data-lane="checked" data-changed data-state="none"><span class="arch-lane">Checked by</span><span class="arch-label">No check</span></li>
+            <li class="arch-node" data-lane="written" data-changed data-state="none"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Written by</span><span class="arch-label">Nothing written</span></span></li>
+            <li class="arch-node" data-lane="stored" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Task training set</span></span></li>
+            <li class="arch-node" data-lane="selected" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Random draw per item</span></span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Reasoner</span><span class="arch-label">GPT-3, weights fixed</span></span></li>
+            <li class="arch-node" data-lane="answer" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Answer</span><span class="arch-label">Completion</span></span></li>
+            <li class="arch-node" data-lane="checked" data-changed data-state="none"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">No check</span></span></li>
           </ol>
           <div class="arch-witness-set">
             <section class="arch-witness-block">
-              <h5>Same period: retrieval-augmented generation</h5>
+              <h5>retrieval-augmented generation</h5>
               <ol class="arch-lanes arch-witness">
-                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Wikipedia index, 2016 or 2018</span></li>
-                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Retriever, per question</span></li>
-                <li class="arch-node" data-lane="reasoner"><span class="arch-lane">Reasoner</span><span class="arch-label">Generator</span></li>
+                <li class="arch-node" data-lane="stored"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Wikipedia index, 2016 or 2018</span></span></li>
+                <li class="arch-node" data-lane="selected"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Retriever, per question</span></span></li>
+                <li class="arch-node" data-lane="reasoner"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Reasoner</span><span class="arch-label">Generator</span></span></li>
               </ol>
             </section>
           </div>
-          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era2">Full system map</a></figcaption>
+          <p class="arch-legend"><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="new" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>new</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="carried" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>carried</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="none" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>absent</span></span><a href="#system-era2">Full system map</a></p>
         </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 2 of 5</span> · 2020 to 2022</p>
@@ -6153,16 +6289,16 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="2" aria-hidden="true"></div>
         <figure class="arch-map" id="arch-era3" aria-labelledby="arch-era3-title">
-          <h4 id="arch-era3-title">Where memory lives in Voyager</h4>
+          <span class="vh" id="arch-era3-title">Architecture: Voyager</span>
           <ol class="arch-lanes">
-            <li class="arch-node" data-lane="written" data-changed><span class="arch-lane">Written by</span><span class="arch-label">GPT-4 writes a program</span></li>
-            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Skill library</span></li>
-            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Embedding search, top five</span></li>
-            <li class="arch-node" data-lane="reasoner" data-changed><span class="arch-lane">Reasoner</span><span class="arch-label">GPT-4, weights fixed</span></li>
-            <li class="arch-node" data-lane="answer" data-changed><span class="arch-lane">Answer</span><span class="arch-label">Next action program</span></li>
-            <li class="arch-node" data-lane="checked" data-changed><span class="arch-lane">Checked by</span><span class="arch-label">GPT-4 critic, before saving</span></li>
+            <li class="arch-node" data-lane="written" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Written by</span><span class="arch-label">GPT-4 writes a program</span></span></li>
+            <li class="arch-node" data-lane="stored" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Skill library</span></span></li>
+            <li class="arch-node" data-lane="selected" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Embedding search, top five</span></span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Reasoner</span><span class="arch-label">GPT-4, weights fixed</span></span></li>
+            <li class="arch-node" data-lane="answer" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Answer</span><span class="arch-label">Next action program</span></span></li>
+            <li class="arch-node" data-lane="checked" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">GPT-4 critic, before saving</span></span></li>
           </ol>
-          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era3">Full system map</a></figcaption>
+          <p class="arch-legend"><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="new" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>new</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="carried" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>carried</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="none" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>absent</span></span><a href="#system-era3">Full system map</a></p>
         </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 3 of 5</span> · 2023</p>
@@ -6430,16 +6566,16 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="3" aria-hidden="true"></div>
         <figure class="arch-map" id="arch-era4" aria-labelledby="arch-era4-title">
-          <h4 id="arch-era4-title">Where memory lives in ChatGPT memory</h4>
+          <span class="vh" id="arch-era4-title">Architecture: ChatGPT memory</span>
           <ol class="arch-lanes">
-            <li class="arch-node" data-lane="written" data-changed><span class="arch-lane">Written by</span><span class="arch-label">User or ChatGPT</span></li>
-            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Saved memories · Chat history</span></li>
-            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Reference in later replies</span><span class="arch-note">Temporary Chat: not used</span></li>
-            <li class="arch-node" data-lane="reasoner" data-changed><span class="arch-lane">Reasoner</span><span class="arch-label">ChatGPT</span></li>
-            <li class="arch-node" data-lane="answer" data-changed><span class="arch-lane">Answer</span><span class="arch-label">Later reply</span></li>
-            <li class="arch-node" data-lane="checked" data-changed><span class="arch-lane">Checked by</span><span class="arch-label">User views and deletes</span></li>
+            <li class="arch-node" data-lane="written" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Written by</span><span class="arch-label">User or ChatGPT</span></span></li>
+            <li class="arch-node" data-lane="stored" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use><use fill="var(--iso-top)" href="#iso-stored" x="0" y="9" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Saved memories · Chat history</span></span></li>
+            <li class="arch-node" data-lane="selected" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Reference in later replies</span><span class="arch-note">Temporary Chat: not used</span></span></li>
+            <li class="arch-node" data-lane="reasoner" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Reasoner</span><span class="arch-label">ChatGPT</span></span></li>
+            <li class="arch-node" data-lane="answer" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Answer</span><span class="arch-label">Later reply</span></span></li>
+            <li class="arch-node" data-lane="checked" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">User views and deletes</span></span></li>
           </ol>
-          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era4">Full system map</a></figcaption>
+          <p class="arch-legend"><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="new" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>new</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="carried" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>carried</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="none" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>absent</span></span><a href="#system-era4">Full system map</a></p>
         </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 4 of 5</span> · 2023 to 2025</p>
@@ -6605,34 +6741,34 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
         </div>
         <div class="brain-mount brain-flow" data-brain-kind="chapter" data-brain-era="4" aria-hidden="true"></div>
         <figure class="arch-map" id="arch-era5" aria-labelledby="arch-era5-title">
-          <h4 id="arch-era5-title">Where memory lives in ChatGPT with Dreaming V3</h4>
+          <span class="vh" id="arch-era5-title">Architecture: ChatGPT with Dreaming V3</span>
           <ol class="arch-lanes">
-            <li class="arch-node" data-lane="written" data-changed><span class="arch-lane">Written by</span><span class="arch-label">Background synthesis</span></li>
-            <li class="arch-node" data-lane="stored" data-changed><span class="arch-lane">Stored in</span><span class="arch-label">Memory summary</span></li>
-            <li class="arch-node" data-lane="selected" data-changed><span class="arch-lane">Selected by</span><span class="arch-label">Read in later chats</span></li>
-            <li class="arch-node" data-lane="reasoner"><span class="arch-lane">Reasoner</span><span class="arch-label">ChatGPT</span></li>
-            <li class="arch-node" data-lane="answer"><span class="arch-lane">Answer</span><span class="arch-label">Later reply</span></li>
-            <li class="arch-node" data-lane="checked" data-changed><span class="arch-lane">Checked by</span><span class="arch-label">User review and correction</span></li>
+            <li class="arch-node" data-lane="written" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Written by</span><span class="arch-label">Background synthesis</span></span></li>
+            <li class="arch-node" data-lane="stored" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Memory summary</span></span></li>
+            <li class="arch-node" data-lane="selected" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Read in later chats</span></span></li>
+            <li class="arch-node" data-lane="reasoner"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Reasoner</span><span class="arch-label">ChatGPT</span></span></li>
+            <li class="arch-node" data-lane="answer"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Answer</span><span class="arch-label">Later reply</span></span></li>
+            <li class="arch-node" data-lane="checked" data-changed><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">User review and correction</span></span></li>
           </ol>
           <div class="arch-witness-set">
             <section class="arch-witness-block">
               <h5>Claude Code auto memory</h5>
               <ol class="arch-lanes arch-witness">
-                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Memory folder</span></li>
-                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">MEMORY.md index, first 200 lines or 25 KB</span></li>
-                <li class="arch-node" data-lane="checked"><span class="arch-lane">Checked by</span><span class="arch-label">Dreaming pass against transcript</span></li>
+                <li class="arch-node" data-lane="stored"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Memory folder</span></span></li>
+                <li class="arch-node" data-lane="selected"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">MEMORY.md index, first 200 lines or 25 KB</span></span></li>
+                <li class="arch-node" data-lane="checked"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">Dreaming pass against transcript</span></span></li>
               </ol>
             </section>
             <section class="arch-witness-block">
               <h5>Reasoning model APIs</h5>
               <ol class="arch-lanes arch-witness">
-                <li class="arch-node" data-lane="stored"><span class="arch-lane">Stored in</span><span class="arch-label">Reasoning block in the conversation</span></li>
-                <li class="arch-node" data-lane="selected"><span class="arch-lane">Selected by</span><span class="arch-label">Reused only with an unchanged prefix</span></li>
-                <li class="arch-node" data-lane="checked"><span class="arch-lane">Checked by</span><span class="arch-label">Prefix check drops or rejects it</span></li>
+                <li class="arch-node" data-lane="stored"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Stored in</span><span class="arch-label">Reasoning block in the conversation</span></span></li>
+                <li class="arch-node" data-lane="selected"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Selected by</span><span class="arch-label">Reused only with an unchanged prefix</span></span></li>
+                <li class="arch-node" data-lane="checked"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked" x="0" y="0" width="64" height="64"></use></svg><span class="arch-copy"><span class="arch-lane">Checked by</span><span class="arch-label">Prefix check drops or rejects it</span></span></li>
               </ol>
             </section>
           </div>
-          <figcaption>Heavier outline: changed since the previous stage. <a href="#system-era5">Full system map</a></figcaption>
+          <p class="arch-legend"><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="new" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>new</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="carried" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>carried</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="none" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>absent</span></span><a href="#system-era5">Full system map</a></p>
         </figure>
         <div class="scene-frame">
         <p class="globe-era-range"><span class="globe-stage-number">Stage 5 of 5</span> · 2025 to 26 November 2026</p>
@@ -6885,24 +7021,76 @@ main:has(#history:target){padding-block-end:calc(var(--tb-h) + 40vh + 16px)}
 
       </div>
 </li>
-    </ol>
-    </div>
+  </ol>
+  </div>
   <figure class="arch-overview" id="arch-overview" aria-labelledby="arch-overview-title">
-    <h3 id="arch-overview-title">Five architectures, side by side</h3>
+    <span class="vh" id="arch-overview-title">Architecture of each stage</span>
     <div class="arch-table-wrap" role="region" aria-labelledby="arch-overview-title" tabindex="0">
-      <table class="arch-table">
-        <thead><tr><th scope="col">Lane</th><th scope="col">MYCIN</th><th scope="col">GPT-3</th><th scope="col">GPT-4 in Voyager</th><th scope="col">ChatGPT memory</th><th scope="col">ChatGPT with Dreaming V3</th></tr></thead>
+      <div class="arch-table-stage">
+      <svg class="arch-rails" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+      <table class="arch-table" aria-labelledby="arch-overview-title">
+        <thead>
+          <tr>
+            <th scope="col" class="arch-stage-cell" aria-hidden="true"></th>
+            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-lane">Written by</span></span></th>
+            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored"></use></svg><span class="arch-lane">Stored in</span></span></th>
+            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-lane">Selected by</span></span></th>
+            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-lane">Reasoner</span></span></th>
+            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-lane">Answer</span></span></th>
+            <th scope="col"><span class="arch-table-head"><svg class="arch-iso arch-table-head-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-lane">Checked by</span></span></th>
+          </tr>
+        </thead>
         <tbody>
-          <tr><th scope="row">Written by</th><td>Experts and developers</td><td data-changed data-state="none">Nothing written</td><td data-changed>GPT-4 writes a program</td><td data-changed>User or ChatGPT</td><td data-changed>Background synthesis</td></tr>
-          <tr><th scope="row">Stored in</th><td>Rule base · Case table · History tree</td><td data-changed>Task training set</td><td data-changed>Skill library</td><td data-changed>Saved memories · Chat history</td><td data-changed>Memory summary</td></tr>
-          <tr><th scope="row">Selected by</th><td>Monitor tries rules</td><td data-changed>Random draw per item</td><td data-changed>Embedding search, top five</td><td data-changed>Reference in later replies</td><td data-changed>Read in later chats</td></tr>
-          <tr><th scope="row">Reasoner</th><td>Rule monitor</td><td data-changed>GPT-3, weights fixed</td><td data-changed>GPT-4, weights fixed</td><td data-changed>ChatGPT</td><td>ChatGPT</td></tr>
-          <tr><th scope="row">Answer</th><td>Conclusion with explanation</td><td data-changed>Completion</td><td data-changed>Next action program</td><td data-changed>Later reply</td><td>Later reply</td></tr>
-          <tr><th scope="row">Checked by</th><td>Case reevaluation</td><td data-changed data-state="none">No check</td><td data-changed>GPT-4 critic, before saving</td><td data-changed>User views and deletes</td><td data-changed>User review and correction</td></tr>
+          <tr style="--i:0">
+            <th scope="row" class="arch-stage-cell">MYCIN</th>
+            <td data-lane="written" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-label">Experts and developers</span></span></td>
+            <td data-lane="stored" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use><use fill="var(--iso-top)" href="#iso-stored" x="0" y="9" width="64" height="64"></use><use fill="var(--iso-top)" href="#iso-stored" x="0" y="18" width="64" height="64"></use></svg><span class="arch-label">Rule base · Case table · History tree</span></span></td>
+            <td data-lane="selected" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-label">Monitor tries rules</span></span></td>
+            <td data-lane="reasoner" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-label">Rule monitor</span></span></td>
+            <td data-lane="answer" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-label">Conclusion with explanation</span></span></td>
+            <td data-lane="checked" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-label">Case reevaluation</span></span></td>
+          </tr>
+          <tr style="--i:1">
+            <th scope="row" class="arch-stage-cell">GPT-3</th>
+            <td data-lane="written" data-changed data-state="none"><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-label">Nothing written</span></span></td>
+            <td data-lane="stored" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored"></use></svg><span class="arch-label">Task training set</span></span></td>
+            <td data-lane="selected" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-label">Random draw per item</span></span></td>
+            <td data-lane="reasoner" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-label">GPT-3, weights fixed</span></span></td>
+            <td data-lane="answer" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-label">Completion</span></span></td>
+            <td data-lane="checked" data-changed data-state="none"><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-label">No check</span></span></td>
+          </tr>
+          <tr style="--i:2">
+            <th scope="row" class="arch-stage-cell">GPT-4 in Voyager</th>
+            <td data-lane="written" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-label">GPT-4 writes a program</span></span></td>
+            <td data-lane="stored" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored"></use></svg><span class="arch-label">Skill library</span></span></td>
+            <td data-lane="selected" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-label">Embedding search, top five</span></span></td>
+            <td data-lane="reasoner" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-label">GPT-4, weights fixed</span></span></td>
+            <td data-lane="answer" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-label">Next action program</span></span></td>
+            <td data-lane="checked" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-label">GPT-4 critic, before saving</span></span></td>
+          </tr>
+          <tr style="--i:3">
+            <th scope="row" class="arch-stage-cell">ChatGPT memory</th>
+            <td data-lane="written" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-label">User or ChatGPT</span></span></td>
+            <td data-lane="stored" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored" x="0" y="0" width="64" height="64"></use><use fill="var(--iso-top)" href="#iso-stored" x="0" y="9" width="64" height="64"></use></svg><span class="arch-label">Saved memories · Chat history</span></span></td>
+            <td data-lane="selected" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-label">Reference in later replies</span></span></td>
+            <td data-lane="reasoner" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-label">ChatGPT</span></span></td>
+            <td data-lane="answer" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-label">Later reply</span></span></td>
+            <td data-lane="checked" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-label">User views and deletes</span></span></td>
+          </tr>
+          <tr style="--i:4">
+            <th scope="row" class="arch-stage-cell">ChatGPT with Dreaming V3</th>
+            <td data-lane="written" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-written"></use></svg><span class="arch-label">Background synthesis</span></span></td>
+            <td data-lane="stored" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-stored"></use></svg><span class="arch-label">Memory summary</span></span></td>
+            <td data-lane="selected" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-selected"></use></svg><span class="arch-label">Read in later chats</span></span></td>
+            <td data-lane="reasoner"><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span class="arch-label">ChatGPT</span></span></td>
+            <td data-lane="answer"><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-answer"></use></svg><span class="arch-label">Later reply</span></span></td>
+            <td data-lane="checked" data-changed><span class="arch-cell-content"><svg class="arch-iso" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-checked"></use></svg><span class="arch-label">User review and correction</span></span></td>
+          </tr>
         </tbody>
       </table>
+      </div>
     </div>
-    <figcaption>Each column is one stage. Dashed: absent. Heavier outline: changed.</figcaption>
+    <p class="arch-legend"><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="new" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>new</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="carried" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>carried</span></span><span class="arch-legend-item"><svg class="arch-iso arch-legend-iso" data-state="none" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><use fill="var(--iso-top)" href="#iso-reasoner"></use></svg><span>absent</span></span></p>
   </figure>
   </section>
   <details class="section-fold more-on-eras">
@@ -11840,6 +12028,41 @@ for (const comparer of document.querySelectorAll(".era-comparer")) {
     tiltY = 0;
     queueApply();
   }, {passive:true});
+})();
+</script>
+<script>
+(() => {
+  const stage = document.querySelector(".arch-table-stage");
+  const rails = stage?.querySelector(".arch-rails");
+  const table = stage?.querySelector(".arch-table");
+  const rows = [...(table?.tBodies[0]?.rows || [])];
+  const lanes = ["written","stored","selected","reasoner","answer","checked"];
+  if (!stage || !rails || !table || rows.length !== 5) return;
+  const draw = () => {
+    const stageRect = stage.getBoundingClientRect();
+    const width = stage.offsetWidth;
+    const height = stage.offsetHeight;
+    rails.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    rails.setAttribute("width", String(width));
+    rails.setAttribute("height", String(height));
+    rails.replaceChildren();
+    lanes.forEach(lane => {
+      const objects = rows.map(row => row.querySelector(`td[data-lane="${lane}"] .arch-iso`));
+      if (objects.some(object => !object)) return;
+      const first = objects[0].getBoundingClientRect();
+      const last = objects[objects.length - 1].getBoundingClientRect();
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", String(first.left + first.width / 2 - stageRect.left));
+      line.setAttribute("y1", String(first.top + first.height / 2 - stageRect.top));
+      line.setAttribute("x2", String(last.left + last.width / 2 - stageRect.left));
+      line.setAttribute("y2", String(last.top + last.height / 2 - stageRect.top));
+      line.setAttribute("stroke", "var(--rule)");
+      line.setAttribute("stroke-width", "1");
+      rails.append(line);
+    });
+  };
+  draw();
+  window.addEventListener("resize", draw, {passive:true});
 })();
 </script>
 </body>

@@ -2910,3 +2910,46 @@ Matched visibleWords use the same matched frames as the Pass 6d baseline. Each v
 | 1440×700 | 651 | 43 / 72 / 94 | 55 / 78 / 128 | +12 / +6 / +34 |
 
 The desktop maximum increases range from **+31 to +47 words**. They are accepted because the owner requested architecture to be visible at every stage. Full comparison: `/home/ubuntu/cineshots/p7a/verification/visible-words-matched-pass7a-correction.json`.
+
+## Run R Pass 7b
+
+**Status: complete.** Based on `23bd79383362c4f8af874513093c5600bfee32f2`. Candidate `index.html` SHA-256: `ebd69efc06952300f269ca05c3d105a22b85de39aa93b3c132e6725d20b20e06`.
+
+The five per-era maps and overview now use six shared isometric SVG symbols. Visible architecture headings and explanatory captions are replaced by accessible hidden labels and real-text legends. Each map node has an isometric object with fill and dash state for new, carried and absent information. The overview is transposed into five stage rows and six lane columns, with measured SVG rails and responsive row offsets. No new facts or citation markers were added. The specified visible headings, captions and the "Same period:" prefix were removed; the existing full-map links remain after their legends.
+
+### Gates
+
+1. **Geometry:** **8,644 sampled frames**, 0 intersections, 0 mid-word wraps, 0 empty-state frames or failures, and 0 page errors. The **2,302-frame** Replay boundary sweep had 0 intersections and 0 wraps. Report: `/home/ubuntu/cineshots/p7b/verification/geometry-pass7b-attempt1.json`.
+2. **Full verifier and architecture links:** **18/18** contexts and deep links and **111/111** citation round trips at both viewports; 0 console errors and warnings. Architecture links passed **10/10** cold targets and **5/5** round trips per viewport; maximum alignment error was **1.922px** at 1440×900 and **1.891px** at 390×844. Reports: `/home/ubuntu/cineshots/p7b/verification/pass6a-verification.json` and `/home/ubuntu/cineshots/p7b/verification/arch-links-pass7b.json`.
+3. **Preservation:** `check.py` had **0 remaining failures** against `ded0359` and `534499a`. The unchanged Pass 6d evidence-gated allow-list covered **770 occurrences** across **340 raw failure rows** against `534499a`; the `ded0359` comparison had 0 raw failures with an empty allow-list. Before comparison, only `.arch-map` descendants were removed from the existing `#memory-globe ol.globe-steps` semantic-alternative carrier. Its source and live hashes matched the `ded0359` baseline; the overview is outside that carrier, so no `#arch-overview` normalization was needed. Reports: `/home/ubuntu/cineshots/p7b/verification/check-pass7b-vs-ded0359.json`, `/home/ubuntu/cineshots/p7b/verification/check-pass7b-vs-534499a.json`, and `/home/ubuntu/cineshots/p7b/verification/normalize-inventory-pass7b.py`.
+4. **No-JavaScript and reduced motion:** all five maps, legends, and the overview were visible at both viewports with **0px page overflow**. The isometric objects rendered in both modes; the overview had 39 objects. Rails were absent without JavaScript and all six rendered with scripts enabled. The first attempt exposed a checker-only expectation that desktop no-JavaScript mode should have six rails; the checker was corrected to expect zero rails in no-JavaScript mode, and attempt 2 passed without a source change. Report: `/home/ubuntu/cineshots/p7b/verification/arch-static-modes-pass7b.json`.
+5. **History:** **3 citation hops** and **10/10** Back/Forward steps passed at both viewports. Maximum alignment error was **1.781px** at 1440×900 and **1.984px** at 390×844. Report: `/home/ubuntu/cineshots/p7b/verification/history-pass7b.json`.
+6. **Quote audit:** no source reached 50 quoted words. The maximum was **49 words** for `src-3`; the inventory counted 100 source quote presentations and 111 live quote presentations at each viewport. Report: `/home/ubuntu/cineshots/p7b/verification/inventory-pass7b.json`.
+7. **Matched visibleWords:** comparison against the Pass 7a content in `23bd793` uses the same `index.html` SHA-256, `70049be717ab485c09a367666fd2d731971ecd1f75292fcc0053da66b7505517`. Values are median / p90 / maximum words; delta is Pass 7b minus `23bd793`.
+
+| Viewport | Matched frames | `23bd793` | Pass 7b | Delta |
+|---|---:|---:|---:|---:|
+| 1440×900 | 1,197 | 50 / 91 / 147 | 48 / 87 / 111 | -2 / -4 / -36 |
+| 1330×990 | 1,238 | 53 / 91 / 167 | 52.5 / 91 / 121 | -0.5 / 0 / -46 |
+| 1280×720 | 727 | 43 / 79 / 128 | 42 / 78 / 101 | -1 / -1 / -27 |
+| 1024×768 | 1,130 | 46 / 87 / 128 | 45 / 87 / 94 | -1 / 0 / -34 |
+| 1920×1080 | 1,279 | 53 / 97 / 164 | 53 / 94 / 127 | 0 / -3 / -37 |
+| 768×1024 | 637 | 74 / 106 / 129 | 71 / 96 / 115 | -3 / -10 / -14 |
+| 390×844 | 1,076 | 59 / 76 / 92 | 53 / 74 / 91 | -6 / -2 / -1 |
+| 360×740 | 665 | 48 / 66 / 77 | 47 / 65 / 77 | -1 / -1 / 0 |
+| 1440×700 | 668 | 55 / 78 / 128 | 50 / 76 / 94 | -5 / -2 / -34 |
+
+Comparison: `/home/ubuntu/cineshots/p7b/verification/visible-words-matched-pass7b.json`.
+
+8. **Captures:** the base matrix had **58 capture states and 202 PNGs**. The six architecture targets were captured in color and grayscale at both viewports, for **24 additional PNGs and 226 total**. Geometry and page-error failures were 0. At each viewport, **84/84** overview-cell and map-node center-hit checks passed; **96/96** `.arch-iso` objects had nonzero bounds and passed the computed top-fill check, with 0 failures. Manifest: `/home/ubuntu/cineshots/p7b/capture-manifest.json`. Details: `/home/ubuntu/cineshots/p7b/verification/arch-capture-details-pass7b.json`.
+
+Color captures:
+
+| Target | 1440×900 | 390×844 |
+|---|---|---|
+| `arch-era1` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era1-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era1-color.png` |
+| `arch-era2` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era2-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era2-color.png` |
+| `arch-era3` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era3-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era3-color.png` |
+| `arch-era4` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era4-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era4-color.png` |
+| `arch-era5` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-era5-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-era5-color.png` |
+| `arch-overview` | `/home/ubuntu/cineshots/p7b/captures/1440x900-arch-overview-color.png` | `/home/ubuntu/cineshots/p7b/captures/390x844-arch-overview-color.png` |
