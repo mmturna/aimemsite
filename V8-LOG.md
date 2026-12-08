@@ -2993,3 +2993,47 @@ Overview color captures:
 - 390x844: `/home/ubuntu/cineshots/p7c/captures/390x844-arch-overview-color.png`
 
 No per-era capture paths changed.
+
+## Run R Pass 8a
+
+**Status: complete.** Based on `4d9d2aa2e0fb8c92ad4981cd33f1e3db20d97158`. Candidate `index.html` SHA-256: `b82cb54cc1f5b7baef67695191d7515451db005cc4c448e736101ba5e03da4fc`.
+
+The five era maps and the overview now have flat isometric floor tiles, with inset contact rhombi on changed nodes and dashed outlines for absent nodes. Era objects are 48px in the stacked layout and 56px at the 760px container layout; overview objects remain 40px desktop and 28px phone. In the stacked layout, tiles and objects overlay a 44px minimum node footprint without moving the text start. The existing era4 text-driven row remains 55px, matching its Pass 7c footprint. GSAP timelines build each map and the overview as the reader scrolls, while default static drawings remain complete. Each era token follows measured object centers and is hidden in static modes and at timeline endpoints. No copy, citations, research claims or era-scene content changed.
+
+### Gates
+
+1. **Geometry:** passed with **8,636 sampled frames**: 5,049 scene, 1,285 normal-flow, and 2,302 Replay boundary frames. Intersections, mid-word wraps, empty-state failures, and page errors were all **0**; the Replay boundary sweep had 0 intersections and wraps. Final-source report: `/home/ubuntu/cineshots/p8a/verification/geometry-pass8a-attempt4.json`.
+2. **Full verifier and architecture links:** passed. At both viewports the verifier reported **18/18** navigation contexts, **18/18** deep links and **111/111** citation round trips, with 0 console errors or warnings. Architecture links passed **10/10** cold targets and **5/5** round trips per viewport; maximum alignment error was **1.922px** desktop and **1.891px** phone. Reports: `/home/ubuntu/cineshots/p8a/verification/pass6a-verification.json` and `/home/ubuntu/cineshots/p8a/verification/arch-links-pass8a.json`.
+3. **`check.py`:** 0 remaining failures against `ded0359` and `534499a`. Against `ded0359`, there were 0 raw failures. Against `534499a`, the Pass 7c baseline snapshot and unchanged Pass 6d evidence-gated allow-list yielded **340 raw failure rows**, **770 approved occurrences**, and 0 remaining failures. The first comparison used the live inventory instead of the Pass 7c baseline snapshot and left 41 residual rows; the corrected comparison passed. The existing `.arch-map` descendant normalization was used. Reports: `/home/ubuntu/cineshots/p8a/verification/check-pass8a-vs-ded0359.json` and `/home/ubuntu/cineshots/p8a/verification/check-pass8a-vs-534499a-pass2-normalized.json`; normalization evidence: `/home/ubuntu/cineshots/p8a/verification/normalize-inventory-pass8a.py`.
+4. **No-JavaScript and reduced motion:** passed at 1440×900 and 390×844. All five maps and the overview were visible, with 0px page overflow; all 33 era objects remained visible in both modes. Report: `/home/ubuntu/cineshots/p8a/verification/arch-static-modes-pass8a.json`.
+5. **History:** passed at both viewports with **3 citation hops** and **10/10 Back/Forward steps**, 0 page errors, and no failures. Maximum alignment error was **1.781px** desktop and **1.984px** phone. Report: `/home/ubuntu/cineshots/p8a/verification/history-pass8a.json`.
+6. **Quote audit:** no source reached 50 quoted words; the maximum was **49** for `src-3`. Report: `/home/ubuntu/cineshots/p8a/verification/inventory-pass8a.json`.
+7. **Matched visibleWords:** comparison against the Pass 7c geometry frames matching the `4d9d2aa` content had **zero median, p90 and maximum delta at all nine viewports**. Values are median / p90 / maximum words.
+
+| Viewport | Matched frames | `4d9d2aa` content | Pass 8a | Delta |
+|---|---:|---:|---:|---:|
+| 1440×900 | 1,200 | 48 / 89 / 120 | 48 / 89 / 120 | 0 / 0 / 0 |
+| 1330×990 | 1,240 | 51.5 / 91 / 133 | 51.5 / 91 / 133 | 0 / 0 / 0 |
+| 1280×720 | 730 | 42 / 78 / 108 | 42 / 78 / 108 | 0 / 0 / 0 |
+| 1024×768 | 1,133 | 45 / 87 / 111 | 45 / 87 / 111 | 0 / 0 / 0 |
+| 1920×1080 | 1,281 | 53 / 94 / 147 | 53 / 94 / 147 | 0 / 0 / 0 |
+| 768×1024 | 639 | 71 / 99 / 115 | 71 / 99 / 115 | 0 / 0 / 0 |
+| 390×844 | 1,076 | 55 / 74 / 91 | 55 / 74 / 91 | 0 / 0 / 0 |
+| 360×740 | 665 | 47 / 65 / 77 | 47 / 65 / 77 | 0 / 0 / 0 |
+| 1440×700 | 672 | 50 / 76 / 111 | 50 / 76 / 111 | 0 / 0 / 0 |
+
+Comparison: `/home/ubuntu/cineshots/p8a/verification/visible-words-matched-pass8a.json`.
+
+8. **Token collision check:** at timeline progress 0.5, all five era tokens at both viewports had 0 text-box intersections (**10/10** checks passed).
+9. **4× CPU animation quality:** no page errors or scroll-time layout reads were recorded. Frame time is p95; the second value is frames over 33.4ms.
+
+| Viewport | Target | `4d9d2aa` p95 / over | Pass 8a p95 / over |
+|---|---|---:|---:|
+| 1440×900 | `arch-era3` | 16.8ms / 0 | 16.8ms / 0 |
+| 1440×900 | `arch-overview` | 16.8ms / 0 | 16.7ms / 0 |
+| 390×844 | `arch-era3` | 16.8ms / 0 | 16.7ms / 0 |
+| 390×844 | `arch-overview` | 16.8ms / 0 | 33.4ms / 6 |
+
+The 390×844 overview probe is slower than baseline; its measured p95 is 33.4ms and six sampled frames exceeded 33.4ms. Report: `/home/ubuntu/cineshots/p8a/verification/animation-quality-pass8a.json`.
+
+10. **Captures:** the final-state capture manifest contains **226 PNGs** and 0 geometry or page-error failures. At each viewport the capture gate passed **84/84** center-hit/occlusion checks and **90/90** isometric-object checks. Each overview rail set tested **180 segment-label pairs** with 0 intersections; endpoint error was 0px, and maximum center deviation was 0px desktop and 0.064px phone. The mid-scrub set adds 24 p25/p50/p75 frames and two era3 contact strips covering p0/p25/p50/p75/p100. Manifest and checks: `/home/ubuntu/cineshots/p8a/capture-manifest.json`, `/home/ubuntu/cineshots/p8a/verification/arch-capture-details-pass8a.json`, and `/home/ubuntu/cineshots/p8a/verification/mid-scrub-pass8a.json`.
