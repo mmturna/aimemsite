@@ -3037,3 +3037,45 @@ Comparison: `/home/ubuntu/cineshots/p8a/verification/visible-words-matched-pass8
 The 390×844 overview probe is slower than baseline; its measured p95 is 33.4ms and six sampled frames exceeded 33.4ms. Report: `/home/ubuntu/cineshots/p8a/verification/animation-quality-pass8a.json`.
 
 10. **Captures:** the final-state capture manifest contains **226 PNGs** and 0 geometry or page-error failures. At each viewport the capture gate passed **84/84** center-hit/occlusion checks and **90/90** isometric-object checks. Each overview rail set tested **180 segment-label pairs** with 0 intersections; endpoint error was 0px, and maximum center deviation was 0px desktop and 0.064px phone. The mid-scrub set adds 24 p25/p50/p75 frames and two era3 contact strips covering p0/p25/p50/p75/p100. Manifest and checks: `/home/ubuntu/cineshots/p8a/capture-manifest.json`, `/home/ubuntu/cineshots/p8a/verification/arch-capture-details-pass8a.json`, and `/home/ubuntu/cineshots/p8a/verification/mid-scrub-pass8a.json`.
+
+## Run R Pass 8b
+
+**Status: complete.** Based on `d0b4d5ebc41422e348ca08034a549d9acdb7d6da`. Candidate `index.html` SHA-256: `68d9ee3e1c3596f00cd4df683750690f3371561405ff5886682889f9a5d3e224`.
+
+The phone overview's animated tiles and objects are promoted with `will-change:transform,opacity` only while the overview trigger is active below 960px. The class is removed when the trigger leaves; the desktop does not receive the class. The static, no-JavaScript and reduced-motion drawings remain complete. The measured target passed with this first optimization, so the wrapper and static-rail fallbacks were not used.
+
+The wordless transcript handoff summary retains its accessible name and native marker and now has a 28×16 inline sheet, arrow and three-node tree SVG. The glyph is hidden from assistive technology.
+
+### Profile and animation quality
+
+The Pass 8a phone overview scrub was traced before editing at 390×844 with 4× CPU throttling. Across 96 scroll steps and 99 frames, p95 was **33.3ms**, with **3 frames over 33.4ms**. Renderer-main exclusive trace time was **602.469ms script**, **462.197ms paint**, **68.077ms composite**, and **0.920ms style recalculation**. Top events included `FunctionCall` at 562.949ms, `PaintArtifactCompositor::Update` at 217.176ms, and `Paint` at 193.424ms. The high script and paint time, rather than style recalculation, motivated active-trigger promotion. Trace and summary: `/home/ubuntu/cineshots/p8b/verification/overview-390x844-pass8a-trace.json` and `/home/ubuntu/cineshots/p8b/verification/profile-overview-pass8a.json`.
+
+The matched three-version probe used 4× CPU throttling, 96 rAF-spaced scroll steps, and 99 frames per target. Values are p95 frame time / frames over 33.4ms.
+
+| Viewport | Target | `4d9d2aa` | Pass 8a (`d0b4d5e`) | Pass 8b |
+|---|---|---:|---:|---:|
+| 1440×900 | `arch-era3` | 16.7ms / 0 | 16.8ms / 0 | 16.7ms / 0 |
+| 1440×900 | `arch-overview` | 16.7ms / 0 | 16.7ms / 0 | 16.8ms / 0 |
+| 390×844 | `arch-era3` | 16.7ms / 0 | 16.7ms / 0 | 16.7ms / 0 |
+| 390×844 | `arch-overview` | 16.8ms / 0 | 16.8ms / 0 | 16.8ms / 0 |
+
+The phone target passed: p95 **16.8ms**, 0 frames over 33.4ms. The desktop overview recorded 0 frames over 33.4ms; its p95 was 16.8ms, 0.1ms above the two 16.7ms comparison values, within this probe's frame-time measurement resolution. The earlier Pass 8a probe recorded 33.4ms / 6 on the phone overview; this matched three-version run did not reproduce that historical 8a result and measured 16.8ms / 0 for both 8a and 8b. The independent 8a trace above did record three slow frames. Full probe: `/home/ubuntu/cineshots/p8b/verification/animation-quality-pass8b.json`.
+
+### Gates
+
+1. **Geometry:** passed at all 9 viewports with **8,636 sampled frames**: 5,049 scene frames, 1,285 normal-flow frames, and a **2,302-frame** Replay boundary sweep. Intersections, mid-word wraps, empty-state failures, and page errors were all **0**. Report: `/home/ubuntu/cineshots/p8b/verification/geometry-pass8b.json`.
+2. **Matched visibleWords:** all 9 viewports had **0 median, p90, and maximum delta** against the Pass 8a `d0b4d5e` content. The comparison matched 1,200 frames at 1440×900, 1,240 at 1330×990, 730 at 1280×720, 1,133 at 1024×768, 1,281 at 1920×1080, 639 at 768×1024, 1,076 at 390×844, 665 at 360×740, and 672 at 1440×700. Report: `/home/ubuntu/cineshots/p8b/verification/visible-words-matched-pass8b.json`.
+3. **Full verifier:** passed with **18/18** navigation contexts, **18/18** deep links, and **111/111** citation round trips at both viewports; 0 console errors or warnings. Report: `/home/ubuntu/cineshots/p8b/verification/pass6a-verification.json`.
+4. **No-JavaScript and reduced motion:** passed at 1440×900 and 390×844. All five era maps and the overview remained visible with 0px page overflow. Report: `/home/ubuntu/cineshots/p8b/verification/arch-static-modes-pass8b.json`.
+5. **Active promotion and disclosure interaction:** the phone trigger promoted all 60 animated pieces while active and removed the class and `will-change` after exit; desktop did not receive the class. At both viewports the summary retained its label and native marker, the glyph was `aria-hidden`, the 2px focus ring remained, and Space opened and closed the disclosure. The era3 token was visible at progress 0.5. Report: `/home/ubuntu/cineshots/p8b/verification/captures-pass8b.json`.
+6. **Requested captures:** captured at the specified progress values. The summary and token crops were visually inspected.
+
+| Capture | Path |
+|---|---|
+| Phone overview p25 | `/home/ubuntu/cineshots/p8b/captures/390x844-arch-overview-p25.png` |
+| Phone overview p50 | `/home/ubuntu/cineshots/p8b/captures/390x844-arch-overview-p50.png` |
+| Phone overview p75 | `/home/ubuntu/cineshots/p8b/captures/390x844-arch-overview-p75.png` |
+| Desktop overview p50 | `/home/ubuntu/cineshots/p8b/captures/1440x900-arch-overview-p50.png` |
+| Phone disclosure crop | `/home/ubuntu/cineshots/p8b/captures/390x844-instruction-handoff-summary.png` |
+| Desktop disclosure crop | `/home/ubuntu/cineshots/p8b/captures/1440x900-instruction-handoff-summary.png` |
+| Desktop era3 token crop, 2× | `/home/ubuntu/cineshots/p8b/captures/1440x900-arch-era3-p50-token-2x.png` |
