@@ -9,7 +9,7 @@ Thesis: after an update, retention is automatic and validity is not.
 - NOTES.md - build log, defaults, open decisions.
 
 ## Hard rules
-- Arial or plain sans-serif only.
+- Keep Arial or plain sans serif in the article. The cover uses the serif and technical labels specified below.
 - No em dashes and no en dashes anywhere in site copy.
 - No hype, no marketing language. Plain, dry, research tone.
 - Draft only. Do not publish, share, or deploy without Mert's explicit word.
@@ -28,3 +28,14 @@ Thesis: after an update, retention is automatic and validity is not.
 - Design work: branch `design/<name>`, change index.html only, keep RESEARCH.md claims untouched.
 - Research work: branch `research/<name>`, change RESEARCH.md only, add primary source URLs per claim, mark verified vs unverified plainly.
 - Lieutenant reviews and merges. Do not merge your own branch.
+
+## Visual direction for design work
+
+Apply to the cover of the single-file reader. Keep plain sans serif for article text. Preserve all research labels, sources, offline access and review gates.
+
+Before designing, open the [reference plates](https://www.mertturna.com/atlas/studies/) and compare [desktop](https://www.mertturna.com/atlas/studies/corps.jpg) with [phone](https://www.mertturna.com/atlas/studies/memoire-phone.jpg). The private Visual Language collection has the full source register and examples. These rules also work offline.
+
+- Set one credited, found subject in black ink on generous white. No generated or redrawn art. Start with anatomical engravings, Haeckel specimens or mechanical plates. Retain the source, artist, rights and any required credit.
+- Use short, esoteric philosophical titles such as *Corps sans organes*, *Dark precursor* or *Mémoire pure* on expressive covers. Do not use a personal name as the graphic. Set upright, very wide Bodoni Moda 700 capitals across the image, tiny IBM Plex Mono labels at the edges, no cursive. Keep copy sparse. Put details and credits one action away.
+- Use Giger, the first selected BLAME! view (a tiny figure among conduits, volume 6) and Doré for **backgrounds only**. Piranesi, John Martin, Boullée, Haeckel and Redon are approved. Use licensed or public-domain images. Keep publisher previews private. Show numbered examples for approval before adding influences.
+- Preserve plain language and readable type in tasks, body copy and data. Check phone and desktop layouts, keyboard use, contrast and reduced motion. Follow this project's review and release process.
