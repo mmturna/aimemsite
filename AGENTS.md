@@ -9,7 +9,7 @@ Thesis: after an update, retention is automatic and validity is not.
 - NOTES.md - build log, defaults, open decisions.
 
 ## Hard rules
-- Arial or plain sans-serif only.
+- Use ABC Areal Regular (400), by Dinamo for Are.na, for all authored typography in this article and its figures. Apply it to covers, headings, prose, controls, figures, SVG and canvas labels, code, exports and print. Use natural proportions, size, spacing and placement for hierarchy. Avoid synthetic bold, italics and stretched letters. Preserve credited originals, locked research artifacts, mathematical notation and required publication formats. Use installed Areal or a licensed web build, with General Sans 400 as the web fallback used by Run Before You Walk. Never commit font binaries. Confirm the rendered face and report any fallback.
 - No em dashes and no en dashes anywhere in site copy.
 - No hype, no marketing language. Plain, dry, research tone.
 - Draft only. Do not publish, share, or deploy without Mert's explicit word.

@@ -4,20 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A history of AI agent memory</title>
-<style>
+<style id="article-type">/* ABC Areal Regular by Dinamo for Are.na. Keep licensed font files out of source control. */
+@font-face {
+  font-family: "ABC Areal";
+  src: local("ABC Areal Regular"), local("ABCAreal-Regular"),
+       local("ABC Areal Superfamily Variable Regular"), local("ABCArealSuperfamilyVariable-Regular"),
+       local("ABC Areal Superfamily Variable");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --areal: "ABC Areal", "ABC Areal Superfamily Variable", "General Sans", "General Sans Variable", system-ui, sans-serif;
+  font-family: var(--areal);
+  font-weight: 400;
+  font-synthesis: none;
+  font-kerning: normal;
+}
+:where(body, button, input, select, textarea, kbd, pre, code, samp, svg text, svg tspan, h1, h2, h3, h4, h5, h6, strong, b, th, optgroup, legend, mark) {
+  font-family: var(--areal);
+  font-weight: 400;
+}
+:where(code, kbd, samp, pre, table, output) { font-variant-numeric: tabular-nums; }
+:where(i, cite, em) { font-style: normal; }
+
 :root{
   --paper:#F8F6F0; --ink:#20221F; --secondary:#50554E; --rule:#A9AAA2; --accent:#863D28;
 }
 *{box-sizing:border-box; transition:none !important; animation:none !important}
 html{scroll-behavior:auto}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--areal);-webkit-font-smoothing:antialiased}
 .frame{max-width:1296px;margin:0 auto;padding:0 48px 80px}
 a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 sup.cit{font-size:11px;line-height:0}
 sup.cit a{color:var(--ink)}
 .prose{max-width:560px}
 p.body{font-size:18px;line-height:28px;margin:0 0 16px}
-.label{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
+.label{font-size:14px;font-weight:400;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
 .secondary{color:var(--secondary)}
 @media (min-width:1200px){ .frame .off{margin-left:204px} table.grid.off{width:calc(100% - 204px)} }
 /* Opening */
@@ -35,33 +58,33 @@ h1{font-size:52px;line-height:56px;font-weight:400;letter-spacing:-.02em;margin:
 /* Sections */
 section.major{margin-top:64px;border-top:2px solid var(--ink);padding-top:20px}
 h2.sec{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;margin:0 0 16px}
-h3.sub{font-size:22px;line-height:27px;font-weight:700;margin:32px 0 12px}
+h3.sub{font-size:22px;line-height:27px;font-weight:400;margin:32px 0 12px}
 .caption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:440px}
 figure{margin:32px 0 0}
 figcaption{font-size:14px;line-height:20px;color:var(--secondary);margin-top:8px;max-width:440px}
 /* Demo */
-.demo-q{font-size:20px;line-height:26px;font-weight:700;margin:0 0 16px;max-width:570px}
+.demo-q{font-size:20px;line-height:26px;font-weight:400;margin:0 0 16px;max-width:570px}
 fieldset.rev{border:0;margin:0 0 16px;padding:0}
-fieldset.rev legend{font-size:14px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;padding:0;margin-bottom:8px}
+fieldset.rev legend{font-size:14px;font-weight:400;letter-spacing:.13em;text-transform:uppercase;padding:0;margin-bottom:8px}
 .rev-opts{display:flex;gap:12px;flex-wrap:wrap}
 .rev-opts label{display:inline-flex;align-items:center;height:44px;padding:0 18px;border:1px solid var(--rule);cursor:pointer;font-size:16px;background:var(--paper)}
-.rev-opts label.on{border:2px solid var(--ink);font-weight:700;padding:0 17px}
+.rev-opts label.on{border:2px solid var(--ink);font-weight:400;padding:0 17px}
 .rev-opts input{position:absolute;opacity:0;width:1px;height:1px}
 .rev-opts label:focus-within{outline:2px solid var(--ink);outline-offset:2px}
 .replay-note{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 16px;max-width:600px}
 .replay-note b{color:var(--ink)}
 .wit{border-top:1px solid var(--ink);padding-top:8px;margin-top:8px}
 .withead{font-size:13px;line-height:19px;color:var(--secondary);margin:0 0 8px;overflow-wrap:anywhere}
-.withead b{color:var(--ink);font-weight:700}
+.withead b{color:var(--ink);font-weight:400}
 .ev{font-size:16px;line-height:24px;margin:0}
 .ev .pathseg{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .demo-judge{font-size:16px;line-height:24px;margin:16px 0 0;max-width:500px}
-.demo-judge .sym{font-weight:700}
+.demo-judge .sym{font-weight:400}
 table.grid{width:100%;border-collapse:collapse;margin-top:24px}
-table.grid th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
+table.grid th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;text-align:left;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 12px 10px 0}
 table.grid td{font-size:16px;line-height:24px;border-bottom:1px solid var(--rule);padding:12px 12px 12px 0;vertical-align:top}
-table.grid td.strat{font-weight:700}
-.withheld{font-weight:700}
+table.grid td.strat{font-weight:400}
+.withheld{font-weight:400}
 /* Eras */
 .era{margin-top:64px;border-top:1px solid var(--ink);padding-top:20px}
 .era:first-of-type{margin-top:32px}
@@ -73,41 +96,41 @@ h3.era-t{font-size:32px;line-height:36px;font-weight:400;letter-spacing:-.015em;
 .entry{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-top:32px}
 .edate{font-size:14px;line-height:20px;color:var(--secondary);font-variant-numeric:tabular-nums;margin:0}
 .edate .etype{display:block;margin-top:2px}
-.entry h4{font-size:18px;line-height:24px;font-weight:700;margin:0 0 4px}
+.entry h4{font-size:18px;line-height:24px;font-weight:400;margin:0 0 4px}
 .entry > div > p{font-size:16px;line-height:25px;margin:0;max-width:492px}
 /* Taxonomy */
 table.tax{table-layout:fixed}
 table.tax td.cell-empty{color:var(--secondary)}
 table.tax td .loc, table.tax th .loc{color:var(--secondary);white-space:nowrap}
 table.tax .loc a{color:var(--secondary)}
-table.tax th .sym{font-weight:700}
+table.tax th .sym{font-weight:400}
 table.tax th.rowh{font-size:16px;letter-spacing:0;text-transform:none;border-top:0}
 /* Stack */
 .stackrows{border-top:1px solid var(--ink);margin-top:24px}
 .stackrow{display:grid;grid-template-columns:23% 45% 32%;border-bottom:1px solid var(--rule);padding:12px 0}
 .stackrow p{margin:0}
-.stackrow .lname{font-weight:700;font-size:16px;line-height:24px;padding-right:16px}
+.stackrow .lname{font-weight:400;font-size:16px;line-height:24px;padding-right:16px}
 .stackrow .lname .derived{display:block;font-weight:400;font-size:13px;color:var(--secondary);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
 .stackrow .lcontent{font-size:16px;line-height:24px;padding-right:16px}
 .stackrow .lprov{font-size:14px;line-height:20px;color:var(--secondary)}
 /* Exhibits */
 .exhibit{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px}
 .exhibit:first-of-type{margin-top:32px}
-.exhibit h3{font-size:22px;line-height:27px;font-weight:700;margin:0 0 4px}
+.exhibit h3{font-size:22px;line-height:27px;font-weight:400;margin:0 0 4px}
 .exhibit .exsub{font-size:15px;line-height:22px;color:var(--secondary);margin-top:0;margin-bottom:16px;max-width:480px}
 .workdir{font-size:14px;line-height:20px;color:var(--secondary);margin:0 0 12px}
 .workdir b{color:var(--ink)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .witbox{border-top:1px solid var(--ink);padding-top:8px}
-.witbox .tag{font-size:15px;font-weight:700;margin:0 0 6px}
+.witbox .tag{font-size:15px;font-weight:400;margin:0 0 6px}
 u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
 .judge{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
 .judge p{font-size:16px;line-height:24px;margin:0 0 8px;max-width:500px}
-.judge .sym{font-weight:700}
+.judge .sym{font-weight:400}
 .bs2{margin-top:24px}
 .bs2fields{margin-top:4px}
 .bs2row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:24px}
-.bs2row.head{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
+.bs2row.head{font-size:14px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--ink)}
 .boundary{font-size:15px;line-height:22px;color:var(--secondary);margin-top:8px;max-width:460px}
 .boundary b{color:var(--ink)}
 /* Questions */
@@ -116,7 +139,7 @@ u.evm{text-decoration:underline;text-decoration-color:var(--accent);text-decorat
 /* Sources */
 ol.sources{list-style:none;margin:24px 0 0;padding:0}
 ol.sources li{position:relative;font-size:15px;line-height:22px;margin:0 0 12px;padding-left:3.25em;max-width:820px;overflow-wrap:anywhere}
-ol.sources .num{position:absolute;left:0;width:3em;font-weight:700}
+ol.sources .num{position:absolute;left:0;width:3em;font-weight:400}
 ol.sources .ret{color:var(--secondary)}
 footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px;font-size:14px;line-height:20px;color:var(--secondary)}
 @media (max-width:1199px){ .frame{padding:0 32px 64px} }
@@ -155,7 +178,7 @@ footer.colophon{margin-top:64px;border-top:1px solid var(--ink);padding-top:16px
   table.tax tr:first-child{border-top:0}
   table.tax th.rowh{font-size:18px;line-height:24px;padding:0 0 4px;border:0}
   table.tax td{border:0;padding:6px 0 0;font-size:16px;line-height:24px}
-  table.tax td::before{content:attr(data-label);display:block;font-weight:700;color:var(--ink);font-size:14px;line-height:20px}
+  table.tax td::before{content:attr(data-label);display:block;font-weight:400;color:var(--ink);font-size:14px;line-height:20px}
   table.tax td .loc{white-space:normal}
 }
 @media (max-width:359px){ .frame{padding:0 16px 48px} }
@@ -171,6 +194,22 @@ sup.cit:target a,ol.sources li:target .num,.tag:target{outline:2px solid var(--i
 @media (max-width:767px){ .runhead{padding:10px 20px} }
 @media (max-width:359px){ .runhead{padding:10px 16px} }
 </style>
+<script>
+// Offline copies rely on installed faces and do not contact a font provider.
+if (/^https?:$/.test(location.protocol)) {
+  document.getElementById('article-type').append(`
+/* Regular fallback via Fontshare's General Sans variable Roman, api.fontshare.com/v2/css?f[]=general-sans@1&display=swap */
+@font-face {
+  font-family: "General Sans";
+  src: local("General Sans Regular"), local("GeneralSans-Regular"),
+       url("https://cdn.fontshare.com/wf/LHQJ5KSAL7VGAEIDSTEXCCOIUKFLT2I6/GW57XUEG4ZBVMLZZTQZTGYPROITRRQ5W/JA3IZUEMJ2J6WWT2OQVJOAWDXO3YL4YG.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+`);
+}
+</script>
 </head>
 <body>
 <div class="frame">

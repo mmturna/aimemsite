@@ -38,7 +38,7 @@ I inspected the supplied robotics site, including its research chapter and sourc
 
 | Rule | Precedent | Failure it prevents |
 |---|---|---|
-| Use Arial at weights 400 and 700 throughout, including filenames, controls and transcripts. Cap desktop prose at 64ch. | Distill's measured distinction between title and reading column, OWID's 628 px body | A wide marketing deck or a gratuitous serif and monospace pairing |
+| Use ABC Areal Regular (400) throughout, including filenames, controls, transcripts and chart labels. Use General Sans Regular (400) when Areal is unavailable. Set hierarchy through size and spacing. Cap desktop prose at 64ch. | Distill's measured distinction between title and reading column, OWID's 628 px body | A wide marketing deck or a gratuitous serif and monospace pairing |
 | Put the field title, definition, real coverage date and abstract in the opening reading sequence. | Stanford CRFM, OWID | A slogan, fake issue number or fictional institution standing in for an introduction |
 | Use 8 px from evidence to caption, 16 px between paragraphs, 32 px between record groups and 64 px between major sections on desktop. | Getty's object grouping, CHM's year boundary | Identical padding around every unit |
 | Open every era with its range, its mechanism and one sentence identifying the change from earlier practice. | The Met, CHM | Five identical timeline dots or five falsely exclusive periods |
@@ -132,7 +132,7 @@ The repeated command is the figure's argument. The bottom row is the independent
 
 ### Three artifact exhibits
 
-Use two equal columns and a 24 px gutter. Above each witness print **owner, artifact, revision or time, and native locator**. Set the excerpt in selectable Arial at 16/24 px. Give compared words a 2 px rust underline. Place the judgment underneath, in ordinary ink. On a phone the sequence is **retained passage, system passage, annotation**, repeated for each matched pair.
+Use two equal columns and a 24 px gutter. Above each witness print **owner, artifact, revision or time, and native locator**. Set the excerpt in selectable ABC Areal Regular at 16/24 px. Give compared words a 2 px rust underline. Place the judgment underneath, in ordinary ink. On a phone the sequence is **retained passage, system passage, annotation**, repeated for each matched pair.
 
 The A/B/C labels identify exhibits. **M** identifies retained text and **S** identifies a system witness. These editorial locators supplement the source's actual line number, field or turn.
 
@@ -167,7 +167,7 @@ Use full-page captures at **1440 × 900** and **390 × 844** CSS px, read at nat
 1. **Opening.** The first screen contains the field title, working definition, coverage date and beginning of the abstract.
 2. **Alignment.** The title, abstract and era headings share a left edge. A centered cover block never interrupts it.
 3. **Measure.** A full line of ordinary prose contains approximately 55 to 75 characters on desktop and 30 to 48 on the phone.
-4. **Typeface.** Headings, controls, commands, captions and source IDs visibly belong to the same plain sans-serif family.
+4. **Typeface.** Headings, controls, commands, captions, chart labels and source IDs share ABC Areal Regular (400). Verify the actual rendered family and record any fallback.
 5. **Cover furniture.** The opening contains zero stock images, decorative badges, gradients, fake folios or promotional buttons.
 6. **Contents.** The actual destination names, including all five eras, are legible in the full-page still without opening a menu.
 7. **Era boundaries.** Each era shows a range and a change in practice before its first record. The 2023 and 2025 overlaps are visible.
